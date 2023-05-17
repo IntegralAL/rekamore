@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
 
 class AdminController extends Controller
 {
@@ -27,21 +28,44 @@ class AdminController extends Controller
     }
 
     public function create(Request $request) {
-        $request->validate([
+
+       $rules = [
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8|confirmed',
-        ]);
+        ];
 
-        User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-        ]);
+        $messages = [
+            'required' => 'Укажите обязательное поле «:attribute»',
+            'confirmed' => 'Пароли не совпадают',
+            'email' => 'Введите корректный email',
+            'min' => [
+                'string' => 'Поле «:attribute» должно быть не меньше :min символов',
+                'file' => 'Файл «:attribute» должен быть не меньше :min Кбайт'
+            ],
+            'max' => [
+                'string' => 'Поле «:attribute» должно быть не больше :max символов',
+                'file' => 'Файл «:attribute» должен быть не больше :max Кбайт'
+            ],
+        ];
 
-        return redirect()
-            ->route('admin.login')
-            ->with('success', 'Вы успешно зарегистрировались');
+        $validator = Validator::make($request->all(), $rules, $messages);
+
+        if ($validator->fails()) {
+            return back()->withErrors($validator)->withInput();                    //->route('admin.register')
+
+        } else {
+            $params = $request->all();
+
+            User::create([
+                'name' => $request->name,
+                'email' => $request->email,
+                'password' => Hash::make($request->password),
+            ]);
+            return redirect()
+                ->route('admin.login')
+                ->with('success', 'Вы успешно зарегистрировались');
+        }
     }
 
     public function login() {
@@ -50,39 +74,59 @@ class AdminController extends Controller
 
     // Аутентификация
     public function autenticate(Request $request) {
-        $request->validate([
+        //$request->validate(
+        $rules = [
             'email' => 'required|string|email',
             'password' => 'required|string',
-        ]);
+        ];
 
-        $credentials = $request->only('email', 'password');
+        $messages = [
+            'required' => 'Укажите обязательное поле «:attribute»',
+            'email' => 'Введите корректный email',
+            'min' => [
+                'string' => 'Поле «:attribute» должно быть не меньше :min символов',
+                'file' => 'Файл «:attribute» должен быть не меньше :min Кбайт'
+            ],
+            'max' => [
+                'string' => 'Поле «:attribute» должно быть не больше :max символов',
+                'file' => 'Файл «:attribute» должен быть не больше :max Кбайт'
+            ],
+        ];
 
-        if (Auth::attempt($credentials, $request->has('remember'))) {
 
-            if (is_null(Auth::user()->email_verified_at))
-            {
-                Auth::logout();
+        $validator = Validator::make($request->all(), $rules, $messages);
+
+        if ($validator->fails()) {
+            return back()->withErrors($validator)->withInput();
+
+        } else {
+
+            $credentials = $request->only('email', 'password');
+
+            if (Auth::attempt($credentials, $request->has('remember'))) {
+
+                if (is_null(Auth::user()->email_verified_at)) {
+                    Auth::logout();
+                    return back()->withErrors('Адрес почты не подтвержден')->withInput();
+                }
+
+                if (!Auth::user()->admin) {
+                    Auth::logout();
+                    return //redirect()->route('admin.login')
+                        back()->withErrors('Вы не являетесь админом!')->withInput();;
+
+                }
+
                 return redirect()
-                    ->route('admin.login')
-                    ->withErrors('Адрес почты не подтвержден');
+                    ->route('admin.index')
+                    ->with('success', 'Вы вошли в личный кабинет.');
             }
-
-            if (!Auth::user()->admin) {
-                Auth::logout();
-                return redirect()
-                    ->route('admin.login')
-                    ->withErrors('Вы не являетесь админом!');
-
-            }
-
-            return redirect()
-                ->route('admin.index')
-                ->with('success', 'Вы вошли в личный кабинет.');
         }
 
         return redirect()
             ->route('admin.login')
-            ->withErrors('Неверный логин или пароль!');
+            ->withErrors('Неверный логин или пароль!')->withInput();
+
     }
 
     public function logout() {
@@ -99,6 +143,20 @@ class AdminController extends Controller
         return view('admin.index', compact('all_employer', 'all_user', 'all_worker', 'all_admin'));
     }
 
+    public function index_admin(Request $request) {
+        if ($request->ajax()) {
+            $user = User::find($request->id);
+            $request->offsetUnset('id');
+            $user->update($request->all());
+        }
 
+        $users = User::where('admin', '1')->paginate(15);
+
+        if ($request->ajax()) {
+            return view('admin.users.index_ajax', compact('users'));
+        } else {
+            return view('admin.users.index', compact('users'));
+        }
+    }
 
 }

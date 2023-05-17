@@ -8,4 +8,26 @@ use Illuminate\Database\Eloquent\Model;
 class Employer extends Model
 {
     use HasFactory;
+
+    protected $fillable = [
+        'name_company',
+        'email',
+        'telephone',
+        'logo',
+        'rate',
+        'user_id',
+        'sort',
+        'text',
+        'address',
+        'map',
+        'site',
+        ];
+
+    /*
+     * Связь таблицы users с таблицей employers
+    */
+    public function users() {
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
 }

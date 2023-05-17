@@ -21,6 +21,18 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'admin',
+        'telephone',
+        'surname',
+        'name_man',
+        'surname2',
+        'is_worker',
+        'is_lookin',
+        'is_message',
+        'is_public',
+        'is_remove',
+        'is_ban',
+        'is_new',
     ];
 
     /**
@@ -41,4 +53,46 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
+
+    /*
+    * Связь Пользователей системы с работодателями
+     * users - employers
+    */
+    public function employers() {
+        return $this->hasMany(Employer::class);
+    }
+
+    /*
+     * Связь Пользователей системы с работниками
+     * users - workers
+    */
+    public function workers() {
+        return $this->hasMany(Worker::class);
+    }
+
+    /*
+      * Связь Пользователей системы с группами юзеров
+      * users - group_users
+    */
+    public function groups() {
+        return $this->hasMany(Group_user::class);
+    }
+
+    /*
+     * Связь Пользователей системы с ссобщениями
+     * users - messages
+    */
+    public function messages() {
+        return $this->hasMany(Message::class);
+    }
+
+    /*
+     * Связь Пользователей системы с статистика
+     * users - static_workers
+    */
+    public function static_user() {
+        return $this->hasMany(Static_worker::class);
+    }
+
+
 }

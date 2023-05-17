@@ -14,14 +14,9 @@
         defer
     ></script>
     <script src="{{ asset('./assets/js/init-alpine.js') }}"></script>
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.3/Chart.min.css"
-    />
-    <script
-        src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.3/Chart.min.js"
-        defer
-    ></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.3/Chart.min.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.3/Chart.min.js" defer></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.0/jquery.min.js"></script>
     <script src="{{ asset('./assets/js/charts-lines.js') }}" defer></script>
     <script src="{{ asset('./assets/js/charts-pie.js') }}" defer></script>
 </head>
@@ -901,7 +896,7 @@
                 <!-- CTA -->
                 <a
                     class="flex items-center justify-between p-4 mb-8 text-sm font-semibold text-purple-100 bg-purple-600 rounded-lg shadow-md focus:outline-none focus:shadow-outline-purple"
-                    href="https://github.com/estevanmaito/windmill-dashboard"
+                    href="{{ route('admin.admin-users') }}"
                 >
                     <div class="flex items-center">
                         <svg
@@ -1587,4 +1582,5 @@
     </div>
 </div>
 </body>
+@yield('script')
 </html>

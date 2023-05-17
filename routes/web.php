@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\EmployersController;
+use App\Http\Controllers\Admin\UsersController;
+use App\Http\Controllers\Admin\WorkersController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Models\User;
@@ -73,13 +76,16 @@ Route::group([
     Route::get('cabinet', [AdminController::class, 'index'])->name('index');
 
     // кабинет - пользователи
-    Route::get('users', [AdminController::class, 'index'])->name('users');
+    Route::get('users', [UsersController::class, 'index'])->name('users');
+
+    // кабинет - пользователи
+    Route::get('admin-users', [AdminController::class, 'index_admin'])->name('admin-users');
 
     // кабинет - работодатели
-    Route::get('employers', [AdminController::class, 'index'])->name('employers');
+    Route::get('employers', [EmployersController::class, 'index'])->name('employers');
 
     // кабинет - соискатели
-    Route::get('workers', [AdminController::class, 'index'])->name('workers');
+    Route::get('workers', [WorkersController::class, 'index'])->name('workers');
 
     // кабинет - вакансии
     Route::get('ad-employers', [AdminController::class, 'index'])->name('ad-employers');
