@@ -74,6 +74,15 @@ Route::group([
 
     // кабинет главная страница
     Route::get('cabinet', [AdminController::class, 'index'])->name('index');
+    // кабинет профиль - форма
+    Route::get('profile', [AdminController::class, 'profile'])->name('profile');
+   // кабинет профиль - сохранение формы
+    Route::post('profile', [AdminController::class, 'store_profile'])->name('store_profile');
+
+    // кабинет настройки - форма
+    Route::get('config', [AdminController::class, 'config_form'])->name('config');
+    // кабинет настройки сохранение формы
+    Route::post('config', [AdminController::class, 'store_config'])->name('store_config');
 
     // кабинет - пользователи
     Route::get('users', [UsersController::class, 'index'])->name('users');

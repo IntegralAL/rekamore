@@ -3,11 +3,14 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\CompanyRequest;
+use App\Models\Company;
 use App\Models\Employer;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 
 class AdminController extends Controller
@@ -157,6 +160,51 @@ class AdminController extends Controller
         } else {
             return view('admin.users.index', compact('users'));
         }
+    }
+
+    public function profile() {
+        $id = Auth::user()->id;
+        $user = User::find($id);
+
+        return view('admin.profile', compact('user'));
+    }
+
+    public function store_profile(Request $request) {
+        $id = Auth::user()->id;
+        $user = User::find($id);
+
+        return redirect()->route('admin.profile');
+    }
+
+    public function config_form() {
+        $config = Company::find(1);
+        return view('admin.config', compact('config'));
+    }
+
+    public function store_config(CompanyRequest $request) {
+        $config = Company::find(1);
+
+        $params = $request->all();
+        unset($params['logo']);
+        unset($params['image']);
+
+        if ($request->has('logo')) {
+            Storage::delete($config->logo);
+            $params['logo'] = $request->file('logo')->store('config', 'public');
+        }
+
+        if ($request->has('image')) {
+            Storage::delete($config->image);
+            $params['image'] = $request->file('image')->store('config', 'public');
+        }
+
+            if (is_null($config)) {
+                Company::create($params);
+            } else {
+                $config->update($params);
+            }
+
+        return redirect()->route('admin.config');
     }
 
 }
