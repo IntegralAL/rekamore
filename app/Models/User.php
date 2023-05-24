@@ -59,7 +59,7 @@ class User extends Authenticatable
      * users - employers
     */
     public function employers() {
-        return $this->hasMany(Employer::class);
+        return $this->hasMany(Employer::class, 'user_id');
     }
 
     /*
@@ -67,7 +67,7 @@ class User extends Authenticatable
      * users - workers
     */
     public function workers() {
-        return $this->hasMany(Worker::class);
+        return $this->hasMany(Worker::class, 'user_id');
     }
 
     /*

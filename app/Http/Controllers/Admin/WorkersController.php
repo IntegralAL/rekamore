@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Models\Worker;
 use Illuminate\Http\Request;
 
 class WorkersController extends Controller
@@ -22,5 +23,9 @@ class WorkersController extends Controller
         } else {
             return view('admin.worker.index', compact('users'));
         }
+    }
+
+    public function form_update_worker(Worker $worker) {
+        return view('admin.worker.edit');
     }
 }

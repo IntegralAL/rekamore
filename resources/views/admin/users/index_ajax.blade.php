@@ -40,7 +40,9 @@
                         @endif
                     </td>
                     <td class="px-4 py-3 text-sm">
+                       @if ($user->id > 1)
                         <input type="checkbox" class="checkban" value="{{$user->id}}" name="ban_{{$user->id}}" {{ ($user->is_ban) ? "checked" : "" }}/>
+                       @endif
                     </td>
                     <td class="px-4 py-3 text-sm">
                         <input type="checkbox" class="checknew" value="{{$user->id}}" name="new_{{$user->id}}" {{ ($user->is_new) ? "checked" : "" }}/>

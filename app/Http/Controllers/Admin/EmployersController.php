@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Employer;
 use App\Models\User;
 use Illuminate\Http\Request;
 
@@ -21,5 +22,9 @@ class EmployersController extends Controller
         } else {
             return view('admin.employer.index', compact('users'));
         }
+    }
+
+    public function form_update_employer(Employer $employer) {
+        return view('admin.employer.edit', compact('employer'));
     }
 }

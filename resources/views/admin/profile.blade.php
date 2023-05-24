@@ -5,6 +5,7 @@
         Личные данные
     </h4>
     <form method="POST" action="">
+        @csrf
     <div class="px-4 py-3 mb-8 bg-white rounded-lg shadow-md dark:bg-gray-800">
         <label class="block text-sm">
             <span class="text-gray-700 dark:text-gray-400">Имя/Псевдоним/Имя компании</span>
@@ -23,7 +24,7 @@
             <span class="text-gray-700 dark:text-gray-400">Email</span>
             <input name="email" id="email"
                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"
-                   placeholder="Почта" value="{{ old('email') ?? $config->email ?? '' }}"
+                   placeholder="Почта" value="{{ old('email') ?? $user->email ?? '' }}"
             />
             @error('email')
             <span class="text-xs text-red-600 dark:text-red-400">
@@ -117,7 +118,7 @@
             <button type="submit" class="px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple">
                 Сохранить
             </button>
-            <a class="px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple">
+            <a href="{{ route('admin.password') }}" class="px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple">
                 Сменить пароль
             </a>
         </div>

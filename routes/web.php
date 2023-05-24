@@ -74,10 +74,27 @@ Route::group([
 
     // кабинет главная страница
     Route::get('cabinet', [AdminController::class, 'index'])->name('index');
-    // кабинет профиль - форма
+
+    // кабинет профиль админа - форма
     Route::get('profile', [AdminController::class, 'profile'])->name('profile');
-   // кабинет профиль - сохранение формы
+   // кабинет профиль админа - сохранение формы
     Route::post('profile', [AdminController::class, 'store_profile'])->name('store_profile');
+
+    // кабинет профиль - форма пароли
+    Route::get('password', [AdminController::class, 'profile_password'])->name('password');
+    // кабинет профиль - сохранение формы пароля
+    Route::post('password', [AdminController::class, 'profile_password_new'])->name('password');
+
+
+    // кабинет профиль пользователя - форма
+    Route::get('user-profile/{user}', [AdminController::class, 'profile_user'])->name('user-profile');
+    // кабинет профиль пользователя - сохранение формы
+    Route::post('user-profile/{user}', [AdminController::class, 'store_profile_user'])->name('user-store_profile');
+
+    // кабинет профиль работодатель - форма
+    Route::get('employer-profile/{employer}', [EmployersController::class, 'form_update_employer'])->name('employer-profile');
+    // кабинет профиль работник - форма
+    Route::post('worker-profile/{worker}', [WorkersController::class, 'form_update_worker'])->name('worker-profile');
 
     // кабинет настройки - форма
     Route::get('config', [AdminController::class, 'config_form'])->name('config');

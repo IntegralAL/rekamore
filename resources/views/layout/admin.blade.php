@@ -913,6 +913,32 @@
                     <span>Список админов &RightArrow;</span>
                 </a>
 
+                @if ($message = Session::get('success'))
+                    <section>
+                        <div class="alert alert-success alert-dismissible mt-0" role="alert">
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Закрыть">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                            {{ $message }}
+                        </div>
+                    </section>
+                @endif
+
+                @if ($errors->any())
+                    <section>
+                        <div class="alert alert-danger alert-dismissible mt-4" role="alert">
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Закрыть">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                            <ul class="mb-0">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    </section>
+              @endif
+
                @yield('content')
 
                 <!-- Cards
