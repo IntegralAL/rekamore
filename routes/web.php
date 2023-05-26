@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\EmployersController;
 use App\Http\Controllers\Admin\UsersController;
 use App\Http\Controllers\Admin\WorkersController;
@@ -93,6 +94,9 @@ Route::group([
 
     // кабинет профиль работодатель - форма
     Route::get('employer-profile/{employer}', [EmployersController::class, 'form_update_employer'])->name('employer-profile');
+    // кабинет профиль работодатель - сохранение формы
+    Route::post('employer-profile/{employer}', [EmployersController::class, 'update_employer'])->name('update-employer-profile');
+
     // кабинет профиль работник - форма
     Route::post('worker-profile/{worker}', [WorkersController::class, 'form_update_worker'])->name('worker-profile');
 
@@ -117,7 +121,12 @@ Route::group([
     Route::get('ad-employers', [AdminController::class, 'index'])->name('ad-employers');
 
     // кабинет - категории
-    Route::get('categories', [AdminController::class, 'index'])->name('categories');
+    //Route::get('categories', [AdminController::class, 'index'])->name('categories');
+    /*
+        * CRUD-операции над настройками Компании
+        */
+    Route::resource('categories', CategoryController::class, ['except' => ['show']]);
+
 
     // кабинет - должности
     Route::get('job-titles', [AdminController::class, 'index'])->name('job-titles');

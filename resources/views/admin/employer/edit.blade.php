@@ -4,16 +4,16 @@
     <h4 class="mb-4 text-lg font-semibold text-gray-600 dark:text-gray-300">
         Работодатель-пользователь: "{{$employer->users->name_man}} ({{$employer->user_id}})"
     </h4>
-    <form method="POST" action="">
+    <form method="POST" action="" enctype="multipart/form-data">
         @csrf
         <div class="px-4 py-3 mb-8 bg-white rounded-lg shadow-md dark:bg-gray-800">
             <label class="block text-sm">
                 <span class="text-gray-700 dark:text-gray-400">Имя компании</span>
-                <input name="name_company" id="name_company"
+                <input name="name" id="name"
                        class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"
-                       placeholder="Имя компании" value="{{ old('name_company') ?? $employer->name_company ?? '' }}"
+                       placeholder="Имя компании" value="{{ old('name') ?? $employer->users->name ?? '' }}"
                 />
-                @error('name_company')
+                @error('name')
                 <span class="text-xs text-red-600 dark:text-red-400">
                   {{ $message }}
             </span>
@@ -73,11 +73,42 @@
             </label><br>
 
             <label class="block text-sm">
+                <h4 class="mb-4 text-lg font-semibold text-gray-600 dark:text-gray-300">
+                    Права работодателя:
+                </h4>
+                <p style="float:left; margin-right: 10px">Просмотр базы резюме </p>
+                   <input type="hidden" name="is_lookin" value="0" />
+                   <input name="is_lookin" <? if ($employer->users->is_lookin) echo "checked";?>
+                       class="block  mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray "
+                       placeholder="" type="checkbox" value="1"
+                /><br>
+
+                <p style="float:left; margin-right: 10px">Отправка сообщений</p>
+                <input type="hidden" name="is_message" value="0" />
+                <input name="is_message" id="is_message" <? if ($employer->users->is_message) echo "checked";?>
+                class="block  mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray "
+                       placeholder=""  type="checkbox" value="1"
+                /><br>
+
+                <p style="float:left; margin-right: 10px">Публикация вакансий</p>
+                <input type="hidden" name="is_public" value="0" />
+                <input name="is_public" id="is_public" <? if ($employer->users->is_public) echo "checked";?>
+                class="block mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray "
+                       placeholder=""  type="checkbox" value="1"
+                /><br>
+
+            </label>
+
+            <label class="block text-sm">
                 <span class="text-gray-700 dark:text-gray-400">Лого</span>
-                <input name="logo" id="logo"
+
+                <input name="logo" id="logo" type="file"
                        class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"
                        placeholder="Лого" value=""
                 />
+                @isset($employer->logo)
+                    <img src="<?=asset(Storage::url($employer->logo))?>" width="150"/>
+                @endisset
                 @error('logo')
                 <span class="text-xs text-red-600 dark:text-red-400">
                   {{ $message }}
@@ -85,11 +116,30 @@
                 @enderror
             </label><br>
 
+            <label class="block mt-4 text-sm">
+                <span class="text-gray-700 dark:text-gray-400">Описание</span>
+                <textarea name="text" id="text"
+                    class="block w-full mt-1 text-sm dark:text-gray-300 dark:border-gray-600 dark:bg-gray-700 form-textarea focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray"
+                    rows="3"
+                    placeholder="Описание компании"
+                >{{ old('text') ?? $employer->text ?? '' }}</textarea>
+            </label>
+
+
             <div class="flex flex-col flex-wrap mb-4 space-y-4 md:flex-row md:items-end md:space-x-4">
                 <div>
                     <button type="submit" class="px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple">
                         Сохранить
                     </button>
+                </div>
+                <div>
+                    <a href="">Флот</a>
+                </div>
+                <div>
+                    <a href="">Вакансии</a>
+                </div>
+                <div>
+                    <a href="">Контакты</a>
                 </div>
             </div>
         </div>
