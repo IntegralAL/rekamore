@@ -100,9 +100,9 @@ Route::group([
     // кабинет профиль работник - форма
     Route::post('worker-profile/{worker}', [WorkersController::class, 'form_update_worker'])->name('worker-profile');
 
-    // кабинет настройки - форма
+    // кабинет настройки сайта - форма
     Route::get('config', [AdminController::class, 'config_form'])->name('config');
-    // кабинет настройки сохранение формы
+    // кабинет настройки сайта сохранение формы
     Route::post('config', [AdminController::class, 'store_config'])->name('store_config');
 
     // кабинет - пользователи
@@ -139,4 +139,31 @@ Route::group([
 
     // кабинет - список админов
     Route::get('group-admin', [AdminController::class, 'index'])->name('group-admin');
+
+    /////редактор////// кабинет - редактор сайта
+    Route::get('editor-site', [AdminController::class, 'editor'])->name('editor-site');
+
+    // кабинет - редактор шапки-футера сайта
+    Route::get('edit-blocks', [AdminController::class, 'editblocks'])->name('edit-blocks');
+
+    // кабинет - редактор должности на главной
+    Route::get('job-titles-main', [AdminController::class, 'job_titles_main'])->name('job-titles-main');
+
+    // кабинет - редактор работодатели на главной
+    Route::get('employers-main', [AdminController::class, 'employers_main'])->name('employers-main');
+
+    // кабинет - редактор seo-сайта
+    Route::get('editor-seo', [AdminController::class, 'editor_seo'])->name('editor-seo');
+
+    // кабинет - редактор страниц
+    Route::get('editor-pages', [AdminController::class, 'editor_pages'])->name('editor-pages');
+
+    // кабинет - реклама сайта
+    Route::get('reclames', [AdminController::class, 'reclames'])->name('reclames');
+
+
+
+
+
+
 });

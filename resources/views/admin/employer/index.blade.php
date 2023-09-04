@@ -52,7 +52,7 @@
                     <th class="px-4 py-3">Имя</th>
                     <th class="px-4 py-3">Дата регистрации</th>
                     <th class="px-4 py-3">Изменить</th>
-                    <th class="px-4 py-3">Блокировать</th>
+                    <th class="px-4 py-3">Бан</th>
                 </tr>
                 </thead>
                 <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">

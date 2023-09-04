@@ -1,4 +1,4 @@
-@extends('layout.admin', ['title' => 'Админка - Пользователи системы'])
+@extends('layout.admin', ['title' => $title])
 
 @section('script')
     <script>
@@ -80,7 +80,7 @@
                     <th class="px-4 py-3">Имя</th>
                     <th class="px-4 py-3">Email/логин</th>
                     <th class="px-4 py-3">Работодатель/работник/администратор</th>
-                    <th class="px-4 py-3">Заблокированный</th>
+                    <th class="px-4 py-3">Бан</th>
                     <th class="px-4 py-3">Новый</th>
                     <th class="px-4 py-3">Дата регистрации</th>
                 </tr>

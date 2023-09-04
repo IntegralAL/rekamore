@@ -9,6 +9,8 @@ use Illuminate\Http\Request;
 class UsersController extends Controller
 {
     public function index(Request $request) {
+        $title = 'Админка - Пользователи системы';
+
         if ($request->ajax()) {
             $user = User::find($request->id);
             $request->offsetUnset('id');
@@ -20,7 +22,7 @@ class UsersController extends Controller
         if ($request->ajax()) {
            return view('admin.users.index_ajax', compact('users'));
         } else {
-            return view('admin.users.index', compact('users'));
+            return view('admin.users.index', compact('users', 'title'));
         }
     }
 

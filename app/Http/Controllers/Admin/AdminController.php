@@ -147,6 +147,8 @@ class AdminController extends Controller
     }
 
     public function index_admin(Request $request) {
+        $title = 'Админка - Администраторы системы';
+
         if ($request->ajax()) {
             $user = User::find($request->id);
             $request->offsetUnset('id');
@@ -158,7 +160,7 @@ class AdminController extends Controller
         if ($request->ajax()) {
             return view('admin.users.index_ajax', compact('users'));
         } else {
-            return view('admin.users.index', compact('users'));
+            return view('admin.users.index', compact('users', 'title'));
         }
     }
 
@@ -320,4 +322,38 @@ class AdminController extends Controller
         return redirect()->route('admin.config');
     }
 
+    // кабинет - редактор сайта
+    public function editor() {
+        return;
+    }
+
+    // кабинет - редактор шапки-футера сайта
+    public function editblocks() {
+        return;
+    }
+
+    // кабинет - редактор должности на главной
+    public function job_titles_main() {
+        return;
+    }
+
+    // кабинет - редактор работодатели на главной
+    public function employers_main() {
+        return;
+    }
+
+    // кабинет - редактор seo-сайта
+    public function editor_seo() {
+        return;
+    }
+
+    // кабинет - редактор страниц
+    public function editor_pages() {
+        return;
+    }
+
+    // кабинет - реклама сайта
+    public function reclames() {
+        return;
+    }
 }
