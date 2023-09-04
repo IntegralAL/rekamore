@@ -214,7 +214,7 @@
                                 <div class="absolute inset-0 rounded-full shadow-inner" aria-hidden="true"></div>
                             </div>
                             <div>
-                                <p class="font-semibold"><a href="{{ route('admin.categories') }}">Категории</a></p>
+                                <p class="font-semibold"><a href="{{ route('admin.categories.index') }}">Категории</a></p>
                                 <p class="text-xs text-gray-600 dark:text-gray-400">
                                     Справочник категории (по умолчанию: река, море, река-море)
                                 </p>

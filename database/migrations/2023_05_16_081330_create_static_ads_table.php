@@ -17,7 +17,6 @@ return new class extends Migration
             $table->id();
             $table->bigInteger('ad_employer_id')->nullable(false);
             $table->integer('lookin')->default(0);
-            $table->string('month_year', 255)->nullable();
             $table->integer('message')->default(0);
             $table->timestamps();
         });
