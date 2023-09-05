@@ -1,0 +1,92 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Models\Ad_employer;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+class Ad_EmployersController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index(Request $request)
+    {
+        $title = 'Админка - Вакансии работодателей';
+        $ad_employers = Ad_employer::where('is_remove', '0')->paginate(15);
+
+        return view('admin.ad_employers.index', compact('ad_employers', 'title'));
+
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  \App\Models\Ad_employer  $ad_employer
+     * @return \Illuminate\Http\Response
+     */
+    public function show(Ad_employer $ad_employer)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  \App\Models\Ad_employer  $ad_employer
+     * @return \Illuminate\Http\Response
+     */
+    public function edit(Ad_employer $ad_employer)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  \App\Models\Ad_employer  $ad_employer
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, Ad_employer $ad_employer)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  \App\Models\Ad_employer  $ad_employer
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy(Ad_employer $ad_employer)
+    {
+        //
+    }
+}

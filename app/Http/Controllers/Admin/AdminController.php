@@ -148,6 +148,7 @@ class AdminController extends Controller
 
     public function index_admin(Request $request) {
         $title = 'Админка - Администраторы системы';
+        $id_admin = Auth::user()->id;
 
         if ($request->ajax()) {
             $user = User::find($request->id);
@@ -158,9 +159,9 @@ class AdminController extends Controller
         $users = User::where('admin', '1')->paginate(15);
 
         if ($request->ajax()) {
-            return view('admin.users.index_ajax', compact('users'));
+            return view('admin.users.index_ajax', compact('users', 'id_admin'));
         } else {
-            return view('admin.users.index', compact('users', 'title'));
+            return view('admin.users.index', compact('users', 'title', 'id_admin'));
         }
     }
 
@@ -171,7 +172,7 @@ class AdminController extends Controller
             $caption = "Карточка работника";
             if (isset($user->workers[0]->id)) {
                 $link = route('admin.worker-profile', ['worker' => $user->workers[0]->id]);
-                $visible = true;
+                //$visible = true;
             } else {
                 $link = "";
             }
@@ -181,7 +182,7 @@ class AdminController extends Controller
             if (isset($user->employers[0]->id)) {
 
                 $link = route('admin.employer-profile', ['employer' => $user->employers[0]->id]);
-                $visible = true;
+                //$visible = true;
             } else {
                 $link = "";
             }
@@ -322,38 +323,5 @@ class AdminController extends Controller
         return redirect()->route('admin.config');
     }
 
-    // кабинет - редактор сайта
-    public function editor() {
-        return;
-    }
 
-    // кабинет - редактор шапки-футера сайта
-    public function editblocks() {
-        return;
-    }
-
-    // кабинет - редактор должности на главной
-    public function job_titles_main() {
-        return;
-    }
-
-    // кабинет - редактор работодатели на главной
-    public function employers_main() {
-        return;
-    }
-
-    // кабинет - редактор seo-сайта
-    public function editor_seo() {
-        return;
-    }
-
-    // кабинет - редактор страниц
-    public function editor_pages() {
-        return;
-    }
-
-    // кабинет - реклама сайта
-    public function reclames() {
-        return;
-    }
 }

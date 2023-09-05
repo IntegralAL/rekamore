@@ -87,4 +87,16 @@ class EmployersController extends Controller
                 ->with('success', 'Данные были успешно сохранены');
         }
     }
+
+    // кабинет - отзывы о работодателе для модерации
+    public function answers() {
+        return;
+    }
+
+    // кабинет - статистика вакансий работодателя
+    public function static_ads() {
+        return;
+    }
+
+
 }

@@ -11,6 +11,9 @@ use App\Models\User;
 use App\Http\Controllers\MainController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\CompanyController;
+use App\Http\Controllers\Admin\Ad_EmployersController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -118,7 +121,7 @@ Route::group([
     Route::get('workers', [WorkersController::class, 'index'])->name('workers');
 
     // кабинет - вакансии
-    Route::get('ad-employers', [AdminController::class, 'index'])->name('ad-employers');
+    Route::get('ad-employers', [Ad_EmployersController::class, 'index'])->name('ad-employers');
 
     // кабинет - категории
     //Route::get('categories', [AdminController::class, 'index'])->name('categories');
@@ -140,30 +143,46 @@ Route::group([
     // кабинет - список админов
     Route::get('group-admin', [AdminController::class, 'index'])->name('group-admin');
 
-    /////редактор////// кабинет - редактор сайта
-    Route::get('editor-site', [AdminController::class, 'editor'])->name('editor-site');
+    /////редактор////// кабинет - редактор сайта////////////////////////
+    Route::get('editor-site', [CompanyController::class, 'editor'])->name('editor-site');
 
     // кабинет - редактор шапки-футера сайта
-    Route::get('edit-blocks', [AdminController::class, 'editblocks'])->name('edit-blocks');
+    Route::get('edit-blocks', [CompanyController::class, 'editblocks'])->name('edit-blocks');
 
     // кабинет - редактор должности на главной
-    Route::get('job-titles-main', [AdminController::class, 'job_titles_main'])->name('job-titles-main');
+    Route::get('job-titles-main', [CompanyController::class, 'job_titles_main'])->name('job-titles-main');
 
     // кабинет - редактор работодатели на главной
-    Route::get('employers-main', [AdminController::class, 'employers_main'])->name('employers-main');
+    Route::get('employers-main', [CompanyController::class, 'employers_main'])->name('employers-main');
 
     // кабинет - редактор seo-сайта
-    Route::get('editor-seo', [AdminController::class, 'editor_seo'])->name('editor-seo');
+    Route::get('editor-seo', [CompanyController::class, 'editor_seo'])->name('editor-seo');
 
     // кабинет - редактор страниц
-    Route::get('editor-pages', [AdminController::class, 'editor_pages'])->name('editor-pages');
+    Route::get('editor-pages', [CompanyController::class, 'editor_pages'])->name('editor-pages');
 
     // кабинет - реклама сайта
-    Route::get('reclames', [AdminController::class, 'reclames'])->name('reclames');
+    Route::get('reclames', [CompanyController::class, 'reclames'])->name('reclames');
+    ////////////////////////////////////////////////////////////////////////
 
+    // кабинет - отзывы о работодателе для модерации
+    Route::get('answers', [EmployersController::class, 'answers'])->name('answers');
 
+    // Общая страница статистики
+    Route::get('statics', function () {
+        return view('admin.static.index');
+    })->name('statics');
 
+    // кабинет - статистика работников
+    Route::get('static-workers', [WorkersController::class, 'static_workers'])->name('static-workers');
 
+    // кабинет - статистика вакансий работодателя
+    Route::get('static-ads', [EmployersController::class, 'static_ads'])->name('static-ads');
 
+    // кабинет - справочник - блоки информации (дипломы и документы) для резюме работника
+    Route::get('infobloks', [WorkersController::class, 'infobloks'])->name('infobloks');
+
+    // кабинет - роли пользователя
+    Route::get('roles', [UsersController::class, 'roles'])->name('roles');
 
 });

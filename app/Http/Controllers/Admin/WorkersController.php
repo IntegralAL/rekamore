@@ -28,4 +28,14 @@ class WorkersController extends Controller
     public function form_update_worker(Worker $worker) {
         return view('admin.worker.edit');
     }
+
+    // кабинет - статистика работников
+    public function static_workers() {
+        return;
+    }
+
+    // кабинет - справочник - блоки информации для резюме работника
+    public function infobloks() {
+        return;
+    }
 }

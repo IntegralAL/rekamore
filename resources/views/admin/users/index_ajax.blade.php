@@ -8,8 +8,11 @@
                     <th class="px-4 py-3">Имя</th>
                     <th class="px-4 py-3">Email/логин</th>
                     <th class="px-4 py-3">Работодатель/работник/администратор</th>
-                    <th class="px-4 py-3">Заблокированный</th>
+                    <th class="px-4 py-3">Бан</th>
                     <th class="px-4 py-3">Новый</th>
+                    @if ($id_admin == 1)
+                        <th class="px-4 py-3">Админ</th>
+                    @endif
                     <th class="px-4 py-3">Дата регистрации</th>
                 </tr>
                 </thead>
@@ -41,12 +44,21 @@
                     </td>
                     <td class="px-4 py-3 text-sm">
                        @if ($user->id > 1)
-                        <input type="checkbox" class="checkban" value="{{$user->id}}" name="ban_{{$user->id}}" {{ ($user->is_ban) ? "checked" : "" }}/>
+                        <input type="checkbox" class="check_click" value="{{$user->id}}" data-field="is_ban" name="ban_{{$user->id}}" {{ ($user->is_ban) ? "checked" : "" }}/>
                        @endif
                     </td>
                     <td class="px-4 py-3 text-sm">
-                        <input type="checkbox" class="checknew" value="{{$user->id}}" name="new_{{$user->id}}" {{ ($user->is_new) ? "checked" : "" }}/>
+                        <input type="checkbox" class="check_click" value="{{$user->id}}" data-field="is_new" name="new_{{$user->id}}" {{ ($user->is_new) ? "checked" : "" }}/>
                     </td>
+
+                    @if ($id_admin == 1)
+                        <td class="px-4 py-3 text-sm">
+                            @if ($user->id > 1)
+                                <input type="checkbox" class="check_click" value="{{$user->id}}" data-field="admin" name="admin_{{$user->id}}" {{ ($user->admin) ? "checked" : "" }}/>
+                            @endif
+                        </td>
+                    @endif
+
                     <td class="px-4 py-3 text-sm">
                         {{ $user->created_at }}
                     </td>
