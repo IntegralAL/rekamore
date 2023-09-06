@@ -30,4 +30,12 @@ class Employer extends Model
         return $this->belongsTo(User::class, 'user_id');
     }
 
+    /*
+    * Связь Работодателя с вакансиями
+    */
+    public function ads() {
+        return $this->hasMany(Ad_employer::class);
+    }
+
+
 }

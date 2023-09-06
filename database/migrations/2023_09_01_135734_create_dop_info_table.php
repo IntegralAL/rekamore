@@ -15,8 +15,6 @@ return new class extends Migration
     {
         Schema::create('dop_info', function (Blueprint $table) {
             $table->id();
-            $table->bigInteger('worker_id')->nullable(false);
-            $table->bigInteger('infoblok_id')->nullable(false);
             $table->text('text')->nullable();
             $table->timestamps();
         });

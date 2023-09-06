@@ -1,0 +1,118 @@
+@extends('layout.admin', ['title' => 'Админка - Группы пользователей'])
+
+@section('script')
+    <script>
+        $(document).ready(function() {
+            $(document).on('click', '.checkban', function () {
+                var this_ = $(this);
+                var value = this_.val();
+                var ajax_block = $('#ajax_block');
+                var bool = 0;
+
+                if(this.checked){
+                    bool = 1;
+                } else {
+                    bool = 0;
+                }
+
+                $.ajax({
+                    type: "GET",
+                    url: "{{ url()->full()}}",
+                    data: "id=" + value + "&is_ban=" + bool,
+                    success: function (data) {
+                        console.log('Обновление таблицы пользователей ');
+                        //data = JSON.parse(data);
+                        //console.log(data);
+                        ajax_block.html(data);
+                    },
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    error: function (data) {
+                        console.log('Error: ' + data);
+                    }
+                });
+            });
+
+        });
+    </script>
+@endsection
+
+@section('search')
+    <!--<div class="absolute inset-y-0 flex items-center pl-2">
+        <svg
+            class="w-4 h-4"
+            aria-hidden="true"
+            fill="currentColor"
+            viewBox="0 0 20 20"
+        >
+            <path
+                fill-rule="evenodd"
+                d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
+                clip-rule="evenodd"
+            ></path>
+        </svg>
+    </div>
+    <form action="" method="POST">
+        <div style="float:left;"><input
+                class="w-full pl-8 pr-2 text-sm text-gray-700 placeholder-gray-600 bg-gray-100 border-0 rounded-md dark:placeholder-gray-500 dark:focus:shadow-outline-gray dark:focus:placeholder-gray-600 dark:bg-gray-700 dark:text-gray-200 focus:placeholder-gray-500 focus:bg-white focus:border-purple-300 focus:outline-none focus:shadow-outline-purple form-input"
+                style="width: 400px"
+                type="text"
+                placeholder="Искать..."
+                aria-label="Search"
+            /></div>
+        <div style="float: left">
+            <button type="submit" class="px-3 py-1 rounded-md focus:outline-none focus:shadow-outline-purple">Искать</button>
+        </div>
+    </form>-->
+@endsection
+
+@section('content')
+    <div class="w-full overflow-hidden rounded-lg shadow-xs" id="ajax_block">
+        <div class="w-full overflow-x-auto">
+            <a class="px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple" href="{{ route('admin.add-group') }}">Создать группу</a><br><br>
+            <table class="w-full whitespace-no-wrap">
+                <thead>
+                <tr
+                    class="text-xs font-semibold tracking-wide text-left text-gray-500 uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800"
+                >
+                    <th class="px-4 py-3">№</th>
+                    <th class="px-4 py-3">Название группы</th>
+                    <th class="px-4 py-3">Создатель группы</th>
+                    <th class="px-4 py-3">Кол-во участников</th>
+                    <th class="px-4 py-3">Дата регистрации</th>
+                    <th class="px-4 py-3">Изменить</th>
+                </tr>
+                </thead>
+                <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
+                @foreach($groups as $group)
+                    <tr class="text-gray-700 dark:text-gray-400">
+                        <td class="px-4 py-3">
+                            {{$group->id}}
+                        </td>
+                        <td class="px-4 py-3">
+                            {{$group->name_group}}
+                        </td>
+                        <td class="px-4 py-3">
+                            {{$group->user->name}}
+                        </td>
+                        <td class="px-4 py-3">
+                            {{$group->ingroup->count()}}
+                        </td>
+                        <td class="px-4 py-3 text-sm">
+                            {{ $group->created_at }}
+                        </td>
+                        <td class="px-4 py-3 text-sm">
+                           <a href="{{ route('admin.edit-group', ['group' => $group->id]) }}">Изменить</a>
+                        </td>
+                    </tr>
+                @endforeach
+                </tbody>
+            </table>
+        </div>
+
+        <div class="grid px-4 py-3 text-xs font-semibold tracking-wide text-gray-500 uppercase border-t dark:border-gray-700 bg-gray-50 sm:grid-cols-9 dark:text-gray-400 dark:bg-gray-800">
+            <?=$groups->appends($_GET)->links('admin.pagginate'); ?>
+        </div>
+    </div>
+@endsection

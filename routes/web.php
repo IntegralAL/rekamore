@@ -13,6 +13,8 @@ use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\CompanyController;
 use App\Http\Controllers\Admin\Ad_EmployersController;
+use App\Http\Controllers\Admin\MsgAnswersController;
+use App\Http\Controllers\Admin\GroupsController;
 
 
 /*
@@ -135,10 +137,18 @@ Route::group([
     Route::get('job-titles', [AdminController::class, 'index'])->name('job-titles');
 
     // кабинет - сообщения
-    Route::get('messages', [AdminController::class, 'index'])->name('messages');
+    Route::get('messages', [MsgAnswersController::class, 'messages'])->name('messages');
 
     // кабинет - группы пользователей
-    Route::get('groups', [AdminController::class, 'index'])->name('groups');
+    Route::get('groups', [GroupsController::class, 'index'])->name('groups');
+    // кабинет - добавление форма группы пользователей
+    Route::get('groups/add', [GroupsController::class, 'add'])->name('add-group');
+    // кабинет - сохранение формы группы пользователей
+    Route::post('groups/add', [GroupsController::class, 'store'])->name('add-group-store');
+    // кабинет - редактирование форма группы пользователей
+    Route::get('groups/edit/{group}', [GroupsController::class, 'edit'])->name('edit-group');
+    // кабинет - сохранение редактированной формы группы пользователей
+    Route::post('groups/edit/{group}', [GroupsController::class, 'update'])->name('update-group');
 
     // кабинет - список админов
     Route::get('group-admin', [AdminController::class, 'index'])->name('group-admin');

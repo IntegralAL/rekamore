@@ -1,10 +1,10 @@
-@extends('layout.admin', ['title' => 'Админка - Работодатели'])
+@extends('layout.admin', ['title' => 'Админка - Вакансии'])
 
 @section('script')
 @endsection
 
 @section('search')
-    <div class="absolute inset-y-0 flex items-center pl-2">
+    <!--<div class="absolute inset-y-0 flex items-center pl-2">
         <svg
             class="w-4 h-4"
             aria-hidden="true"
@@ -23,13 +23,13 @@
                 class="w-full pl-8 pr-2 text-sm text-gray-700 placeholder-gray-600 bg-gray-100 border-0 rounded-md dark:placeholder-gray-500 dark:focus:shadow-outline-gray dark:focus:placeholder-gray-600 dark:bg-gray-700 dark:text-gray-200 focus:placeholder-gray-500 focus:bg-white focus:border-purple-300 focus:outline-none focus:shadow-outline-purple form-input"
                 style="width: 400px"
                 type="text"
-                placeholder="Искать..."
+                placeholder="Искать компанию или вакансию"
                 aria-label="Search"
             /></div>
         <div style="float: left">
-            <button type="submit" class="px-3 py-1 rounded-md focus:outline-none focus:shadow-outline-purple">Искать</button>
+            <button type="submit" class="px-3 py-1 rounded-md focus:outline-none focus:shadow-outline-purple">Поиск</button>
         </div>
-    </form>
+    </form>-->
 @endsection
 
 @section('content')
@@ -41,9 +41,11 @@
                     class="text-xs font-semibold tracking-wide text-left text-gray-500 uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800"
                 >
                     <th class="px-4 py-3">№</th>
+                    <th class="px-4 py-3">Название объявления</th>
                     <th class="px-4 py-3">Название компании</th>
                     <th class="px-4 py-3">Вакансии</th>
                     <th class="px-4 py-3">Город</th>
+                    <th class="px-4 py-3">З/п</th>
                     <th class="px-4 py-3">Дата</th>
                 </tr>
                 </thead>
@@ -54,22 +56,35 @@
                             {{$ad->id}}
                         </td>
                         <td class="px-4 py-3">
-                            {{$ad->employers->name_company}}
+                            {{$ad->name}}
+                        </td>
+                        <td class="px-4 py-3">
+                            {{$ad->employer->name_company}}
                         </td>
                         <td class="px-4 py-3">
                             <div class="flex items-center text-sm">
+                                @if ($ad->jobs->count())
                                 <div>
-
-                                    <p class="font-semibold"></p>
-                                    <p class="text-xs text-gray-600 dark:text-gray-400">
-                                    </p>
-
+                                    <?php $i = 0;?>
+                                    @foreach ($ad->jobs as $title)
+                                           <?php if ($i==0) {?>
+                                           <p class="font-semibold">{{$title->name}}</p>
+                                           <?php } else {?>
+                                               <p class="font-semibold">/ {{$title->name}}</p>
+                                           <?php }
+                                           $i++;
+                                           ?>
+                                    @endforeach
                                 </div>
+                                @endif
                             </div>
 
                         </td>
                         <td class="px-4 py-3 text-sm">
                             {{ $ad->city }}
+                        </td>
+                        <td class="px-4 py-3 text-sm">
+                            {{ $ad->salary }}
                         </td>
                         <td class="px-4 py-3 text-sm">
                             {{ $ad->created_at }}
@@ -81,7 +96,7 @@
         </div>
 
         <div class="grid px-4 py-3 text-xs font-semibold tracking-wide text-gray-500 uppercase border-t dark:border-gray-700 bg-gray-50 sm:grid-cols-9 dark:text-gray-400 dark:bg-gray-800">
-            <?=$ad->appends($_GET)->links('admin.pagginate'); ?>
+            <?=$ad_employers->appends($_GET)->links('admin.pagginate'); ?>
         </div>
     </div>
 @endsection
