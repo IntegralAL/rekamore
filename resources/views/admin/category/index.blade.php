@@ -99,12 +99,12 @@
                         <td class="px-4 py-3">
                             {{$cat->created_at}}
                         </td>
-                        <td class="px-4 py-3 text-sm">
+                        <td class="px-4 py-3 text-sm_">
                             <form action="{{ route('admin.categories.destroy', ['category' => $cat->id]) }}" method="POST">
                                 <a href="{{ route('admin.categories.edit', ['category' => $cat->id]) }}">Изменить</a> |
                                 @csrf
                                 @method('DELETE')
-                                <input class=" btn-danger" type="submit" value="Удалить">
+                                <input class="btn btn-danger" type="submit" value="Удалить"/>
                             </form>
                         </td>
                     </tr>

@@ -9,6 +9,19 @@ class Ad_employer extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        'name',
+        'telephone',
+        'email',
+        'salary',
+        'category_id',
+        'text',
+        'employer_id',
+        'city',
+        'sort',
+        'is_remove',
+        'active_is',
+      ];
     /*
      * Связь таблицы employers с таблицей ad_employers
      многие-к-одному
@@ -31,5 +44,9 @@ class Ad_employer extends Model
     */
     public function response() {
         return $this->hasMany(ad_response::class);
+    }
+
+    public function scopeActive($query) {
+        return $query->where('is_remove', '=', '0');
     }
 }

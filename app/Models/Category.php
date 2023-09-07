@@ -11,5 +11,10 @@ class Category extends Model
 
     protected $fillable = [
         'name',
+        'is_remove'
         ];
+
+    public function scopeActive($query) {
+        return $query->where('is_remove', '=', '0');
+    }
 }

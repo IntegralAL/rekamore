@@ -21,6 +21,12 @@ class Employer extends Model
         'address',
         'map',
         'site',
+        'coord',
+        'plus',
+        'is_remove',
+        'oficial_status',
+        'social_is',
+        'sending_is',
         ];
 
     /*
@@ -37,5 +43,8 @@ class Employer extends Model
         return $this->hasMany(Ad_employer::class);
     }
 
+    public function scopeActive($query) {
+        return $query->where('is_remove', '=', '0');
+    }
 
 }

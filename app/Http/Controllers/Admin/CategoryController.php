@@ -18,7 +18,7 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        $category = Category::query()->paginate(15);
+        $category = Category::query()->active()->paginate(15);
         return view('admin.category.index', compact('category'));
     }
 
@@ -87,9 +87,11 @@ class CategoryController extends Controller
      */
     public function destroy(Category $category)
     {
-        if (Auth::user()->id == 1) {
+        /*if (Auth::user()->id == 1) {
             $category->delete();
-        }
+        } else {*/
+        $category->update(['is_remove' => 1]);
+        //}
         return redirect()->route('admin.categories.index');
     }
 }

@@ -11,7 +11,6 @@
                 </span>
                 @enderror
   </label><br>
-
     <input type="hidden" name="user_id" id="user_id" value="{{ $editor }}"/>
 
     <div class="flex flex-col flex-wrap mb-4 space-y-4 md:flex-row md:items-end md:space-x-4">
@@ -21,5 +20,38 @@
             </button>
         </div>
     </div>
+
+    <label class="block text-sm">
+        <span class="text-gray-700 dark:text-gray-400">Пользователи системы</span>
+    </label>
+    <table class="w-full whitespace-no-wrap">
+        <thead>
+        <tr
+            class="text-xs font-semibold tracking-wide text-left text-gray-500 uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800"
+        >
+            <th class="px-4 py-3">№</th>
+            <th class="px-4 py-3">Имя пользователя</th>
+            <th class="px-4 py-3">Добавленные в группу</th>
+        </tr>
+        </thead>
+        <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
+        @foreach($users as $user)
+            <tr class="text-gray-700 dark:text-gray-400">
+                <td class="px-4 py-3">
+                    {{$user->id}}
+                </td>
+                <td class="px-4 py-3">
+                    {{$user->name}}
+                </td>
+                <td class="px-4 py-3">
+                    <input type="checkbox" id="user{{$user->id}}" name="usergroup[]" value="{{$user->id}}" <?php //if ($user->groups->group_user_id == $group->id) {?>checked<?//}?>/>
+                    <pre><? //print_r($user->ingroup->id);?></pre>
+                </td>
+            </tr>
+        @endforeach
+        </tbody>
+    </table>
+
+
 </div>
 

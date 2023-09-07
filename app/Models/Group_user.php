@@ -12,6 +12,7 @@ class Group_user extends Model
     protected $fillable = [
         'name_group',
         'user_id',
+        'is_remove',
     ];
 
     /*
@@ -28,6 +29,18 @@ class Group_user extends Model
     */
     public function ingroup() {
         return $this->belongsToMany(User::class, 'group_works');
+    }
+
+    /*
+   * Связь модели Группы (Group_users) с моделью Группы пользователей (Group_works)
+     один-ко-многим
+   */
+    public function peoples() {
+        return $this->hasMany(Group_works::class);
+    }
+
+    public function scopeActive($query) {
+        return $query->where('is_remove', '=', '0');
     }
 
 }

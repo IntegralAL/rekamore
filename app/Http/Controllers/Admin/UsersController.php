@@ -27,7 +27,19 @@ class UsersController extends Controller
         }
     }
 
-    public function roles() {
-        return;
+    public function roles(Request $request) {
+        if ($request->ajax()) {
+            $user = User::find($request->id);
+            $request->offsetUnset('id');
+            $user->update($request->all());
+        }
+
+        $users = User::query()->paginate(15);
+
+        if ($request->ajax()) {
+            return view('admin.users.roles.index_ajax', compact('users'));
+        } else {
+            return view('admin.users.roles.index', compact('users'));
+        }
     }
 }

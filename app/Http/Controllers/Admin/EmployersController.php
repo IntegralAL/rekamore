@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Answer;
 use App\Models\Employer;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -89,8 +90,20 @@ class EmployersController extends Controller
     }
 
     // кабинет - отзывы о работодателе для модерации
-    public function answers() {
-        return;
+    public function answers(Request $request) {
+        if ($request->ajax()) {
+            $user = Answer::find($request->id);
+            $request->offsetUnset('id');
+            $user->update($request->all());
+        }
+
+        $answers = Answer::query()->orderByDesc('id')->paginate(15);
+
+        if ($request->ajax()) {
+            return view('admin.answers.index_ajax', compact('answers'));
+        } else {
+            return view('admin.answers.index', compact('answers'));
+        }
     }
 
     // кабинет - статистика вакансий работодателя

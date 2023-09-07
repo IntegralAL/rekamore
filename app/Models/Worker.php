@@ -39,6 +39,9 @@ class Worker extends Model
         'text',
         'address',
         'city',
+        'coord',
+        'file',
+        'is_remove',
     ];
 
     /*
@@ -46,5 +49,9 @@ class Worker extends Model
     */
     public function users() {
         return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function scopeActive($query) {
+        return $query->where('is_remove', '=', '0');
     }
 }

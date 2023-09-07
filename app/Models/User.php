@@ -71,11 +71,12 @@ class User extends Authenticatable
     }
 
     /*
-      * Связь Пользователей системы с группами юзеров
+      * Связь Модели Пользователей(Users) с Группами (Group_users)
       * users - group_users
-    */
-    public function groups() {
-        return $this->hasMany(Group_user::class);
+        многие-ко-многим
+   */
+    public function ingroup() {
+        return $this->belongsToMany(Group_user::class, 'group_works');
     }
 
     /*
@@ -94,5 +95,16 @@ class User extends Authenticatable
         return $this->hasMany(Static_worker::class);
     }
 
+    /*
+    * Связь модели Юзеры (users) с моделью Группы пользователей (Group_works)
+        один-ко-многим
+    */
+    public function peoples() {
+        return $this->hasMany(Group_works::class);
+    }
+
+    public function scopeActive($query) {
+        return $query->where('is_remove', '=', '0');
+    }
 
 }

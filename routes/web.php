@@ -149,6 +149,8 @@ Route::group([
     Route::get('groups/edit/{group}', [GroupsController::class, 'edit'])->name('edit-group');
     // кабинет - сохранение редактированной формы группы пользователей
     Route::post('groups/edit/{group}', [GroupsController::class, 'update'])->name('update-group');
+   // кабинет - удаление группы пользователей
+    Route::delete('groups/delete/{group}', [GroupsController::class, 'destroy'])->name('delete-group');
 
     // кабинет - список админов
     Route::get('group-admin', [AdminController::class, 'index'])->name('group-admin');

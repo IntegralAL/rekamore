@@ -102,8 +102,13 @@
                         <td class="px-4 py-3 text-sm">
                             {{ $group->created_at }}
                         </td>
-                        <td class="px-4 py-3 text-sm">
-                           <a href="{{ route('admin.edit-group', ['group' => $group->id]) }}">Изменить</a>
+                        <td class="px-4 py-3 text-sm_">
+                            <form action="{{ route('admin.delete-group', ['group' => $group->id]) }}" method="POST">
+                                <a href="{{ route('admin.edit-group', ['group' => $group->id]) }}">Изменить</a> |
+                                @csrf
+                                @method('DELETE')
+                                <input class="btn btn-danger" type="submit" value="Удалить"/>
+                            </form>
                         </td>
                     </tr>
                 @endforeach
