@@ -308,7 +308,7 @@
                                 <a class="w-full" href="{{ route('admin.categories.index') }}">Категории</a>
                             </li>
                             <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
-                                <a class="w-full" href="{{ route('admin.infobloks') }}">Блоки-Дипломы</a>
+                                <a class="w-full" href="{{ route('admin.infobloks.index') }}">Блоки-Дипломы</a>
                             </li>
 
                         </ul>
@@ -701,7 +701,7 @@
                                 <a class="w-full" href="{{ route('admin.categories.index') }}">Категории</a>
                             </li>
                             <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
-                                <a class="w-full" href="{{ route('admin.infobloks') }}">Блоки-Дипломы</a>
+                                <a class="w-full" href="{{ route('admin.infobloks.index') }}">Блоки-Дипломы</a>
                             </li>
 
                         </ul>

@@ -44,6 +44,7 @@
                     <th class="px-4 py-3">№</th>
                     <th class="px-4 py-3">Родитель</th>
                     <th class="px-4 py-3">Должность</th>
+                    <th class="px-4 py-3">Сортировка</th>
                     <th class="px-4 py-3">Дата создания</th>
                     <th class="px-4 py-3">Изменить</th>
                 </tr>
@@ -63,6 +64,9 @@
                         </td>
                         <td class="px-4 py-3">
                             {{$job->name}}
+                        </td>
+                        <td class="px-4 py-3">
+                            {{$job->sort}}
                         </td>
                         <td class="px-4 py-3 text-sm">
                             {{ $job->created_at }}

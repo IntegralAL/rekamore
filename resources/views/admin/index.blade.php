@@ -268,7 +268,7 @@
                                 <div class="absolute inset-0 rounded-full shadow-inner" aria-hidden="true"></div>
                             </div>
                             <div>
-                                <p class="font-semibold"><a href="{{ route('admin.infobloks') }}">Документы-Дипломы</a></p>
+                                <p class="font-semibold"><a href="{{ route('admin.infobloks.index') }}">Документы-Дипломы</a></p>
                                 <p class="text-xs text-gray-600 dark:text-gray-400">
                                     Справочник документы-дипломы (все блоки-документы необходимые соискателю)
                                 </p>

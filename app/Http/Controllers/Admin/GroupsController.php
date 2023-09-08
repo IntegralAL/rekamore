@@ -4,13 +4,17 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Group_user;
+use App\Models\Group_works;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 
 class GroupsController extends Controller
 {
+    public $limit = 15;
+
     // индексная страница
     public function index() {
         $groups = Group_user::query()->active()->paginate(15);
@@ -18,10 +22,26 @@ class GroupsController extends Controller
     }
 
     // форма добавления группы
-    public function add() {
-        $editor = Auth::user()->id;
-        $users = User::query()->get();
-        return view('admin.groups.add', compact('editor', 'users'));
+    public function add(Request $request) {
+        /*$editor = Auth::user()->id;
+        $users = User::query()->active()->Offset(0)->limit($this->limit)->get();
+        return view('admin.groups.add', compact('editor', 'users'));*/
+        $hide = false;
+        $total = User::query()->active()->count();
+        $amt = ceil($total / $this->limit);
+        if ($this->limit >= $total) $hide = true;
+        if ($request->ajax()) {
+            $page = intval($request->page);
+            $page = (empty($page)) ? 1 : $page;
+            $start = ($page != 1) ? $page * $this->limit - $this->limit : 0;
+            $users = User::query()->active()->Offset($start)->limit($this->limit)->get();
+            return view('admin.groups.ajax_add', compact('users', 'amt'));
+
+        } else {
+            $editor = Auth::user()->id;
+            $users = User::query()->active()->Offset(0)->limit($this->limit)->get();
+            return view('admin.groups.add', compact('editor', 'users', 'amt', 'hide'));
+        }
     }
 
     // форма сохранения добавленной группы
@@ -38,7 +58,13 @@ class GroupsController extends Controller
             return redirect()->route('admin.add-group')
                 ->withErrors($validator);
         } else {
-            Group_user::create($request->all());
+            $id_group = Group_user::create($request->all())->id;
+            foreach ($request->usergroup as $user) {
+                $people = new Group_works();
+                $people->group_user_id = $id_group;
+                $people->user_id = $user;
+                $people->save();
+            }
             return redirect()->route('admin.groups')
                 ->with('success', 'Данные были успешно сохранены');
         }
@@ -47,14 +73,28 @@ class GroupsController extends Controller
 
     // форма редактирования группы
     public function edit(Group_user $group, Request $request) {
-        $editor = Auth::user()->id;
-        $users = User::query()->get();
-        return view('admin.groups.edit', compact('editor', 'group', 'users'));
+        //https://snipp.ru/php/loading-scrolling
+        $hide = false;
+        $total = User::query()->active()->count();
+        $amt = ceil($total / $this->limit);
+        if ($this->limit >= $total) $hide = true;
+
+        if ($request->ajax()) {
+            $page = intval($request->page);
+            $page = (empty($page)) ? 1 : $page;
+            $start = ($page != 1) ? $page * $this->limit - $this->limit : 0;
+            $users = User::query()->active()->Offset($start)->limit($this->limit)->get();
+            return view('admin.groups.ajax', compact('users', 'group', 'amt'));
+
+        } else {
+            $editor = Auth::user()->id;
+            $users = User::query()->active()->Offset(0)->limit($this->limit)->get();
+            return view('admin.groups.edit', compact('editor', 'group', 'users', 'amt', 'hide'));
+        }
     }
 
     // форма сохранения редактированной группы
     public function update(Group_user $group, Request $request) {
-
         $params = $request->all();
         unset($params['usergroup']);
         $rules = [

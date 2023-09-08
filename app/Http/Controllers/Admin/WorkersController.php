@@ -34,8 +34,4 @@ class WorkersController extends Controller
         return;
     }
 
-    // кабинет - справочник - блоки информации для резюме работника
-    public function infobloks() {
-        return;
-    }
 }

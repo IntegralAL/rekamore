@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\EmployersController;
+use App\Http\Controllers\Admin\InfoBloksController;
 use App\Http\Controllers\Admin\JobTitlesController;
 use App\Http\Controllers\Admin\UsersController;
 use App\Http\Controllers\Admin\WorkersController;
@@ -164,7 +165,9 @@ Route::group([
     Route::get('group-admin', [AdminController::class, 'index'])->name('group-admin');
 
     /////редактор////// кабинет - редактор сайта////////////////////////
-    Route::get('editor-site', [CompanyController::class, 'editor'])->name('editor-site');
+    Route::get('editor-site', function() {
+        return view('admin.editor.index');
+    })->name('editor-site');
 
     // кабинет - редактор шапки-футера сайта
     Route::get('edit-blocks', [CompanyController::class, 'editblocks'])->name('edit-blocks');
@@ -200,7 +203,11 @@ Route::group([
     Route::get('static-ads', [EmployersController::class, 'static_ads'])->name('static-ads');
 
     // кабинет - справочник - блоки информации (дипломы и документы) для резюме работника
-    Route::get('infobloks', [WorkersController::class, 'infobloks'])->name('infobloks');
+    /*
+     * CRUD-операции над справочником дипломы и документы
+     */
+    //Route::get('infobloks', [WorkersController::class, 'infobloks'])->name('infobloks');
+    Route::resource('infobloks', InfoBloksController::class, ['except' => ['show']]);
 
     // кабинет - роли пользователя
     Route::get('roles', [UsersController::class, 'roles'])->name('roles');

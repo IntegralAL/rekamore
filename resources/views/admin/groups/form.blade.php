@@ -24,7 +24,8 @@
     <label class="block text-sm">
         <span class="text-gray-700 dark:text-gray-400">Пользователи системы</span>
     </label>
-    <table class="w-full whitespace-no-wrap">
+    <div>
+    <table class="w-full whitespace-no-wrap" >
         <thead>
         <tr
             class="text-xs font-semibold tracking-wide text-left text-gray-500 uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800"
@@ -34,9 +35,9 @@
             <th class="px-4 py-3">Добавленные в группу</th>
         </tr>
         </thead>
-        <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
+        <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800" id="showmore-list">
         @foreach($users as $user)
-            <tr class="text-gray-700 dark:text-gray-400">
+            <tr class="text-gray-700 dark:text-gray-400" >
                 <td class="px-4 py-3">
                     {{$user->id}}
                 </td>
@@ -44,14 +45,21 @@
                     {{$user->name}}
                 </td>
                 <td class="px-4 py-3">
-                    <input type="checkbox" id="user{{$user->id}}" name="usergroup[]" value="{{$user->id}}" <?php if ($user->ingroup->contains('id', $group->id)) {?>checked<? }?>/>
-                    <pre><? //print_r($user->ingroup->id);?></pre>
+                    <input type="checkbox" id="user{{$user->id}}" name="usergroup[]" value="{{$user->id}}" @isset($group) <?php if ($user->ingroup->contains('id', $group->id)) {?>checked<? }?> @endisset/>
                 </td>
             </tr>
         @endforeach
         </tbody>
     </table>
-
-
+    </div>
+    @if (!$hide)
+    <div class="flex flex-col flex-wrap mb-4 space-y-4 md:flex-row md:items-end md:space-x-4">
+        <div>
+            <a id="showmore-triger" data-page="1" data-max="{{ $amt }}" class="px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple center">
+                Погрузить пользователей
+            </a>
+        </div>
+    </div>
+    @endif
 </div>
 
