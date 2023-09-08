@@ -44,7 +44,7 @@
                     {{$user->name}}
                 </td>
                 <td class="px-4 py-3">
-                    <input type="checkbox" id="user{{$user->id}}" name="usergroup[]" value="{{$user->id}}" <?php //if ($user->groups->group_user_id == $group->id) {?>checked<?//}?>/>
+                    <input type="checkbox" id="user{{$user->id}}" name="usergroup[]" value="{{$user->id}}" <?php if ($user->ingroup->contains('id', $group->id)) {?>checked<? }?>/>
                     <pre><? //print_r($user->ingroup->id);?></pre>
                 </td>
             </tr>

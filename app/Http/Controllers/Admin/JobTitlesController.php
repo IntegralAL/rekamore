@@ -1,0 +1,97 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\JobTitlesRequest;
+use App\Models\Job_title;
+use Illuminate\Http\Request;
+
+class JobTitlesController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        $Jobs = Job_title::query()->orderBy('name')->active()->paginate(15);
+        return view('admin.job_titles.index', compact('Jobs'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        /*$items = Job_title::query()->
+                     orderByDesc('sort')->
+                     orderBy('name')->
+                     active()->
+                     get();*/
+
+        return view('admin.job_titles.add');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(JobTitlesRequest $request)
+    {
+        Job_title::create($request->all());
+        return redirect()->route('admin.job-titles.index');
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  \App\Models\Job_title  $job_title
+     * @return \Illuminate\Http\Response
+     */
+    public function show(Job_title $job_title)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  \App\Models\Job_title  $job_title
+     * @return \Illuminate\Http\Response
+     */
+    public function edit(Job_title $job_title)
+    {
+        return view('admin.job_titles.edit', compact('job_title'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  \App\Models\Job_title  $job_title
+     * @return \Illuminate\Http\Response
+     */
+    public function update(JobTitlesRequest $request, Job_title $job_title)
+    {
+        $job_title->update($request->all());
+        return redirect()->route('admin.job-titles.index');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  \App\Models\Job_title  $job_title
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy(Job_title $job_title)
+    {
+        $job_title->update(['is_remove' => 1]);
+        return redirect()->route('admin.job-titles.index');
+    }
+}

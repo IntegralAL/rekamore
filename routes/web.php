@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\EmployersController;
+use App\Http\Controllers\Admin\JobTitlesController;
 use App\Http\Controllers\Admin\UsersController;
 use App\Http\Controllers\Admin\WorkersController;
 use App\Http\Controllers\Auth\LoginController;
@@ -128,17 +129,24 @@ Route::group([
     // кабинет - категории
     //Route::get('categories', [AdminController::class, 'index'])->name('categories');
     /*
-        * CRUD-операции над настройками Компании
-        */
+     * CRUD-операции над Справочником Категории
+     */
     Route::resource('categories', CategoryController::class, ['except' => ['show']]);
 
 
-    // кабинет - должности
-    Route::get('job-titles', [AdminController::class, 'index'])->name('job-titles');
+    //Route::get('job-titles', [AdminController::class, 'index'])->name('job-titles');
+    /*
+    * кабинет - CRUD-операции по справочнику должности
+     *
+     */
+    Route::resource('job-titles', JobTitlesController::class, ['except' => ['show']]);
 
     // кабинет - сообщения
     Route::get('messages', [MsgAnswersController::class, 'messages'])->name('messages');
 
+    /*
+     * Расписанный подход в описании каждой директорий групп пользователей.
+     */
     // кабинет - группы пользователей
     Route::get('groups', [GroupsController::class, 'index'])->name('groups');
     // кабинет - добавление форма группы пользователей

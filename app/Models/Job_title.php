@@ -21,6 +21,14 @@ class Job_title extends Model
         return $this->belongsToMany(Ad_employer::class, 'ad_jobs');
     }
 
+    /*
+     * Связь таблицы job_titles с таблицей job_titles через ключ parent_id
+       многие-к-одному
+    */
+    public function parent() {
+        return $this->belongsTo(Job_title::class, 'parent_id');
+    }
+
     public function scopeActive($query) {
         return $query->where('is_remove', '=', '0');
     }
