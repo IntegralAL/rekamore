@@ -1,45 +1,11 @@
 @extends('layout.admin', ['title' => 'Админка - Категории'])
 
 @section('script')
-    <script>
-        $(document).ready(function() {
-            $(document).on('click', '.checkban', function () {
-                var this_ = $(this);
-                var value = this_.val();
-                var ajax_block = $('#ajax_block');
-                var bool = 0;
 
-                if(this.checked){
-                    bool = 1;
-                } else {
-                    bool = 0;
-                }
-
-                $.ajax({
-                    type: "GET",
-                    url: "{{ url()->full()}}",
-                    data: "id=" + value + "&is_ban=" + bool,
-                    success: function (data) {
-                        console.log('Обновление таблицы пользователей ');
-                        //data = JSON.parse(data);
-                        console.log(data);
-                        ajax_block.html(data);
-                    },
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    error: function (data) {
-                        console.log('Error: ' + data);
-                    }
-                });
-            });
-
-        });
-    </script>
 @endsection
 
 @section('search')
-    <div class="absolute inset-y-0 flex items-center pl-2">
+    <!--<div class="absolute inset-y-0 flex items-center pl-2">
         <svg
             class="w-4 h-4"
             aria-hidden="true"
@@ -64,12 +30,12 @@
         <div style="float: left">
             <button type="submit" class="px-3 py-1 rounded-md focus:outline-none focus:shadow-outline-purple">Искать</button>
         </div>
-    </form>
+    </form>-->
 @endsection
 
 @section('content')
 
-    <a href="{{ route('admin.categories.create') }}" style="width: 210px" class="px-5 py-3 font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-lg active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple">
+    <a href="{{ route('admin.categories.create') }}" style="width: 175px" class="px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple">
         Добавить категорию
     </a>
     <br>

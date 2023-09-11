@@ -43,7 +43,7 @@
 @endsection
 
 @section('search')
-    <div class="absolute inset-y-0 flex items-center pl-2">
+    <!--<div class="absolute inset-y-0 flex items-center pl-2">
         <svg
             class="w-4 h-4"
             aria-hidden="true"
@@ -68,7 +68,7 @@
         <div style="float: left">
             <button type="submit" class="px-3 py-1 rounded-md focus:outline-none focus:shadow-outline-purple">Искать</button>
         </div>
-    </form>
+    </form>-->
 @endsection
 
 @section('content')

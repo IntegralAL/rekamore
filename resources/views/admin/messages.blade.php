@@ -1,4 +1,4 @@
-@extends('layout.admin', ['title' => 'Админка - Вакансии'])
+@extends('layout.admin', ['title' => 'Админка - Сообщения'])
 
 @section('script')
 @endsection

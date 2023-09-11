@@ -181,8 +181,20 @@ Route::group([
     // кабинет - редактор seo-сайта
     Route::get('editor-seo', [CompanyController::class, 'editor_seo'])->name('editor-seo');
 
+
     // кабинет - редактор страниц
     Route::get('editor-pages', [CompanyController::class, 'editor_pages'])->name('editor-pages');
+    // кабинет - добавление страницы
+    Route::get('editor-pages/add', [CompanyController::class, 'editor_pages_add'])->name('add-page');
+    // кабинет - сохранение формы страницы
+    Route::post('editor-page/add', [CompanyController::class, 'editor_pages_store'])->name('add-page-store');
+    // кабинет - редактирование форма страницы
+    Route::get('editor-pages/edit/{page}', [CompanyController::class, 'editor_pages_edit'])->name('edit-page');
+    // кабинет - сохранение редактированной формы страницы
+    Route::put('editor-pages/edit/{page}', [CompanyController::class, 'editor_pages_update'])->name('update-page');
+    // кабинет - удаление страницы
+    Route::delete('editor-pages/delete/{page}', [CompanyController::class, 'editor_pages_destroy'])->name('delete-page');
+
 
     // кабинет - реклама сайта
     Route::get('reclames', [CompanyController::class, 'reclames'])->name('reclames');

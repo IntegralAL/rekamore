@@ -14,6 +14,13 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
+        $this->call(EmployersMainSeeder::class);
+        $this->command->info('Таблица работодатели на главной загружена!');
+
+        $this->call(JobTitlesMainSeeder::class);
+        $this->command->info('Таблица должности на главной загружена!');
+
+
         // \App\Models\User::factory(10)->create();
 
         // \App\Models\User::factory()->create([
