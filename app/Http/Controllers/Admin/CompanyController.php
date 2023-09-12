@@ -3,22 +3,22 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\PagesRequest;
+use App\Http\Requests\SEORequest;
 use App\Models\Employer;
 use App\Models\employers_main;
+use App\Models\header_footer;
 use App\Models\Job_title;
 use App\Models\job_titles_main;
 use App\Models\pages;
+use App\Models\reclame;
+use App\Models\SEO;
 use Illuminate\Http\Request;
 
 class CompanyController extends Controller
 {
     // кабинет - редактор сайта
     public function editor() {
-        return;
-    }
-
-    // кабинет - редактор шапки-футера сайта
-    public function editblocks() {
         return;
     }
 
@@ -40,6 +40,12 @@ class CompanyController extends Controller
         }
     }
 
+    // кабинет - редактор шапки-футера сайта
+    public function editblocks() {
+        $header_footer = header_footer::query()->OrderBy('name')->paginate(15);
+        return view('admin.editbloks.index', compact('header_footer'));
+    }
+
     // кабинет - редактор работодатели на главной
     public function employers_main(Request $request) {
         if ($request->ajax()) {
@@ -58,10 +64,35 @@ class CompanyController extends Controller
         }
     }
 
-    // кабинет - редактор seo-сайта
+    //////////// кабинет - редактор seo-сайта /////////////////////////////
     public function editor_seo() {
-        return;
+        $pages = SEO::query()->OrderBy('url')->paginate(15);
+        return view('admin.seo.index', compact('pages'));
     }
+
+    public function editor_seo_add() {
+        return view('admin.seo.add');
+    }
+
+    public function editor_seo_store(SEORequest $request) {
+        SEO::create($request->all());
+        return redirect()->route('admin.editor-seo');
+    }
+
+    public function editor_seo_edit(SEO $page) {
+        return view('admin.seo.edit', compact('page'));
+    }
+
+    public function editor_seo_update(SEORequest $request, SEO $page) {
+        $page->update($request->all());
+        return redirect()->route('admin.editor-seo');
+    }
+
+    public function editor_seo_destroy(SEO $page) {
+        $page->delete();
+        return redirect()->route('admin.editor-seo');
+    }
+    ///////////////////////////////////////////////////////////////////////
 
     /////////// кабинет - редактор страниц ////////////////////////////////
     public function editor_pages() {
@@ -73,25 +104,29 @@ class CompanyController extends Controller
         return view('admin.pages.add');
     }
 
-    public function editor_pages_store(Request $request) {
-       return;
+    public function editor_pages_store(PagesRequest $request) {
+        pages::create($request->all());
+        return redirect()->route('admin.editor-pages');
     }
 
     public function editor_pages_edit(pages $page) {
       return view('admin.pages.edit', compact('page'));
     }
 
-    public function editor_pages_update(Request $request, pages $page) {
-       return;
+    public function editor_pages_update(PagesRequest $request, pages $page) {
+        $page->update($request->all());
+        return redirect()->route('admin.editor-pages');
     }
 
     public function editor_pages_destroy(pages $page) {
-       return;
+        $page->delete();
+        return redirect()->route('admin.editor-pages');
     }
     ///////////////////////////////////////////////////////////////////
 
     // кабинет - реклама сайта
     public function reclames() {
-        return;
+        $reclames = reclame::query()->OrderBy('title')->paginate(15);
+        return view('admin.reclames.index', compact('reclames'));
     }
 }

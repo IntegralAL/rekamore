@@ -64,7 +64,7 @@
                             {{$page->name}}
                         </td>
                         <td class="px-4 py-3">
-                            {{ action([\App\Http\Controllers\PagesController::class, 'pages'], ['slug' => $page->slug]) }}
+                            <a target="blank" href="{{ route('page', ['pages' => $page]) }}">{{ route('page', ['pages' => $page]) }}</a>
                         </td>
                         <td class="px-4 py-3">
                             {{$page->created_at}}
