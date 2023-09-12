@@ -1,0 +1,98 @@
+<?php
+
+namespace App\Models;
+
+// use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
+
+class User extends Authenticatable
+{
+    use HasApiTokens, HasFactory, Notifiable;
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
+    protected $fillable = [
+        'name',
+        'email',
+        'password',
+        'admin',
+        'telephone',
+        'surname',
+        'name_man',
+        'surname2',
+        'is_worker',
+        'is_lookin',
+        'is_message',
+        'is_public',
+        'is_remove',
+        'is_ban',
+        'is_new',
+    ];
+
+    /**
+     * The attributes that should be hidden for serialization.
+     *
+     * @var array<int, string>
+     */
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    /**
+     * The attributes that should be cast.
+     *
+     * @var array<string, string>
+     */
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+    ];
+
+    /*
+    * Связь Пользователей системы с работодателями
+     * users - employers
+    */
+    public function employers() {
+        return $this->hasMany(Employer::class);
+    }
+
+    /*
+     * Связь Пользователей системы с работниками
+     * users - workers
+    */
+    public function workers() {
+        return $this->hasMany(Worker::class);
+    }
+
+    /*
+      * Связь Пользователей системы с группами юзеров
+      * users - group_users
+    */
+    public function groups() {
+        return $this->hasMany(Group_user::class);
+    }
+
+    /*
+     * Связь Пользователей системы с ссобщениями
+     * users - messages
+    */
+    public function messages() {
+        return $this->hasMany(Message::class);
+    }
+
+    /*
+     * Связь Пользователей системы с статистика
+     * users - static_workers
+    */
+    public function static_user() {
+        return $this->hasMany(Static_worker::class);
+    }
+
+
+}
