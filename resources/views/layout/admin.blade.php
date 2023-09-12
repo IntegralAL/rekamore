@@ -27,10 +27,15 @@
         class="z-20 hidden w-64 overflow-y-auto bg-white dark:bg-gray-800 md:block flex-shrink-0"
     >
         <div class="py-4 text-gray-500 dark:text-gray-400">
+<<<<<<< HEAD
             <a
                 class="ml-6 text-lg font-bold text-gray-800 dark:text-gray-200"
                 href="{{ route('admin.index') }}"
             >
+=======
+            <a class="ml-6 text-lg font-bold text-gray-800 dark:text-gray-200"
+                href="{{ route('admin.index') }}">
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                 Админка
             </a>
             <ul class="mt-6">
@@ -151,10 +156,18 @@
                         <span class="ml-4">Вакансии</span>
                     </a>
                 </li>
+<<<<<<< HEAD
                 <li class="relative px-6 py-3">
                     <a
                         class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
                         href="{{ route('admin.categories') }}"
+=======
+
+                <li class="relative px-6 py-3">
+                    <a
+                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
+                        href="{{ route('admin.messages') }}"
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                     >
                         <svg
                             class="w-5 h-5"
@@ -166,58 +179,53 @@
                             viewBox="0 0 24 24"
                             stroke="currentColor"
                         >
+<<<<<<< HEAD
                             <path
                                 d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
                             ></path>
                         </svg>
                         <span class="ml-4">Категории</span>
-                    </a>
-                </li>
-                <li class="relative px-6 py-3">
-                    <a
-                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
-                        href="{{ route('admin.job-titles') }}"
-                    >
-                        <svg
-                            class="w-5 h-5"
-                            aria-hidden="true"
-                            fill="none"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
-                            <path d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
-                        </svg>
-                        <span class="ml-4">Должности</span>
-                    </a>
-                </li>
-                <li class="relative px-6 py-3">
-                    <a
-                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
-                        href="{{ route('admin.messages') }}"
-                    >
-                        <svg
-                            class="w-5 h-5"
-                            aria-hidden="true"
-                            fill="none"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
+=======
                             <path d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
                         </svg>
                         <span class="ml-4">Сообщения</span>
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                     </a>
                 </li>
                 <li class="relative px-6 py-3">
                     <a
                         class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
+<<<<<<< HEAD
+                        href="{{ route('admin.job-titles') }}"
+=======
                         href="{{ route('admin.groups') }}"
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                     >
+                        <svg
+                            class="w-5 h-5"
+                            aria-hidden="true"
+                            fill="none"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                        >
+<<<<<<< HEAD
+                            <path d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+                        </svg>
+                        <span class="ml-4">Должности</span>
+=======
+                            <path
+                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
+                            ></path>
+                        </svg>
+                        <span class="ml-4">Группы пользователей</span>
+                    </a>
+                </li>
+                <li class="relative px-6 py-3">
+                    <a class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
+                       href="{{ route('admin.roles') }}">
                         <svg
                             class="w-5 h-5"
                             aria-hidden="true"
@@ -232,15 +240,82 @@
                                 d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
                             ></path>
                         </svg>
-                        <span class="ml-4">Группы пользователей</span>
+                        <span class="ml-4">Роли пользователей</span>
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                     </a>
                 </li>
                 <li class="relative px-6 py-3">
+                    <a
+                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
+<<<<<<< HEAD
+                        href="{{ route('admin.messages') }}"
+=======
+                        href="{{ route('admin.statics') }}"
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
+                    >
+                        <svg
+                            class="w-5 h-5"
+                            aria-hidden="true"
+                            fill="none"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                        >
+<<<<<<< HEAD
+                            <path d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+                        </svg>
+                        <span class="ml-4">Сообщения</span>
+=======
+                            <path
+                                d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"
+                            ></path>
+                            <path d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path>
+                        </svg>
+                        <span class="ml-4">Статистика</span>
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
+                    </a>
+                </li>
+                <li class="relative px-6 py-3">
+                    <a
+                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
+<<<<<<< HEAD
+                        href="{{ route('admin.groups') }}"
+=======
+                        href="{{ route('admin.answers') }}"
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
+                    >
+                        <svg
+                            class="w-5 h-5"
+                            aria-hidden="true"
+                            fill="none"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                        >
+<<<<<<< HEAD
+                            <path
+                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
+                            ></path>
+                        </svg>
+                        <span class="ml-4">Группы пользователей</span>
+                    </a>
+                </li>
+=======
+                            <path d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+                        </svg>
+                        <span class="ml-4">Модерация</span>
+                    </a>
+                </li>
+                <!-- Справочники -->
+                <li class="relative px-6 py-3" x-data="{ open1: false }">
                     <button
                         class="inline-flex items-center justify-between w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
-                        @click="togglePagesMenu"
-                        aria-haspopup="true"
-                    >
+                        @click="open1=!open1"
+                        aria-haspopup="true">
                 <span class="inline-flex items-center">
                   <svg
                       class="w-5 h-5"
@@ -250,13 +325,88 @@
                       stroke-linejoin="round"
                       stroke-width="2"
                       viewBox="0 0 24 24"
-                      stroke="currentColor"
-                  >
+                      stroke="currentColor">
                     <path
                         d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"
                     ></path>
                   </svg>
+                  <span class="ml-4">Справочники</span>
+                </span>
+                        <svg
+                            class="w-4 h-4"
+                            aria-hidden="true"
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                        >
+                            <path
+                                fill-rule="evenodd"
+                                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                clip-rule="evenodd"
+                            ></path>
+                        </svg>
+                    </button>
+                    <template x-if="open1">
+                        <ul
+                            x-transition:enter="transition-all ease-in-out duration-300"
+                            x-transition:enter-start="opacity-25 max-h-0"
+                            x-transition:enter-end="opacity-100 max-h-xl"
+                            x-transition:leave="transition-all ease-in-out duration-300"
+                            x-transition:leave-start="opacity-100 max-h-xl"
+                            x-transition:leave-end="opacity-0 max-h-0"
+                            class="p-2 mt-2 space-y-2 overflow-hidden text-sm font-medium text-gray-500 rounded-md shadow-inner bg-gray-50 dark:text-gray-400 dark:bg-gray-900"
+                            aria-label="submenu"
+                        >
+                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
+                                <a class="w-full" href="{{ route('admin.job-titles.index') }}">Должности</a>
+                            </li>
+                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
+                                <a class="w-full" href="{{ route('admin.categories.index') }}">Категории</a>
+                            </li>
+                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
+                                <a class="w-full" href="{{ route('admin.infobloks.index') }}">Блоки-Дипломы</a>
+                            </li>
+
+                        </ul>
+                    </template>
+                </li>
+
+
+                <!-- Редактор -->
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
+                <li class="relative px-6 py-3">
+                    <button
+                        class="inline-flex items-center justify-between w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
+                        @click="togglePagesMenu"
+<<<<<<< HEAD
+                        aria-haspopup="true"
+                    >
+=======
+                        aria-haspopup="true">
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
+                <span class="inline-flex items-center">
+                  <svg
+                      class="w-5 h-5"
+                      aria-hidden="true"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+<<<<<<< HEAD
+                      stroke="currentColor"
+                  >
+=======
+                      stroke="currentColor">
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
+                    <path
+                        d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"
+                    ></path>
+                  </svg>
+<<<<<<< HEAD
                   <span class="ml-4">Страницы</span>
+=======
+                  <span class="ml-4">Редактор</span>
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                 </span>
                         <svg
                             class="w-4 h-4"
@@ -282,6 +432,7 @@
                             class="p-2 mt-2 space-y-2 overflow-hidden text-sm font-medium text-gray-500 rounded-md shadow-inner bg-gray-50 dark:text-gray-400 dark:bg-gray-900"
                             aria-label="submenu"
                         >
+<<<<<<< HEAD
                             <li
                                 class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
                             >
@@ -310,10 +461,36 @@
                                 class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
                             >
                                 <a class="w-full" href="pages/blank.html">Blank</a>
+=======
+                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
+                                <a class="w-full" href="{{ route('admin.editor-site') }}">Редактор сайта</a>
+                            </li>
+                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
+                                <a class="w-full" href="{{ route('admin.edit-blocks') }}">Шапка-футер сайта</a>
+                            </li>
+                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
+                                <a class="w-full" href="{{ route('admin.reclames') }}">Реклама</a>
+                            </li>
+                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
+                                <a class="w-full" href="{{ route('admin.editor-seo') }}">SEO сайта</a>
+                            </li>
+                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
+                                <a class="w-full" href="{{ route('admin.editor-pages') }}">Редактор страниц</a>
+                            </li>
+                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
+                                <a class="w-full" href="{{ route('admin.job-titles-main') }}">Должности на главной</a>
+                            </li>
+                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
+                                <a class="w-full" href="{{ route('admin.employers-main') }}">Работодатели на главной</a>
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                             </li>
                         </ul>
                     </template>
                 </li>
+<<<<<<< HEAD
+=======
+
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
             </ul>
             <!--<div class="px-6 my-6">
                 <button
@@ -475,7 +652,11 @@
                 <li class="relative px-6 py-3">
                     <a
                         class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
+<<<<<<< HEAD
                         href="{{ route('admin.categories') }}"
+=======
+                        href="{{ route('admin.messages') }}"
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                     >
                         <svg
                             class="w-5 h-5"
@@ -487,6 +668,7 @@
                             viewBox="0 0 24 24"
                             stroke="currentColor"
                         >
+<<<<<<< HEAD
                             <path
                                 d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
                             ></path>
@@ -499,36 +681,7 @@
                         class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
                         href="{{ route('admin.job-titles') }}"
                     >
-                        <svg
-                            class="w-5 h-5"
-                            aria-hidden="true"
-                            fill="none"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
-                            <path d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
-                        </svg>
-                        <span class="ml-4">Должности</span>
-                    </a>
-                </li>
-                <li class="relative px-6 py-3">
-                    <a
-                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
-                        href="{{ route('admin.messages') }}"
-                    >
-                        <svg
-                            class="w-5 h-5"
-                            aria-hidden="true"
-                            fill="none"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
+=======
                             <path d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
                         </svg>
                         <span class="ml-4">Сообщения</span>
@@ -555,6 +708,163 @@
                     </a>
                 </li>
                 <li class="relative px-6 py-3">
+                    <a class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
+                       href="{{ route('admin.roles') }}">
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
+                        <svg
+                            class="w-5 h-5"
+                            aria-hidden="true"
+                            fill="none"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                        >
+<<<<<<< HEAD
+                            <path d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+                        </svg>
+                        <span class="ml-4">Должности</span>
+=======
+                            <path
+                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
+                            ></path>
+                        </svg>
+                        <span class="ml-4">Роли пользователей</span>
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
+                    </a>
+                </li>
+                <li class="relative px-6 py-3">
+                    <a
+                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
+<<<<<<< HEAD
+                        href="{{ route('admin.messages') }}"
+=======
+                        href="{{ route('admin.statics') }}"
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
+                    >
+                        <svg
+                            class="w-5 h-5"
+                            aria-hidden="true"
+                            fill="none"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                        >
+<<<<<<< HEAD
+                            <path d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+                        </svg>
+                        <span class="ml-4">Сообщения</span>
+                    </a>
+                </li>
+                <li class="relative px-6 py-3">
+                    <a class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
+                       href="{{ route('admin.groups') }}">
+=======
+                            <path
+                                d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"
+                            ></path>
+                            <path d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path>
+                        </svg>
+                        <span class="ml-4">Статистика</span>
+                    </a>
+                </li>
+                <li class="relative px-6 py-3">
+                    <a
+                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
+                        href="{{ route('admin.messages') }}"
+                    >
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
+                        <svg
+                            class="w-5 h-5"
+                            aria-hidden="true"
+                            fill="none"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                        >
+<<<<<<< HEAD
+                            <path
+                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
+                            ></path>
+                        </svg>
+                        <span class="ml-4">Группы пользователей</span>
+                    </a>
+                </li>
+=======
+                            <path d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+                        </svg>
+                        <span class="ml-4">Сообщения</span>
+                    </a>
+                </li>
+                <!-- Справочники -->
+                <li class="relative px-6 py-3" x-data="{ open2: false }">
+                    <button
+                        class="inline-flex items-center justify-between w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
+                        @click="open2=!open2"
+                        aria-haspopup="true">
+                <span class="inline-flex items-center">
+                  <svg
+                      class="w-5 h-5"
+                      aria-hidden="true"
+                      fill="none"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor">
+                    <path
+                        d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"
+                    ></path>
+                  </svg>
+                  <span class="ml-4">Справочники</span>
+                </span>
+                        <svg
+                            class="w-4 h-4"
+                            aria-hidden="true"
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                        >
+                            <path
+                                fill-rule="evenodd"
+                                d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                clip-rule="evenodd"
+                            ></path>
+                        </svg>
+                    </button>
+                    <template x-if="open2">
+                        <ul
+                            x-transition:enter="transition-all ease-in-out duration-300"
+                            x-transition:enter-start="opacity-25 max-h-0"
+                            x-transition:enter-end="opacity-100 max-h-xl"
+                            x-transition:leave="transition-all ease-in-out duration-300"
+                            x-transition:leave-start="opacity-100 max-h-xl"
+                            x-transition:leave-end="opacity-0 max-h-0"
+                            class="p-2 mt-2 space-y-2 overflow-hidden text-sm font-medium text-gray-500 rounded-md shadow-inner bg-gray-50 dark:text-gray-400 dark:bg-gray-900"
+                            aria-label="submenu"
+                        >
+                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
+                                <a class="w-full" href="{{ route('admin.job-titles.index') }}">Должности</a>
+                            </li>
+                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
+                                <a class="w-full" href="{{ route('admin.categories.index') }}">Категории</a>
+                            </li>
+                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
+                                <a class="w-full" href="{{ route('admin.infobloks.index') }}">Блоки-Дипломы</a>
+                            </li>
+
+                        </ul>
+                    </template>
+                </li>
+
+
+                <!-- Редактор -->
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
+                <li class="relative px-6 py-3">
                     <button
                         class="inline-flex items-center justify-between w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
                         @click="togglePagesMenu"
@@ -575,7 +885,11 @@
                         d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"
                     ></path>
                   </svg>
+<<<<<<< HEAD
                   <span class="ml-4">Страницы</span>
+=======
+                  <span class="ml-4">Редактор</span>
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                 </span>
                         <svg
                             class="w-4 h-4"
@@ -601,6 +915,7 @@
                             class="p-2 mt-2 space-y-2 overflow-hidden text-sm font-medium text-gray-500 rounded-md shadow-inner bg-gray-50 dark:text-gray-400 dark:bg-gray-900"
                             aria-label="submenu"
                         >
+<<<<<<< HEAD
                             <li
                                 class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
                             >
@@ -630,6 +945,30 @@
                             >
                                 <a class="w-full" href="pages/blank.html">Blank</a>
                             </li>
+=======
+                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
+                                <a class="w-full" href="{{ route('admin.editor-site') }}">Редактор сайта</a>
+                            </li>
+                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
+                                <a class="w-full" href="{{ route('admin.edit-blocks') }}">Шапка-футер сайта</a>
+                            </li>
+                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
+                                <a class="w-full" href="{{ route('admin.reclames') }}">Реклама</a>
+                            </li>
+                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
+                                <a class="w-full" href="{{ route('admin.editor-seo') }}">SEO сайта</a>
+                            </li>
+                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
+                                <a class="w-full" href="{{ route('admin.editor-pages') }}">Редактор страниц</a>
+                            </li>
+                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
+                                <a class="w-full" href="{{ route('admin.job-titles-main') }}">Должности на главной</a>
+                            </li>
+                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
+                                <a class="w-full" href="{{ route('admin.employers-main') }}">Работодатели на главной</a>
+                            </li>
+
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                         </ul>
                     </template>
                 </li>
@@ -671,6 +1010,7 @@
                     <div
                         class="relative w-full max-w-xl mr-6 focus-within:text-purple-500"
                     >
+<<<<<<< HEAD
                         <div class="absolute inset-y-0 flex items-center pl-2">
                             <svg
                                 class="w-4 h-4"
@@ -691,6 +1031,10 @@
                             placeholder="Искать..."
                             aria-label="Search"
                         />
+=======
+
+                        @yield('search')
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                     </div>
                 </div>
                 <ul class="flex items-center flex-shrink-0 space-x-6">
@@ -913,6 +1257,35 @@
                     <span>Список админов &RightArrow;</span>
                 </a>
 
+<<<<<<< HEAD
+=======
+                @if ($message = Session::get('success'))
+                    <section>
+                        <div class="alert alert-success alert-dismissible mt-0" role="alert">
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Закрыть">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                            {{ $message }}
+                        </div>
+                    </section>
+                @endif
+
+                @if ($errors->any())
+                    <section>
+                        <div class="alert alert-danger alert-dismissible mt-4" role="alert">
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Закрыть">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                            <ul class="mb-0">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    </section>
+              @endif
+
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                @yield('content')
 
                 <!-- Cards

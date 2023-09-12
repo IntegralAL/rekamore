@@ -8,4 +8,48 @@ use Illuminate\Database\Eloquent\Model;
 class Ad_employer extends Model
 {
     use HasFactory;
+<<<<<<< HEAD
+=======
+
+    protected $fillable = [
+        'name',
+        'telephone',
+        'email',
+        'salary',
+        'category_id',
+        'text',
+        'employer_id',
+        'city',
+        'sort',
+        'is_remove',
+        'active_is',
+      ];
+    /*
+     * Связь таблицы employers с таблицей ad_employers
+     многие-к-одному
+    */
+    public function employer() {
+        return $this->belongsTo(Employer::class, 'employer_id');
+    }
+
+    /*
+    * Связь модели Вакансии (Ad_employer) с моделью Должности (Job_title)
+      многие-ко-многим
+    */
+    public function jobs() {
+        return $this->belongsToMany(Job_title::class, 'ad_jobs');
+    }
+
+    /*
+    * Связь модели Вакансия (Ad_employers) с моделью Отклик на Вакансию (Ad_response)
+      один-ко-многим
+    */
+    public function response() {
+        return $this->hasMany(ad_response::class);
+    }
+
+    public function scopeActive($query) {
+        return $query->where('is_remove', '=', '0');
+    }
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
 }

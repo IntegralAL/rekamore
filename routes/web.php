@@ -1,15 +1,35 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminController;
+<<<<<<< HEAD
 use App\Http\Controllers\Admin\EmployersController;
+=======
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\EmployersController;
+use App\Http\Controllers\Admin\InfoBloksController;
+use App\Http\Controllers\Admin\JobTitlesController;
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
 use App\Http\Controllers\Admin\UsersController;
 use App\Http\Controllers\Admin\WorkersController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+<<<<<<< HEAD
+=======
+use App\Http\Controllers\CKEditorController;
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
 use App\Models\User;
 use App\Http\Controllers\MainController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
+<<<<<<< HEAD
+=======
+use App\Http\Controllers\Admin\CompanyController;
+use App\Http\Controllers\Admin\Ad_EmployersController;
+use App\Http\Controllers\Admin\MsgAnswersController;
+use App\Http\Controllers\Admin\GroupsController;
+use App\Http\Controllers\PagesController;
+
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
 
 /*
 |--------------------------------------------------------------------------
@@ -74,11 +94,43 @@ Route::group([
 
     // кабинет главная страница
     Route::get('cabinet', [AdminController::class, 'index'])->name('index');
+<<<<<<< HEAD
     // кабинет профиль
     Route::get('profile', [AdminController::class, 'profile'])->name('profile');
     // кабинет настройки
     Route::get('config', [AdminController::class, 'config'])->name('config');
 
+=======
+
+    // кабинет профиль админа - форма
+    Route::get('profile', [AdminController::class, 'profile'])->name('profile');
+   // кабинет профиль админа - сохранение формы
+    Route::post('profile', [AdminController::class, 'store_profile'])->name('store_profile');
+
+    // кабинет профиль - форма пароли
+    Route::get('password', [AdminController::class, 'profile_password'])->name('password');
+    // кабинет профиль - сохранение формы пароля
+    Route::post('password', [AdminController::class, 'profile_password_new'])->name('password');
+
+
+    // кабинет профиль пользователя - форма
+    Route::get('user-profile/{user}', [AdminController::class, 'profile_user'])->name('user-profile');
+    // кабинет профиль пользователя - сохранение формы
+    Route::post('user-profile/{user}', [AdminController::class, 'store_profile_user'])->name('user-store_profile');
+
+    // кабинет профиль работодатель - форма
+    Route::get('employer-profile/{employer}', [EmployersController::class, 'form_update_employer'])->name('employer-profile');
+    // кабинет профиль работодатель - сохранение формы
+    Route::post('employer-profile/{employer}', [EmployersController::class, 'update_employer'])->name('update-employer-profile');
+
+    // кабинет профиль работник - форма
+    Route::post('worker-profile/{worker}', [WorkersController::class, 'form_update_worker'])->name('worker-profile');
+
+    // кабинет настройки сайта - форма
+    Route::get('config', [AdminController::class, 'config_form'])->name('config');
+    // кабинет настройки сайта сохранение формы
+    Route::post('config', [AdminController::class, 'store_config'])->name('store_config');
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
 
     // кабинет - пользователи
     Route::get('users', [UsersController::class, 'index'])->name('users');
@@ -93,6 +145,7 @@ Route::group([
     Route::get('workers', [WorkersController::class, 'index'])->name('workers');
 
     // кабинет - вакансии
+<<<<<<< HEAD
     Route::get('ad-employers', [AdminController::class, 'index'])->name('ad-employers');
 
     // кабинет - категории
@@ -110,3 +163,114 @@ Route::group([
     // кабинет - список админов
     Route::get('group-admin', [AdminController::class, 'index'])->name('group-admin');
 });
+=======
+    Route::get('ad-employers', [Ad_EmployersController::class, 'index'])->name('ad-employers');
+
+    // кабинет - категории
+    //Route::get('categories', [AdminController::class, 'index'])->name('categories');
+    /*
+     * CRUD-операции над Справочником Категории
+     */
+    Route::resource('categories', CategoryController::class, ['except' => ['show']]);
+
+
+    //Route::get('job-titles', [AdminController::class, 'index'])->name('job-titles');
+    /*
+    * кабинет - CRUD-операции по справочнику должности
+     *
+     */
+    Route::resource('job-titles', JobTitlesController::class, ['except' => ['show']]);
+
+    // кабинет - сообщения
+    Route::get('messages', [MsgAnswersController::class, 'messages'])->name('messages');
+
+    /*
+     * Расписанный подход в описании каждой директорий групп пользователей.
+     */
+    // кабинет - группы пользователей
+    Route::get('groups', [GroupsController::class, 'index'])->name('groups');
+    // кабинет - добавление форма группы пользователей
+    Route::get('groups/add', [GroupsController::class, 'add'])->name('add-group');
+    // кабинет - сохранение формы группы пользователей
+    Route::post('groups/add', [GroupsController::class, 'store'])->name('add-group-store');
+    // кабинет - редактирование форма группы пользователей
+    Route::get('groups/edit/{group}', [GroupsController::class, 'edit'])->name('edit-group');
+    // кабинет - сохранение редактированной формы группы пользователей
+    Route::post('groups/edit/{group}', [GroupsController::class, 'update'])->name('update-group');
+   // кабинет - удаление группы пользователей
+    Route::delete('groups/delete/{group}', [GroupsController::class, 'destroy'])->name('delete-group');
+
+    // кабинет - список админов
+    Route::get('group-admin', [AdminController::class, 'index'])->name('group-admin');
+
+    /////редактор////// кабинет - редактор сайта////////////////////////
+    Route::get('editor-site', function() {
+        return view('admin.editor.index');
+    })->name('editor-site');
+
+    // кабинет - редактор шапки-футера сайта
+    Route::get('edit-blocks', [CompanyController::class, 'editblocks'])->name('edit-blocks');
+
+    // кабинет - редактор должности на главной
+    Route::get('job-titles-main', [CompanyController::class, 'job_titles_main'])->name('job-titles-main');
+
+    // кабинет - редактор работодатели на главной
+    Route::get('employers-main', [CompanyController::class, 'employers_main'])->name('employers-main');
+
+    // кабинет - редактор seo-сайта
+    Route::get('editor-seo', [CompanyController::class, 'editor_seo'])->name('editor-seo');
+    Route::get('editor-seo/add', [CompanyController::class, 'editor_seo_add'])->name('add-seo');
+    Route::post('editor-seo/add', [CompanyController::class, 'editor_seo_store'])->name('add-seo-store');
+    Route::get('editor-seo/edit/{page}', [CompanyController::class, 'editor_seo_edit'])->name('edit-seo');
+    Route::put('editor-seo/edit/{page}', [CompanyController::class, 'editor_seo_update'])->name('update-seo');
+    Route::delete('editor-seo/delete/{page}', [CompanyController::class, 'editor_seo_destroy'])->name('delete-seo');
+
+
+    // кабинет - редактор страниц
+    Route::get('editor-pages', [CompanyController::class, 'editor_pages'])->name('editor-pages');
+    // кабинет - добавление страницы
+    Route::get('editor-pages/add', [CompanyController::class, 'editor_pages_add'])->name('add-page');
+    // кабинет - сохранение формы страницы
+    Route::post('editor-page/add', [CompanyController::class, 'editor_pages_store'])->name('add-page-store');
+    // кабинет - редактирование форма страницы
+    Route::get('editor-pages/edit/{page}', [CompanyController::class, 'editor_pages_edit'])->name('edit-page');
+    // кабинет - сохранение редактированной формы страницы
+    Route::put('editor-pages/edit/{page}', [CompanyController::class, 'editor_pages_update'])->name('update-page');
+    // кабинет - удаление страницы
+    Route::delete('editor-pages/delete/{page}', [CompanyController::class, 'editor_pages_destroy'])->name('delete-page');
+
+
+    // кабинет - реклама сайта
+    Route::get('reclames', [CompanyController::class, 'reclames'])->name('reclames');
+    ////////////////////////////////////////////////////////////////////////
+
+    // кабинет - отзывы о работодателе для модерации
+    Route::get('answers', [EmployersController::class, 'answers'])->name('answers');
+
+    // Общая страница статистики
+    Route::get('statics', function () {
+        return view('admin.static.index');
+    })->name('statics');
+
+    // кабинет - статистика работников
+    Route::get('static-workers', [WorkersController::class, 'static_workers'])->name('static-workers');
+
+    // кабинет - статистика вакансий работодателя
+    Route::get('static-ads', [EmployersController::class, 'static_ads'])->name('static-ads');
+
+    // кабинет - справочник - блоки информации (дипломы и документы) для резюме работника
+    /*
+     * CRUD-операции над справочником дипломы и документы
+     */
+    //Route::get('infobloks', [WorkersController::class, 'infobloks'])->name('infobloks');
+    Route::resource('infobloks', InfoBloksController::class, ['except' => ['show']]);
+
+    // кабинет - роли пользователя
+    Route::get('roles', [UsersController::class, 'roles'])->name('roles');
+
+});
+
+Route::post('ckeditor/upload', [CKEditorController::class, 'upload'])->name('ckeditor.image-upload');
+
+Route::get('pages/{pages:slug}', [PagesController::class, 'pages'])->name('page');
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b

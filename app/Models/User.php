@@ -59,7 +59,11 @@ class User extends Authenticatable
      * users - employers
     */
     public function employers() {
+<<<<<<< HEAD
         return $this->hasMany(Employer::class);
+=======
+        return $this->hasMany(Employer::class, 'user_id');
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
     }
 
     /*
@@ -67,6 +71,7 @@ class User extends Authenticatable
      * users - workers
     */
     public function workers() {
+<<<<<<< HEAD
         return $this->hasMany(Worker::class);
     }
 
@@ -76,6 +81,18 @@ class User extends Authenticatable
     */
     public function groups() {
         return $this->hasMany(Group_user::class);
+=======
+        return $this->hasMany(Worker::class, 'user_id');
+    }
+
+    /*
+      * Связь Модели Пользователей(Users) с Группами (Group_users)
+      * users - group_users
+        многие-ко-многим
+   */
+    public function ingroup() {
+        return $this->belongsToMany(Group_user::class, 'group_works');
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
     }
 
     /*
@@ -94,5 +111,19 @@ class User extends Authenticatable
         return $this->hasMany(Static_worker::class);
     }
 
+<<<<<<< HEAD
+=======
+    /*
+    * Связь модели Юзеры (users) с моделью Группы пользователей (Group_works)
+        один-ко-многим
+    */
+    public function peoples() {
+        return $this->hasMany(Group_works::class);
+    }
+
+    public function scopeActive($query) {
+        return $query->where('is_remove', '=', '0');
+    }
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
 
 }

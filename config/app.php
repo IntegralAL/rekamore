@@ -194,7 +194,11 @@ return [
         // App\Providers\BroadcastServiceProvider::class,
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
+<<<<<<< HEAD
 
+=======
+        App\Providers\MyServiceProvider::class,
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
     ],
 
     /*

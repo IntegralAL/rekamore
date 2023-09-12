@@ -214,7 +214,11 @@
                                 <div class="absolute inset-0 rounded-full shadow-inner" aria-hidden="true"></div>
                             </div>
                             <div>
+<<<<<<< HEAD
                                 <p class="font-semibold"><a href="{{ route('admin.categories') }}">Категории</a></p>
+=======
+                                <p class="font-semibold"><a href="{{ route('admin.categories.index') }}">Категории</a></p>
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                                 <p class="text-xs text-gray-600 dark:text-gray-400">
                                     Справочник категории (по умолчанию: река, море, река-море)
                                 </p>
@@ -241,9 +245,15 @@
                                 <div class="absolute inset-0 rounded-full shadow-inner" aria-hidden="true"></div>
                             </div>
                             <div>
+<<<<<<< HEAD
                                 <p class="font-semibold"><a href="{{ route('admin.job-titles') }}">Должности</a></p>
                                 <p class="text-xs text-gray-600 dark:text-gray-400">
                                     Все должности
+=======
+                                <p class="font-semibold"><a href="{{ route('admin.job-titles.index') }}">Должности</a></p>
+                                <p class="text-xs text-gray-600 dark:text-gray-400">
+                                    Справочник должности (все должности проекта)
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                                 </p>
                             </div>
                         </div>
@@ -268,6 +278,36 @@
                                 <div class="absolute inset-0 rounded-full shadow-inner" aria-hidden="true"></div>
                             </div>
                             <div>
+<<<<<<< HEAD
+=======
+                                <p class="font-semibold"><a href="{{ route('admin.infobloks.index') }}">Документы-Дипломы</a></p>
+                                <p class="text-xs text-gray-600 dark:text-gray-400">
+                                    Справочник документы-дипломы (все блоки-документы необходимые соискателю)
+                                </p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-4 py-3 text-sm">
+                        infobloks
+                    </td>
+                    <td class="px-4 py-3 text-xs">
+                        <span class="px-2 py-1 font-semibold leading-tight text-green-700 bg-green-100 rounded-full dark:bg-green-700 dark:text-green-100">
+                          Доступно
+                        </span>
+                    </td>
+                    <td class="px-4 py-3 text-sm">
+                        сентябрь 2023
+                    </td>
+                </tr>
+
+                <tr class="text-gray-700 dark:text-gray-400">
+                    <td class="px-4 py-3">
+                        <div class="flex items-center text-sm">
+                            <div class="relative hidden w-8 h-8 mr-3 rounded-full md:block">
+                                <div class="absolute inset-0 rounded-full shadow-inner" aria-hidden="true"></div>
+                            </div>
+                            <div>
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                                 <p class="font-semibold"><a href="{{ route('admin.messages') }}">Сообщения</a></p>
                                 <p class="text-xs text-gray-600 dark:text-gray-400">
                                     Все сообщения сайта
@@ -315,7 +355,116 @@
                     </td>
                 </tr>
 
+<<<<<<< HEAD
 
+=======
+                <tr class="text-gray-700 dark:text-gray-400">
+                    <td class="px-4 py-3">
+                        <div class="flex items-center text-sm">
+                            <div class="relative hidden w-8 h-8 mr-3 rounded-full md:block">
+                                <div class="absolute inset-0 rounded-full shadow-inner" aria-hidden="true"></div>
+                            </div>
+                            <div>
+                                <p class="font-semibold"><a href="{{ route('admin.roles') }}">Роли пользователей</a></p>
+                                <p class="text-xs text-gray-600 dark:text-gray-400">
+                                    Роли людей (запреты и доступы) в системе
+                                </p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-4 py-3 text-sm">
+                        users
+                    </td>
+                    <td class="px-4 py-3 text-xs">
+                        <span class="px-2 py-1 font-semibold leading-tight text-green-700 bg-green-100 rounded-full dark:bg-green-700 dark:text-green-100">
+                          Доступно
+                        </span>
+                    </td>
+                    <td class="px-4 py-3 text-sm">
+                        сентябрь 2023
+                    </td>
+                </tr>
+
+                <tr class="text-gray-700 dark:text-gray-400">
+                    <td class="px-4 py-3">
+                        <div class="flex items-center text-sm">
+                            <div class="relative hidden w-8 h-8 mr-3 rounded-full md:block">
+                                <div class="absolute inset-0 rounded-full shadow-inner" aria-hidden="true"></div>
+                            </div>
+                            <div>
+                                <p class="font-semibold"><a href="{{ route('admin.statics') }}">Статистика</a></p>
+                                <p class="text-xs text-gray-600 dark:text-gray-400">
+                                    Статистика соискателей и работодателей
+                                </p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-4 py-3 text-sm">
+                        static_workers, static_ads
+                    </td>
+                    <td class="px-4 py-3 text-xs">
+                        <span class="px-2 py-1 font-semibold leading-tight text-orange-700 bg-orange-100 rounded-full dark:text-white dark:bg-orange-600">
+                          Недоступно
+                        </span>
+                    </td>
+                    <td class="px-4 py-3 text-sm">
+                        сентябрь 2023
+                    </td>
+                </tr>
+
+                <tr class="text-gray-700 dark:text-gray-400">
+                    <td class="px-4 py-3">
+                        <div class="flex items-center text-sm">
+                            <div class="relative hidden w-8 h-8 mr-3 rounded-full md:block">
+                                <div class="absolute inset-0 rounded-full shadow-inner" aria-hidden="true"></div>
+                            </div>
+                            <div>
+                                <p class="font-semibold"><a href="{{ route('admin.editor-site') }}">Редактор сайта</a></p>
+                                <p class="text-xs text-gray-600 dark:text-gray-400">
+                                    Все редакторы системы
+                                </p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-4 py-3 text-sm">
+                        header_footer, job_titles_mains, employers_mains,<br> pages, seo, reclames, companies
+                    </td>
+                    <td class="px-4 py-3 text-xs">
+                        <span class="px-2 py-1 font-semibold leading-tight text-green-700 bg-green-100 rounded-full dark:bg-green-700 dark:text-green-100">
+                          Доступно
+                        </span>
+                    </td>
+                    <td class="px-4 py-3 text-sm">
+                        сентябрь 2023
+                    </td>
+                </tr>
+                <tr class="text-gray-700 dark:text-gray-400">
+                    <td class="px-4 py-3">
+                        <div class="flex items-center text-sm">
+                            <div class="relative hidden w-8 h-8 mr-3 rounded-full md:block">
+                                <div class="absolute inset-0 rounded-full shadow-inner" aria-hidden="true"></div>
+                            </div>
+                            <div>
+                                <p class="font-semibold"><a href="{{ route('admin.answers') }}">Модерация</a></p>
+                                <p class="text-xs text-gray-600 dark:text-gray-400">
+                                    Модерация отзывов о работодателе
+                                </p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-4 py-3 text-sm">
+                        answers
+                    </td>
+                    <td class="px-4 py-3 text-xs">
+                        <span class="px-2 py-1 font-semibold leading-tight text-green-700 bg-green-100 rounded-full dark:bg-green-700 dark:text-green-100">
+                          Доступно
+                        </span>
+                    </td>
+                    <td class="px-4 py-3 text-sm">
+                        сентябрь 2023
+                    </td>
+                </tr>
+>>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
 
                 <!--<tr class="text-gray-700 dark:text-gray-400">
                     <td class="px-4 py-3">
