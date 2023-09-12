@@ -10,11 +10,7 @@
                     <th class="px-4 py-3">Имя</th>
                     <th class="px-4 py-3">Дата регистрации</th>
                     <th class="px-4 py-3">Изменить</th>
-<<<<<<< HEAD
-                    <th class="px-4 py-3">Блокировать</th>
-=======
                     <th class="px-4 py-3">Бан</th>
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                 </tr>
                 </thead>
                 <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
@@ -50,12 +46,6 @@
                             {{ $user->created_at }}
                         </td>
                         <td class="px-4 py-3 text-sm">
-<<<<<<< HEAD
-                            <a href="">Изменить</a>
-                        </td>
-                        <td class="px-4 py-3 text-sm">
-                            <input type="checkbox" class="checkban" value="{{$user->id}}" name="ban_{{$user->id}}" {{ ($user->is_ban) ? "checked" : "" }}/>
-=======
                             @if ($user->id > 1)
                                 <a href="{{ route('admin.user-profile', ['user' => $user->id]) }}">Изменить</a>
                             @endif
@@ -64,7 +54,6 @@
                             @if ($user->id > 1)
                                 <input type="checkbox" class="checkban" value="{{$user->id}}" name="ban_{{$user->id}}" {{ ($user->is_ban) ? "checked" : "" }}/>
                             @endif
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                         </td>
                     </tr>
                 @endforeach

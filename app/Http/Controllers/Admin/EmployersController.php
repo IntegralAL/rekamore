@@ -3,17 +3,12 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-<<<<<<< HEAD
-use App\Models\User;
-use Illuminate\Http\Request;
-=======
 use App\Models\Answer;
 use App\Models\Employer;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
 
 class EmployersController extends Controller
 {
@@ -31,8 +26,6 @@ class EmployersController extends Controller
             return view('admin.employer.index', compact('users'));
         }
     }
-<<<<<<< HEAD
-=======
 
     public function form_update_employer(Employer $employer) {
         return view('admin.employer.edit', compact('employer'));
@@ -119,5 +112,4 @@ class EmployersController extends Controller
     }
 
 
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
 }

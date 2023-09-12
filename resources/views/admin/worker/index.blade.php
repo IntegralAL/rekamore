@@ -20,11 +20,7 @@
                     url: "{{ url()->full()}}",
                     data: "id=" + value + "&is_ban=" + bool,
                     success: function (data) {
-<<<<<<< HEAD
-                        console.log('Обновление таблицы пользователей ');
-=======
                         console.log('Обновление таблицы работников ');
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                         //data = JSON.parse(data);
                         console.log(data);
                         ajax_block.html(data);
@@ -42,10 +38,6 @@
     </script>
 @endsection
 
-<<<<<<< HEAD
-@section('content')
-    <div class="w-full overflow-hidden rounded-lg shadow-xs">
-=======
 @section('search')
     <div class="absolute inset-y-0 flex items-center pl-2">
         <svg
@@ -77,7 +69,6 @@
 
 @section('content')
     <div class="w-full overflow-hidden rounded-lg shadow-xs" id="ajax_block">
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
         <div class="w-full overflow-x-auto">
             <table class="w-full whitespace-no-wrap">
                 <thead>
@@ -90,11 +81,7 @@
                     <th class="px-4 py-3">% заполнения анкеты</th>
                     <th class="px-4 py-3">Дата регистрации</th>
                     <th class="px-4 py-3">Изменить</th>
-<<<<<<< HEAD
-                    <th class="px-4 py-3">Блокировать</th>
-=======
                     <th class="px-4 py-3">Бан</th>
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                 </tr>
                 </thead>
                 <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
@@ -137,12 +124,6 @@
                             {{ $user->created_at }}
                         </td>
                         <td class="px-4 py-3 text-sm">
-<<<<<<< HEAD
-                            <a href="">Изменить</a>
-                        </td>
-                        <td class="px-4 py-3 text-sm">
-                            <input type="checkbox" class="checkban" value="{{$user->id}}" name="ban_{{$user->id}}" {{ ($user->is_ban) ? "checked" : "" }}/>
-=======
                             @if ($user->id > 1)
                                 <a href="{{ route('admin.user-profile', ['user' => $user->id]) }}">Изменить</a>
                             @endif
@@ -151,7 +132,6 @@
                             @if ($user->id > 1)
                                 <input type="checkbox" class="checkban" value="{{$user->id}}" name="ban_{{$user->id}}" {{ ($user->is_ban) ? "checked" : "" }}/>
                             @endif
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                         </td>
                     </tr>
                 @endforeach

@@ -8,8 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class Ad_employer extends Model
 {
     use HasFactory;
-<<<<<<< HEAD
-=======
 
     protected $fillable = [
         'name',
@@ -51,5 +49,4 @@ class Ad_employer extends Model
     public function scopeActive($query) {
         return $query->where('is_remove', '=', '0');
     }
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
 }

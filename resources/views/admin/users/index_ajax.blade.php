@@ -8,16 +8,11 @@
                     <th class="px-4 py-3">Имя</th>
                     <th class="px-4 py-3">Email/логин</th>
                     <th class="px-4 py-3">Работодатель/работник/администратор</th>
-<<<<<<< HEAD
-                    <th class="px-4 py-3">Заблокированный</th>
-                    <th class="px-4 py-3">Новый</th>
-=======
                     <th class="px-4 py-3">Бан</th>
                     <th class="px-4 py-3">Новый</th>
                     @if ($id_admin == 1)
                         <th class="px-4 py-3">Админ</th>
                     @endif
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                     <th class="px-4 py-3">Дата регистрации</th>
                 </tr>
                 </thead>
@@ -48,13 +43,6 @@
                         @endif
                     </td>
                     <td class="px-4 py-3 text-sm">
-<<<<<<< HEAD
-                        <input type="checkbox" class="checkban" value="{{$user->id}}" name="ban_{{$user->id}}" {{ ($user->is_ban) ? "checked" : "" }}/>
-                    </td>
-                    <td class="px-4 py-3 text-sm">
-                        <input type="checkbox" class="checknew" value="{{$user->id}}" name="new_{{$user->id}}" {{ ($user->is_new) ? "checked" : "" }}/>
-                    </td>
-=======
                        @if ($user->id > 1)
                         <input type="checkbox" class="check_click" value="{{$user->id}}" data-field="is_ban" name="ban_{{$user->id}}" {{ ($user->is_ban) ? "checked" : "" }}/>
                        @endif
@@ -71,7 +59,6 @@
                         </td>
                     @endif
 
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                     <td class="px-4 py-3 text-sm">
                         {{ $user->created_at }}
                     </td>

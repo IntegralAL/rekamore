@@ -39,12 +39,9 @@ class Worker extends Model
         'text',
         'address',
         'city',
-<<<<<<< HEAD
-=======
         'coord',
         'file',
         'is_remove',
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
     ];
 
     /*
@@ -53,11 +50,8 @@ class Worker extends Model
     public function users() {
         return $this->belongsTo(User::class, 'user_id');
     }
-<<<<<<< HEAD
-=======
 
     public function scopeActive($query) {
         return $query->where('is_remove', '=', '0');
     }
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
 }

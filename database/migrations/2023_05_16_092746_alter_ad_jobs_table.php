@@ -15,11 +15,6 @@ return new class extends Migration
     {
         Schema::create('ad_jobs', function (Blueprint $table) {
             $table->id();
-<<<<<<< HEAD
-            $table->bigInteger('ad_employer_id')->nullable(false);
-            $table->bigInteger('job_title_id')->nullable(false);
-=======
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
             $table->timestamps();
         });
     }

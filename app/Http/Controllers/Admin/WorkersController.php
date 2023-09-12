@@ -4,10 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
-<<<<<<< HEAD
-=======
 use App\Models\Worker;
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
 use Illuminate\Http\Request;
 
 class WorkersController extends Controller
@@ -27,8 +24,6 @@ class WorkersController extends Controller
             return view('admin.worker.index', compact('users'));
         }
     }
-<<<<<<< HEAD
-=======
 
     public function form_update_worker(Worker $worker) {
         return view('admin.worker.edit');
@@ -39,5 +34,4 @@ class WorkersController extends Controller
         return;
     }
 
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
 }

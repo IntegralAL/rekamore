@@ -8,8 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class Message extends Model
 {
     use HasFactory;
-<<<<<<< HEAD
-=======
 
     /*
      * Связь таблицы Message с таблицей User (Отправитель)
@@ -31,5 +29,4 @@ class Message extends Model
     public function response() {
         return $this->hasMany(ad_response::class);
     }
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
 }

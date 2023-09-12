@@ -1,19 +1,8 @@
-<<<<<<< HEAD
-@extends('layout.admin', ['title' => 'Админка - Пользователи системы'])
-=======
 @extends('layout.admin', ['title' => $title])
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
 
 @section('script')
     <script>
         $(document).ready(function() {
-<<<<<<< HEAD
-            $(document).on('click', '.checkban', function () {
-                var this_ = $(this);
-                var value = this_.val();
-                var ajax_block = $('#ajax_block');
-                var bool = 0;
-=======
             $(document).on('click', '.check_click', function () {
                 var this_ = $(this);
                 var value = this_.val();
@@ -21,67 +10,24 @@
                 var ajax_block = $('#ajax_block');
                 var bool = 0;
                 var str_get = '';
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
 
                 if(this.checked){
                     bool = 1;
                 } else {
                     bool = 0;
                 }
-<<<<<<< HEAD
-=======
                 console.log(field);
                 str_get = "id=" + value + "&" + field + "=" + bool;
                 console.log(str_get);
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
 
                 $.ajax({
                     type: "GET",
                     url: "{{ url()->full()}}",
-<<<<<<< HEAD
-                    data: "id=" + value + "&is_ban=" + bool,
-                    success: function (data) {
-                        console.log('Обновление таблицы пользователей ');
-                        //data = JSON.parse(data);
-                        console.log(data);
-                        ajax_block.html(data);
-                    },
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    error: function (data) {
-                        console.log('Error: ' + data);
-                    }
-                });
-            });
-
-            $(document).on('click', '.checknew', function () {
-                var this_ = $(this);
-                var value = this_.val();
-                var ajax_block = $('#ajax_block');
-                var bool = 0;
-
-                if(this.checked){
-                    bool = 1;
-                } else {
-                    bool = 0;
-                }
-
-                $.ajax({
-                    type: "GET",
-                    url: "{{ url()->full()}}",
-                    data: "id=" + value + "&is_new=" + bool,
-                    success: function (data) {
-                        console.log('Обновление таблицы пользователей ');
-                        //data = JSON.parse(data);
-                        console.log(data);
-=======
                     data: str_get,
                     success: function (data) {
                         console.log('Обновление таблицы пользователей ');
                         //data = JSON.parse(data);
                         //console.log(data);
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                         ajax_block.html(data);
                     },
                     headers: {
@@ -96,8 +42,6 @@
     </script>
 @endsection
 
-<<<<<<< HEAD
-=======
 @section('search')
     <div class="absolute inset-y-0 flex items-center pl-2">
         <svg
@@ -127,7 +71,6 @@
     </form>
 @endsection
 
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
 @section('content')
     <div class="w-full overflow-hidden rounded-lg shadow-xs" id="ajax_block">
         <div class="w-full overflow-x-auto">
@@ -140,16 +83,11 @@
                     <th class="px-4 py-3">Имя</th>
                     <th class="px-4 py-3">Email/логин</th>
                     <th class="px-4 py-3">Работодатель/работник/администратор</th>
-<<<<<<< HEAD
-                    <th class="px-4 py-3">Заблокированный</th>
-                    <th class="px-4 py-3">Новый</th>
-=======
                     <th class="px-4 py-3">Бан</th>
                     <th class="px-4 py-3">Новый</th>
                     @if ($id_admin == 1)
                     <th class="px-4 py-3">Админ</th>
                     @endif
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                     <th class="px-4 py-3">Дата регистрации</th>
                 </tr>
                 </thead>
@@ -195,13 +133,6 @@
                         @endif
                     </td>
                     <td class="px-4 py-3 text-sm">
-<<<<<<< HEAD
-                        <input type="checkbox" class="checkban" value="{{$user->id}}" name="ban_{{$user->id}}" {{ ($user->is_ban) ? "checked" : "" }}/>
-                    </td>
-                    <td class="px-4 py-3 text-sm">
-                        <input type="checkbox" class="checknew" value="{{$user->id}}" name="new_{{$user->id}}" {{ ($user->is_new) ? "checked" : "" }}/>
-                    </td>
-=======
                         @if ($user->id > 1)
                         <input type="checkbox" class="check_click" value="{{$user->id}}" data-field="is_ban" name="ban_{{$user->id}}" {{ ($user->is_ban) ? "checked" : "" }}/>
                         @endif
@@ -219,7 +150,6 @@
                         </td>
                     @endif
 
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                     <td class="px-4 py-3 text-sm">
                         {{ $user->created_at }}
                     </td>

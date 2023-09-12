@@ -1,35 +1,25 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminController;
-<<<<<<< HEAD
-use App\Http\Controllers\Admin\EmployersController;
-=======
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\EmployersController;
 use App\Http\Controllers\Admin\InfoBloksController;
 use App\Http\Controllers\Admin\JobTitlesController;
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
 use App\Http\Controllers\Admin\UsersController;
 use App\Http\Controllers\Admin\WorkersController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
-<<<<<<< HEAD
-=======
 use App\Http\Controllers\CKEditorController;
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
 use App\Models\User;
 use App\Http\Controllers\MainController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
-<<<<<<< HEAD
-=======
 use App\Http\Controllers\Admin\CompanyController;
 use App\Http\Controllers\Admin\Ad_EmployersController;
 use App\Http\Controllers\Admin\MsgAnswersController;
 use App\Http\Controllers\Admin\GroupsController;
 use App\Http\Controllers\PagesController;
 
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
 
 /*
 |--------------------------------------------------------------------------
@@ -94,13 +84,6 @@ Route::group([
 
     // кабинет главная страница
     Route::get('cabinet', [AdminController::class, 'index'])->name('index');
-<<<<<<< HEAD
-    // кабинет профиль
-    Route::get('profile', [AdminController::class, 'profile'])->name('profile');
-    // кабинет настройки
-    Route::get('config', [AdminController::class, 'config'])->name('config');
-
-=======
 
     // кабинет профиль админа - форма
     Route::get('profile', [AdminController::class, 'profile'])->name('profile');
@@ -130,7 +113,6 @@ Route::group([
     Route::get('config', [AdminController::class, 'config_form'])->name('config');
     // кабинет настройки сайта сохранение формы
     Route::post('config', [AdminController::class, 'store_config'])->name('store_config');
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
 
     // кабинет - пользователи
     Route::get('users', [UsersController::class, 'index'])->name('users');
@@ -145,25 +127,6 @@ Route::group([
     Route::get('workers', [WorkersController::class, 'index'])->name('workers');
 
     // кабинет - вакансии
-<<<<<<< HEAD
-    Route::get('ad-employers', [AdminController::class, 'index'])->name('ad-employers');
-
-    // кабинет - категории
-    Route::get('categories', [AdminController::class, 'index'])->name('categories');
-
-    // кабинет - должности
-    Route::get('job-titles', [AdminController::class, 'index'])->name('job-titles');
-
-    // кабинет - сообщения
-    Route::get('messages', [AdminController::class, 'index'])->name('messages');
-
-    // кабинет - группы пользователей
-    Route::get('groups', [AdminController::class, 'index'])->name('groups');
-
-    // кабинет - список админов
-    Route::get('group-admin', [AdminController::class, 'index'])->name('group-admin');
-});
-=======
     Route::get('ad-employers', [Ad_EmployersController::class, 'index'])->name('ad-employers');
 
     // кабинет - категории
@@ -273,4 +236,3 @@ Route::group([
 Route::post('ckeditor/upload', [CKEditorController::class, 'upload'])->name('ckeditor.image-upload');
 
 Route::get('pages/{pages:slug}', [PagesController::class, 'pages'])->name('page');
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b

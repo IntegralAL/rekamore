@@ -4,21 +4,14 @@
     <h4 class="mb-4 text-lg font-semibold text-gray-600 dark:text-gray-300">
         Личные данные
     </h4>
-<<<<<<< HEAD
-=======
     <form method="POST" action="">
         @csrf
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
     <div class="px-4 py-3 mb-8 bg-white rounded-lg shadow-md dark:bg-gray-800">
         <label class="block text-sm">
             <span class="text-gray-700 dark:text-gray-400">Имя/Псевдоним/Имя компании</span>
             <input name="name" id="name"
                 class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"
-<<<<<<< HEAD
-                placeholder="Псевдоним для админки"
-=======
                 placeholder="Псевдоним для админки" value="{{ old('name') ?? $user->name ?? '' }}"
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
             />
             @error('name')
             <span class="text-xs text-red-600 dark:text-red-400">
@@ -31,11 +24,7 @@
             <span class="text-gray-700 dark:text-gray-400">Email</span>
             <input name="email" id="email"
                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"
-<<<<<<< HEAD
-                   placeholder="Почта"
-=======
                    placeholder="Почта" value="{{ old('email') ?? $user->email ?? '' }}"
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
             />
             @error('email')
             <span class="text-xs text-red-600 dark:text-red-400">
@@ -48,11 +37,7 @@
             <span class="text-gray-700 dark:text-gray-400">Телефон</span>
             <input name="telephone" id="telephone"
                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"
-<<<<<<< HEAD
-                   placeholder="Телефон"
-=======
                    placeholder="Телефон" value="{{ old('telephone') ?? $user->telephone ?? '' }}"
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
             />
             @error('telephone')
             <span class="text-xs text-red-600 dark:text-red-400">
@@ -65,11 +50,7 @@
             <span class="text-gray-700 dark:text-gray-400">Фамилия</span>
             <input name="surname" id="surname"
                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"
-<<<<<<< HEAD
-                   placeholder="Фамилия"
-=======
                    placeholder="Фамилия" value="{{ old('surname') ?? $user->surname ?? '' }}"
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
             />
             @error('surname')
             <span class="text-xs text-red-600 dark:text-red-400">
@@ -82,11 +63,7 @@
             <span class="text-gray-700 dark:text-gray-400">Имя человека</span>
             <input name="name_man" id="name_man"
                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"
-<<<<<<< HEAD
-                   placeholder="Имя человека"
-=======
                    placeholder="Имя человека" value="{{ old('name_man') ?? $user->name_man ?? '' }}"
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
             />
             @error('name_man')
             <span class="text-xs text-red-600 dark:text-red-400">
@@ -99,11 +76,7 @@
             <span class="text-gray-700 dark:text-gray-400">Отчество</span>
             <input name="surname2" id="surname2"
                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"
-<<<<<<< HEAD
-                   placeholder="Отчество"
-=======
                    placeholder="Отчество" value="{{ old('surname2') ?? $user->surname2 ?? '' }}"
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
             />
             @error('surname2')
             <span class="text-xs text-red-600 dark:text-red-400">
@@ -123,10 +96,7 @@
                         class="text-purple-600 form-radio focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray"
                         name="is_worker"
                         value="1"
-<<<<<<< HEAD
-=======
                         <? if ($user->is_worker == 1) echo "checked"; ?>
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                     />
                     <span class="ml-2">Работник</span>
                 </label>
@@ -135,12 +105,8 @@
                         type="radio"
                         class="text-purple-600 form-radio focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray"
                         name="is_worker"
-<<<<<<< HEAD
-                        value="0" checked
-=======
                         value="0"
                     <? if ($user->is_worker == 0) echo "checked"; ?>
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                     />
                     <span class="ml-2">Работодатель</span>
                 </label>
@@ -149,16 +115,6 @@
 
         <div class="flex flex-col flex-wrap mb-4 space-y-4 md:flex-row md:items-end md:space-x-4">
         <div>
-<<<<<<< HEAD
-            <button class="px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple">
-                Сохранить
-            </button>
-            <button class="px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple">
-                Сменить пароль
-            </button>
-        </div>
-        </div>
-=======
             <button type="submit" class="px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple">
                 Сохранить
             </button>
@@ -169,7 +125,6 @@
         </div>
     </div>
     </form>
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
         <!--
         <label class="block mt-4 text-sm">
                 <span class="text-gray-700 dark:text-gray-400">

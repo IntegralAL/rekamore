@@ -214,11 +214,7 @@
                                 <div class="absolute inset-0 rounded-full shadow-inner" aria-hidden="true"></div>
                             </div>
                             <div>
-<<<<<<< HEAD
-                                <p class="font-semibold"><a href="{{ route('admin.categories') }}">Категории</a></p>
-=======
                                 <p class="font-semibold"><a href="{{ route('admin.categories.index') }}">Категории</a></p>
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                                 <p class="text-xs text-gray-600 dark:text-gray-400">
                                     Справочник категории (по умолчанию: река, море, река-море)
                                 </p>
@@ -245,15 +241,9 @@
                                 <div class="absolute inset-0 rounded-full shadow-inner" aria-hidden="true"></div>
                             </div>
                             <div>
-<<<<<<< HEAD
-                                <p class="font-semibold"><a href="{{ route('admin.job-titles') }}">Должности</a></p>
-                                <p class="text-xs text-gray-600 dark:text-gray-400">
-                                    Все должности
-=======
                                 <p class="font-semibold"><a href="{{ route('admin.job-titles.index') }}">Должности</a></p>
                                 <p class="text-xs text-gray-600 dark:text-gray-400">
                                     Справочник должности (все должности проекта)
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                                 </p>
                             </div>
                         </div>
@@ -278,8 +268,6 @@
                                 <div class="absolute inset-0 rounded-full shadow-inner" aria-hidden="true"></div>
                             </div>
                             <div>
-<<<<<<< HEAD
-=======
                                 <p class="font-semibold"><a href="{{ route('admin.infobloks.index') }}">Документы-Дипломы</a></p>
                                 <p class="text-xs text-gray-600 dark:text-gray-400">
                                     Справочник документы-дипломы (все блоки-документы необходимые соискателю)
@@ -307,7 +295,6 @@
                                 <div class="absolute inset-0 rounded-full shadow-inner" aria-hidden="true"></div>
                             </div>
                             <div>
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
                                 <p class="font-semibold"><a href="{{ route('admin.messages') }}">Сообщения</a></p>
                                 <p class="text-xs text-gray-600 dark:text-gray-400">
                                     Все сообщения сайта
@@ -355,9 +342,6 @@
                     </td>
                 </tr>
 
-<<<<<<< HEAD
-
-=======
                 <tr class="text-gray-700 dark:text-gray-400">
                     <td class="px-4 py-3">
                         <div class="flex items-center text-sm">
@@ -464,7 +448,6 @@
                         сентябрь 2023
                     </td>
                 </tr>
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
 
                 <!--<tr class="text-gray-700 dark:text-gray-400">
                     <td class="px-4 py-3">

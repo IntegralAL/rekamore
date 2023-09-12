@@ -8,8 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class Group_user extends Model
 {
     use HasFactory;
-<<<<<<< HEAD
-=======
 
     protected $fillable = [
         'name_group',
@@ -45,5 +43,4 @@ class Group_user extends Model
         return $query->where('is_remove', '=', '0');
     }
 
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
 }

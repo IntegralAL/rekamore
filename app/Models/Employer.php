@@ -21,15 +21,12 @@ class Employer extends Model
         'address',
         'map',
         'site',
-<<<<<<< HEAD
-=======
         'coord',
         'plus',
         'is_remove',
         'oficial_status',
         'social_is',
         'sending_is',
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
         ];
 
     /*
@@ -39,8 +36,6 @@ class Employer extends Model
         return $this->belongsTo(User::class, 'user_id');
     }
 
-<<<<<<< HEAD
-=======
     /*
     * Связь Работодателя с вакансиями
     */
@@ -52,5 +47,4 @@ class Employer extends Model
         return $query->where('is_remove', '=', '0');
     }
 
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
 }
