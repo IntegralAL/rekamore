@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Classes\Meta;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\PagesRequest;
 use App\Http\Requests\SEORequest;
@@ -77,6 +78,23 @@ class CompanyController extends Controller
     public function editor_seo_store(SEORequest $request) {
         SEO::create($request->all());
         return redirect()->route('admin.editor-seo');
+    }
+
+    public function editor_seo_ajax(Request $request) {
+        $url = $request->get('url'); // post('url');
+        $metaData = Array();
+        //$url = json_decode($url, true);
+
+        if (!empty($url)) {
+
+            $meta = new Meta($url);
+            $meta->parse();
+            $metaData = $meta->finalize();
+
+            return json_encode($metaData);
+        } else {
+            return json_encode(Array('Error URL'));
+        }
     }
 
     public function editor_seo_edit(SEO $page) {
