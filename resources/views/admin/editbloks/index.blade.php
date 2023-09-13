@@ -1,7 +1,32 @@
 @extends('layout.admin', ['title' => 'Админка - Редактор шапки-футера сайта'])
 
 @section('script')
+    <script>
+        $(document).ready(function() {
+            $(document).on('chance', '#header', function () {
+                var this_ = $(this);
+                var value = this_.val();
+                var ajax_block = $('#ajax_block');
 
+                $.ajax({
+                    type: "GET",
+                    url: "{{ url()->full()}}",
+                    data: "header=" + value,
+                    success: function (data) {
+                        console.log('Обновление таблицы меню ');
+                        ajax_block.html(data);
+                    },
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    error: function (data) {
+                        console.log('Error: ' + data);
+                    }
+                });
+            });
+
+        });
+    </script>
 @endsection
 
 @section('search')
@@ -38,6 +63,11 @@
     <a href="{{ route('admin.add-seo') }}" style="width: 145px" class="px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple">
         Добавить опцию
     </a>
+    <select name="header" id="header" class="form-control">
+        <option value="1">Шапка</option>
+        <option value="0">Футер</option>
+    </select>
+
     <br>
     <div class="w-full overflow-hidden rounded-lg shadow-xs" id="ajax_block">
 
@@ -50,8 +80,8 @@
                     <th class="px-4 py-3">№</th>
                     <th class="px-4 py-3">Название</th>
                     <th class="px-4 py-3">Ссылка</th>
-                    <th class="px-4 py-3">Категория</th>
-                    <th class="px-4 py-3">Шапка</th>
+                    <th class="px-4 py-3">Родитель</th>
+                    <th class="px-4 py-3">Сортировка</th>
                     <th class="px-4 py-3">Дата создания</th>
                     <th class="px-4 py-3">Редактировать</th>
                 </tr>
@@ -69,18 +99,51 @@
                             {{$page->link}}
                         </td>
                         <td class="px-4 py-3">
-                            {{$page->category}} ({{$page->code_id}})
+                            <select name="code_id{{$page->code_id}}" id="{{$page->id}}" data-field="code_id" class="form-control check_js">
+                                <option value="0"
+                                        @if($page->code_id == 0)
+                                        selected
+                                    @endif
+                                >Не указано</option>
+                                @isset($list_menu)
+                                    @foreach($list_menu as $menu)
+                                        <option value="{{ $menu->id }}"
+                                                @if($menu->id == $page->code_id)
+                                                selected
+                                            @endif
+                                        >{{ $menu->name }} ({{ $menu->id }})</option>
+                                    @endforeach
+                                @endisset
+                            </select>
                         </td>
+                        <td class="px-4 py-3 text-sm">
+                            <select name="sort{{$page->id}}" id="{{$page->id}}" data-field="sort" class="form-control check_js">
+                                <option value="100" @if($page->sort == '100') selected @endif>100</option>
+                                <option value="110" @if($page->sort == '110') selected @endif>110</option>
+                                <option value="120" @if($page->sort == '120') selected @endif>120</option>
+                                <option value="130" @if($page->sort == '130') selected @endif>130</option>
+                                <option value="140" @if($page->sort == '140') selected @endif>140</option>
+                                <option value="150" @if($page->sort == '150') selected @endif>150</option>
+                                <option value="160" @if($page->sort == '160') selected @endif>160</option>
+                                <option value="170" @if($page->sort == '170') selected @endif>170</option>
+                                <option value="180" @if($page->sort == '180') selected @endif>180</option>
+                                <option value="190" @if($page->sort == '190') selected @endif>190</option>
+                                <option value="200" @if($page->sort == '200') selected @endif>200</option>
+                            </select>
+                        </td>
+
                         <td class="px-4 py-3">
                             {{$page->created_at}}
                         </td>
                         <td class="px-4 py-3 text-sm_">
+                            <? /*?>
                             <form action="{{ route('admin.delete-seo', ['page' => $page->id]) }}" method="POST">
                                 <a href="{{ route('admin.edit-seo', ['page' => $page->id]) }}">Изменить</a> |
                                 @csrf
                                 @method('DELETE')
                                 <input class="btn btn-danger" type="submit" value="Удалить"/>
                             </form>
+                            <? */ ?>
                         </td>
                     </tr>
                 @endforeach

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Classes\Meta;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\PagesRequest;
+use App\Http\Requests\ReclameRequest;
 use App\Http\Requests\SEORequest;
 use App\Models\Employer;
 use App\Models\employers_main;
@@ -15,6 +16,7 @@ use App\Models\pages;
 use App\Models\reclame;
 use App\Models\SEO;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class CompanyController extends Controller
 {
@@ -42,9 +44,16 @@ class CompanyController extends Controller
     }
 
     // кабинет - редактор шапки-футера сайта
-    public function editblocks() {
-        $header_footer = header_footer::query()->OrderBy('name')->paginate(15);
-        return view('admin.editbloks.index', compact('header_footer'));
+    public function editblocks(Request $request) {
+        if ($request->ajax()) {
+            $header_footer = header_footer::where('header', $request->header)->OrderBy('sort')->OrderBy('name')->paginate(15);
+            $list_menu = header_footer::where('header', $request->header)->OrderBy('name')->get();
+            return view('admin.editbloks.index_ajax', compact('header_footer'));
+        } else {
+            $header_footer = header_footer::where('header', '1')->OrderBy('sort')->OrderBy('name')->paginate(15);
+            $list_menu = header_footer::where('header', '1')->OrderBy('name')->get();
+            return view('admin.editbloks.index', compact('header_footer'));
+        }
     }
 
     // кабинет - редактор работодатели на главной
@@ -123,7 +132,12 @@ class CompanyController extends Controller
     }
 
     public function editor_pages_store(PagesRequest $request) {
-        pages::create($request->all());
+        $params = $request->all();
+        if ($request->has('image')) {
+            $params['image'] = $request->file('image')->store('pages', 'public');
+        }
+
+        pages::create($params);
         return redirect()->route('admin.editor-pages');
     }
 
@@ -132,7 +146,16 @@ class CompanyController extends Controller
     }
 
     public function editor_pages_update(PagesRequest $request, pages $page) {
-        $page->update($request->all());
+        $params = $request->all();
+
+        if ($request->has('image')) {
+            if (!empty($page->image)) Storage::delete($page->image);
+            $params['image'] = $request->file('image')->store('pages', 'public');
+        } else {
+            if (!empty($page->image)) $params['image'] = $page->image;
+        }
+
+        $page->update($params);
         return redirect()->route('admin.editor-pages');
     }
 
@@ -142,9 +165,58 @@ class CompanyController extends Controller
     }
     ///////////////////////////////////////////////////////////////////
 
-    // кабинет - реклама сайта
+    ////// кабинет - реклама сайта ////////////////////////////////////
     public function reclames() {
         $reclames = reclame::query()->OrderBy('title')->paginate(15);
         return view('admin.reclames.index', compact('reclames'));
     }
+
+    public function reclames_add() {
+        return view('admin.reclames.add');
+    }
+
+    public function reclames_store(ReclameRequest $request) {
+        $params = $request->all();
+        /*if('on' == $request->get('is_hidden')) {
+            $params['is_hidden'] = 1;
+        } else {
+            $params['is_hidden'] = 0;
+        }*/
+        if ($request->has('image')) {
+            $params['image'] = $request->file('image')->store('reclames', 'public');
+        }
+
+        reclame::create($params);
+        return redirect()->route('admin.reclames');
+    }
+
+    public function reclames_edit(reclame $reclame) {
+        return view('admin.reclames.edit', compact('reclame'));
+    }
+
+    public function reclames_update(ReclameRequest $request, reclame $reclame) {
+        $params = $request->all();
+        /*if('on' == $request->get('is_hidden')) {
+            $params['is_hidden'] = 1;
+        } else {
+            $params['is_hidden'] = 0;
+        }*/
+
+        if ($request->has('image')) {
+            if (!empty($reclame->image)) Storage::delete($reclame->image);
+            $params['image'] = $request->file('image')->store('reclames', 'public');
+        } else {
+            if (!empty($reclame->image)) $params['image'] = $reclame->image;
+        }
+
+        $reclame->update($params);
+        return redirect()->route('admin.reclames');
+    }
+
+    public function reclames_destroy(reclame $reclame) {
+        $reclame->delete();
+        return redirect()->route('admin.reclames');
+    }
+
+    /////////////////////////////////////////////////////////////////
 }

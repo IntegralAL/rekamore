@@ -4,14 +4,6 @@
     @method('PUT')
 @endisset
 
-<script src="//cdn.ckeditor.com/4.14.0/standard/ckeditor.js"></script>
-<script>
-    CKEDITOR.replace( 'anons');
-    CKEDITOR.replace( 'text', {
-        filebrowserUploadUrl: "{{route('ckeditor.image-upload', ['_token' => csrf_token() ])}}",
-        filebrowserUploadMethod: 'form'
-    });
-</script>
 <script>
     function translit(word){
         var answer = '';
@@ -55,8 +47,6 @@
 
 </script>
 <div class="px-4 py-3 mb-8 bg-white rounded-lg shadow-md dark:bg-gray-800">
-
-<label class="px-4 py-3 mb-8 bg-white rounded-lg shadow-md dark:bg-gray-800">
     <label class="block text-sm">
         <span class="text-gray-700 dark:text-gray-400">Название страницы</span>
         <input name="name" id="name"
@@ -120,7 +110,18 @@
 
     <label class="block text-sm">
         <span class="text-gray-700 dark:text-gray-400">Картинка</span>
-        <input type="file" class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input" id="image" name="image" accept="image/png, image/jpeg">
+        <input type="file" class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700
+                                  focus:border-purple-400 focus:outline-none focus:shadow-outline-purple
+                                  dark:text-gray-300 dark:focus:shadow-outline-gray form-input"
+               id="image" name="image" accept="image/png, image/jpeg">
+        @error('image')
+        <span class="text-xs text-red-600 dark:text-red-400">
+                  {{ $message }}
+            </span>
+        @enderror
+        @isset($page->image)
+            <img src="{{asset(Storage::url($page->image))}}" width="100px"/>
+        @endisset
     </label><br>
 
     <div class="flex flex-col flex-wrap mb-4 space-y-4 md:flex-row md:items-end md:space-x-4">
@@ -131,3 +132,12 @@
         </div>
     </div>
 </div>
+<script src="//cdn.ckeditor.com/4.14.0/standard/ckeditor.js"></script>
+<script>
+    CKEDITOR.replace( 'anons');
+    CKEDITOR.replace( 'text', {
+        filebrowserUploadUrl: "{{route('ckeditor.image-upload', ['_token' => csrf_token() ])}}",
+        filebrowserImageUploadUrl: "{{ route('ckeditor.image-upload', ['_token' => csrf_token() ])}}",
+        filebrowserUploadMethod: 'form'
+    });
+</script>

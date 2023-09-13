@@ -35,7 +35,7 @@
 
 @section('content')
 
-    <a href="{{ route('admin.add-seo') }}" style="width: 160px" class="px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple">
+    <a href="{{ route('admin.add-reclames') }}" style="width: 160px" class="px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple">
         Добавить рекламу
     </a>
     <br>
@@ -72,14 +72,18 @@
                             {{$reclame->position}}
                         </td>
                         <td class="px-4 py-3">
-                            {{$reclame->is_hidden}}
+                            @if ($reclame->is_hidden)
+                                Скрыто
+                            @else
+                                Показано
+                            @endif
                         </td>
                         <td class="px-4 py-3">
                             {{$reclame->col_vo_click}}
                         </td>
                         <td class="px-4 py-3 text-sm_">
-                            <form action="{{ route('admin.delete-seo', ['page' => $reclame->id]) }}" method="POST">
-                                <a href="{{ route('admin.edit-seo', ['page' => $reclame->id]) }}">Изменить</a> |
+                            <form action="{{ route('admin.delete-reclames', ['reclame' => $reclame->id]) }}" method="POST">
+                                <a href="{{ route('admin.edit-reclames', ['reclame' => $reclame->id]) }}">Изменить</a> |
                                 @csrf
                                 @method('DELETE')
                                 <input class="btn btn-danger" type="submit" value="Удалить"/>
