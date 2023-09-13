@@ -8,4 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 class SEO extends Model
 {
     use HasFactory;
+
+    protected $fillable = [
+        'url',
+        'title',
+        'description',
+        'keywords',
+        'name',    ];
 }
