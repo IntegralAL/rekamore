@@ -26,7 +26,7 @@
                             {{$page->link}}
                         </td>
                         <td class="px-4 py-3">
-                            <select name="code_id{{$page->code_id}}" id="{{$page->id}}" data-field="code_id" class="form-control check_js">
+                            <select name="code_id{{$page->code_id}}" id="code_id{{$page->id}}" data-fid="{{$page->id}}" data-field="code_id" class="form-control check_js">
                                 <option value="0"
                                         @if($page->code_id == 0)
                                         selected
@@ -44,7 +44,7 @@
                             </select>
                         </td>
                         <td class="px-4 py-3 text-sm">
-                            <select name="sort{{$page->id}}" id="{{$page->id}}" data-field="sort" class="form-control check_js">
+                            <select name="sort{{$page->id}}" id="sort{{$page->id}}" data-fid="{{$page->id}}" data-field="sort" class="form-control check_js">
                                 <option value="100" @if($page->sort == '100') selected @endif>100</option>
                                 <option value="110" @if($page->sort == '110') selected @endif>110</option>
                                 <option value="120" @if($page->sort == '120') selected @endif>120</option>
@@ -63,14 +63,12 @@
                             {{$page->created_at}}
                         </td>
                         <td class="px-4 py-3 text-sm_">
-                            <? /*?>
-                            <form action="{{ route('admin.delete-seo', ['page' => $page->id]) }}" method="POST">
-                                <a href="{{ route('admin.edit-seo', ['page' => $page->id]) }}">Изменить</a> |
+                            <form action="{{ route('admin.delete-block', ['block' => $page->id]) }}" method="POST">
+                                <a href="{{ route('admin.edit-block', ['block' => $page->id]) }}">Изменить</a> |
                                 @csrf
                                 @method('DELETE')
                                 <input class="btn btn-danger" type="submit" value="Удалить"/>
                             </form>
-                            <? */ ?>
                         </td>
                     </tr>
                 @endforeach

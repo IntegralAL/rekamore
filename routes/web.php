@@ -171,8 +171,16 @@ Route::group([
         return view('admin.editor.index');
     })->name('editor-site');
 
+
     // кабинет - редактор шапки-футера сайта
     Route::get('edit-blocks', [CompanyController::class, 'editblocks'])->name('edit-blocks');
+    Route::get('edit-bloks/add', [CompanyController::class, 'editblock_add'])->name('add-block');
+    Route::post('edit-bloks/add', [CompanyController::class, 'editblock_store'])->name('add-block-store');
+    Route::get('edit-bloks/ajax', [CompanyController::class, 'editblock_ajax'])->name('ajax.block');
+    Route::get('edit-bloks/edit/{block}', [CompanyController::class, 'editblock_edit'])->name('edit-block');
+    Route::put('edit-bloks/edit/{block}', [CompanyController::class, 'editblock_update'])->name('update-block');
+    Route::delete('edit-bloks/delete/{block}', [CompanyController::class, 'editblock_destroy'])->name('delete-block');
+
 
     // кабинет - редактор должности на главной
     Route::get('job-titles-main', [CompanyController::class, 'job_titles_main'])->name('job-titles-main');

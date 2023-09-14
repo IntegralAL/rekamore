@@ -43,18 +43,61 @@ class CompanyController extends Controller
         }
     }
 
+    ////////////////////////////////////////////////////////////////////////////////
     // кабинет - редактор шапки-футера сайта
     public function editblocks(Request $request) {
         if ($request->ajax()) {
             $header_footer = header_footer::where('header', $request->header)->OrderBy('sort')->OrderBy('name')->paginate(15);
             $list_menu = header_footer::where('header', $request->header)->OrderBy('name')->get();
-            return view('admin.editbloks.index_ajax', compact('header_footer'));
+            return view('admin.editbloks.index_ajax', compact('header_footer', 'list_menu'));
         } else {
             $header_footer = header_footer::where('header', '1')->OrderBy('sort')->OrderBy('name')->paginate(15);
             $list_menu = header_footer::where('header', '1')->OrderBy('name')->get();
-            return view('admin.editbloks.index', compact('header_footer'));
+            return view('admin.editbloks.index', compact('header_footer', 'list_menu'));
         }
     }
+
+    public function editblock_add() {
+        $items = header_footer::query()->OrderBy('name')->get();
+        return view('admin.editbloks.add', compact('items'));
+    }
+
+    public function editblock_store(Request $request) {
+        header_footer::create($request->all());
+        return redirect()->route('admin.edit-blocks');
+    }
+
+    public function editblock_ajax(Request $request) {
+      if ($request->ajax()) {
+          $hf = header_footer::find($request->id);
+          $filter = $request->header;
+          unset($request->id);
+          unset($request->header);
+          $hf->update($request->all());
+
+          $header_footer = header_footer::where('header', $filter)->OrderBy('sort')->OrderBy('name')->paginate(15);
+          $list_menu = header_footer::where('header', $filter)->OrderBy('name')->get();
+          return view('admin.editbloks.index_ajax', compact('header_footer', 'list_menu'));
+      } else {
+          return "Ошибка!";
+      }
+    }
+
+    public function editblock_edit(header_footer $block) {
+        $items = header_footer::query()->OrderBy('name')->get();
+        return view('admin.editbloks.edit', compact('block', 'items'));
+    }
+
+    public function editblock_update(Request $request, header_footer $block) {
+        $block->update($request->all());
+        return redirect()->route('admin.edit-blocks');
+    }
+
+    public function editblock_destroy(header_footer $block) {
+        $block->delete();
+        return redirect()->route('admin.edit-blocks');
+    }
+    /////////////////////////////////////////////////////////
 
     // кабинет - редактор работодатели на главной
     public function employers_main(Request $request) {
