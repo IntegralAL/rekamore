@@ -19,6 +19,7 @@ use App\Http\Controllers\Admin\Ad_EmployersController;
 use App\Http\Controllers\Admin\MsgAnswersController;
 use App\Http\Controllers\Admin\GroupsController;
 use App\Http\Controllers\PagesController;
+use Illuminate\Support\Facades\Storage;
 
 
 /*
@@ -90,6 +91,10 @@ Route::group([
    // кабинет профиль админа - сохранение формы
     Route::post('profile', [AdminController::class, 'store_profile'])->name('store_profile');
 
+    //кабинет сообщения админа
+    //Route::get('messages', [AdminController::class, 'profile'])->name('profile');
+
+
     // кабинет профиль - форма пароли
     Route::get('password', [AdminController::class, 'profile_password'])->name('password');
     // кабинет профиль - сохранение формы пароля
@@ -144,8 +149,12 @@ Route::group([
      */
     Route::resource('job-titles', JobTitlesController::class, ['except' => ['show']]);
 
-    // кабинет - сообщения
+    // кабинет - сообщения (чтение чужих)
     Route::get('messages', [MsgAnswersController::class, 'messages'])->name('messages');
+    // кабинет - сообщения (админские)
+    Route::get('admin-messages', [MsgAnswersController::class, 'admin_messages'])->name('admin-messages');
+    // кабинет - сообщения (админские)
+    Route::post('admin-messages', [MsgAnswersController::class, 'admin_messages_post'])->name('admin-messages-post');
 
     /*
      * Расписанный подход в описании каждой директорий групп пользователей.
@@ -163,8 +172,10 @@ Route::group([
    // кабинет - удаление группы пользователей
     Route::delete('groups/delete/{group}', [GroupsController::class, 'destroy'])->name('delete-group');
 
+
     // кабинет - список админов
     Route::get('group-admin', [AdminController::class, 'index'])->name('group-admin');
+
 
     /////редактор////// кабинет - редактор сайта////////////////////////
     Route::get('editor-site', function() {
@@ -246,6 +257,11 @@ Route::group([
 
     // кабинет - роли пользователя
     Route::get('roles', [UsersController::class, 'roles'])->name('roles');
+
+    Route::get('logs', function() {
+        $files = Storage::files('logs/laravel.log');
+        print_r($files);
+    })->name('logs');
 
 });
 
