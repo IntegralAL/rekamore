@@ -9,6 +9,15 @@ class Message extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        'user_id',
+        'to_user_id',
+        'text',
+        'file',
+        'flag_new'
+    ];
+
+
     /*
      * Связь таблицы Message с таблицей User (Отправитель)
     */

@@ -19,6 +19,7 @@ use App\Http\Controllers\Admin\Ad_EmployersController;
 use App\Http\Controllers\Admin\MsgAnswersController;
 use App\Http\Controllers\Admin\GroupsController;
 use App\Http\Controllers\PagesController;
+use Illuminate\Support\Facades\Storage;
 
 
 /*
@@ -90,6 +91,10 @@ Route::group([
    // кабинет профиль админа - сохранение формы
     Route::post('profile', [AdminController::class, 'store_profile'])->name('store_profile');
 
+    //кабинет сообщения админа
+    //Route::get('messages', [AdminController::class, 'profile'])->name('profile');
+
+
     // кабинет профиль - форма пароли
     Route::get('password', [AdminController::class, 'profile_password'])->name('password');
     // кабинет профиль - сохранение формы пароля
@@ -144,8 +149,14 @@ Route::group([
      */
     Route::resource('job-titles', JobTitlesController::class, ['except' => ['show']]);
 
-    // кабинет - сообщения
+    // кабинет - сообщения (чтение чужих)
     Route::get('messages', [MsgAnswersController::class, 'messages'])->name('messages');
+    // кабинет - сообщения (админские)
+    Route::get('admin-messages', [MsgAnswersController::class, 'admin_messages'])->name('admin-messages');
+    // кабинет - сообщения (админские)
+    Route::post('admin-messages', [MsgAnswersController::class, 'admin_messages_post'])->name('admin-messages-post');
+    // кабинет - sql - конструкция запросов
+    Route::get('messages-sql', [MsgAnswersController::class, 'messages_sql'])->name('messages-sql');
 
     /*
      * Расписанный подход в описании каждой директорий групп пользователей.
@@ -163,16 +174,26 @@ Route::group([
    // кабинет - удаление группы пользователей
     Route::delete('groups/delete/{group}', [GroupsController::class, 'destroy'])->name('delete-group');
 
+
     // кабинет - список админов
     Route::get('group-admin', [AdminController::class, 'index'])->name('group-admin');
+
 
     /////редактор////// кабинет - редактор сайта////////////////////////
     Route::get('editor-site', function() {
         return view('admin.editor.index');
     })->name('editor-site');
 
+
     // кабинет - редактор шапки-футера сайта
     Route::get('edit-blocks', [CompanyController::class, 'editblocks'])->name('edit-blocks');
+    Route::get('edit-bloks/add', [CompanyController::class, 'editblock_add'])->name('add-block');
+    Route::post('edit-bloks/add', [CompanyController::class, 'editblock_store'])->name('add-block-store');
+    Route::get('edit-bloks/ajax', [CompanyController::class, 'editblock_ajax'])->name('ajax.block');
+    Route::get('edit-bloks/edit/{block}', [CompanyController::class, 'editblock_edit'])->name('edit-block');
+    Route::put('edit-bloks/edit/{block}', [CompanyController::class, 'editblock_update'])->name('update-block');
+    Route::delete('edit-bloks/delete/{block}', [CompanyController::class, 'editblock_destroy'])->name('delete-block');
+
 
     // кабинет - редактор должности на главной
     Route::get('job-titles-main', [CompanyController::class, 'job_titles_main'])->name('job-titles-main');
@@ -238,6 +259,11 @@ Route::group([
 
     // кабинет - роли пользователя
     Route::get('roles', [UsersController::class, 'roles'])->name('roles');
+
+    Route::get('logs', function() {
+        $files = Storage::files('logs/laravel.log');
+        print_r($files);
+    })->name('logs');
 
 });
 

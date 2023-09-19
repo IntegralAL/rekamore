@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Ad_employer;
 use App\Models\Answer;
 use App\Models\Employer;
+use App\Models\Static_ad;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -19,11 +21,22 @@ class EmployersController extends Controller
             $user->update($request->all());
         }
 
-        $users = User::where('is_worker', '0')->paginate(15);
+        $users = User::where('is_worker', '0');
+        $find_key = "";
+        if (isset($request->find)) {
+            $find_key = $request->find;
+            $users = $users->where(function($query) use($find_key) {
+                $query->Where('name', 'LIKE', "%$find_key%")
+                    ->orWhere('email', 'LIKE', "%$find_key%")
+                    ->orWhere('telephone', 'LIKE', "%$find_key%");
+            });
+        }
+        $users = $users->paginate(15);
+
         if ($request->ajax()) {
             return view('admin.employer.index_ajax', compact('users'));
         } else {
-            return view('admin.employer.index', compact('users'));
+            return view('admin.employer.index', compact('users', 'find_key'));
         }
     }
 
@@ -107,8 +120,28 @@ class EmployersController extends Controller
     }
 
     // кабинет - статистика вакансий работодателя
-    public function static_ads() {
-        return;
+    public function static_ads(Request $request) {
+        $stat = Static_ad::with('ads');
+        $ads = Ad_employer::query()->active()->OrderBy('id')->get();
+        $periods = Static_ad::query()->distinct('year_month')->select('year_month')->get();
+        if ($request->ajax()) {
+            if (isset($request->ad_employer_id))
+                if (!$request->ad_employer_id == "0")
+                    $stat = $stat->Where('ad_employer_id', '=', $request->ad_employer_id);
+            if (isset($request->year_month)) {
+                if (!$request->year_month == "0")
+                    $stat = $stat->Where('year_month', '=', $request->year_month);
+            }
+        }
+
+        $stat = $stat->OrderByDesc('year_month');
+        $stat = $stat->paginate(15);
+
+        if ($request->ajax())
+            return view('admin.static.index_ads_ajax', compact('stat'));
+        else
+            return view('admin.static.index_ads', compact('stat', 'ads', 'periods'));
+
     }
 
 

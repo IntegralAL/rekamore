@@ -8,4 +8,13 @@ use Illuminate\Database\Eloquent\Model;
 class header_footer extends Model
 {
     use HasFactory;
+
+    protected $fillable = [
+        'name',
+        'link',
+        'code_id',
+        'category',
+        'header',
+        'sort'
+    ];
 }

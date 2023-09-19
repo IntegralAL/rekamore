@@ -3,15 +3,44 @@
 @section('script')
     <script>
         $(document).ready(function() {
-            $(document).on('chance', '#header', function () {
+            $(document).on('change', '#header', function () {
                 var this_ = $(this);
                 var value = this_.val();
                 var ajax_block = $('#ajax_block');
+                console.log('Смена фильтра таблицы меню ');
 
                 $.ajax({
                     type: "GET",
                     url: "{{ url()->full()}}",
                     data: "header=" + value,
+                    success: function (data) {
+                        console.log('Успешно!');
+                        ajax_block.html(data);
+                    },
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    error: function (data) {
+                        console.log('Error: ' + data);
+                    }
+                });
+            });
+
+            $(document).on('change', '.check_js', function () {
+                var this_ = $(this);
+                var value = this_.val();
+                var id_rec = this_.attr('data-fid');
+                var field = this_.attr('data-field');
+                var ajax_block = $('#ajax_block');
+                var filter = $('#header');
+                var filter_val = filter.val();
+
+                console.log("id=" + id_rec + "&" + field + "=" + value + "&header=" + filter_val);
+
+                $.ajax({
+                    type: "GET",
+                    url: "{{ route('admin.ajax.block')}}",
+                    data: "id=" + id_rec + "&" + field + "=" + value + "&header=" + filter_val,
                     success: function (data) {
                         console.log('Обновление таблицы меню ');
                         ajax_block.html(data);
@@ -60,10 +89,10 @@
 
 @section('content')
 
-    <a href="{{ route('admin.add-seo') }}" style="width: 145px" class="px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple">
+    <a href="{{ route('admin.add-block') }}" style="width: 145px" class="px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple">
         Добавить опцию
     </a>
-    <select name="header" id="header" class="form-control">
+    <select name="header" id="header" class="block w-full mt-1 text-sm dark:text-gray-300 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray">
         <option value="1">Шапка</option>
         <option value="0">Футер</option>
     </select>
@@ -99,7 +128,7 @@
                             {{$page->link}}
                         </td>
                         <td class="px-4 py-3">
-                            <select name="code_id{{$page->code_id}}" id="{{$page->id}}" data-field="code_id" class="form-control check_js">
+                            <select name="code_id{{$page->code_id}}" id="code_id{{$page->id}}" data-fid="{{$page->id}}" data-field="code_id" class="form-control check_js">
                                 <option value="0"
                                         @if($page->code_id == 0)
                                         selected
@@ -108,7 +137,7 @@
                                 @isset($list_menu)
                                     @foreach($list_menu as $menu)
                                         <option value="{{ $menu->id }}"
-                                                @if($menu->id == $page->code_id)
+                                            @if($menu->id == $page->code_id)
                                                 selected
                                             @endif
                                         >{{ $menu->name }} ({{ $menu->id }})</option>
@@ -117,7 +146,7 @@
                             </select>
                         </td>
                         <td class="px-4 py-3 text-sm">
-                            <select name="sort{{$page->id}}" id="{{$page->id}}" data-field="sort" class="form-control check_js">
+                            <select name="sort{{$page->id}}" id="sort{{$page->id}}" data-fid="{{$page->id}}" data-field="sort" class="form-control check_js">
                                 <option value="100" @if($page->sort == '100') selected @endif>100</option>
                                 <option value="110" @if($page->sort == '110') selected @endif>110</option>
                                 <option value="120" @if($page->sort == '120') selected @endif>120</option>
@@ -136,14 +165,12 @@
                             {{$page->created_at}}
                         </td>
                         <td class="px-4 py-3 text-sm_">
-                            <? /*?>
-                            <form action="{{ route('admin.delete-seo', ['page' => $page->id]) }}" method="POST">
-                                <a href="{{ route('admin.edit-seo', ['page' => $page->id]) }}">Изменить</a> |
+                            <form action="{{ route('admin.delete-block', ['block' => $page->id]) }}" method="POST">
+                                <a href="{{ route('admin.edit-block', ['block' => $page->id]) }}">Изменить</a> |
                                 @csrf
                                 @method('DELETE')
                                 <input class="btn btn-danger" type="submit" value="Удалить"/>
                             </form>
-                            <? */ ?>
                         </td>
                     </tr>
                 @endforeach

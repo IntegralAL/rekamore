@@ -17,13 +17,19 @@ class UsersController extends Controller
             $request->offsetUnset('id');
             $user->update($request->all());
         }
-
-        $users = User::query()->paginate(15);
+        $find_key = "";
+        $users = User::query();
+        if (isset($request->find)) {
+           $find_key = $request->find;
+           $users = $users->where('name', 'LIKE', "%$find_key%")
+                        ->orWhere('email', 'LIKE', "%$find_key%");
+        }
+        $users = $users->paginate(15);
 
         if ($request->ajax()) {
            return view('admin.users.index_ajax', compact('users', 'id_admin'));
         } else {
-            return view('admin.users.index', compact('users', 'title', 'id_admin'));
+            return view('admin.users.index', compact('users', 'title', 'id_admin', 'find_key'));
         }
     }
 
