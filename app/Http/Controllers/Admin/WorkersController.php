@@ -17,12 +17,23 @@ class WorkersController extends Controller
             $user->update($request->all());
         }
 
-        $users = User::where('is_worker', '1')->paginate(15);
+        $users = User::where('is_worker', '1');
+        $find_key = "";
+        if (isset($request->find)) {
+            $find_key = $request->find;
+            $users = $users->where(function($query) use($find_key) {
+                $query->Where('name_man', 'LIKE', "%$find_key%")
+                    ->orWhere('email', 'LIKE', "%$find_key%")
+                    ->orWhere('telephone', 'LIKE', "%$find_key%");
+            });
+        }
+
+        $users = $users->paginate(15);
 
         if ($request->ajax()) {
             return view('admin.worker.index_ajax', compact('users'));
         } else {
-            return view('admin.worker.index', compact('users'));
+            return view('admin.worker.index', compact('users', 'find_key'));
         }
     }
 

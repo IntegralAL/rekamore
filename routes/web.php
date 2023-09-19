@@ -155,6 +155,8 @@ Route::group([
     Route::get('admin-messages', [MsgAnswersController::class, 'admin_messages'])->name('admin-messages');
     // кабинет - сообщения (админские)
     Route::post('admin-messages', [MsgAnswersController::class, 'admin_messages_post'])->name('admin-messages-post');
+    // кабинет - sql - конструкция запросов
+    Route::get('messages-sql', [MsgAnswersController::class, 'messages_sql'])->name('messages-sql');
 
     /*
      * Расписанный подход в описании каждой директорий групп пользователей.

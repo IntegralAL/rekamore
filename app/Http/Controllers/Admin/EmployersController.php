@@ -21,11 +21,22 @@ class EmployersController extends Controller
             $user->update($request->all());
         }
 
-        $users = User::where('is_worker', '0')->paginate(15);
+        $users = User::where('is_worker', '0');
+        $find_key = "";
+        if (isset($request->find)) {
+            $find_key = $request->find;
+            $users = $users->where(function($query) use($find_key) {
+                $query->Where('name', 'LIKE', "%$find_key%")
+                    ->orWhere('email', 'LIKE', "%$find_key%")
+                    ->orWhere('telephone', 'LIKE', "%$find_key%");
+            });
+        }
+        $users = $users->paginate(15);
+
         if ($request->ajax()) {
             return view('admin.employer.index_ajax', compact('users'));
         } else {
-            return view('admin.employer.index', compact('users'));
+            return view('admin.employer.index', compact('users', 'find_key'));
         }
     }
 
