@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use App\Models\Job_title;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -44,6 +46,21 @@ class MyServiceProvider extends ServiceProvider
                 }
 
             }
+        );
+
+        $views2 = ['layout.admin'];
+
+        View::composer($views2,
+           function($view){
+               $id = Auth::user()->id;
+               $query = DB::select(DB::raw('SELECT count(*) as MsgCount
+                                    FROM messages m1
+                                    Where ((m1.flag_new = 1) and (m1.to_user_id = :uid))
+                                    '), ['uid' => $id]
+               );
+
+               $view->with(['MsgCount' => $query[0]->MsgCount]);
+           }
         );
     }
 }
