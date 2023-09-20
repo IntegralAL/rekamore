@@ -86,14 +86,14 @@
 
                         </td>
                         <td class="px-4 py-3 text-sm">
-                            {{ $user->name_man }}
+                            {{ $user->name_man }} ({{ $user->emp_id }})
                         </td>
                         <td class="px-4 py-3 text-sm">
                             {{ $user->created_at }}
                         </td>
                         <td class="px-4 py-3 text-sm">
-                            @if ($user->id > 1)
-                                <a href="{{ route('admin.user-profile', ['user' => $user->id]) }}">Изменить</a>
+                            @if (!empty($user->emp_id))
+                                <a href="{{ route('admin.employer-profile', ['employer' => $user->emp_id]) }}">Изменить</a>
                             @endif
                         </td>
                         <td class="px-4 py-3 text-sm">

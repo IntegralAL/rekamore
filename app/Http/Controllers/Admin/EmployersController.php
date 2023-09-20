@@ -9,6 +9,7 @@ use App\Models\Employer;
 use App\Models\Static_ad;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 
@@ -21,7 +22,7 @@ class EmployersController extends Controller
             $user->update($request->all());
         }
 
-        $users = User::where('is_worker', '0');
+        /*$users = User::with('employers')->where('is_worker', '0');
         $find_key = "";
         if (isset($request->find)) {
             $find_key = $request->find;
@@ -30,8 +31,23 @@ class EmployersController extends Controller
                     ->orWhere('email', 'LIKE', "%$find_key%")
                     ->orWhere('telephone', 'LIKE', "%$find_key%");
             });
+        }*/
+
+        $users = User::select(['users.*', 'emp.id as emp_id', 'emp.*'])->join('employers as emp','emp.user_id','users.id')
+            ->where('users.is_worker', '0');
+        $find_key = "";
+        if (isset($request->find)) {
+            $find_key = $request->find;
+            $users = $users->where(function($query) use($find_key) {
+                $query->Where('users.name', 'LIKE', "%$find_key%")
+                    ->orWhere('emp.email', 'LIKE', "%$find_key%")
+                    ->orWhere('emp.telephone', 'LIKE', "%$find_key%");
+            });
         }
+
+        //DB::enableQueryLog();
         $users = $users->paginate(15);
+        //dd(DB::getQueryLog());
 
         if ($request->ajax()) {
             return view('admin.employer.index_ajax', compact('users'));
@@ -52,6 +68,10 @@ class EmployersController extends Controller
         unset($params['email']);
         unset($params['address']);
         unset($params['site']);
+        unset($params['status_hidden']);
+        unset($params['oficial_status']);
+        unset($params['social_is']);
+        unset($params['sending_is']);
 
         $rules = [
             'name' => 'required|string|max:255',
@@ -85,6 +105,10 @@ class EmployersController extends Controller
             $employer->address = $request->address;
             $employer->site = $request->site;
             $employer->text = $request->text;
+            $employer->status_hidden = $request->status_hidden;
+            $employer->oficial_status = $request->oficial_status;
+            $employer->social_is = $request->social_is;
+            $employer->sending_is = $request->sending_is;
 
             if ($request->has('logo')) {
                 if (!empty($employer->logo)) {
