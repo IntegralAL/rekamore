@@ -3,10 +3,14 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Company;
+use App\Models\Job_title;
 use App\Models\Static_worker;
 use App\Models\User;
 use App\Models\Worker;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
 
 class WorkersController extends Controller
 {
@@ -37,8 +41,57 @@ class WorkersController extends Controller
         }
     }
 
-    public function form_update_worker(Worker $worker) {
-        return view('admin.worker.edit');
+    public function form_edit_worker(Worker $worker) {
+        $job_titles = Job_title::query()->active()->orderBy('name')->get();
+
+        $time_end_anketa = 'Бессрочно';
+        if (!empty($worker->updated_at)) {
+            $long_days = Company::find(1)->time_resume;
+            $time_end_anketa = date("d.m.Y H:i:s", strtotime($worker->updated_at . "+$long_days days"));
+        }
+        return view('admin.worker.edit', compact('worker', 'job_titles', 'time_end_anketa'));
+    }
+
+    public function form_update_worker(Request $request, Worker $worker)
+    {
+        $params = $request->all();
+
+        $rules = [
+            'email' => 'email|string|max:255',
+            //'photo' => 'mimes:jpeg,jpg,png|max:15000',
+        ];
+
+        $messages = [
+            'required' => 'Укажите обязательное поле «:attribute»',
+            'confirmed' => 'Пароли не совпадают',
+            'email' => 'Введите корректный email',
+            'min' => [
+                'string' => 'Поле «:attribute» должно быть не меньше :min символов',
+                'file' => 'Файл «:attribute» должен быть не меньше :min Кбайт'
+            ],
+            'max' => [
+                'string' => 'Поле «:attribute» должно быть не больше :max символов',
+                'file' => 'Файл «:attribute» должен быть не больше :max Кбайт'
+            ],
+        ];
+
+        $validator = Validator::make($params, $rules, $messages);
+
+        if ($validator->fails()) {
+            return back()->withErrors($validator)->withInput();
+        } else {
+            $user_id = $worker->user_id;
+            if ($request->has('photo')) {
+                if (!empty($worker->photo)) {
+                    Storage::delete($worker->photo);
+                }
+                if (!empty($request->photo))
+                   $params['photo'] = $request->file('photo')->store("workers/$user_id", 'public');
+            }
+            $worker->update($params);
+
+            return redirect()->route('admin.workers');
+        }
     }
 
     // кабинет - статистика работников

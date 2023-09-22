@@ -88,7 +88,7 @@
                             </div>
                         </div>
                         -->
-                        {{ $user->name }}
+                            <a style="text-decoration: underline;" href="{{ route('admin.user-profile', ['user' => $user->id]) }}">{{ $user->name }}</a>
                     </td>
                     <td class="px-4 py-3 text-sm">
                         {{ $user->email }}

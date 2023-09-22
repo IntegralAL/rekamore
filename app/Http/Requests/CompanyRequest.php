@@ -34,19 +34,24 @@ class CompanyRequest extends FormRequest
                 'mimes:jpeg,jpg,png',
                 'max:10000'
             ],
+            'time_mess' => 'required|numeric|min:0|max:365',
+            'time_resume' => 'required|numeric|min:0|max:365',
         ];
     }
 
     public function messages() {
         return [
             'required' => 'Поле :attribute обязательно для ввода',
+            'numeric' => 'Поле :attribute должно быть целым числом',
             'min' => [
                 'string' => 'Поле «:attribute» должно быть не меньше :min символов',
-                'file' => 'Файл «:attribute» должен быть не меньше :min Кбайт'
+                'file' => 'Файл «:attribute» должен быть не меньше :min Кбайт',
+                'numeric' => 'Поле «:attribute» должно быть не меньше :min',
             ],
             'max' => [
                 'string' => 'Поле «:attribute» должно быть не больше :max символов',
-                'file' => 'Файл «:attribute» должен быть не больше :max Кбайт'
+                'file' => 'Файл «:attribute» должен быть не больше :max Кбайт',
+                'numeric' => 'Поле «:attribute» должно быть не больше :max',
             ],
             'email' => 'Это поле должно быть формата email',
         ];

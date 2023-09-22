@@ -42,6 +42,8 @@ class Worker extends Model
         'coord',
         'file',
         'is_remove',
+        'favorite_user',
+        'sroch_user'
     ];
 
     /*
