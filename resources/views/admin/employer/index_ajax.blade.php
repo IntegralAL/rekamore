@@ -40,19 +40,19 @@
 
                         </td>
                         <td class="px-4 py-3 text-sm">
-                            {{ $user->name_man }}
+                            {{ $user->name_man }} ({{ $user->usr_id }})
                         </td>
                         <td class="px-4 py-3 text-sm">
                             {{ $user->created_at }}
                         </td>
                         <td class="px-4 py-3 text-sm">
-                            @if ($user->id > 1)
-                                <a href="{{ route('admin.user-profile', ['user' => $user->id]) }}">Изменить</a>
+                            @if (!empty($user->emp_id))
+                                <a href="{{ route('admin.employer-profile', ['employer' => $user->emp_id]) }}">Изменить</a>
                             @endif
                         </td>
                         <td class="px-4 py-3 text-sm">
-                            @if ($user->id > 1)
-                                <input type="checkbox" class="checkban" value="{{$user->id}}" name="ban_{{$user->id}}" {{ ($user->is_ban) ? "checked" : "" }}/>
+                            @if ($user->usr_id > 1)
+                                <input type="checkbox" class="checkban" value="{{$user->usr_id}}" name="ban_{{$user->usr_id}}" {{ ($user->is_ban) ? "checked" : "" }}/>
                             @endif
                         </td>
                     </tr>

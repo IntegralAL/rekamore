@@ -33,7 +33,7 @@ class EmployersController extends Controller
             });
         }*/
 
-        $users = User::select(['users.*', 'emp.id as emp_id', 'emp.*'])->join('employers as emp','emp.user_id','users.id')
+        $users = User::select(['users.*','users.id as usr_id', 'emp.id as emp_id', 'emp.*'])->join('employers as emp','emp.user_id','users.id')
             ->where('users.is_worker', '0');
         $find_key = "";
         if (isset($request->find)) {

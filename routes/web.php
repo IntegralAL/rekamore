@@ -273,3 +273,5 @@ Route::group([
 Route::post('ckeditor/upload', [CKEditorController::class, 'upload'])->name('ckeditor.image-upload');
 
 Route::get('pages/{pages:slug}', [PagesController::class, 'pages'])->name('page');
+
+Route::get('redis/', [PagesController::class, 'redis'])->name('redis');
