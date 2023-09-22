@@ -22,5 +22,7 @@ class Company extends Model
         'image',
         'map',
         'text',
+        'time_mess',
+        'time_resume'
     ];
 }

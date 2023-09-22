@@ -1,9 +1,3 @@
-@csrf
-
-@isset($reclame)
-    @method('PUT')
-@endisset
-
 <script src="//cdn.ckeditor.com/4.14.0/standard/ckeditor.js"></script>
 <script>
     CKEDITOR.replace( 'text', {
@@ -16,7 +10,7 @@
             <span class="text-gray-700 dark:text-gray-400">Заголовок рекламы</span>
             <input name="title" id="title"
                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"
-                   placeholder="Заголовок рекламы" value="{{ old('title') ?? $reclame->title ?? '' }}"
+                   placeholder="Заголовок рекламы" value="{{ old('title') ?? (isset($reclame->title)) ? $reclame->title : '' }}"
             />
             @error('title')
             <span class="text-xs text-red-600 dark:text-red-400">
@@ -28,7 +22,7 @@
         <label class="block text-sm">
         <span class="text-gray-700 dark:text-gray-400">
             <input type="hidden" name="is_hidden" value="0" />
-            <input type="checkbox" value="1" name="is_hidden" id="is_hidden" {{ ($reclame->is_hidden) ? "checked" : "" }} />
+            <input type="checkbox" value="1" name="is_hidden" id="is_hidden" {{ isset($reclame->is_hidden) ? ($reclame->is_hidden) ? "checked" : "" : "" }} />
         Скрыть рекламу</span>
         </label><br>
 
@@ -93,6 +87,10 @@
                 <button type="submit" class="px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple">
                     Сохранить
                 </button>
+                <a href="{{ route('admin.reclames') }}"
+                   class="px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple"
+                   style="display: -webkit-inline-box; height: 30px!important;"
+                >Назад</a>
             </div>
         </div>
 </div>

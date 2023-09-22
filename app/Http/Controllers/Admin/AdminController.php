@@ -179,8 +179,8 @@ class AdminController extends Controller
         if($user->is_worker) {
             $caption = "Карточка работника";
             if (isset($user->workers[0]->id)) {
-                $link = route('admin.worker-profile', ['worker' => $user->workers[0]->id]);
-                //$visible = true;
+                $link = route('admin.worker-profile-edit', ['worker' => $user->workers[0]->id]);
+                $visible = true;
             } else {
                 $link = "";
             }
@@ -190,7 +190,7 @@ class AdminController extends Controller
             if (isset($user->employers[0]->id)) {
 
                 $link = route('admin.employer-profile', ['employer' => $user->employers[0]->id]);
-                //$visible = true;
+                $visible = true;
             } else {
                 $link = "";
             }

@@ -30,6 +30,11 @@
             <button type="submit" class="px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple">
                 Сохранить
             </button>
+
+            <a href="{{ route('admin.job-titles.index') }}"
+               class="px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple"
+               style="display: -webkit-inline-box; height: 30px!important;"
+            >Назад</a>
         </div>
     </div>
 </div>
