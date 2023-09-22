@@ -9,6 +9,7 @@
         rel="stylesheet"
     />
     <link rel="stylesheet" href="{{ asset('./assets/css/tailwind.output.css')}}" />
+    <link rel="stylesheet" href="{{ asset('./assets/css/tabs.css')}}" />
     <script
         src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js"
         defer
@@ -900,11 +901,14 @@
                                         href="{{ route('admin.admin-messages') }}"
                                     >
                                         <span>Сообщения</span>
+                                        @if($MsgCount > 0)
                                         <span
                                             class="inline-flex items-center justify-center px-2 py-1 text-xs font-bold leading-none text-red-600 bg-red-100 rounded-full dark:text-red-100 dark:bg-red-600"
                                         >
-                                        13
-                        </span>
+
+                                            {{ $MsgCount }}
+                                        </span>
+                                        @endif
                                     </a>
                                 </li>
                                 <!--<li class="flex">

@@ -19,6 +19,12 @@ class MsgAnswersController extends Controller
     }
 
     public function admin_messages(Request $request) {
+        if ($request->ajax()) {
+            $msg = Message::find($request->id);
+            $msg->flag_new = !($request->flag_new);
+            $msg->save();
+        }
+
         $id_admin = Auth::user()->id;
         $users = User::query()->OrderBy('name')->get();
 
@@ -26,7 +32,10 @@ class MsgAnswersController extends Controller
                                 ->orWhere('to_user_id', '=', $id_admin)
                                 ->orderByDesc('created_at')->paginate(5);
 
-        return view('admin.message.index', compact('Msgs', 'id_admin', 'users'));
+        if ($request->ajax())
+            return view('admin.message.index_ajax', compact('Msgs', 'id_admin', 'users'));
+        else
+            return view('admin.message.index', compact('Msgs', 'id_admin', 'users'));
     }
 
     public function messages_sql(Request $request) {
