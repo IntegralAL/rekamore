@@ -57,7 +57,7 @@ class LoginController extends Controller
             if (is_null(Auth::user()->email_verified_at)){
                 Auth::logout();
                 return redirect()
-                    ->route('auth.vefiry')
+                    ->route('login')
                     ->withErrors('Адрес почты не подтвержден');
             }
 
