@@ -17,7 +17,7 @@
 
 @section('content')
     <h1 class="mb-4 text-xl font-semibold text-gray-700 dark:text-gray-200">
-        Авторизация
+        Авторизация в админке
     </h1>
 
     <form method="post" action="{{ route('admin.auth') }}">
@@ -96,6 +96,14 @@
             href="{{ route('admin.register') }}"
         >
             Создание аккаунта
+        </a>
+    </p>
+    <p class="mt-1">
+        <a
+            class="text-sm font-medium text-purple-600 dark:text-purple-400 hover:underline"
+            href="{{ route('index') }}"
+        >
+            Главная страница
         </a>
     </p>
 @endsection

@@ -7,6 +7,7 @@ use App\Http\Requests\CompanyRequest;
 use App\Models\Company;
 use App\Models\Employer;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -42,6 +43,7 @@ class AdminController extends Controller
             'required' => 'Укажите обязательное поле «:attribute»',
             'confirmed' => 'Пароли не совпадают',
             'email' => 'Введите корректный email',
+            'unique' => 'Данный email занят уже',
             'min' => [
                 'string' => 'Поле «:attribute» должно быть не меньше :min символов',
                 'file' => 'Файл «:attribute» должен быть не меньше :min Кбайт'
@@ -64,6 +66,9 @@ class AdminController extends Controller
                 'name' => $request->name,
                 'email' => $request->email,
                 'password' => Hash::make($request->password),
+                'admin' => '1',
+                'email_verified_at' => Carbon::now()
+
             ]);
             return redirect()
                 ->route('admin.login')
