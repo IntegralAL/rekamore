@@ -47,13 +47,10 @@ function data() {
     togglePagesMenu() {
       this.isPagesMenuOpen = !this.isPagesMenuOpen
     },
-<<<<<<< HEAD
-=======
     open1: false,
     open1() {
       this.open1 = !this.open1
     },
->>>>>>> 5b2dcf44bcbc4104982dafd29e39da7190924e3b
     // Modal
     isModalOpen: false,
     trapCleanup: null,
