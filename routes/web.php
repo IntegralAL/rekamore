@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\InfoBloksController;
 use App\Http\Controllers\Admin\JobTitlesController;
 use App\Http\Controllers\Admin\UsersController;
 use App\Http\Controllers\Admin\WorkersController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CKEditorController;
@@ -41,6 +42,53 @@ Route::get('/', [MainController::class, 'index'])->name('index');
 
 //Роуты авторизации, регистрации, восстановления, аутентификации
 Auth::routes(['verify' => true]);
+
+// роуты регистрации, авторизации, восстановления пароля, верификации почты
+/*Route::group([
+    'as' => 'auth.', //имя маршрута, например auth.index
+    'prefix' => 'auth', // префикс маршрута, например, auth/index
+], function () {
+    //форма регистрации
+    Route::get('register', [RegisterController::class, 'register'])->name('register');
+
+    //создание пользователя
+    Route::post('register', [RegisterController::class, 'create'])->name('create');
+
+    //форма входа авторизации
+    Route::get('login', [LoginController::class, 'login'])->name('login');
+
+    //аутентификация
+    Route::post('login', [LoginController::class, 'authenticate'])->name('auth');
+
+    //выход
+    Route::get('logout', [LoginController::class, 'logout'])->name('logout');
+
+    //форма ввода адреса почты
+    Route::get('forgot-password', [ForgotPasswordController::class, 'form'])->name('forgot-form');
+
+    //письмо на почту
+    Route::post('forgot-password', [ForgotPasswordController::class, 'mail'])->name('forgot-mail');
+
+    //форма восстановления пароля
+    Route::get('reset-password/token/{token}/email/{email}',
+        [ResetPasswordController::class, 'form']
+    )->name('reset-form');
+
+    //восстановление пароля
+    Route::post('reset-password',
+        [ResetPasswordController::class, 'reset']
+    )->name('reset-password');
+
+    //сообщение о необходимости проверки адреса почты
+    Route::get('verify-message', [VerifyEmailController::class, 'message'])->name('verify-message');
+
+    //подтверждение адреса почты нового пользователя
+    Route::get('verify-email/token/{token}/id/{id}', [VerifyEmailController::class, 'verify'])
+        ->where('token', '[a-f0-9]{32}')
+        ->where('id', '[0-9]+')
+        ->name('verify-email');
+});*/
+
 //Личный кабинет пользователя
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 
@@ -273,3 +321,5 @@ Route::group([
 Route::post('ckeditor/upload', [CKEditorController::class, 'upload'])->name('ckeditor.image-upload');
 
 Route::get('pages/{pages:slug}', [PagesController::class, 'pages'])->name('page');
+
+Route::get('redis/', [PagesController::class, 'redis'])->name('redis');

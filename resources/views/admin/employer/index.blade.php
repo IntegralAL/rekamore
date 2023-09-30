@@ -86,7 +86,7 @@
 
                         </td>
                         <td class="px-4 py-3 text-sm">
-                            {{ $user->name_man }} ({{ $user->emp_id }})
+                            {{ $user->name_man }} ({{ $user->usr_id }})
                         </td>
                         <td class="px-4 py-3 text-sm">
                             {{ $user->created_at }}
@@ -97,8 +97,8 @@
                             @endif
                         </td>
                         <td class="px-4 py-3 text-sm">
-                            @if ($user->id > 1)
-                            <input type="checkbox" class="checkban" value="{{$user->id}}" name="ban_{{$user->id}}" {{ ($user->is_ban) ? "checked" : "" }}/>
+                            @if ($user->usr_id > 1)
+                            <input type="checkbox" class="checkban" value="{{$user->usr_id}}" name="ban_{{$user->usr_id}}" {{ ($user->is_ban) ? "checked" : "" }}/>
                             @endif
                         </td>
                     </tr>
