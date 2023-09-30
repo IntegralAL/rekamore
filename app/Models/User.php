@@ -33,6 +33,9 @@ class User extends Authenticatable
         'is_remove',
         'is_ban',
         'is_new',
+        'email_verified_at',
+        'created_at',
+        'updated_at'
     ];
 
     /**
