@@ -16,6 +16,8 @@ use Illuminate\Support\Facades\Validator;
 class EmployersController extends Controller
 {
     public function index(Request $request) {
+        //$all_employer = User::where('is_worker', '0')->count();
+
         if ($request->ajax()) {
             $user = User::find($request->id);
             $request->offsetUnset('id');
@@ -35,6 +37,7 @@ class EmployersController extends Controller
 
         $users = User::select(['users.*','users.id as usr_id', 'emp.id as emp_id', 'emp.*'])->join('employers as emp','emp.user_id','users.id')
             ->where('users.is_worker', '0');
+        $all_employer = $users->count();
         $find_key = "";
         if (isset($request->find)) {
             $find_key = $request->find;
@@ -52,7 +55,7 @@ class EmployersController extends Controller
         if ($request->ajax()) {
             return view('admin.employer.index_ajax', compact('users'));
         } else {
-            return view('admin.employer.index', compact('users', 'find_key'));
+            return view('admin.employer.index', compact('users', 'find_key', 'all_employer'));
         }
     }
 

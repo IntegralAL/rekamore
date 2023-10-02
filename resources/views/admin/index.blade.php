@@ -214,9 +214,9 @@
                                 <div class="absolute inset-0 rounded-full shadow-inner" aria-hidden="true"></div>
                             </div>
                             <div>
-                                <p class="font-semibold"><a href="{{ route('admin.categories.index') }}">Категории</a></p>
+                                <p class="font-semibold"><a href="{{ route('admin.categories.index') }}">Категории вакансий</a></p>
                                 <p class="text-xs text-gray-600 dark:text-gray-400">
-                                    Справочник категории (по умолчанию: река, море, река-море)
+                                    Справочник категории вакансий (по умолчанию: река, море, река-море)
                                 </p>
                             </div>
                         </div>
@@ -231,6 +231,33 @@
                     </td>
                     <td class="px-4 py-3 text-sm">
                         май 2023
+                    </td>
+                </tr>
+
+                <tr class="text-gray-700 dark:text-gray-400">
+                    <td class="px-4 py-3">
+                        <div class="flex items-center text-sm">
+                            <div class="relative hidden w-8 h-8 mr-3 rounded-full md:block">
+                                <div class="absolute inset-0 rounded-full shadow-inner" aria-hidden="true"></div>
+                            </div>
+                            <div>
+                                <p class="font-semibold"><a href="{{ route('admin.category-emp.index') }}">Категории работодателей</a></p>
+                                <p class="text-xs text-gray-600 dark:text-gray-400">
+                                    Справочник категории работодателей <br>(по умолчанию: не определен, оплатили, согласование, не оплачен)
+                                </p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-4 py-3 text-sm">
+                        category_emps
+                    </td>
+                    <td class="px-4 py-3 text-xs">
+                        <span class="px-2 py-1 font-semibold leading-tight text-green-700 bg-green-100 rounded-full dark:bg-green-700 dark:text-green-100">
+                          Доступно
+                        </span>
+                    </td>
+                    <td class="px-4 py-3 text-sm">
+                        октябрь 2023
                     </td>
                 </tr>
 

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\CategoryEmpController;
 use App\Http\Controllers\Admin\EmployersController;
 use App\Http\Controllers\Admin\InfoBloksController;
 use App\Http\Controllers\Admin\JobTitlesController;
@@ -192,6 +193,8 @@ Route::group([
      */
     Route::resource('categories', CategoryController::class, ['except' => ['show']]);
 
+    // CRUD-операции над справочником Категории для работодателей
+    Route::resource('category-emp', CategoryEmpController::class, ['except' => ['show']]);
 
     //Route::get('job-titles', [AdminController::class, 'index'])->name('job-titles');
     /*
