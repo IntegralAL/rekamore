@@ -100,7 +100,10 @@
                         </td>
                         <td class="px-4 py-3 text-sm">
                             @if ($user->id > 1)
+                                @if (isset($user->workers[0]->id))
                                 <a href="{{ route('admin.worker-profile-edit', ['worker' => $user->workers[0]->id]) }}">Изменить</a>
+
+                                @endif
                             @endif
                         </td>
                         <td class="px-4 py-3 text-sm">
