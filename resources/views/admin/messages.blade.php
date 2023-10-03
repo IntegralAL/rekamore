@@ -55,10 +55,18 @@
                             {{$msg->id}}
                         </td>
                         <td class="px-4 py-3">
+                        @if (isset($msg->user_from->id))
                             {{$msg->user_from->name}} ({{$msg->user_from->id}})
+                        @else
+                             Пользователь удален
+                        @endif
                         </td>
                         <td class="px-4 py-3">
+                        @if (isset($msg->user_to->id))
                             {{$msg->user_to->name}} ({{$msg->user_to->id}})
+                        @else
+                            Пользователь удален
+                        @endif
                         </td>
                         <td class="px-4 py-3">
                             {{$msg->title}}

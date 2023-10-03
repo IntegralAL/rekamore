@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Validator;
 class MsgAnswersController extends Controller
 {
     public function messages() {
-        $Msgs = Message::query()->orderByDesc('created_at')->paginate(25);
+        $Msgs = Message::with('user_from')->with('user_to')->with('response')->orderByDesc('created_at')->paginate(25);
 
         return view('admin.messages', compact('Msgs'));
     }
@@ -28,7 +28,8 @@ class MsgAnswersController extends Controller
         $id_admin = Auth::user()->id;
         $users = User::query()->OrderBy('name')->get();
 
-        $Msgs = Message::query()->where('user_id', '=', $id_admin)
+        $Msgs = Message::with('user_from')->with('user_to')->with('response')
+                                ->where('user_id', '=', $id_admin)
                                 ->orWhere('to_user_id', '=', $id_admin)
                                 ->orderByDesc('created_at')->paginate(5);
 

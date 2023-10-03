@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Ad_employer;
 use App\Models\Answer;
+use App\Models\CategoryEmp;
 use App\Models\Employer;
 use App\Models\Static_ad;
 use App\Models\User;
@@ -35,7 +36,7 @@ class EmployersController extends Controller
             });
         }*/
 
-        $users = User::select(['users.*','users.id as usr_id', 'emp.id as emp_id', 'emp.*'])->join('employers as emp','emp.user_id','users.id')
+        $users = User::with('employers')->select(['users.*','users.id as usr_id', 'emp.id as emp_id', 'emp.*'])->join('employers as emp','emp.user_id','users.id')
             ->where('users.is_worker', '0');
         $all_employer = $users->count();
         $find_key = "";
@@ -60,7 +61,8 @@ class EmployersController extends Controller
     }
 
     public function form_update_employer(Employer $employer) {
-        return view('admin.employer.edit', compact('employer'));
+        $select_category = CategoryEmp::query()->active()->get();
+        return view('admin.employer.edit', compact('employer', 'select_category'));
     }
 
     public function update_employer(Employer $employer, Request $request)
@@ -75,6 +77,8 @@ class EmployersController extends Controller
         unset($params['oficial_status']);
         unset($params['social_is']);
         unset($params['sending_is']);
+        unset($params['category']);
+        unset($params['comment_admin']);
 
         $rules = [
             'name' => 'required|string|max:255',
@@ -112,6 +116,8 @@ class EmployersController extends Controller
             $employer->oficial_status = $request->oficial_status;
             $employer->social_is = $request->social_is;
             $employer->sending_is = $request->sending_is;
+            $employer->category = $request->category;
+            $employer->comment_admin = $request->comment_admin;
 
             if ($request->has('logo')) {
                 if (!empty($employer->logo)) {
@@ -127,6 +133,23 @@ class EmployersController extends Controller
             return redirect()->route('admin.employer-profile', ['employer' => $employer->id])
                 ->with('success', 'Данные были успешно сохранены');
         }
+    }
+
+    // Удаление работодателя, вакансий и профиля юзера
+    public function delete_employer(Employer $employer, User $user) {
+        try {
+            if (!empty($employer)) {
+                $employer->ads()->delete();
+                if (!empty($employer->logo)) {
+                    Storage::delete($employer->logo);
+                }
+                $employer->delete();
+            }
+        } finally {
+            $user->delete();
+        }
+
+        return redirect()->route('admin.employers')->with('success', 'Данные были удалены о работодателе');
     }
 
     // кабинет - отзывы о работодателе для модерации

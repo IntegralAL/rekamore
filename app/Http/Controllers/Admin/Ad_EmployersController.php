@@ -18,7 +18,7 @@ class Ad_EmployersController extends Controller
     public function index(Request $request)
     {
         $title = 'Админка - Вакансии работодателей';
-        $ad_employers = Ad_employer::where('is_remove', '0')->paginate(15);
+        $ad_employers = Ad_employer::with('employer')->with('jobs')->where('is_remove', '0')->paginate(15);
 
         return view('admin.ad_employers.index', compact('ad_employers', 'title'));
 

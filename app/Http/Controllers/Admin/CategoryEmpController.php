@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\CategoryEmpRequest;
 use App\Models\CategoryEmp;
 use Illuminate\Http\Request;
 
@@ -35,7 +36,7 @@ class CategoryEmpController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
-    public function store(Request $request)
+    public function store(CategoryEmpRequest $request)
     {
         CategoryEmp::create($request->all());
         return redirect()->route('admin.category-emp.index');
@@ -70,7 +71,7 @@ class CategoryEmpController extends Controller
      * @param  \App\Models\CategoryEmp  $categoryEmp
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, CategoryEmp $category_emp)
+    public function update(CategoryEmpRequest $request, CategoryEmp $category_emp)
     {
         $category_emp->update($request->all());
         return redirect()->route('admin.category-emp.index');

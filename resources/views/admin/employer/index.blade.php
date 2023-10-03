@@ -74,10 +74,10 @@
                     <th class="px-4 py-3">№</th>
                     <th class="px-4 py-3">Название компании</th>
                     <th class="px-4 py-3">Email/Телефон</th>
-                    <th class="px-4 py-3">Имя</th>
+                    <th class="px-4 py-3">Категория</th>
+                    <th class="px-4 py-3">Комментарий</th>
                     <th class="px-4 py-3">Дата регистрации</th>
-                    <th class="px-4 py-3">Изменить</th>
-                    <th class="px-4 py-3">Бан</th>
+                    <th class="px-4 py-3">Редакт.</th>
                 </tr>
                 </thead>
                 <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
@@ -107,21 +107,29 @@
 
                         </td>
                         <td class="px-4 py-3 text-sm">
-                            {{ $user->name_man }} ({{ $user->usr_id }})
+                            {{ $user->category }}
+                        </td>
+                        <td class="px-4 py-3 text-sm">
+                            {{ $user->comment_admin }}
                         </td>
                         <td class="px-4 py-3 text-sm">
                             {{ $user->created_at }}
                         </td>
                         <td class="px-4 py-3 text-sm">
                             @if (!empty($user->emp_id))
-                                <a href="{{ route('admin.employer-profile', ['employer' => $user->emp_id]) }}">Изменить</a>
+                                <form action="{{ route('admin.delete-employer', ['employer' => $user->emp_id, 'user' => $user->user_id]) }}" method="POST">
+                                    <a href="{{ route('admin.employer-profile', ['employer' => $user->emp_id]) }}">Изменить</a> |
+                                    @csrf
+                                    @method('DELETE')
+                                    <input class="btn btn-danger" type="submit" value="Удалить"/>
+                                </form>
                             @endif
                         </td>
-                        <td class="px-4 py-3 text-sm">
+                        <!--<td class="px-4 py-3 text-sm">
                             @if ($user->usr_id > 1)
                             <input type="checkbox" class="checkban" value="{{$user->usr_id}}" name="ban_{{$user->usr_id}}" {{ ($user->is_ban) ? "checked" : "" }}/>
                             @endif
-                        </td>
+                        </td>-->
                     </tr>
                 @endforeach
                 </tbody>

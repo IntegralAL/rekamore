@@ -103,9 +103,15 @@
                                 ></div>
                             </div>
                             <div>
-                                <p class="font-semibold"><a href="{{ route('admin.users') }}">Пользователи</a></p>
+                                <p class="font-semibold">
+                                    @if ($UserId == 1)
+                                        <a href="{{ route('admin.users') }}">Пользователи</a>
+                                    @else
+                                        Пользователи
+                                    @endif
+                                </p>
                                 <p class="text-xs text-gray-600 dark:text-gray-400">
-                                    Все пользователи сайта
+                                    Все пользователи сайта. Управление ими. Только для разработчика!
                                 </p>
                             </div>
                         </div>
@@ -114,8 +120,8 @@
                         users
                     </td>
                     <td class="px-4 py-3 text-xs">
-                        <span class="px-2 py-1 font-semibold leading-tight text-green-700 bg-green-100 rounded-full dark:bg-green-700 dark:text-green-100">
-                          Доступно
+                        <span class="px-2 py-1 font-semibold leading-tight text-orange-700 bg-orange-100 rounded-full dark:text-white dark:bg-orange-600">
+                          Недоступно
                         </span>
                         <!--<span class="px-2 py-1 font-semibold leading-tight text-orange-700 bg-orange-100 rounded-full dark:text-white dark:bg-orange-600">
                           Недоступно
@@ -204,6 +210,33 @@
                     </td>
                     <td class="px-4 py-3 text-sm">
                         май 2023
+                    </td>
+                </tr>
+
+                <tr class="text-gray-700 dark:text-gray-400">
+                    <td class="px-4 py-3">
+                        <div class="flex items-center text-sm">
+                            <div class="relative hidden w-8 h-8 mr-3 rounded-full md:block">
+                                <div class="absolute inset-0 rounded-full shadow-inner" aria-hidden="true"></div>
+                            </div>
+                            <div>
+                                <p class="font-semibold"><a href="{{ route('admin.education.index') }}">Справочник образования</a></p>
+                                <p class="text-xs text-gray-600 dark:text-gray-400">
+                                    Справочник образование
+                                </p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-4 py-3 text-sm">
+                        education
+                    </td>
+                    <td class="px-4 py-3 text-xs">
+                        <span class="px-2 py-1 font-semibold leading-tight text-green-700 bg-green-100 rounded-full dark:bg-green-700 dark:text-green-100">
+                          Доступно
+                        </span>
+                    </td>
+                    <td class="px-4 py-3 text-sm">
+                        октябрь 2023
                     </td>
                 </tr>
 
@@ -376,9 +409,15 @@
                                 <div class="absolute inset-0 rounded-full shadow-inner" aria-hidden="true"></div>
                             </div>
                             <div>
-                                <p class="font-semibold"><a href="{{ route('admin.roles') }}">Роли пользователей</a></p>
+                                <p class="font-semibold">
+                                    @if ($UserId == 1)
+                                        <a href="{{ route('admin.roles') }}">Роли пользователей</a>
+                                    @else
+                                        Роли пользователей
+                                    @endif
+                                </p>
                                 <p class="text-xs text-gray-600 dark:text-gray-400">
-                                    Роли людей (запреты и доступы) в системе
+                                    Роли людей (запреты и доступы) в системе. Только для разработчика!
                                 </p>
                             </div>
                         </div>
@@ -387,8 +426,8 @@
                         users
                     </td>
                     <td class="px-4 py-3 text-xs">
-                        <span class="px-2 py-1 font-semibold leading-tight text-green-700 bg-green-100 rounded-full dark:bg-green-700 dark:text-green-100">
-                          Доступно
+                        <span class="px-2 py-1 font-semibold leading-tight text-orange-700 bg-orange-100 rounded-full dark:text-white dark:bg-orange-600">
+                          Недоступно
                         </span>
                     </td>
                     <td class="px-4 py-3 text-sm">

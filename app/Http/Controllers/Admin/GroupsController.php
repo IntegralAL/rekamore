@@ -17,7 +17,7 @@ class GroupsController extends Controller
 
     // индексная страница
     public function index() {
-        $groups = Group_user::query()->active()->paginate(15);
+        $groups = Group_user::with('user')->with('ingroup')->active()->paginate(15);
         return view('admin.groups.index', compact('groups'));
     }
 

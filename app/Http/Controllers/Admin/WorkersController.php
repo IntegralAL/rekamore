@@ -21,7 +21,7 @@ class WorkersController extends Controller
             $user->update($request->all());
         }
 
-        $users = User::where('is_worker', '1');
+        $users = User::with('workers')->where('is_worker', '1');
         $find_key = "";
         if (isset($request->find)) {
             $find_key = $request->find;
