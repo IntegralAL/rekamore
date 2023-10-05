@@ -8,7 +8,9 @@ use App\Models\Job_title;
 use App\Models\Static_worker;
 use App\Models\User;
 use App\Models\Worker;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 
@@ -21,7 +23,41 @@ class WorkersController extends Controller
             $user->update($request->all());
         }
 
-        $users = User::where('is_worker', '1');
+        $status_work = Job_title::query()->active()->orderBy('name')->get();
+        $users = User::with('jobtitles')->where('is_worker', '1');
+
+        $find_status_work = "";
+        if (isset($request->status_work)) {
+            $find_status_work = $request->status_work;
+            //$users = $users->where('position_work', '=', $find_status_work);
+
+            /*if ($request->status_work > 0)
+                $users = $users->with(['workers' => function($query) use ($find_status_work){
+                    $query->where('position_work', $find_status_work);
+                }]);
+            else
+                $users = $users->with('workers');*/
+
+            /*$users = $users->where(function($query) use($find_status_work) {
+                $query->with(['workers' => function($query1) use ($find_status_work){
+                    $query1->where('position_work', $find_status_work);
+                }]);
+            });*/
+            if ($request->status_work > 0) {
+                $users = $users->with('workers')->
+                whereHas('workers',
+                    function (Builder $query) use ($find_status_work) {
+                        $query->where('position_work', $find_status_work);
+                    }
+                );
+            } else {
+                $users = $users->with('workers');
+            }
+
+        } else {
+            $users = $users->with('workers');
+        }
+
         $find_key = "";
         if (isset($request->find)) {
             $find_key = $request->find;
@@ -34,10 +70,46 @@ class WorkersController extends Controller
 
         $users = $users->paginate(15);
 
+        /*
+        $Arr = array();
+        $where = '';
+        $find_status_work = "";
+        if (isset($request->status_work)) {
+            $find_status_work = $request->status_work;
+            //$users = $users->where('position_work', '=', $find_status_work);
+            $where.= ' and (w.position_work = :uid1)';
+            $Arr['uid1'] = $find_status_work;
+        }
+
+        $find_key = "";
+        if (isset($request->find)) {
+            $find_key = $request->find;
+            /*$users = $users->where(function($query) use($find_key) {
+                $query->Where('name_man', 'LIKE', "%$find_key%")
+                    ->orWhere('email', 'LIKE', "%$find_key%")
+                    ->orWhere('telephone', 'LIKE', "%$find_key%");
+            });*/
+            /*$where.= " and ((u.name_man LIKE %:uid2%) or (w.email LIKE %:uid2%) or (w.telephone LIKE %:uid2%))";
+            $Arr['uid2'] = $find_key;
+        }
+
+        //$users = $users->paginate(15);
+
+        //DB::enableQueryLog();
+        $users = DB::select('SELECT u.*, w.*, j.*
+                                    FROM workers w
+                                    JOIN users u ON u.id = w.user_id
+                                    JOIN job_titles j ON j.id = w.position_work
+                                    Where (u.is_worker = 1)
+                                    '.$where, $Arr);
+        //dump(DB::getQueryLog());
+        dd($users);
+        */
+
         if ($request->ajax()) {
             return view('admin.worker.index_ajax', compact('users'));
         } else {
-            return view('admin.worker.index', compact('users', 'find_key'));
+            return view('admin.worker.index', compact('users', 'find_key', 'find_status_work', 'status_work'));
         }
     }
 

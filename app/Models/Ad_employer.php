@@ -21,6 +21,9 @@ class Ad_employer extends Model
         'sort',
         'is_remove',
         'active_is',
+        'status',
+        'sroch_vacancy',
+        'favorite_vacancy'
       ];
     /*
      * Связь таблицы employers с таблицей ad_employers

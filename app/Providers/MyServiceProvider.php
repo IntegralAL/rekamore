@@ -48,7 +48,7 @@ class MyServiceProvider extends ServiceProvider
             }
         );
 
-        $views2 = ['layout.admin'];
+        $views2 = ['layout.admin', 'admin.index'];
 
         View::composer($views2,
            function($view){
@@ -59,7 +59,7 @@ class MyServiceProvider extends ServiceProvider
                                     '), ['uid' => $id]
                );
 
-               $view->with(['MsgCount' => $query[0]->MsgCount]);
+               $view->with(['MsgCount' => $query[0]->MsgCount, 'UserId' => $id]);
            }
         );
     }

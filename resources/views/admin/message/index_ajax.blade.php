@@ -15,15 +15,26 @@
         <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
         @foreach($Msgs as $msg)
             <tr class="text-gray-700 dark:text-gray-400"
-                @if (($msg->user_to->id == $id_admin) && ($msg->flag_new == 1)) style="background-color: #403998;" @endif>
+                @if (isset($msg->user_to->id))
+                    @if (($msg->user_to->id == $id_admin) && ($msg->flag_new == 1)) style="background-color: #403998;"
+                    @endif
+                @endif>
                 <td class="px-4 py-3">
                     {{$msg->id}}
                 </td>
                 <td class="px-4 py-3">
+                 @if ((isset($msg->user_from->name)) && (!empty($msg->user_from->name)))
                     {{$msg->user_from->name}} ({{$msg->user_from->id}})
+                 @else
+                     Пользователь удален
+                 @endif
                 </td>
                 <td class="px-4 py-3">
+                 @if ((isset($msg->user_to->name)) && (!empty($msg->user_to->name)))
                     {{$msg->user_to->name}} ({{$msg->user_to->id}})
+                 @else
+                    Пользователь удален
+                 @endif
                 </td>
                 <td class="px-4 py-3">
                     {{$msg->title}}
@@ -35,9 +46,11 @@
                     {{ $msg->created_at }}
                 </td>
                 <td class="px-4 py-3 text-sm">
+                @if (isset($msg->user_to->id))
                     @if (($msg->user_to->id == $id_admin) && ($msg->flag_new == 1))
                         <input type="checkbox" class="checkread" value="{{$msg->id}}" name="read_{{$msg->id}}"/>
                     @endif
+                @endif
                 </td>
             </tr>
         @endforeach

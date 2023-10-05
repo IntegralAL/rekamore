@@ -61,6 +61,7 @@
                 </li>
             </ul>
             <ul>
+                @if ($UserId == 1)
                 <li class="relative px-6 py-3">
                     <a
                         class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
@@ -83,6 +84,7 @@
                         <span class="ml-4">Пользователи</span>
                     </a>
                 </li>
+                @endif
                 <li class="relative px-6 py-3">
                     <a
                         class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
@@ -168,7 +170,7 @@
                         >
                             <path d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
                         </svg>
-                        <span class="ml-4">Сообщения</span>
+                        <span class="ml-4">Сообщения все</span>
                     </a>
                 </li>
                 <li class="relative px-6 py-3">
@@ -193,6 +195,7 @@
                         <span class="ml-4">Группы пользователей</span>
                     </a>
                 </li>
+                @if ($UserId == 1)
                 <li class="relative px-6 py-3">
                     <a class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
                        href="{{ route('admin.roles') }}">
@@ -213,6 +216,7 @@
                         <span class="ml-4">Роли пользователей</span>
                     </a>
                 </li>
+                @endif
                 <li class="relative px-6 py-3">
                     <a
                         class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
@@ -306,7 +310,13 @@
                                 <a class="w-full" href="{{ route('admin.job-titles.index') }}">Должности</a>
                             </li>
                             <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
-                                <a class="w-full" href="{{ route('admin.categories.index') }}">Категории</a>
+                                <a class="w-full" href="{{ route('admin.categories.index') }}">Категории вакансий</a>
+                            </li>
+                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
+                                <a class="w-full" href="{{ route('admin.category-emp.index') }}">Категории работодателей</a>
+                            </li>
+                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
+                                <a class="w-full" href="{{ route('admin.education.index') }}">Образование</a>
                             </li>
                             <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
                                 <a class="w-full" href="{{ route('admin.infobloks.index') }}">Блоки-Дипломы</a>
@@ -459,6 +469,7 @@
                 </li>
             </ul>
             <ul>
+                @if ($UserId == 1)
                 <li class="relative px-6 py-3">
                     <a class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
                         href="{{ route('admin.users') }}">
@@ -479,6 +490,7 @@
                         <span class="ml-4">Пользователи</span>
                     </a>
                 </li>
+                @endif
                 <li class="relative px-6 py-3">
                     <a
                         class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
@@ -563,7 +575,7 @@
                         >
                             <path d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
                         </svg>
-                        <span class="ml-4">Сообщения</span>
+                        <span class="ml-4">Сообщения все</span>
                     </a>
                 </li>
                 <li class="relative px-6 py-3">
@@ -586,6 +598,7 @@
                         <span class="ml-4">Группы пользователей</span>
                     </a>
                 </li>
+                @if ($UserId == 1)
                 <li class="relative px-6 py-3">
                     <a class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
                        href="{{ route('admin.roles') }}">
@@ -606,6 +619,7 @@
                         <span class="ml-4">Роли пользователей</span>
                     </a>
                 </li>
+                @endif
                 <li class="relative px-6 py-3">
                     <a
                         class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
@@ -699,7 +713,13 @@
                                 <a class="w-full" href="{{ route('admin.job-titles.index') }}">Должности</a>
                             </li>
                             <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
-                                <a class="w-full" href="{{ route('admin.categories.index') }}">Категории</a>
+                                <a class="w-full" href="{{ route('admin.categories.index') }}">Категории вакансий</a>
+                            </li>
+                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
+                                <a class="w-full" href="{{ route('admin.category-emp.index') }}">Категории работодателей</a>
+                            </li>
+                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
+                                <a class="w-full" href="{{ route('admin.education.index') }}">Образование</a>
                             </li>
                             <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200">
                                 <a class="w-full" href="{{ route('admin.infobloks.index') }}">Блоки-Дипломы</a>

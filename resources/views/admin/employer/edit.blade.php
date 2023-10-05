@@ -31,7 +31,7 @@
 
                     <label class="block text-sm">
                         <span class="text-gray-700 dark:text-gray-400">Email</span>
-                        <input name="email" id="email"
+                        <input name="email" id="email" disabled
                        class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"
                        placeholder="Почта" value="{{ old('email') ?? $employer->email ?? '' }}"
                         />
@@ -105,6 +105,37 @@
                                 rows="3"
                                 placeholder="Описание компании"
                             >{{ old('text') ?? $employer->text ?? '' }}</textarea>
+                    </label>
+
+                    <hr>
+
+                <label class="block mt-4 text-sm">
+                    <span class="text-gray-700 dark:text-gray-400">Категории</span>
+
+                    <select name="category" id="category" class="form-control">
+                    @foreach($select_category as $cat)
+                        <option value="{{ $cat->name }}"
+                                @isset($employer)
+                                @if($cat->name == $employer->category)
+                                selected
+                            @endif
+                            @endisset
+                        >{{ $cat->name }}</option>
+                    @endforeach
+                    </select>
+
+                    @error('category')
+                    <div class="alert alert-danger">{{ $message }}</div>
+                    @enderror
+                </label>
+
+                    <label class="block mt-4 text-sm">
+                        <span class="text-gray-700 dark:text-gray-400">Комментарий админа</span>
+                        <textarea name="comment_admin" id="comment_admin"
+                                  class="block w-full mt-1 text-sm dark:text-gray-300 dark:border-gray-600 dark:bg-gray-700 form-textarea focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray"
+                                  rows="3"
+                                  placeholder="Комментарий админа"
+                        >{{ old('comment_admin') ?? $employer->comment_admin ?? '' }}</textarea>
                     </label>
 
             </div>

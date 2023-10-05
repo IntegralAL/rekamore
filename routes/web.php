@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\CategoryEmpController;
+use App\Http\Controllers\Admin\EducationController;
 use App\Http\Controllers\Admin\EmployersController;
 use App\Http\Controllers\Admin\InfoBloksController;
 use App\Http\Controllers\Admin\JobTitlesController;
@@ -136,7 +138,7 @@ Route::group([
 
     // кабинет профиль админа - форма
     Route::get('profile', [AdminController::class, 'profile'])->name('profile');
-   // кабинет профиль админа - сохранение формы
+    // кабинет профиль админа - сохранение формы
     Route::post('profile', [AdminController::class, 'store_profile'])->name('store_profile');
 
     //кабинет сообщения админа
@@ -158,6 +160,8 @@ Route::group([
     Route::get('employer-profile/{employer}', [EmployersController::class, 'form_update_employer'])->name('employer-profile');
     // кабинет профиль работодатель - сохранение формы
     Route::post('employer-profile/{employer}', [EmployersController::class, 'update_employer'])->name('update-employer-profile');
+    // кабинет удаление профиль работодателя и юзера
+    Route::delete('employer-profile/delete/{employer}/{user}', [EmployersController::class, 'delete_employer'])->name('delete-employer');
 
     // кабинет профиль работник - форма
     Route::get('worker-profile/{worker}', [WorkersController::class, 'form_edit_worker'])->name('worker-profile-edit');
@@ -184,6 +188,8 @@ Route::group([
 
     // кабинет - вакансии
     Route::get('ad-employers', [Ad_EmployersController::class, 'index'])->name('ad-employers');
+    Route::get('ad-employers/edit/{ad_employer}', [Ad_EmployersController::class, 'edit'])->name('edit-ad-employers');
+    Route::post('ad-employers/edit/{ad_employer}', [Ad_EmployersController::class, 'update'])->name('update-ad-employers');
 
     // кабинет - категории
     //Route::get('categories', [AdminController::class, 'index'])->name('categories');
@@ -192,6 +198,11 @@ Route::group([
      */
     Route::resource('categories', CategoryController::class, ['except' => ['show']]);
 
+    // CRUD-операции над справочником Категории для работодателей
+    Route::resource('category-emp', CategoryEmpController::class, ['except' => ['show']]);
+
+    // CRUD-операции над справочником Образование
+    Route::resource('education', EducationController::class, ['except' => ['show']]);
 
     //Route::get('job-titles', [AdminController::class, 'index'])->name('job-titles');
     /*
