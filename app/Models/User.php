@@ -74,6 +74,14 @@ class User extends Authenticatable
     }
 
     /*
+        * Связь Пользователей системы с работниками
+        * users - workers
+    */
+    public function work() {
+        return $this->hasMany(Worker::class, 'user_id')->select('telephone', 'email', 'position_work', 'persent_anketa');
+    }
+
+    /*
       * Связь Модели Пользователей(Users) с Группами (Group_users)
       * users - group_users
         многие-ко-многим
@@ -104,6 +112,15 @@ class User extends Authenticatable
     */
     public function peoples() {
         return $this->hasMany(Group_works::class);
+    }
+
+    /*
+    * Связь Модели Пользователей(Users) с Группами (Group_users)
+    * users - group_users
+        многие-ко-многим
+    */
+    public function jobtitles() {
+        return $this->belongsToMany(Job_title::class, 'Workers', 'user_id', 'position_work');
     }
 
     public function scopeActive($query) {

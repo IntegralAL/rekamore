@@ -39,7 +39,7 @@
 @endsection
 
 @section('search')
-    @include('admin.find')
+    @include('admin.find_employer', ['select_category' => $select_category])
 @endsection
 
 @section('content')

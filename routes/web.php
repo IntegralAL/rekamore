@@ -138,7 +138,7 @@ Route::group([
 
     // кабинет профиль админа - форма
     Route::get('profile', [AdminController::class, 'profile'])->name('profile');
-   // кабинет профиль админа - сохранение формы
+    // кабинет профиль админа - сохранение формы
     Route::post('profile', [AdminController::class, 'store_profile'])->name('store_profile');
 
     //кабинет сообщения админа
@@ -188,6 +188,8 @@ Route::group([
 
     // кабинет - вакансии
     Route::get('ad-employers', [Ad_EmployersController::class, 'index'])->name('ad-employers');
+    Route::get('ad-employers/edit/{ad_employer}', [Ad_EmployersController::class, 'edit'])->name('edit-ad-employers');
+    Route::post('ad-employers/edit/{ad_employer}', [Ad_EmployersController::class, 'update'])->name('update-ad-employers');
 
     // кабинет - категории
     //Route::get('categories', [AdminController::class, 'index'])->name('categories');

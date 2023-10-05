@@ -39,7 +39,7 @@
 @endsection
 
 @section('search')
-    @include('admin.find')
+    @include('admin.find_worker', ['find_status_work' => $find_status_work])
 @endsection
 
 @section('content')
@@ -54,9 +54,10 @@
                     <th class="px-4 py-3">Имя</th>
                     <th class="px-4 py-3">Email/Телефон</th>
                     <th class="px-4 py-3">% заполнения анкеты</th>
+                    <th class="px-4 py-3">Должность</th>
                     <th class="px-4 py-3">Дата регистрации</th>
                     <th class="px-4 py-3">Изменить</th>
-                    <th class="px-4 py-3">Бан</th>
+                    <!--<th class="px-4 py-3">Бан</th>-->
                 </tr>
                 </thead>
                 <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
@@ -79,21 +80,28 @@
                             </div>
                         </td>
                         <td class="px-4 py-3 text-xs">
-                            @if (!empty($user->workers->persent_anketa))
-                                @if ($user->workers->persent_anketa > 40)
+                            @if (isset($user->workers[0]->persent_anketa))
+                                @if ($user->workers[0]->persent_anketa > 40)
                                     <span class="px-2 py-1 font-semibold leading-tight text-green-700 bg-green-100 rounded-full dark:bg-green-700 dark:text-green-100">
-                                    {{$user->workers->persent_anketa}}%
+                                    {{$user->workers[0]->persent_anketa}}%
                                     </span>
                                 @else
                                     <span class="px-2 py-1 font-semibold leading-tight text-orange-700 bg-orange-100 rounded-full dark:text-white dark:bg-orange-600">
-                                    {{$user->workers->persent_anketa}}%
+                                    {{$user->workers[0]->persent_anketa}}%
                                 </span>
                                 @endif
                             @else
                                 <span class="px-2 py-1 font-semibold leading-tight text-orange-700 bg-orange-100 rounded-full dark:text-white dark:bg-orange-600">
-                                10%
+                                    0%
                                 </span>
                             @endif
+                        </td>
+                        <td class="px-4 py-3 text-sm">
+                          @if (isset($user->jobtitles[0]->name))
+                            {{ $user->jobtitles[0]->name }}
+                          @else
+                            Не задана
+                          @endif
                         </td>
                         <td class="px-4 py-3 text-sm">
                             {{ $user->created_at }}

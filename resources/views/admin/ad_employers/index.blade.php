@@ -4,32 +4,7 @@
 @endsection
 
 @section('search')
-    <!--<div class="absolute inset-y-0 flex items-center pl-2">
-        <svg
-            class="w-4 h-4"
-            aria-hidden="true"
-            fill="currentColor"
-            viewBox="0 0 20 20"
-        >
-            <path
-                fill-rule="evenodd"
-                d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
-                clip-rule="evenodd"
-            ></path>
-        </svg>
-    </div>
-    <form action="" method="POST">
-        <div style="float:left;"><input
-                class="w-full pl-8 pr-2 text-sm text-gray-700 placeholder-gray-600 bg-gray-100 border-0 rounded-md dark:placeholder-gray-500 dark:focus:shadow-outline-gray dark:focus:placeholder-gray-600 dark:bg-gray-700 dark:text-gray-200 focus:placeholder-gray-500 focus:bg-white focus:border-purple-300 focus:outline-none focus:shadow-outline-purple form-input"
-                style="width: 400px"
-                type="text"
-                placeholder="Искать компанию или вакансию"
-                aria-label="Search"
-            /></div>
-        <div style="float: left">
-            <button type="submit" class="px-3 py-1 rounded-md focus:outline-none focus:shadow-outline-purple">Поиск</button>
-        </div>
-    </form>-->
+
 @endsection
 
 @section('content')
@@ -43,10 +18,13 @@
                     <th class="px-4 py-3">№</th>
                     <th class="px-4 py-3">Название объявления</th>
                     <th class="px-4 py-3">Название компании</th>
-                    <th class="px-4 py-3">Вакансии</th>
-                    <th class="px-4 py-3">Город</th>
-                    <th class="px-4 py-3">З/п</th>
-                    <th class="px-4 py-3">Дата</th>
+                    <th class="px-4 py-3">Должности</th>
+                    <th class="px-4 py-3">Избранные</th>
+                    <th class="px-4 py-3">Срочные</th>
+                    <th class="px-4 py-3">Статус</th>
+                    <th class="px-4 py-3">Дата создан.</th>
+                    <th class="px-4 py-3">Дата изменен.</th>
+                    <th class="px-4 py-3">Изменить</th>
                 </tr>
                 </thead>
                 <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
@@ -80,14 +58,44 @@
                             </div>
 
                         </td>
+
                         <td class="px-4 py-3 text-sm">
-                            {{ $ad->city }}
+                            @if ($ad->favorite_vacancy==1)
+                                <span class="px-2 py-1 font-semibold leading-tight text-green-700 bg-green-100 rounded-full dark:bg-green-700 dark:text-green-100">
+                                Да
+                                </span>
+                            @else
+                                <span class="px-2 py-1 font-semibold leading-tight text-orange-700 bg-orange-100 rounded-full dark:text-white dark:bg-orange-600">
+                                Нет
+                                </span>
+                            @endif
                         </td>
+
                         <td class="px-4 py-3 text-sm">
-                            {{ $ad->salary }}
+                            @if ($ad->sroch_vacancy==1)
+                                <span class="px-2 py-1 font-semibold leading-tight text-green-700 bg-green-100 rounded-full dark:bg-green-700 dark:text-green-100">
+                                Да
+                                </span>
+                            @else
+                                <span class="px-2 py-1 font-semibold leading-tight text-orange-700 bg-orange-100 rounded-full dark:text-white dark:bg-orange-600">
+                                Нет
+                                </span>
+                            @endif
+                        </td>
+
+                        <td class="px-4 py-3 text-sm">
+                            {{ $ad->status }}
                         </td>
                         <td class="px-4 py-3 text-sm">
                             {{ $ad->created_at }}
+                        </td>
+                        <td class="px-4 py-3 text-sm">
+                            {{ $ad->updated_at }}
+                        </td>
+                        <td class="px-4 py-3 text-sm">
+                            <a href="{{ route('admin.edit-ad-employers', ['ad_employer' => $ad->id]) }}">
+                                Изменить
+                            </a>
                         </td>
                     </tr>
                 @endforeach

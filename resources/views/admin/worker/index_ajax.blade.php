@@ -8,6 +8,7 @@
             <th class="px-4 py-3">Имя</th>
             <th class="px-4 py-3">Email/Телефон</th>
             <th class="px-4 py-3">% заполнения анкеты</th>
+            <th class="px-4 py-3">Должность</th>
             <th class="px-4 py-3">Дата регистрации</th>
             <th class="px-4 py-3">Изменить</th>
             <th class="px-4 py-3">Бан</th>
@@ -33,20 +34,27 @@
                     </div>
                 </td>
                 <td class="px-4 py-3 text-xs">
-                    @if (!empty($user->workers->persent_anketa))
-                        @if ($user->workers->persent_anketa > 40)
+                    @if (isset($user->workers[0]->persent_anketa))
+                        @if ($user->workers[0]->persent_anketa > 40)
                             <span class="px-2 py-1 font-semibold leading-tight text-green-700 bg-green-100 rounded-full dark:bg-green-700 dark:text-green-100">
-                                    {{$user->workers->persent_anketa}}%
+                                    {{$user->workers[0]->persent_anketa}}%
                                     </span>
                         @else
                             <span class="px-2 py-1 font-semibold leading-tight text-orange-700 bg-orange-100 rounded-full dark:text-white dark:bg-orange-600">
-                                    {{$user->workers->persent_anketa}}%
+                                    {{$user->workers[0]->persent_anketa}}%
                                 </span>
                         @endif
                     @else
                         <span class="px-2 py-1 font-semibold leading-tight text-orange-700 bg-orange-100 rounded-full dark:text-white dark:bg-orange-600">
-                                10%
+                                0%
                                 </span>
+                    @endif
+                </td>
+                <td class="px-4 py-3 text-sm">
+                    @if (isset($user->jobtitles[0]->name))
+                        {{ $user->jobtitles[0]->name }}
+                    @else
+                        Не задана
                     @endif
                 </td>
                 <td class="px-4 py-3 text-sm">
@@ -54,7 +62,10 @@
                 </td>
                 <td class="px-4 py-3 text-sm">
                     @if ($user->id > 1)
-                        <a href="{{ route('admin.worker-profile-edit', ['worker' => $user->workers[0]->id]) }}">Изменить</a>
+                        @if (isset($user->workers[0]->id))
+                            <a href="{{ route('admin.worker-profile-edit', ['worker' => $user->workers[0]->id]) }}">Изменить</a>
+
+                        @endif
                     @endif
                 </td>
                 <td class="px-4 py-3 text-sm">

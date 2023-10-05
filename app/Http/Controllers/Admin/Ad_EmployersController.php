@@ -4,9 +4,11 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Ad_employer;
+use App\Models\Job_title;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 
 class Ad_EmployersController extends Controller
 {
@@ -18,7 +20,8 @@ class Ad_EmployersController extends Controller
     public function index(Request $request)
     {
         $title = 'Админка - Вакансии работодателей';
-        $ad_employers = Ad_employer::with('employer')->with('jobs')->where('is_remove', '0')->paginate(15);
+        $ad_employers = Ad_employer::with('employer')->with('jobs')
+            ->where('is_remove', '0')->paginate(15);
 
         return view('admin.ad_employers.index', compact('ad_employers', 'title'));
 
@@ -64,7 +67,14 @@ class Ad_EmployersController extends Controller
      */
     public function edit(Ad_employer $ad_employer)
     {
-        //
+        $sel = Array();
+        $job_titles = Job_title::active()->get();
+
+        foreach ($ad_employer->jobs as $j) {
+            $sel[] = $j->id;
+        }
+
+        return view('admin.ad_employers.edit', compact('ad_employer', 'job_titles', 'sel'));
     }
 
     /**
@@ -76,7 +86,27 @@ class Ad_EmployersController extends Controller
      */
     public function update(Request $request, Ad_employer $ad_employer)
     {
-        //
+        $params = $request->all();
+        unset($params->position_work);
+        $rules = [
+            'name' => 'required|min:3',
+        ];
+        $messages = [
+            'required' => 'Укажите обязательное поле',
+        ];
+        $validator = Validator::make($params, $rules, $messages);
+
+        if ($validator->fails()) {
+            return redirect()->route('admin.edit-ad-employers', ['ad_employer' => $ad_employer->id])
+                ->withErrors($validator);
+        } else {
+            $ad_employer->update($params);
+            $ad_employer->jobs()->sync($request->position_work);
+
+            return redirect()->route('admin.ad-employers')
+                ->with('success', 'Данные были успешно сохранены');
+        }
+        return redirect()->route('admin.ad-employers');
     }
 
     /**

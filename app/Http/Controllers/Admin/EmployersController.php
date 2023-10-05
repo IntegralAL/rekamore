@@ -25,21 +25,19 @@ class EmployersController extends Controller
             $user->update($request->all());
         }
 
-        /*$users = User::with('employers')->where('is_worker', '0');
-        $find_key = "";
-        if (isset($request->find)) {
-            $find_key = $request->find;
-            $users = $users->where(function($query) use($find_key) {
-                $query->Where('name', 'LIKE', "%$find_key%")
-                    ->orWhere('email', 'LIKE', "%$find_key%")
-                    ->orWhere('telephone', 'LIKE', "%$find_key%");
-            });
-        }*/
-
         $users = User::with('employers')->select(['users.*','users.id as usr_id', 'emp.id as emp_id', 'emp.*'])->join('employers as emp','emp.user_id','users.id')
             ->where('users.is_worker', '0');
         $all_employer = $users->count();
+
+        $find_cat = "";
+        if (isset($request->category)) {
+            if ($request->category != 'Все категории') {
+                $users = $users->where('category', '=', $request->category);
+                $find_cat = $request->category;
+            }
+        }
         $find_key = "";
+
         if (isset($request->find)) {
             $find_key = $request->find;
             $users = $users->where(function($query) use($find_key) {
@@ -53,10 +51,12 @@ class EmployersController extends Controller
         $users = $users->paginate(15);
         //dd(DB::getQueryLog());
 
+        $select_category = CategoryEmp::query()->active()->get();
+
         if ($request->ajax()) {
             return view('admin.employer.index_ajax', compact('users'));
         } else {
-            return view('admin.employer.index', compact('users', 'find_key', 'all_employer'));
+            return view('admin.employer.index', compact('users', 'find_key', 'find_cat', 'all_employer', 'select_category'));
         }
     }
 
