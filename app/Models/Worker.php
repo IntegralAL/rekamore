@@ -9,6 +9,8 @@ class Worker extends Model
 {
     use HasFactory;
 
+    protected $table = 'workers';
+
     protected $fillable = [
         'user_id',
         'status_work',
