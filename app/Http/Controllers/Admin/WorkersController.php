@@ -64,7 +64,9 @@ class WorkersController extends Controller
             $users = $users->where(function($query) use($find_key) {
                 $query->Where('name_man', 'LIKE', "%$find_key%")
                     ->orWhere('email', 'LIKE', "%$find_key%")
-                    ->orWhere('telephone', 'LIKE', "%$find_key%");
+                    ->orWhere('telephone', 'LIKE', "%$find_key%")
+                    ->orWhere('surname', 'LIKE', "%$find_key%")
+                    ->orWhere('surname2', 'LIKE', "%$find_key%");
             });
         }
 

@@ -67,7 +67,11 @@
                             {{$user->id}}
                         </td>
                         <td class="px-4 py-3">
-                          {{ $user->surname }} {{ !empty($user->name_man) ? $user->name_man : $user->name }} {{ $user->surname2 }}
+                            @if (isset($user->id))
+                                <a style="text-decoration: underline;" href="{{ route('admin.user-profile', ['user' => $user->id]) }}}">{{ $user->surname }} {{ !empty($user->name_man) ? $user->name_man : $user->name }} {{ $user->surname2 }}</a>
+                            @else
+                                {{ $user->surname }} {{ !empty($user->name_man) ? $user->name_man : $user->name }} {{ $user->surname2 }}
+                            @endif
                         </td>
                         <td class="px-4 py-3 text-sm">
                             <div class="flex items-center text-sm">
