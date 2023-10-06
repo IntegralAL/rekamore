@@ -51,7 +51,7 @@
                     class="text-xs font-semibold tracking-wide text-left text-gray-500 uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800"
                 >
                     <th class="px-4 py-3">№</th>
-                    <th class="px-4 py-3">Имя</th>
+                    <th class="px-4 py-3">ФИО</th>
                     <th class="px-4 py-3">Email/Телефон</th>
                     <th class="px-4 py-3">% заполнения анкеты</th>
                     <th class="px-4 py-3">Должность</th>
@@ -67,7 +67,7 @@
                             {{$user->id}}
                         </td>
                         <td class="px-4 py-3">
-                            {{ !empty($user->name_man) ? $user->name_man : $user->name }}
+                          {{ $user->surname }} {{ !empty($user->name_man) ? $user->name_man : $user->name }} {{ $user->surname2 }}
                         </td>
                         <td class="px-4 py-3 text-sm">
                             <div class="flex items-center text-sm">
@@ -107,12 +107,12 @@
                             {{ $user->created_at }}
                         </td>
                         <td class="px-4 py-3 text-sm">
-                            @if ($user->id > 1)
+                            <!--if ($user->id > 1)-->
                                 @if (isset($user->workers[0]->id))
                                 <a href="{{ route('admin.worker-profile-edit', ['worker' => $user->workers[0]->id]) }}">Изменить</a>
 
                                 @endif
-                            @endif
+                            <!--endif-->
                         </td>
                         <!--<td class="px-4 py-3 text-sm">
                             @if ($user->id > 1)
