@@ -213,6 +213,9 @@ Route::group([
 
     // кабинет - сообщения (чтение чужих)
     Route::get('messages', [MsgAnswersController::class, 'messages'])->name('messages');
+    // кабинет - просмотр сообщения чужого (чтение)
+    Route::get('messages/{message}', [MsgAnswersController::class, 'read_message'])->name('read-message');
+
     // кабинет - сообщения (админские)
     Route::get('admin-messages', [MsgAnswersController::class, 'admin_messages'])->name('admin-messages');
     // кабинет - сообщения (админские)

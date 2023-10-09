@@ -39,7 +39,7 @@
 @endsection
 
 @section('search')
-
+    @include('admin.find_message')
 @endsection
 
 @section('content')
