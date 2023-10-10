@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\pages;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redis;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 
 class PagesController extends Controller
 {
@@ -23,5 +25,14 @@ class PagesController extends Controller
         $values = $redis->command('lrange', array("mylist", 0, 1));
         dd($values);
 
+    }
+
+    public function excel() {
+        $spreadsheet = new Spreadsheet();
+        $activeWorksheet = $spreadsheet->getActiveSheet();
+        $activeWorksheet->setCellValue('A1', 'Hello World !');
+
+        $writer = new Xlsx($spreadsheet);
+        $writer->save('hello_world.xlsx');
     }
 }

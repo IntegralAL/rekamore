@@ -337,3 +337,5 @@ Route::post('ckeditor/upload', [CKEditorController::class, 'upload'])->name('cke
 Route::get('pages/{pages:slug}', [PagesController::class, 'pages'])->name('page');
 
 Route::get('redis/', [PagesController::class, 'redis'])->name('redis');
+
+Route::get('excel/', [PagesController::class, 'excel'])->name('excel');
