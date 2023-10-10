@@ -58,7 +58,7 @@
                     @endif
                 </td>
                 <td class="px-4 py-3 text-sm">
-                    {{ $user->created_at }}
+                    {{ date('d.m.Y h:i:s', strtotime($user->created_at)) }}
                 </td>
                 <td class="px-4 py-3 text-sm">
                     @if ($user->id > 1)
@@ -68,11 +68,11 @@
                         @endif
                     @endif
                 </td>
-                <td class="px-4 py-3 text-sm">
+                <!--<td class="px-4 py-3 text-sm">
                     @if ($user->id > 1)
                         <input type="checkbox" class="checkban" value="{{$user->id}}" name="ban_{{$user->id}}" {{ ($user->is_ban) ? "checked" : "" }}/>
                     @endif
-                </td>
+                </td>-->
             </tr>
         @endforeach
         </tbody>

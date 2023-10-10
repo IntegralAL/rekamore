@@ -43,7 +43,7 @@
                     </div>
                 </td>
                 <td class="px-4 py-3 text-sm">
-                    {{ $msg->created_at }}
+                    {{ date('d.m.Y h:i:s', strtotime($msg->created_at)) }}
                 </td>
                 <td class="px-4 py-3 text-sm">
                 @if (isset($msg->user_to->id))

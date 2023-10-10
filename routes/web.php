@@ -161,7 +161,7 @@ Route::group([
     // кабинет профиль работодатель - сохранение формы
     Route::post('employer-profile/{employer}', [EmployersController::class, 'update_employer'])->name('update-employer-profile');
     // кабинет удаление профиль работодателя и юзера
-    Route::delete('employer-profile/delete/{employer}/{user}', [EmployersController::class, 'delete_employer'])->name('delete-employer');
+    Route::delete('employers/delete/{employer}/{user}', [EmployersController::class, 'delete_employer'])->name('delete-employer');
 
     // кабинет профиль работник - форма
     Route::get('worker-profile/{worker}', [WorkersController::class, 'form_edit_worker'])->name('worker-profile-edit');
@@ -213,6 +213,9 @@ Route::group([
 
     // кабинет - сообщения (чтение чужих)
     Route::get('messages', [MsgAnswersController::class, 'messages'])->name('messages');
+    // кабинет - просмотр сообщения чужого (чтение)
+    Route::get('messages/{message}', [MsgAnswersController::class, 'read_message'])->name('read-message');
+
     // кабинет - сообщения (админские)
     Route::get('admin-messages', [MsgAnswersController::class, 'admin_messages'])->name('admin-messages');
     // кабинет - сообщения (админские)
@@ -334,3 +337,5 @@ Route::post('ckeditor/upload', [CKEditorController::class, 'upload'])->name('cke
 Route::get('pages/{pages:slug}', [PagesController::class, 'pages'])->name('page');
 
 Route::get('redis/', [PagesController::class, 'redis'])->name('redis');
+
+Route::get('excel/', [PagesController::class, 'excel'])->name('excel');

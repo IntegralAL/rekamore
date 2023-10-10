@@ -60,7 +60,7 @@
                     @endif
 
                     <td class="px-4 py-3 text-sm">
-                        {{ $user->created_at }}
+                        {{ date('d.m.Y', strtotime($user->created_at)) }}
                     </td>
                 </tr>
                 @endforeach

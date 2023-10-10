@@ -11,7 +11,12 @@ class Education extends Model
 
    protected $fillable = [
            'name',
-           'is_remove'
+           'is_remove',
+            'address',
+            'telephone',
+            'email',
+            'text',
+            'image'
     ];
 
     public function scopeActive($query) {

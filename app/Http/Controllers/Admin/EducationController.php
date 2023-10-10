@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\EducationRequest;
 use App\Models\Education;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class EducationController extends Controller
 {
@@ -38,7 +39,13 @@ class EducationController extends Controller
      */
     public function store(EducationRequest $request)
     {
-        Education::create($request->all());
+        $params = $request->all();
+        if ($request->has('image')) {
+            $params['image'] = $request->file('image')->store("education", 'public');
+        }
+        Education::create($params);
+
+
         return redirect()->route('admin.education.index');
     }
 
@@ -61,6 +68,7 @@ class EducationController extends Controller
      */
     public function edit(Education $education)
     {
+
         return view('admin.education.edit', compact('education'));
     }
 
@@ -73,7 +81,15 @@ class EducationController extends Controller
      */
     public function update(EducationRequest $request, Education $education)
     {
-        $education->update($request->all());
+        $params = $request->all();
+        if ($request->has('image')) {
+            if (!empty($education->image)) {
+                Storage::delete($education->image);
+            }
+            $params['image'] = $request->file('image')->store("education", 'public');
+        }
+
+        $education->update($params);
         return redirect()->route('admin.education.index');
     }
 

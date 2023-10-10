@@ -24,8 +24,8 @@
                 >
                     <th class="px-4 py-3">№</th>
                     <th class="px-4 py-3">Название образования</th>
-                    <th class="px-4 py-3">Дата создания</th>
                     <th class="px-4 py-3">Редактировать</th>
+                    <th class="px-4 py-3">Дата создания</th>
                 </tr>
                 </thead>
                 <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
@@ -37,9 +37,7 @@
                         <td class="px-4 py-3">
                             {{$cat->name}}
                         </td>
-                        <td class="px-4 py-3">
-                            {{$cat->created_at}}
-                        </td>
+
                         <td class="px-4 py-3 text-sm_">
                             <form action="{{ route('admin.education.destroy', ['education' => $cat->id]) }}" method="POST">
                                 <a href="{{ route('admin.education.edit', ['education' => $cat->id]) }}">Изменить</a> |
@@ -47,6 +45,9 @@
                                 @method('DELETE')
                                 <input class="btn btn-danger" type="submit" value="Удалить"/>
                             </form>
+                        </td>
+                         <td class="px-4 py-3">
+                            {{ date('d.m.Y', strtotime($cat->created_at))}}
                         </td>
                     </tr>
                 @endforeach
