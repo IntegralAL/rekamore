@@ -7,10 +7,10 @@
                     <th class="px-4 py-3">№</th>
                     <th class="px-4 py-3">Название компании</th>
                     <th class="px-4 py-3">Email/Телефон</th>
-                    <th class="px-4 py-3">Имя</th>
+                    <th class="px-4 py-3">Категория</th>
+                    <th class="px-4 py-3">Комментарий</th>
                     <th class="px-4 py-3">Дата регистрации</th>
-                    <th class="px-4 py-3">Изменить</th>
-                    <th class="px-4 py-3">Бан</th>
+                    <th class="px-4 py-3">Редакт.</th>
                 </tr>
                 </thead>
                 <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
@@ -43,18 +43,19 @@
                             {{ $user->name_man }} ({{ $user->usr_id }})
                         </td>
                         <td class="px-4 py-3 text-sm">
-                            {{ $user->created_at }}
+                            {{ date('d.m.Y', strtotime($user->created_at)) }}
                         </td>
                         <td class="px-4 py-3 text-sm">
                             @if (!empty($user->emp_id))
-                                <a href="{{ route('admin.employer-profile', ['employer' => $user->emp_id]) }}">Изменить</a>
+                                <a href="{{ route('admin.employer-profile', ['employer' => $user->emp_id]) }}">Изменить</a> |
+                                <a @click="openModal" style="cursor: pointer;" data-employer="{{$user->emp_id}}" data-user="{{$user->user_id}}" class="btn_del btn btn-danger">Удалить</a>
                             @endif
                         </td>
-                        <td class="px-4 py-3 text-sm">
+                        <!--<td class="px-4 py-3 text-sm">
                             @if ($user->usr_id > 1)
                                 <input type="checkbox" class="checkban" value="{{$user->usr_id}}" name="ban_{{$user->usr_id}}" {{ ($user->is_ban) ? "checked" : "" }}/>
                             @endif
-                        </td>
+                        </td>-->
                     </tr>
                 @endforeach
                 </tbody>

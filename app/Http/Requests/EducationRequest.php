@@ -25,6 +25,11 @@ class EducationRequest extends FormRequest
     {
         return [
             'name' => 'required|min:3|max:255',
+            'email' => 'required|email|min:5',
+            'image' => [
+                'mimes:jpeg,jpg,png',
+                'max:10000'
+            ],
         ];
     }
 
@@ -39,6 +44,7 @@ class EducationRequest extends FormRequest
                 'string' => 'Поле «:attribute» должно быть не больше :max символов',
                 'file' => 'Файл «:attribute» должен быть не больше :max Кбайт'
             ],
+            'email' => 'Введите корректный емайл'
 
         ];
     }

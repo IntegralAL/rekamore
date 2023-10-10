@@ -87,10 +87,10 @@
                             {{ $ad->status }}
                         </td>
                         <td class="px-4 py-3 text-sm">
-                            {{ $ad->created_at }}
+                            {{ date('d.m.Y', strtotime($ad->created_at)) }}
                         </td>
                         <td class="px-4 py-3 text-sm">
-                            {{ $ad->updated_at }}
+                            {{ date('d.m.Y', strtotime($ad->updated_at)) }}
                         </td>
                         <td class="px-4 py-3 text-sm">
                             <a href="{{ route('admin.edit-ad-employers', ['ad_employer' => $ad->id]) }}">

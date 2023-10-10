@@ -36,10 +36,29 @@
 
         });
     </script>
+    <script>
+        const btns = document.querySelectorAll('.btn_del');
+        btns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                console.log('click button');
+                const id = e.target.id;
+                let form = document.getElementById("form_modal_del");
+                form.action = "<?=$_SERVER['HTTP_REFERER']?>/delete/"+e.target.getAttribute('data-employer')+'/'+e.target.getAttribute('data-user');
+                //document.getElementById("title_modal").innerHTML = id;
+                console.log(e.target.getAttribute('data-employer'));
+                console.log(e.target.getAttribute('data-user'));
+
+            });
+        });
+    </script>
 @endsection
 
 @section('search')
     @include('admin.find_employer', ['select_category' => $select_category])
+@endsection
+
+@section('modal')
+    @include('admin.employer.modal')
 @endsection
 
 @section('content')
@@ -62,7 +81,9 @@
             </div>
         </div>
     </div>
-
+    <pre>
+        <?//print_r($_SERVER);?>
+    </pre>
 
     <div class="w-full overflow-hidden rounded-lg shadow-xs" id="ajax_block">
         <div class="w-full overflow-x-auto">
@@ -110,19 +131,19 @@
                             {{ $user->category }}
                         </td>
                         <td class="px-4 py-3 text-sm">
-                            {{ $user->comment_admin }}
+                            @if (!empty($user->comment_admin))
+                                Есть
+                            @else
+                                Нет
+                            @endif
                         </td>
                         <td class="px-4 py-3 text-sm">
-                            {{ $user->created_at }}
+                            {{ date('d.m.Y', strtotime($user->created_at)) }}
                         </td>
                         <td class="px-4 py-3 text-sm">
                             @if (!empty($user->emp_id))
-                                <form action="{{ route('admin.delete-employer', ['employer' => $user->emp_id, 'user' => $user->user_id]) }}" method="POST">
                                     <a href="{{ route('admin.employer-profile', ['employer' => $user->emp_id]) }}">Изменить</a> |
-                                    @csrf
-                                    @method('DELETE')
-                                    <input class="btn btn-danger" type="submit" value="Удалить"/>
-                                </form>
+                                    <a @click="openModal" style="cursor: pointer;" data-employer="{{$user->emp_id}}" data-user="{{$user->user_id}}" class="btn_del btn btn-danger">Удалить</a>
                             @endif
                         </td>
                         <!--<td class="px-4 py-3 text-sm">
