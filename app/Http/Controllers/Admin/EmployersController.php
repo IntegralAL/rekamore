@@ -26,7 +26,7 @@ class EmployersController extends Controller
         }
 
         $users = User::with('employers')->select(['users.*','users.id as usr_id', 'emp.id as emp_id', 'emp.*'])->join('employers as emp','emp.user_id','users.id')
-            ->where('users.is_worker', '0');
+            ->where('users.is_worker', '0')->Realuser();
         $all_employer = $users->count();
 
         $find_cat = "";

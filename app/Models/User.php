@@ -33,9 +33,11 @@ class User extends Authenticatable
         'is_remove',
         'is_ban',
         'is_new',
+        'is_bd',
         'email_verified_at',
         'created_at',
-        'updated_at'
+        'updated_at',
+        'birthday'
     ];
 
     /**
@@ -125,6 +127,14 @@ class User extends Authenticatable
 
     public function scopeActive($query) {
         return $query->where('is_remove', '=', '0');
+    }
+
+    public function scopeBaseuser($query) {
+        return $query->where('is_bd', '=', '1');
+    }
+
+    public function scopeRealuser($query) {
+        return $query->where('is_bd', '=', '0');
     }
 
 }

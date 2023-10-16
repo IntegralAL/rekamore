@@ -3,11 +3,13 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\WorkerRequest;
 use App\Models\Company;
 use App\Models\Job_title;
 use App\Models\Static_worker;
 use App\Models\User;
 use App\Models\Worker;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -70,7 +72,7 @@ class WorkersController extends Controller
             });
         }
 
-        $users = $users->paginate(15);
+        $users = $users->Realuser()->paginate(15);
 
         /*
         $Arr = array();
@@ -113,6 +115,22 @@ class WorkersController extends Controller
         } else {
             return view('admin.worker.index', compact('users', 'find_key', 'find_status_work', 'status_work'));
         }
+    }
+
+    public  function form_add_worker(User $user) {
+        $job_titles = Job_title::query()->active()->orderBy('name')->get();
+
+        $time_end_anketa = 'Создана только';
+        $long_days = Company::find(1)->time_resume;
+        $time_end_anketa = date("d.m.Y H:i:s", strtotime(Carbon::now() . "+$long_days days"));
+
+        return view('admin.worker.add', compact('user', 'job_titles', 'time_end_anketa'));
+    }
+
+    public function form_store_worker(WorkerRequest $request, User $user) {
+        $params = $request->all();
+        $worker = Worker::create($params);
+        return redirect()->route('admin.basedata');
     }
 
     public function form_edit_worker(Worker $worker) {
