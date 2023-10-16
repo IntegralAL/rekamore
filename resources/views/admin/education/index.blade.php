@@ -35,7 +35,7 @@
                             {{$cat->id}}
                         </td>
                         <td class="px-4 py-3">
-                            {{$cat->name}}
+                            {{mb_strimwidth($cat->name, 0, 65, "...")}}
                         </td>
 
                         <td class="px-4 py-3 text-sm_">

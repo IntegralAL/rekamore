@@ -97,6 +97,8 @@
     </div>
 </div>
 <script src="//cdn.ckeditor.com/4.14.0/standard/ckeditor.js"></script>
+
+<!--<script src="{{ asset('./ckeditor/ckeditor.js') }}"></script>-->
 <script>
     CKEDITOR.replace( 'text', {
         filebrowserUploadUrl: "{{route('ckeditor.image-upload', ['_token' => csrf_token() ])}}",
