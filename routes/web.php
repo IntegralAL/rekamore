@@ -164,6 +164,8 @@ Route::group([
     Route::delete('employers/delete/{employer}/{user}', [EmployersController::class, 'delete_employer'])->name('delete-employer');
 
     // кабинет профиль работник - форма
+    Route::get('worker-profile/add/{user}', [WorkersController::class, 'form_add_worker'])->name('worker-profile-add');
+    Route::post('worker-profile/add/{user}', [WorkersController::class, 'form_store_worker'])->name('worker-profile-store');
     Route::get('worker-profile/{worker}', [WorkersController::class, 'form_edit_worker'])->name('worker-profile-edit');
     // кабинет профиль работник - сохранение формы
     Route::post('worker-profile/{worker}', [WorkersController::class, 'form_update_worker'])->name('worker-profile-update');
@@ -185,6 +187,15 @@ Route::group([
 
     // кабинет - соискатели
     Route::get('workers', [WorkersController::class, 'index'])->name('workers');
+
+    // кабинет - база данных
+    Route::get('basedata', [UsersController::class, 'index_bd'])->name('basedata');
+    Route::get('basedata/add', [UsersController::class, 'add_bd'])->name('add-basedata');
+    Route::post('basedata/add', [UsersController::class, 'add_store_bd'])->name('add-store-basedata');
+    Route::get('basedata/edit/{user}', [UsersController::class, 'edit_bd'])->name('edit-basedata');
+    Route::put('basedata/edit/{user}', [UsersController::class, 'update_bd'])->name('update-basedata');
+    Route::delete('basedata/delete/{user}', [UsersController::class, 'destroy_bd'])->name('delete-basedata');
+    Route::get('basedata/doc/{user}', [UsersController::class, 'doc_bd'])->name('doc-basedata');
 
     // кабинет - вакансии
     Route::get('ad-employers', [Ad_EmployersController::class, 'index'])->name('ad-employers');

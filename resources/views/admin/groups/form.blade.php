@@ -18,6 +18,10 @@
             <button type="submit" class="px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple">
                 Сохранить
             </button>
+            <a href="{{ route('admin.groups') }}"
+               class="px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple"
+               style="display: -webkit-inline-box; height: 30px!important;"
+            >Назад</a>
         </div>
     </div>
 
@@ -32,6 +36,7 @@
         >
             <th class="px-4 py-3">№</th>
             <th class="px-4 py-3">Имя пользователя</th>
+            <th class="px-4 py-3">Статус пользователя</th>
             <th class="px-4 py-3">Добавленные в группу</th>
         </tr>
         </thead>
@@ -43,6 +48,25 @@
                 </td>
                 <td class="px-4 py-3">
                     {{$user->name}}
+                </td>
+                <td class="px-4 py-3 text-xs">
+                        <span class="px-2 py-1 font-semibold leading-tight text-green-700 bg-green-100 rounded-full dark:bg-green-700 dark:text-green-100">
+                          @if ($user->is_worker)
+                                Работник
+                            @else
+                                Работодатель
+                            @endif
+                        </span>
+                    @if ($user->admin)
+                        <span class="px-2 py-1 font-semibold leading-tight text-orange-700 bg-orange-100 rounded-full dark:text-white dark:bg-orange-600">
+                           Администратор
+                        </span>
+                    @endif
+                    @if ($user->is_bd)
+                        <span class="px-2 py-1 font-semibold leading-tight text-red-700 bg-red-100 rounded-full dark:text-red-100 dark:bg-red-700">
+                               База данных
+                            </span>
+                    @endif
                 </td>
                 <td class="px-4 py-3">
                     <input type="checkbox" id="user{{$user->id}}" name="usergroup[]" value="{{$user->id}}" @isset($group) <?php if ($user->ingroup->contains('id', $group->id)) {?>checked<? }?> @endisset/>
