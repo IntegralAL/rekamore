@@ -7,6 +7,7 @@ use App\Http\Requests\BaseUserRequest;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use PhpOffice\PhpSpreadsheet\Style\Border;
@@ -66,8 +67,13 @@ class UsersController extends Controller
 
     public function add_store_bd(BaseUserRequest $request) {
         $params =  $request->all();
+
+        if ($request->has('file')) {
+            $params['file'] = $request->file('file')->store('basedata', 'public');
+        }
+
         $user = User::create($params);
-        return redirect()->route('admin.worker-profile-add', ['user' => $user]);
+        return redirect()->route('admin.basedata');
     }
 
     public function edit_bd(User $user) {
@@ -76,6 +82,14 @@ class UsersController extends Controller
 
     public function update_bd(BaseUserRequest $request, User $user) {
         $params = $request->all();
+
+        if ($request->has('file')) {
+            if (!empty($user->file)) Storage::delete($user->file);
+            $params['file'] = $request->file('file')->store('basedata', 'public');
+        } else {
+            if (!empty($user->image)) $params['file'] = $user->file;
+        }
+
         $user->update($params);
         return redirect()->route('admin.basedata');
     }
@@ -124,7 +138,12 @@ class UsersController extends Controller
                         'rgb' => '808080'
                     ]
                 ],
+                'outline' => array(
+                    'style' => Border::BORDER_THIN,
+                    'color' => array('rgb' => '000000')
+                ),
             ],
+
             'alignment' => [
                 'horizontal' => Alignment::HORIZONTAL_CENTER,
                 'vertical' => Alignment::VERTICAL_CENTER,
@@ -148,7 +167,7 @@ class UsersController extends Controller
         if (isset($user->jobtitles[0]->id)) {
             $activeWorksheet->setCellValue('A12', "Должность: " . $user->jobtitles[0]->name);
         }
-
+        $activeWorksheet->getColumnDimension("A")->setWidth(100);
         $writer = new Xlsx($spreadsheet);
 
         header('Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');

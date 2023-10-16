@@ -130,9 +130,14 @@
 
                     <td class="px-4 py-3 text-sm">
                         @if (isset($user->workers[0]->id))
-                            <a href="{{ route('admin.worker-profile-edit', ['worker' => $user->workers[0]->id]) }}">Править</a> |
-                            <a href="{{ route('admin.doc-basedata', ['user' => $user->id]) }}">Скачать</a>
+                            <!--<a href="{{ route('admin.worker-profile-edit', ['worker' => $user->workers[0]->id]) }}">Править</a> |-->
+                            <!--<a href="{{ route('admin.doc-basedata', ['user' => $user->id]) }}">Скачать</a>-->
                         @endif
+                        @isset($user->file)
+                           <a class="text-gray-700 dark:text-gray-400" target="blank" href="{{ asset(Storage::url($user->file)) }}">Скачать</a>
+                        @else
+                           <p class="text-gray-700 dark:text-gray-400">-</p>
+                        @endisset
                     </td>
 
                     <td class="px-4 py-3 text-sm">
