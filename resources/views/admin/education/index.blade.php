@@ -35,7 +35,7 @@
                             {{$cat->id}}
                         </td>
                         <td class="px-4 py-3">
-                            {{ substr($cat->name, 0, 65)}}
+                            {{ $cat->name }}
                         </td>
 
                         <td class="px-4 py-3 text-sm_">
