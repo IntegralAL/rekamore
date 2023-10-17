@@ -99,10 +99,11 @@
                >Добавить специализацию</a><br>
                @if ((isset($program1)) && ($program1->count()))
                     @foreach ($program1 as $prog1)
+                        <hr>
                         <label class="block text-sm">
                             <h4 class="mb-4 text-lg font-semibold text-gray-600 dark:text-gray-300">Специальность: {{$prog1->name}}</h4>
                             <span class="text-gray-700 dark:text-gray-400">Описание: {{$prog1->text}}</span>
-                        </label><br><hr>
+                        </label><br>
                     @endforeach
                @else
                     <span class="text-gray-700 dark:text-gray-400">Нет записей</span>
@@ -114,10 +115,11 @@
                 >Добавить специализацию</a><br>
                 @if ((isset($program2)) && ($program2->count()))
                     @foreach ($program2 as $prog2)
+                        <hr>
                         <label class="block text-sm">
                             <h4 class="mb-4 text-lg font-semibold text-gray-600 dark:text-gray-300">Специальность: {{$prog2->name}}</h4>
                             <span class="text-gray-700 dark:text-gray-400">Описание: {{$prog2->text}}</span>
-                        </label><br><hr>
+                        </label><br>
                     @endforeach
                 @else
                     <span class="text-gray-700 dark:text-gray-400">Нет записей</span>
@@ -129,10 +131,11 @@
                 >Добавить специализацию</a><br>
                 @if ((isset($program3)) && ($program3->count()))
                     @foreach ($program3 as $prog3)
+                        <hr>
                         <label class="block text-sm">
                             <h4 class="mb-4 text-lg font-semibold text-gray-600 dark:text-gray-300">Специальность: {{$prog3->name}}</h4>
                             <span class="text-gray-700 dark:text-gray-400">Описание: {{$prog3->text}}</span>
-                        </label><br><hr>
+                        </label><br>
                     @endforeach
                 @else
                     <span class="text-gray-700 dark:text-gray-400">Нет записей</span>
