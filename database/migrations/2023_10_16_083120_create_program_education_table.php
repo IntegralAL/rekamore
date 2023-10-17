@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('name', 255)->nullable(false);
             $table->text('text')->nullable();
             $table->string('email', 255)->nullable();
-            $table->string('telephone', 255);
+            $table->string('telephone', 255)->nullable();
             $table->timestamps();
         });
     }

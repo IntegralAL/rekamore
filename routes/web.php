@@ -215,6 +215,9 @@ Route::group([
     // CRUD-операции над справочником Образование
     Route::resource('education', EducationController::class, ['except' => ['show']]);
 
+    Route::get('program-education/{education}/{level}', [EducationController::class, 'add_program'])->name('add-program-education');
+    Route::post('program-education', [EducationController::class, 'store_program'])->name('store-program-education');
+
     //Route::get('job-titles', [AdminController::class, 'index'])->name('job-titles');
     /*
     * кабинет - CRUD-операции по справочнику должности

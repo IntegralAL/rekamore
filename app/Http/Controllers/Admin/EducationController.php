@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\EducationRequest;
+use App\Http\Requests\ProgramEducationRequest;
 use App\Models\Education;
+use App\Models\ProgramEducation;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -68,8 +70,14 @@ class EducationController extends Controller
      */
     public function edit(Education $education)
     {
+        $program1 = ProgramEducation::query()->where('education_id', '=', $education->id)
+            ->where('level', '=', '1')->get();
+        $program2 = ProgramEducation::query()->where('education_id', '=', $education->id)
+            ->where('level', '=', '2')->get();
+        $program3 = ProgramEducation::query()->where('education_id', '=', $education->id)
+            ->where('level', '=', '3')->get();
 
-        return view('admin.education.edit', compact('education'));
+        return view('admin.education.edit', compact('education', 'program1', 'program2', 'program3'));
     }
 
     /**
@@ -104,4 +112,17 @@ class EducationController extends Controller
         $education->update(['is_remove' => 1]);
         return redirect()->route('admin.education.index');
     }
+
+    public function add_program(Education $education, int $level) {
+        $id_education = $education->id;
+        return view('admin.education.program', compact('id_education', 'level'));
+    }
+
+    public function store_program(ProgramEducationRequest $request) {
+        $education = $request->education_id;
+        ProgramEducation::create($request->all());
+
+        return redirect()->route('admin.education.edit', ['education' => $education]);
+    }
+
 }
