@@ -75,7 +75,7 @@
 
     <label class="block text-sm">
         <span class="text-gray-700 dark:text-gray-400">Анонс</span>
-        <textarea class="form-control ckeditor" name="anons" placeholder="Анонс (html)" required
+        <textarea class="block w-full mt-1 text-sm dark:text-gray-300 dark:border-gray-600 dark:bg-gray-700 form-textarea focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray ckeditor" name="anons" placeholder="Анонс (html)" required
                         rows="10">{{ old('anons') ?? $page->anons ?? '' }}</textarea>
         @error('anons')
         <span class="text-xs text-red-600 dark:text-red-400">
@@ -86,7 +86,7 @@
 
     <label class="block text-sm">
         <span class="text-gray-700 dark:text-gray-400">Текст</span>
-        <textarea class="form-control ckeditor" name="text" placeholder="Текст (html)" required
+        <textarea class="block w-full mt-1 text-sm dark:text-gray-300 dark:border-gray-600 dark:bg-gray-700 form-textarea focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray ckeditor" name="text" placeholder="Текст (html)" required
                   rows="10">{{ old('text') ?? $page->text ?? '' }}</textarea>
         @error('text')
         <span class="text-xs text-red-600 dark:text-red-400">

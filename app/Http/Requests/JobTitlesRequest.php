@@ -27,7 +27,7 @@ class JobTitlesRequest extends FormRequest
             'name' => [
                 'required',
                 'min:3',
-                'max:100',
+                'max:255',
             ],
             'parent_id' => [
                 'numeric',
