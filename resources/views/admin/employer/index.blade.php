@@ -94,6 +94,7 @@
                 >
                     <th class="px-4 py-3">№</th>
                     <th class="px-4 py-3">Название компании</th>
+                    <th class="px-4 py-3">Лого</th>
                     <th class="px-4 py-3">Email/Телефон</th>
                     <th class="px-4 py-3">Категория</th>
                     <th class="px-4 py-3">Комментарий</th>
@@ -109,6 +110,13 @@
                         </td>
                         <td class="px-4 py-3">
                             {{$user->name}}
+                        </td>
+                        <td class="px-4 py-3">
+                            @if (isset($user->employers[0]->logo) && ($user->employers[0]->logo))
+                              <img src="{{ asset(Storage::url($user->employers[0]->logo)) }}" style="width:50px"/>
+                            @else
+                              -
+                            @endif
                         </td>
                         <td class="px-4 py-3">
                         <div class="flex items-center text-sm">
@@ -132,7 +140,8 @@
                         </td>
                         <td class="px-4 py-3 text-sm">
                             @if (!empty($user->comment_admin))
-                                Есть
+
+                                <a style="text-decoration: underline;" href="{{ route('admin.comment-employer', ['employer' => $user->id]) }}">Есть</a>
                             @else
                                 Нет
                             @endif
