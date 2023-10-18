@@ -60,6 +60,10 @@ class EmployersController extends Controller
         }
     }
 
+    public function comment_read(Employer $employer) {
+        return view('admin.employer.comment', compact('employer'));
+    }
+
     public function form_update_employer(Employer $employer) {
         $select_category = CategoryEmp::query()->active()->get();
         return view('admin.employer.edit', compact('employer', 'select_category'));

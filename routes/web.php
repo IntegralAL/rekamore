@@ -185,6 +185,8 @@ Route::group([
     // кабинет - работодатели
     Route::get('employers', [EmployersController::class, 'index'])->name('employers');
 
+    Route::get('employers/comment/{employer}', [EmployersController::class, 'comment_read'])->name('comment-employer');
+
     // кабинет - соискатели
     Route::get('workers', [WorkersController::class, 'index'])->name('workers');
 
