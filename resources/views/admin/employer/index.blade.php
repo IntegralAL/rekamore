@@ -112,7 +112,8 @@
                             {{$user->name}}
                         </td>
                         <td class="px-4 py-3">
-                            @if (isset($user->employers[0]->logo) && ($user->employers[0]->logo))
+							<pre><? print_r($user->employers);?></pre>
+							@if (isset($user->employers[0]->logo))
                               <img src="{{ asset(Storage::url($user->employers[0]->logo)) }}" style="width:50px"/>
                             @else
                               -
