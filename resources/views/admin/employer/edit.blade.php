@@ -92,9 +92,9 @@
                                 <img src="<?=asset(Storage::url($employer->logo))?>" width="150"/>
                             @endisset
                             @error('logo')
-                            <span class="text-xs text-red-600 dark:text-red-400">
-                              {{ $message }}
-                        </span>
+                                <span class="text-xs text-red-600 dark:text-red-400">
+                                  {{ $message }}
+                                </span>
                             @enderror
                     </label><br>
 

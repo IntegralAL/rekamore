@@ -25,7 +25,8 @@ class EmployersController extends Controller
             $user->update($request->all());
         }
 
-        $users = User::with('employers')->select(['users.*','users.id as usr_id', 'emp.id as emp_id', 'emp.*'])->join('employers as emp','emp.user_id','users.id')
+        $users = User::with('employers')->select(['users.*','users.id as usr_id', 'emp.id as emp_id', 'emp.logo as emp_logo', 'emp.*'])
+            ->join('employers as emp','emp.user_id','users.id')
             ->where('users.is_worker', '0')->Realuser();
         $all_employer = $users->count();
 
