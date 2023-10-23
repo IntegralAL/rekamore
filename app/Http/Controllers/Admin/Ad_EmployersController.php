@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Ad_employer;
+use App\Models\Employer;
 use App\Models\Job_title;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
@@ -20,11 +22,23 @@ class Ad_EmployersController extends Controller
     public function index(Request $request)
     {
         $title = 'Админка - Вакансии работодателей';
+        if ($request->ajax()) {
+           $params = $request->all();
+           foreach ($params['data'] as $item) {
+               $emp = Ad_employer::find($item);
+               $emp->updated_at = Carbon::now();
+               $emp->save();
+           }
+        }
+
         $ad_employers = Ad_employer::with('employer')->with('jobs')
-            ->where('is_remove', '0')->paginate(15);
+            ->where('is_remove', '0')->OrderBy('updated_at', 'desc')->paginate(15);
 
-        return view('admin.ad_employers.index', compact('ad_employers', 'title'));
-
+        if ($request->ajax()) {
+            return view('admin.ad_employers.index_ajax', compact('ad_employers', 'params'));
+        } else {
+            return view('admin.ad_employers.index', compact('ad_employers', 'title'));
+        }
     }
 
     /**

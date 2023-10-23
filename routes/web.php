@@ -13,6 +13,7 @@ use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CKEditorController;
+use App\Http\Controllers\WorkerController;
 use App\Models\User;
 use App\Http\Controllers\MainController;
 use App\Http\Controllers\HomeController;
@@ -348,10 +349,15 @@ Route::group([
 
 });
 
+// Инструментальные страницы
 Route::post('ckeditor/upload', [CKEditorController::class, 'upload'])->name('ckeditor.image-upload');
-
-Route::get('pages/{pages:slug}', [PagesController::class, 'pages'])->name('page');
 
 Route::get('redis/', [PagesController::class, 'redis'])->name('redis');
 
 Route::get('excel/', [PagesController::class, 'excel'])->name('excel');
+
+// Страницы с произвольным контентом
+Route::get('pages/{pages:slug}', [PagesController::class, 'pages'])->name('page');
+
+// Публичные страницы соискателя
+Route::get('workers/profile/{worker}', [WorkerController::class, 'profile'])->name('worker_page');

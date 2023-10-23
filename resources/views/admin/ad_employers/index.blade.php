@@ -1,6 +1,40 @@
 @extends('layout.admin', ['title' => 'Админка - Вакансии'])
 
 @section('script')
+    <script>
+        $(document).ready(function() {
+            $(document).on('click', '#refresh_btn', function () {
+                var this_ = $(this);
+                var ajax_block = $('#ajax_block');
+                var mas = [];
+                var str_get = '';
+
+                $('input:checkbox:checked').each(function(){
+                    mas.push($(this).val());
+                    console.log($(this).val());
+                });
+
+                $.ajax({
+                    type: "GET",
+                    dataType: 'html',
+                    url: "{{ url()->full()}}",
+                    data: ({data:mas}),
+                    success: function (data) {
+                        console.log('Обновление таблицы пользователей ');
+                        //data = JSON.parse(data);
+                        //console.log(data);
+                        ajax_block.html(data);
+                    },
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    error: function (data) {
+                        console.log('Error: ' + data);
+                    }
+                });
+            });
+        });
+    </script>
 @endsection
 
 @section('search')
@@ -8,6 +42,9 @@
 @endsection
 
 @section('content')
+    <button style="margin-bottom: 10px; width:165px" id="refresh_btn" name="refresh_btn" class="px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple">
+        Обновить вакансии
+    </button>
     <div class="w-full overflow-hidden rounded-lg shadow-xs" id="ajax_block">
         <div class="w-full overflow-x-auto">
             <table class="w-full whitespace-no-wrap">
@@ -15,31 +52,35 @@
                 <tr
                     class="text-xs font-semibold tracking-wide text-left text-gray-500 uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800"
                 >
-                    <th class="px-4 py-3">№</th>
-                    <th class="px-4 py-3">Название объявления</th>
-                    <th class="px-4 py-3">Название компании</th>
-                    <th class="px-4 py-3">Должности</th>
-                    <th class="px-4 py-3">Избранные</th>
-                    <th class="px-4 py-3">Срочные</th>
-                    <th class="px-4 py-3">Статус</th>
-                    <th class="px-4 py-3">Дата создан.</th>
-                    <th class="px-4 py-3">Дата изменен.</th>
-                    <th class="px-4 py-3">Изменить</th>
+                    <th class="px-4 py-3"></th>
+                    <th class="px-4 py-3 class1">№</th>
+                    <th class="px-4 py-3 class2">Название объявления</th>
+                    <th class="px-4 py-3 class3">Название компании</th>
+                    <th class="px-4 py-3 class4">Должности</th>
+                    <th class="px-4 py-3 class5">Избранные</th>
+                    <th class="px-4 py-3 class6">Срочные</th>
+                    <th class="px-4 py-3 class7">Статус</th>
+                    <th class="px-4 py-3 class8">Дата создан.</th>
+                    <th class="px-4 py-3 class9">Дата изменен.</th>
+                    <th class="px-4 py-3 class10">Изменить</th>
                 </tr>
                 </thead>
                 <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
                 @foreach($ad_employers as $ad)
                     <tr class="text-gray-700 dark:text-gray-400">
-                        <td class="px-4 py-3">
+                        <td class="px-4 py-3 class1">
+                            <input type="checkbox" class="box" name="vacan_{{$ad->id}}" id="vacan_{{$ad->id}}" value="{{$ad->id}}"/>
+                        </td>
+                        <td class="px-4 py-3 class1">
                             {{$ad->id}}
                         </td>
-                        <td class="px-4 py-3">
+                        <td class="px-4 py-3 class2">
                             {{$ad->name}}
                         </td>
-                        <td class="px-4 py-3">
+                        <td class="px-4 py-3 class3">
                             {{$ad->employer->name_company}}
                         </td>
-                        <td class="px-4 py-3">
+                        <td class="px-4 py-3 class4">
                             <div class="flex items-center text-sm">
                                 @if ($ad->jobs->count())
                                 <div>
@@ -59,7 +100,7 @@
 
                         </td>
 
-                        <td class="px-4 py-3 text-sm">
+                        <td class="px-4 py-3 text-sm class5">
                             @if ($ad->favorite_vacancy==1)
                                 <span class="px-2 py-1 font-semibold leading-tight text-green-700 bg-green-100 rounded-full dark:bg-green-700 dark:text-green-100">
                                 Да
@@ -71,7 +112,7 @@
                             @endif
                         </td>
 
-                        <td class="px-4 py-3 text-sm">
+                        <td class="px-4 py-3 text-sm class6">
                             @if ($ad->sroch_vacancy==1)
                                 <span class="px-2 py-1 font-semibold leading-tight text-green-700 bg-green-100 rounded-full dark:bg-green-700 dark:text-green-100">
                                 Да
@@ -83,16 +124,19 @@
                             @endif
                         </td>
 
-                        <td class="px-4 py-3 text-sm">
+                        <td class="px-4 py-3 text-sm class7">
                             {{ $ad->status }}
                         </td>
-                        <td class="px-4 py-3 text-sm">
+
+                        <td class="px-4 py-3 text-sm class8">
                             {{ date('d.m.Y', strtotime($ad->created_at)) }}
                         </td>
-                        <td class="px-4 py-3 text-sm">
+
+                        <td class="px-4 py-3 text-sm class9">
                             {{ date('d.m.Y', strtotime($ad->updated_at)) }}
                         </td>
-                        <td class="px-4 py-3 text-sm">
+
+                        <td class="px-4 py-3 text-sm class10">
                             <a href="{{ route('admin.edit-ad-employers', ['ad_employer' => $ad->id]) }}">
                                 Изменить
                             </a>
