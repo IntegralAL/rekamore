@@ -1,12 +1,19 @@
-<script src="//cdn.ckeditor.com/4.14.0/standard/ckeditor.js"></script>
-<script>
-    CKEDITOR.replace( 'text', {
-        filebrowserUploadUrl: "{{route('ckeditor.image-upload', ['_token' => csrf_token() ])}}",
-        filebrowserUploadMethod: 'form'
-    });
-</script>
+
 <div class="px-4 py-3 mb-8 bg-white rounded-lg shadow-md dark:bg-gray-800">
         <label class="block text-sm">
+            <span class="text-gray-700 dark:text-gray-400">Имя (для администраторов)</span>
+            <input name="name" id="name"
+                   class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"
+                   placeholder="Имя рекламы" value="{{ old('name') ?? (isset($reclame->name)) ? $reclame->name : '' }}"
+            />
+            @error('name')
+            <span class="text-xs text-red-600 dark:text-red-400">
+                      {{ $message }}
+                </span>
+            @enderror
+        </label><br>
+
+       <label class="block text-sm">
             <span class="text-gray-700 dark:text-gray-400">Заголовок рекламы</span>
             <input name="title" id="title"
                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"
@@ -41,7 +48,7 @@
 
         <label class="block text-sm">
             <span class="text-gray-700 dark:text-gray-400">Текст</span>
-            <textarea class="form-control ckeditor" name="text" id="text" placeholder="Текст (html)" required
+            <textarea class="block w-full mt-1 text-sm dark:text-gray-300 dark:border-gray-600 dark:bg-gray-700 form-textarea focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray  ckeditor" name="text" id="text" placeholder="Текст (html)" required
                       rows="10">{{ old('text') ?? $reclame->text ?? '' }}</textarea>
             @error('text')
             <span class="text-xs text-red-600 dark:text-red-400">
@@ -94,3 +101,10 @@
             </div>
         </div>
 </div>
+<script src="//cdn.ckeditor.com/4.14.0/standard/ckeditor.js"></script>
+<script>
+    CKEDITOR.replace( 'text', {
+        filebrowserUploadUrl: "{{route('ckeditor.image-upload', ['_token' => csrf_token() ])}}",
+        filebrowserUploadMethod: 'form'
+    });
+</script>

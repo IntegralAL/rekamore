@@ -1,36 +1,38 @@
 @extends('layout.admin', ['title' => 'Админка - Реклама сайта'])
 
 @section('script')
+    <script>
+        $(document).ready(function() {
+            $(document).on('click', '.btn-eye', function () {
+                var this_ = $(this);
+                var status_ = this_.attr('data-status');
+                var id_ = this_.attr('data-id');
+                var ajax_block = $('#ajax_block');
 
+                $.ajax({
+                    type: "GET",
+                    url: "{{ url()->full()}}",
+                    data: "id=" + id_ + "&status=" + status_,
+                    success: function (data) {
+                        console.log('Обновление таблицы ');
+                        //data = JSON.parse(data);
+                        //console.log(data);
+                        ajax_block.html(data);
+                    },
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    error: function (data) {
+                        console.log('Error: ' + data);
+                    }
+                });
+            });
+        });
+    </script>
 @endsection
 
 @section('search')
-    <!--<div class="absolute inset-y-0 flex items-center pl-2">
-        <svg
-            class="w-4 h-4"
-            aria-hidden="true"
-            fill="currentColor"
-            viewBox="0 0 20 20"
-        >
-            <path
-                fill-rule="evenodd"
-                d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
-                clip-rule="evenodd"
-            ></path>
-        </svg>
-    </div>
-    <form action="" method="POST">
-        <div style="float:left;"><input
-                class="w-full pl-8 pr-2 text-sm text-gray-700 placeholder-gray-600 bg-gray-100 border-0 rounded-md dark:placeholder-gray-500 dark:focus:shadow-outline-gray dark:focus:placeholder-gray-600 dark:bg-gray-700 dark:text-gray-200 focus:placeholder-gray-500 focus:bg-white focus:border-purple-300 focus:outline-none focus:shadow-outline-purple form-input"
-                style="width: 400px"
-                type="text"
-                placeholder="Искать..."
-                aria-label="Search"
-            /></div>
-        <div style="float: left">
-            <button type="submit" class="px-3 py-1 rounded-md focus:outline-none focus:shadow-outline-purple">Искать</button>
-        </div>
-    </form>-->
+
 @endsection
 
 @section('content')
@@ -48,10 +50,8 @@
                     class="text-xs font-semibold tracking-wide text-left text-gray-500 uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800"
                 >
                     <th class="px-4 py-3">№</th>
-                    <th class="px-4 py-3">Заголовок</th>
-                    <th class="px-4 py-3">Ссылка</th>
+                    <th class="px-4 py-3">Имя в админке/Заголовок</th>
                     <th class="px-4 py-3">Позиция</th>
-                    <th class="px-4 py-3">Скрыть</th>
                     <th class="px-4 py-3">Клики</th>
                     <th class="px-4 py-3">Редактировать</th>
                 </tr>
@@ -63,30 +63,41 @@
                             {{$reclame->id}}
                         </td>
                         <td class="px-4 py-3">
-                            {{$reclame->title}}
-                        </td>
-                        <td class="px-4 py-3">
-                            {{$reclame->link}}
+                            <div class="flex items-center text-sm">
+                                <div>
+                                    <p class="font-semibold">
+                                        {{$reclame->name}}
+                                    </p>
+                                    <p class="text-xs text-gray-600 dark:text-gray-400">
+                                        {{$reclame->title}}
+                                    </p>
+                                    <p class="text-xs text-gray-600 dark:text-gray-400">
+                                        {{$reclame->link}}
+                                    </p>
+                                </div>
+                            </div>
                         </td>
                         <td class="px-4 py-3">
                             {{$reclame->position}}
                         </td>
-                        <td class="px-4 py-3">
-                            @if ($reclame->is_hidden)
-                                Скрыто
-                            @else
-                                Показано
-                            @endif
-                        </td>
+
                         <td class="px-4 py-3">
                             {{$reclame->col_vo_click}}
                         </td>
                         <td class="px-4 py-3 text-sm_">
                             <form action="{{ route('admin.delete-reclames', ['reclame' => $reclame->id]) }}" method="POST">
-                                <a href="{{ route('admin.edit-reclames', ['reclame' => $reclame->id]) }}">Изменить</a> |
+                                <a href="{{ route('admin.edit-reclames', ['reclame' => $reclame->id]) }}" style="float:left">Изменить |</a>
                                 @csrf
                                 @method('DELETE')
-                                <input class="btn btn-danger" type="submit" value="Удалить"/>
+                                @if ($reclame->is_hidden)
+                                    <img class="btn-eye" name="btn_close_{{$reclame->id}}" data-status="close" data-id="{{$reclame->id}}" src="{{asset('/assets/img/close-eye.png')}}" style="width:25px; float:left; margin: 0px 5px 0px 5px; cursor: pointer;" />
+                                    <p style="float:left">|</p>
+                                @else
+                                    <img class="btn-eye" name="btn_open_{{$reclame->id}}" data-status="open" data-id="{{$reclame->id}}" src="{{asset('/assets/img/open-eye.png')}}" style="width:25px; float: left; margin: 0px 5px 0px 5px; cursor: pointer;"/>
+                                    <p style="float:left">|</p>
+                                @endif
+
+                                <input class="btn btn-danger" type="submit" style="float:left" value="Удалить"/>
                             </form>
                         </td>
                     </tr>
