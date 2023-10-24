@@ -13,7 +13,7 @@ class WorkerController extends Controller
     }
 
     public function profile(Worker $worker) {
-        $get_date = '2023.12'; //date('Y.m');
+        $get_date = date('Y.m');
 
         $c = Static_worker::query()->where('year_month', '=', $get_date)
             ->where('user_id', '=', $worker->users->id)

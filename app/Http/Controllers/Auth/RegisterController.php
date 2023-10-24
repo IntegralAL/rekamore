@@ -43,9 +43,10 @@ class RegisterController extends Controller
 
     public function register(Request $request)
     {
-        $this->validator($request->all())->validate();
+        $params = $request->all();
+        $this->validator($params)->validate();
 
-        event(new Registered($user = $this->create($request->all())));
+        event(new Registered($user = $this->create($params)));
 
         //$this->Auth::guard()->login($user);
 
@@ -85,6 +86,7 @@ class RegisterController extends Controller
             'name' => $data['name'],
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
+            'pubpassword' => base64_encode($data['password']),
         ]);
     }
 

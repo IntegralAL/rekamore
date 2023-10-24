@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdEmployerController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CategoryEmpController;
@@ -361,3 +362,6 @@ Route::get('pages/{pages:slug}', [PagesController::class, 'pages'])->name('page'
 
 // Публичные страницы соискателя
 Route::get('workers/profile/{worker}', [WorkerController::class, 'profile'])->name('worker_page');
+
+//Страница вакансии
+Route::get('employer/ad/{ad_employer}', [AdEmployerController::class, 'ad_employer'])->name('ad-employer');

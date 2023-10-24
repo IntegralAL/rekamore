@@ -18,6 +18,13 @@ use Illuminate\Support\Facades\Validator;
 
 class WorkersController extends Controller
 {
+
+    public $Status_work = [
+                            '0' => 'Не ищу работу',
+                            '1' => 'Ищу работу',
+                            '2' => 'Не указано'
+                          ];
+
     public function index(Request $request) {
         if ($request->ajax()) {
             $user = User::find($request->id);
@@ -110,10 +117,16 @@ class WorkersController extends Controller
         dd($users);
         */
 
+        $status_wor = $this->Status_work;
+
         if ($request->ajax()) {
-            return view('admin.worker.index_ajax', compact('users'));
+            return view('admin.worker.index_ajax', compact('users', 'status_wor'));
         } else {
-            return view('admin.worker.index', compact('users', 'find_key', 'find_status_work', 'status_work'));
+            return view('admin.worker.index', compact('users',
+                                                        'find_key',
+                                                                    'find_status_work',
+                                                                    'status_work',
+                                                                    'status_wor'));
         }
     }
 

@@ -54,14 +54,12 @@
                 >
                     <th class="px-4 py-3"></th>
                     <th class="px-4 py-3 class1">№</th>
-                    <th class="px-4 py-3 class2">Название объявления</th>
-                    <th class="px-4 py-3 class3">Название компании</th>
+                    <th class="px-4 py-3 class2">Лого/Заголовок/Компания</th>
                     <th class="px-4 py-3 class4">Должности</th>
-                    <th class="px-4 py-3 class5">Избранные</th>
-                    <th class="px-4 py-3 class6">Срочные</th>
+                    <th class="px-4 py-3 class5">Избр.</th>
+                    <th class="px-4 py-3 class6">Сроч.</th>
                     <th class="px-4 py-3 class7">Статус</th>
-                    <th class="px-4 py-3 class8">Дата создан.</th>
-                    <th class="px-4 py-3 class9">Дата изменен.</th>
+                    <th class="px-4 py-3 class8">Дата создан/изменен.</th>
                     <th class="px-4 py-3 class10">Изменить</th>
                 </tr>
                 </thead>
@@ -75,11 +73,32 @@
                             {{$ad->id}}
                         </td>
                         <td class="px-4 py-3 class2">
-                            {{$ad->name}}
+                            <div class="flex items-center text-sm">
+                                <div
+                                    class="relative hidden w-8 h-8 mr-3 rounded-full md:block"
+                                >
+                                    @if (isset($ad->employer->logo))
+                                    <img
+                                        class="object-cover w-full h-full rounded-full"
+                                        src="{{ asset(Storage::url($ad->employer->logo)) }}"
+                                        alt=""
+                                        loading="lazy"
+                                    />
+                                    @endif
+                                    <div
+                                        class="absolute inset-0 rounded-full shadow-inner"
+                                        aria-hidden="true"
+                                    ></div>
+                                </div>
+                                <div>
+                                    <p class="font-semibold">{{$ad->name}}</p>
+                                    <p class="text-xs text-gray-600 dark:text-gray-400">
+                                        {{$ad->employer->name_company}}
+                                    </p>
+                                </div>
+                            </div>
                         </td>
-                        <td class="px-4 py-3 class3">
-                            {{$ad->employer->name_company}}
-                        </td>
+
                         <td class="px-4 py-3 class4">
                             <div class="flex items-center text-sm">
                                 @if ($ad->jobs->count())
@@ -129,11 +148,15 @@
                         </td>
 
                         <td class="px-4 py-3 text-sm class8">
-                            {{ date('d.m.Y', strtotime($ad->created_at)) }}
-                        </td>
+                            <div class="flex items-center text-sm">
+                                <div>
+                                    <p class="font-semibold">{{ date('d.m.Y', strtotime($ad->created_at)) }}</p>
+                                    <p class="text-xs text-gray-600 dark:text-gray-400">
+                                        {{ date('d.m.Y', strtotime($ad->updated_at)) }}
+                                    </p>
+                                </div>
+                            </div>
 
-                        <td class="px-4 py-3 text-sm class9">
-                            {{ date('d.m.Y', strtotime($ad->updated_at)) }}
                         </td>
 
                         <td class="px-4 py-3 text-sm class10">
@@ -148,7 +171,7 @@
         </div>
 
         <div class="grid px-4 py-3 text-xs font-semibold tracking-wide text-gray-500 uppercase border-t dark:border-gray-700 bg-gray-50 sm:grid-cols-9 dark:text-gray-400 dark:bg-gray-800">
-            <?=$ad_employers->appends($_GET)->links('admin.pagginate'); ?>
+            {{ $ad_employers->appends($_GET)->links('admin.pagginate') }}
         </div>
     </div>
 @endsection
