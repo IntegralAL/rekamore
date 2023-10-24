@@ -18,5 +18,6 @@ class reclame extends Model
         'is_hidden',
         'col_vo_click',
         'is_remove',
+        'name',
     ];
 }

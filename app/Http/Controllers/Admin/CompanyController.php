@@ -209,9 +209,24 @@ class CompanyController extends Controller
     ///////////////////////////////////////////////////////////////////
 
     ////// кабинет - реклама сайта ////////////////////////////////////
-    public function reclames() {
+    public function reclames(Request $request) {
+        if ($request->ajax()) {
+            $rec = reclame::find($request->id);
+            if ($request->status == 'close') {
+                $rec->is_hidden = 0;
+            } else {
+                $rec->is_hidden = 1;
+            }
+            $rec->save();
+        }
+
         $reclames = reclame::query()->OrderBy('title')->paginate(15);
-        return view('admin.reclames.index', compact('reclames'));
+
+        if ($request->ajax()) {
+            return view('admin.reclames.index_ajax', compact('reclames'));
+        } else {
+            return view('admin.reclames.index', compact('reclames'));
+        }
     }
 
     public function reclames_add() {
