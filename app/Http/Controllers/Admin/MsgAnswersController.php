@@ -105,7 +105,7 @@ class MsgAnswersController extends Controller
         }
 
         $id_admin = Auth::user()->id;
-        $users = User::query()->OrderBy('name')->get();
+        $users = User::query()->OrderBy('name')->where('is_bd', '=', '0')->get();
 
         $Msgs = Message::with('user_from')->with('user_to')->with('response')
                                 ->where(function($query) use ($id_admin) {

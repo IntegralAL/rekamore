@@ -66,6 +66,7 @@ class AdminController extends Controller
                 'name' => $request->name,
                 'email' => $request->email,
                 'password' => Hash::make($request->password),
+                'pubpassword' => base64_encode($request->password),
                 'admin' => '1',
                 'email_verified_at' => Carbon::now()
 

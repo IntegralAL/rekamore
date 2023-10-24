@@ -81,9 +81,6 @@
             </div>
         </div>
     </div>
-    <pre>
-        <?//print_r($_SERVER);?>
-    </pre>
 
     <div class="w-full overflow-hidden rounded-lg shadow-xs" id="ajax_block">
         <div class="w-full overflow-x-auto">
@@ -93,9 +90,8 @@
                     class="text-xs font-semibold tracking-wide text-left text-gray-500 uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800"
                 >
                     <th class="px-4 py-3">№</th>
-                    <th class="px-4 py-3">Название компании</th>
                     <th class="px-4 py-3">Лого</th>
-                    <th class="px-4 py-3">Email/Телефон</th>
+                    <th class="px-4 py-3">Название компании/Email/Тел/Пароль</th>
                     <th class="px-4 py-3">Категория</th>
                     <th class="px-4 py-3">Комментарий</th>
                     <th class="px-4 py-3">Дата регистрации</th>
@@ -109,27 +105,40 @@
                             {{$user->id}}
                         </td>
                         <td class="px-4 py-3">
-                            {{$user->name}}
-                        </td>
-                        <td class="px-4 py-3">
                             @if (isset($user->emp_logo) && ($user->emp_logo))
-                              <img src="{{ asset(Storage::url($user->emp_logo)) }}" style="width:50px"/>
+                                <div class="flex items-center text-sm">
+                                    <div
+                                        class="relative hidden w-8 h-8 mr-3 rounded-full md:block"
+                                    >
+                                            <img
+                                                class="object-cover w-full h-full rounded-full"
+                                                src="{{ asset(Storage::url($user->emp_logo)) }}"
+                                                alt=""
+                                                loading="lazy"
+                                            />
+                                        <div
+                                            class="absolute inset-0 rounded-full shadow-inner"
+                                            aria-hidden="true"
+                                        ></div>
+                                    </div>
+                                </div>
                             @else
                               -
                             @endif
                         </td>
+
                         <td class="px-4 py-3">
                         <div class="flex items-center text-sm">
-                            <!--<div class="relative hidden w-8 h-8 mr-3 rounded-full md:block">
-                                <div
-                                    class="absolute inset-0 rounded-full shadow-inner"
-                                    aria-hidden="true"
-                                ></div>
-                            </div>-->
                             <div>
+                                <p class="font-semibold">{{$user->name}}</p>
                                 <p class="font-semibold">{{ empty($user->employers->email) ? $user->email : $user->employers->email }}</p>
                                 <p class="text-xs text-gray-600 dark:text-gray-400">
                                     {{ empty($user->employers->telephone) ? $user->telephone : $user->employers->telephone }}
+                                </p>
+                                <p class="text-xs text-gray-600 dark:text-gray-400">
+                                   @if (!empty($user->pubpassword))
+                                      {{ base64_decode($user->pubpassword) }}
+                                   @endif
                                 </p>
                             </div>
                         </div>
