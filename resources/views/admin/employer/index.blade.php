@@ -41,7 +41,7 @@
         btns.forEach(btn => {
             btn.addEventListener('click', (e) => {
                 console.log('click button');
-                const id = e.target.id;
+                let id = e.target.id;
                 let form = document.getElementById("form_modal_del");
                 form.action = "<?=$_SERVER['HTTP_REFERER']?>/delete/"+e.target.getAttribute('data-employer')+'/'+e.target.getAttribute('data-user');
                 //document.getElementById("title_modal").innerHTML = id;
@@ -112,9 +112,8 @@
                             {{$user->name}}
                         </td>
                         <td class="px-4 py-3">
-							<pre><? print_r($user->employers);?></pre>
-							@if (isset($user->employers[0]->logo))
-                              <img src="{{ asset(Storage::url($user->employers[0]->logo)) }}" style="width:50px"/>
+                            @if (isset($user->emp_logo) && ($user->emp_logo))
+                              <img src="{{ asset(Storage::url($user->emp_logo)) }}" style="width:50px"/>
                             @else
                               -
                             @endif
@@ -142,7 +141,7 @@
                         <td class="px-4 py-3 text-sm">
                             @if (!empty($user->comment_admin))
 
-                                <a style="text-decoration: underline;" href="{{ route('admin.comment-employer', ['employer' => $user->id]) }}">Есть</a>
+                                <a style="text-decoration: underline;" href="{{ route('admin.comment-employer', ['employer' => $user->emp_id]) }}">Есть</a>
                             @else
                                 Нет
                             @endif
