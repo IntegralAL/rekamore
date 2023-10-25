@@ -29,6 +29,26 @@
             });
         });
     </script>
+
+    <script>
+        const btns = document.querySelectorAll('.btn_del');
+        btns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                console.log('click button');
+                //let id = e.target.id;
+                let form = document.getElementById("form_modal_del");
+                form.action = "<?=$_SERVER['APP_URL'];?>admin/reclames/delete/"+e.target.getAttribute('data-reclame');
+                //document.getElementById("title_modal").innerHTML = id;
+                console.log(e.target.getAttribute('data-employer'));
+                console.log(e.target.getAttribute('data-user'));
+
+            });
+        });
+    </script>
+@endsection
+
+@section('modal')
+@include('admin.reclames.modal')
 @endsection
 
 @section('search')
@@ -41,6 +61,7 @@
         Добавить рекламу
     </a>
     <br>
+    <pre><? //print_r($_SERVER);?></pre>
     <div class="w-full overflow-hidden rounded-lg shadow-xs" id="ajax_block">
 
         <div class="w-full overflow-x-auto">
@@ -91,13 +112,12 @@
                                 @method('DELETE')
                                 @if ($reclame->is_hidden)
                                     <img class="btn-eye" name="btn_close_{{$reclame->id}}" data-status="close" data-id="{{$reclame->id}}" src="{{asset('/assets/img/close-eye.png')}}" style="width:25px; float:left; margin: 0px 5px 0px 5px; cursor: pointer;" />
-                                    <p style="float:left">|</p>
                                 @else
                                     <img class="btn-eye" name="btn_open_{{$reclame->id}}" data-status="open" data-id="{{$reclame->id}}" src="{{asset('/assets/img/open-eye.png')}}" style="width:25px; float: left; margin: 0px 5px 0px 5px; cursor: pointer;"/>
-                                    <p style="float:left">|</p>
                                 @endif
 
-                                <input class="btn btn-danger" type="submit" style="float:left" value="Удалить"/>
+                                <a @click="openModal" style="cursor: pointer;" data-reclame="{{$reclame->id}}" class="btn_del btn btn-danger">| Удалить</a>
+                                <!--<input class="btn btn-danger" type="submit" style="float:left" value="Удалить"/>-->
                             </form>
                         </td>
                     </tr>
