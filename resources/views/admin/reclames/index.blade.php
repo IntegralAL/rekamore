@@ -37,7 +37,7 @@
                 console.log('click button');
                 //let id = e.target.id;
                 let form = document.getElementById("form_modal_del");
-                form.action = "<?=$_SERVER['REDIRECT_URL'];?>/delete/"+e.target.getAttribute('data-reclame');
+                form.action = "<?=$_SERVER['APP_URL'];?>admin/reclames/delete/"+e.target.getAttribute('data-reclame');
                 //document.getElementById("title_modal").innerHTML = id;
                 console.log(e.target.getAttribute('data-employer'));
                 console.log(e.target.getAttribute('data-user'));

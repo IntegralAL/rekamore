@@ -46,13 +46,12 @@
                         @method('DELETE')
                         @if ($reclame->is_hidden)
                             <img class="btn-eye" name="btn_close_{{$reclame->id}}" data-status="close" data-id="{{$reclame->id}}" src="{{asset('/assets/img/close-eye.png')}}" style="width:25px; float:left; margin: 0px 5px 0px 5px; cursor: pointer;" />
-                            <p style="float:left">|</p>
                         @else
                             <img class="btn-eye" name="btn_open_{{$reclame->id}}" data-status="open" data-id="{{$reclame->id}}" src="{{asset('/assets/img/open-eye.png')}}" style="width:25px; float: left; margin: 0px 5px 0px 5px; cursor: pointer;"/>
-                            <p style="float:left">|</p>
                         @endif
 
-                        <input class="btn btn-danger" type="submit" style="float:left" value="Удалить"/>
+                        <a @click="openModal" style="cursor: pointer;" data-reclame="{{$reclame->id}}" class="btn_del btn btn-danger">| Удалить</a>
+                        <!--<input class="btn btn-danger" type="submit" style="float:left" value="Удалить"/>-->
                     </form>
                 </td>
             </tr>
