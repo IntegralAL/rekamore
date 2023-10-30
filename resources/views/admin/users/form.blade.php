@@ -1,10 +1,38 @@
 <div class="px-4 py-3 mb-8 bg-white rounded-lg shadow-md dark:bg-gray-800">
-    <label class="block text-sm">
+    <!--<label class="block text-sm">
         <span class="text-gray-700 dark:text-gray-400">Имя/Псевдоним</span>
         <input name="name" id="name"
                class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"
                placeholder="Имя/Псевдоним" value="{{ old('name') ?? $user->name ?? '' }}"
         />
+        @error('name')
+        <span class="text-xs text-red-600 dark:text-red-400">
+            {{ $message }}
+        </span>
+        @enderror
+    </label><br>-->
+
+    <input name="name" id="name" type="hidden"
+           class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"
+           placeholder="Имя/Псевдоним" value="{{ old('name') ?? $user->name ?? 'Пользователь базы данных' }}"
+    />
+
+    <label class="block text-sm">
+        <span class="text-gray-700 dark:text-gray-400">Должность</span>
+        <select name="position_work" id="position_work" class="form-control block w-full mt-1 text-sm dark:text-gray-300 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray"
+        ">
+            @isset($list_job_titles)
+                @foreach($list_job_titles as $job_title)
+                    <option value="{{ $job_title->id }}"
+                      @if (isset($user->workers[0]->position_work))
+                            @if($job_title->id == $user->workers[0]->position_work)
+                                selected
+                            @endif
+                       @endif
+                    >{{ $job_title->name }} ({{ $job_title->id }})</option>
+                @endforeach
+            @endisset
+        </select>
         @error('name')
         <span class="text-xs text-red-600 dark:text-red-400">
             {{ $message }}

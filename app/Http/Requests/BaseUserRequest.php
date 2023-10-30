@@ -23,11 +23,17 @@ class BaseUserRequest extends FormRequest
      */
     public function rules()
     {
+
+        $unique ='|unique:users';
+        if (in_array($this->route()->getName(), ['admin.update-basedata'])) {
+            $unique = '|unique:users,email,'.$this->user->id;
+        }
+
         return [
-            'name' => 'required|min:3|max:255',
+            //'name' => 'required|min:3|max:255',
             'surname' => 'required|min:3|max:255',
             'name_man' => 'required|min:3|max:255',
-            'email' => 'required|email|min:5',
+            'email' => 'required|email|min:5'.$unique,
         ];
     }
 
@@ -42,7 +48,8 @@ class BaseUserRequest extends FormRequest
                 'string' => 'Поле «:attribute» должно быть не больше :max символов',
                 'file' => 'Файл «:attribute» должен быть не больше :max Кбайт'
             ],
-            'email' => 'Введите корректный емайл'
+            'email' => 'Введите корректный емайл',
+            'unique' => 'Емайл должен быть уникальным',
 
         ];
     }

@@ -14,6 +14,7 @@ use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CKEditorController;
+use App\Http\Controllers\MediaController;
 use App\Http\Controllers\WorkerController;
 use App\Models\User;
 use App\Http\Controllers\MainController;
@@ -172,6 +173,9 @@ Route::group([
     // кабинет профиль работник - сохранение формы
     Route::post('worker-profile/{worker}', [WorkersController::class, 'form_update_worker'])->name('worker-profile-update');
 
+    // Медиа
+    Route::get('media', [MediaController::class, 'index'])->name('media');
+    Route::delete('media/{media}', [MediaController::class, 'delete'])->name('delete-media');
 
     // кабинет настройки сайта - форма
     Route::get('config', [AdminController::class, 'config_form'])->name('config');

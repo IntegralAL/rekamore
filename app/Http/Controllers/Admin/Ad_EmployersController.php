@@ -31,13 +31,47 @@ class Ad_EmployersController extends Controller
            }
         }
 
-        $ad_employers = Ad_employer::with('employer')->with('jobs')
-            ->where('is_remove', '0')->OrderBy('updated_at', 'desc')->paginate(15);
+        $select_job = Job_title::query()->active()->get();
+        $all_ad = Ad_employer::with('employer')->with('jobs')
+            ->where('is_remove', '0')->get()->count();
+
+        $ad_employers = Ad_employer::where('is_remove', '0');
+
+        $find_job = "";
+        if (isset($request->category_job)) {
+            if ($request->category_job != 'Все вакансии') {
+                $find_job = $request->category_job;
+                $ad_employers = $ad_employers->WhereHas('jobs', function($query) use ($find_job){
+                     return $query->where('name', 'LIKE', '%'.$find_job.'%');
+                });
+            }
+        } else {
+            $ad_employers = $ad_employers->with('jobs');
+        }
+
+        $find_key = "";
+        if (isset($request->find)) {
+            $find_key = $request->find;
+            $ad_employers = $ad_employers->whereHas('employer', function($query) use($find_key) {
+                $query->Where('name_company', 'LIKE', "%$find_key%");
+                $query->orWhere('name', 'LIKE', "%$find_key%");
+            });
+
+        } else {
+            $ad_employers = $ad_employers->with('employer');
+        }
+
+        $ad_employers = $ad_employers->OrderBy('updated_at', 'desc')->paginate(15);
 
         if ($request->ajax()) {
             return view('admin.ad_employers.index_ajax', compact('ad_employers', 'params'));
         } else {
-            return view('admin.ad_employers.index', compact('ad_employers', 'title'));
+            return view('admin.ad_employers.index', compact('ad_employers',
+                                                                'title',
+                                                                          'all_ad',
+                                                                          'find_job',
+                                                                          'find_key',
+                                                                          'select_job'));
         }
     }
 

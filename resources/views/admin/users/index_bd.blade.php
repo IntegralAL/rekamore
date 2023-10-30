@@ -58,7 +58,7 @@
                     <th class="px-4 py-3">№</th>
                     <th class="px-4 py-3">Имя</th>
                     <th class="px-4 py-3">Email/телефон</th>
-                    <th class="px-4 py-3">Статус</th>
+                    <th class="px-4 py-3">Должность</th>
                     <th class="px-4 py-3">Анкета</th>
                     <th class="px-4 py-3">Дата регистрации</th>
                     <th class="px-4 py-3">Изменить</th>
@@ -108,7 +108,7 @@
                         </div>
                     </td>
 
-                    <td class="px-4 py-3 text-xs">
+                    <!--<td class="px-4 py-3 text-xs">
                         <span class="px-2 py-1 font-semibold leading-tight text-green-700 bg-green-100 rounded-full dark:bg-green-700 dark:text-green-100">
                           @if ($user->is_worker)
                               Работник
@@ -125,6 +125,14 @@
                             <span class="px-2 py-1 font-semibold leading-tight text-red-700 bg-red-100 rounded-full dark:text-red-100 dark:bg-red-700">
                                База данных
                             </span>
+                        @endif
+                    </td>-->
+
+                    <td class="px-4 py-3 text-xs">
+                        @if (isset($user->jobtitles[0]->name))
+                            {{ $user->jobtitles[0]->name }}
+                        @else
+                             -
                         @endif
                     </td>
 

@@ -131,6 +131,10 @@ class User extends Authenticatable
         return $query->where('is_remove', '=', '0');
     }
 
+    public function scopeWorker($query) {
+        return $query->where('is_worker', '=', '1');
+    }
+
     public function scopeBaseuser($query) {
         return $query->where('is_bd', '=', '1');
     }

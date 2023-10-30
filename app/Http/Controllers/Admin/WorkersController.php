@@ -33,7 +33,8 @@ class WorkersController extends Controller
         }
 
         $status_work = Job_title::query()->active()->orderBy('name')->get();
-        $users = User::with('jobtitles')->where('is_worker', '1');
+        $users = User::with('jobtitles')->worker()->realuser();
+        $all_worker = $users->count();
 
         $find_status_work = "";
         if (isset($request->status_work)) {
@@ -126,7 +127,8 @@ class WorkersController extends Controller
                                                         'find_key',
                                                                     'find_status_work',
                                                                     'status_work',
-                                                                    'status_wor'));
+                                                                    'status_wor',
+                                                                    'all_worker'));
         }
     }
 
