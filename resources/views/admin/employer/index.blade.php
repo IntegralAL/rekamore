@@ -43,7 +43,7 @@
                 console.log('click button');
                 let id = e.target.id;
                 let form = document.getElementById("form_modal_del");
-                form.action = "<?=$_SERVER['APP_URL']?>admin/employers/delete/"+e.target.getAttribute('data-employer')+'/'+e.target.getAttribute('data-user');
+                form.action = "<?=$_SERVER['APP_URL']?>public/admin/employers/delete/"+e.target.getAttribute('data-employer')+'/'+e.target.getAttribute('data-user');
                 //document.getElementById("title_modal").innerHTML = id;
                 console.log(e.target.getAttribute('data-employer'));
                 console.log(e.target.getAttribute('data-user'));
@@ -160,8 +160,9 @@
                         </td>
                         <td class="px-4 py-3 text-sm">
                             @if (!empty($user->emp_id))
-                                    <a href="{{ route('admin.employer-profile', ['employer' => $user->emp_id]) }}">Изменить</a> |
-                                    <a @click="openModal" style="cursor: pointer;" data-employer="{{$user->emp_id}}" data-user="{{$user->user_id}}" class="btn_del btn btn-danger">Удалить</a>
+                                    <a href="{{ route('admin.employer-profile', ['employer' => $user->emp_id]) }}">Изменить</a>
+                                    @if ($user->emp_id > 2) | <a @click="openModal" style="cursor: pointer;" data-employer="{{$user->emp_id}}" data-user="{{$user->user_id}}" class="btn_del btn btn-danger">Удалить</a>
+                                    @endif
                             @endif
                         </td>
                         <!--<td class="px-4 py-3 text-sm">

@@ -76,13 +76,13 @@ class Ad_EmployersController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     *
+     * Show the form for creating a new resource
      * @return \Illuminate\Http\Response
      */
     public function create()
     {
-        //
+        $job_titles = Job_title::query()->active()->get();
+        return view('admin.ad_employers.add', compact('job_titles'));
     }
 
     /**
@@ -93,7 +93,31 @@ class Ad_EmployersController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $params = $request->all();
+        unset($params->position_work);
+        $rules = [
+            'name' => 'required|min:3',
+        ];
+        $messages = [
+            'required' => 'Укажите обязательное поле',
+        ];
+        $validator = Validator::make($params, $rules, $messages);
+
+        if ($validator->fails()) {
+            return redirect()->route('admin.add-ad-employers')
+                ->withErrors($validator);
+        } else {
+            $ad_employer = new Ad_employer();
+            $params['employer_id'] = 1;
+            $data_ad = $ad_employer->create($params);
+            $data_ad->jobs()->sync($request->position_work);
+            //$ad_employer->jobs()->sync($request->position_work);
+
+
+            return redirect()->route('admin.ad-employers')
+                ->with('success', 'Данные были успешно сохранены');
+        }
+        return redirect()->route('admin.ad-employers');
     }
 
     /**
@@ -165,6 +189,9 @@ class Ad_EmployersController extends Controller
      */
     public function destroy(Ad_employer $ad_employer)
     {
-        //
+        $ad_employer->is_remove = 1;
+        $ad_employer->save();
+
+        return redirect()->route('admin.ad-employers');
     }
 }

@@ -62,9 +62,14 @@
         </div>
     </div>
 
-    <button style="margin-bottom: 10px; width:165px" id="refresh_btn" name="refresh_btn" class="px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple">
-        Обновить вакансии
-    </button>
+    <div>
+        <button style="margin-bottom: 10px; width:165px; display: inline-block;" id="refresh_btn" name="refresh_btn" class="px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple">
+            Обновить вакансии
+        </button>
+        <a href="{{ route('admin.add-ad-employers') }}" style="margin-bottom: 10px; width:310px; display: inline-block;" class="px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple">
+            Добавить вакансии от администратора
+        </a>
+    </div>
     <div class="w-full overflow-hidden rounded-lg shadow-xs" id="ajax_block">
         <div class="w-full overflow-x-auto">
             <table class="w-full whitespace-no-wrap">
@@ -180,9 +185,12 @@
                         </td>
 
                         <td class="px-4 py-3 text-sm class10">
-                            <a href="{{ route('admin.edit-ad-employers', ['ad_employer' => $ad->id]) }}">
-                                Изменить
-                            </a>
+                            <form action="{{ route('admin.delete-ad-employer', ['ad_employer' => $ad->id]) }}" method="POST">
+                                <a href="{{ route('admin.edit-ad-employers', ['ad_employer' => $ad->id]) }}">Изменить</a> |
+                                @csrf
+                                @method('DELETE')
+                                <input class="btn btn-danger" type="submit" value="Удалить"/>
+                            </form>
                         </td>
                     </tr>
                 @endforeach

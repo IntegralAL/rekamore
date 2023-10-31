@@ -27,7 +27,7 @@ class EmployersController extends Controller
 
         $users = User::with('employers')->select(['users.*','users.id as usr_id', 'emp.id as emp_id', 'emp.logo as emp_logo', 'emp.*'])
             ->join('employers as emp','emp.user_id','users.id')
-            ->where('users.is_worker', '0')->Realuser();
+            ->where('users.is_worker', '0')->Realuser()->Notadmin();
         $all_employer = $users->count();
 
         $find_cat = "";
@@ -57,7 +57,11 @@ class EmployersController extends Controller
         if ($request->ajax()) {
             return view('admin.employer.index_ajax', compact('users'));
         } else {
-            return view('admin.employer.index', compact('users', 'find_key', 'find_cat', 'all_employer', 'select_category'));
+            return view('admin.employer.index', compact('users',
+                                                            'find_key',
+                                                                      'find_cat',
+                                                                      'all_employer',
+                                                                      'select_category'));
         }
     }
 
@@ -144,10 +148,17 @@ class EmployersController extends Controller
     public function delete_employer(Employer $employer, User $user) {
         try {
             if (!empty($employer)) {
-                $employer->ads()->delete();
                 if (!empty($employer->logo)) {
                     Storage::delete($employer->logo);
                 }
+
+                foreach($employer->ads as $ad) {
+                    $ads = Ad_employer::find($ad->id);
+                    $ads->employer_id = 2;
+                    $ads->is_remove = 1;
+                    $ads->save();
+                }
+
                 $employer->delete();
             }
         } finally {

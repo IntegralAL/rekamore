@@ -27,6 +27,10 @@ class Employer extends Model
         'oficial_status',
         'social_is',
         'sending_is',
+        'category',
+        'comment_admin',
+        'code',
+        'status_hidden'
         ];
 
     /*

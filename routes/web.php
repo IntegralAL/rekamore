@@ -115,9 +115,9 @@ Route::group([
 ], function () {
 // Форма регистрации
     Route::get('register', [AdminController::class, 'register'])->name('register');
-
 // Создание пользователя
     Route::post('register', [AdminController::class, 'create'])->name('create');
+
 //Форма входа
     Route::get('login', [AdminController::class, 'login'])->name('login');
 
@@ -207,8 +207,11 @@ Route::group([
 
     // кабинет - вакансии
     Route::get('ad-employers', [Ad_EmployersController::class, 'index'])->name('ad-employers');
+    Route::get('ad-employers/add', [Ad_EmployersController::class, 'create'])->name('add-ad-employers');
+    Route::post('ad-employers/add', [Ad_EmployersController::class, 'store'])->name('store-ad-employers');
     Route::get('ad-employers/edit/{ad_employer}', [Ad_EmployersController::class, 'edit'])->name('edit-ad-employers');
     Route::post('ad-employers/edit/{ad_employer}', [Ad_EmployersController::class, 'update'])->name('update-ad-employers');
+    Route::delete('ad-employers/delete/{ad_employer}', [Ad_EmployersController::class, 'destroy'])->name('delete-ad-employer');
 
     // кабинет - категории
     //Route::get('categories', [AdminController::class, 'index'])->name('categories');
@@ -223,7 +226,7 @@ Route::group([
     // CRUD-операции над справочником Образование
     Route::resource('education', EducationController::class, ['except' => ['show']]);
 
-    Route::get('program-education/{education}/{level}', [EducationController::class, 'add_program'])->name('add-program-education');
+    Route::get('program-education', [EducationController::class, 'add_program'])->name('add-program-education');
     Route::post('program-education', [EducationController::class, 'store_program'])->name('store-program-education');
 
     //Route::get('job-titles', [AdminController::class, 'index'])->name('job-titles');

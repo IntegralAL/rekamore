@@ -22,7 +22,13 @@
         Создание аккаунта администратора
     </h1>
     <form method="POST" action="{{ route('admin.create') }}">
-        @csrf
+    @csrf
+
+    <input type="hidden" id="code_emp" name="code_emp"
+           class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"
+           placeholder="" value="{{ $code_emp }}"
+    />
+
     <label class="block text-sm">
         <span class="text-gray-700 dark:text-gray-400">Имя</span>
         <input id="name" name="name"
