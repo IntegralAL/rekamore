@@ -365,14 +365,3 @@ Route::get('workers/profile/{worker}', [WorkerController::class, 'profile'])->na
 
 //Страница вакансии
 Route::get('employer/ad/{ad_employer}', [AdEmployerController::class, 'ad_employer'])->name('ad-employer');
-
-Route::get('clear/', function() {
- Artisan::call('config:cache');
-  Artisan::call('cache:clear');
-  Artisan::call('config:clear');
-  Artisan::call('view:clear');
-  Artisan::call('route:clear');
-  exec('rm -f ' . storage_path('logs/.log'));
-  exec('rm -f ' . base_path('.log'));
-  return "Cache is cleared";
-})->name('clear.cache');
