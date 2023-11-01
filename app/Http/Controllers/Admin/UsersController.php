@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BaseUserRequest;
+use App\Models\Job_title;
 use App\Models\User;
+use App\Models\Worker;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -62,26 +64,40 @@ class UsersController extends Controller
     }
 
     public function add_bd() {
-        return view('admin.users.add');
+        $list_job_titles = Job_title::query()->active()->orderBy('name', 'asc')->get();
+        return view('admin.users.add', compact('list_job_titles'));
     }
 
     public function add_store_bd(BaseUserRequest $request) {
         $params =  $request->all();
+        $position_work = $request->position_work;
 
         if ($request->has('file')) {
             $params['file'] = $request->file('file')->store('basedata', 'public');
         }
 
+        if (isset($request->name)) {
+            $params['name'] = $request->surname." ".$request->name_man." ".$request->surname2;
+        }
+
         $user = User::create($params);
+        $user_id = $user->id;
+        $worker = new Worker();
+        $worker->position_work = $position_work;
+        $worker->user_id = $user_id;
+        $worker->save();
+
         return redirect()->route('admin.basedata');
     }
 
     public function edit_bd(User $user) {
-        return view('admin.users.edit', compact('user'));
+        $list_job_titles = Job_title::query()->active()->orderBy('name', 'asc')->get();
+        return view('admin.users.edit', compact('user', 'list_job_titles'));
     }
 
     public function update_bd(BaseUserRequest $request, User $user) {
         $params = $request->all();
+        $position_work = $request->position_work;
 
         if ($request->has('file')) {
             if (!empty($user->file)) Storage::delete($user->file);
@@ -90,7 +106,22 @@ class UsersController extends Controller
             if (!empty($user->image)) $params['file'] = $user->file;
         }
 
+        if (isset($request->name)) {
+            $params['name'] = $request->surname." ".$request->name_man." ".$request->surname2;
+        }
+
         $user->update($params);
+        if (isset($user->workers[0]->id)) {
+            $worker = Worker::find($user->workers[0]->id);
+            $worker->position_work = $position_work;
+            $worker->save();
+        } else {
+            $worker = new Worker();
+            $worker->user_id = $user->id;
+            $worker->position_work = $position_work;
+            $worker->save();
+        }
+
         return redirect()->route('admin.basedata');
     }
 

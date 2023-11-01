@@ -63,7 +63,7 @@
                     @if ($id_admin == 1)
                     <th class="px-4 py-3">Админ</th>
                     @endif
-                    <th class="px-4 py-3">Дата регистрации</th>
+                    <th class="px-4 py-3">Дата регист.</th>
                 </tr>
                 </thead>
                 <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">

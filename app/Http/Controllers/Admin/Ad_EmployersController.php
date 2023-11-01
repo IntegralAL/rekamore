@@ -31,24 +31,58 @@ class Ad_EmployersController extends Controller
            }
         }
 
-        $ad_employers = Ad_employer::with('employer')->with('jobs')
-            ->where('is_remove', '0')->OrderBy('updated_at', 'desc')->paginate(15);
+        $select_job = Job_title::query()->active()->get();
+        $all_ad = Ad_employer::with('employer')->with('jobs')
+            ->where('is_remove', '0')->get()->count();
+
+        $ad_employers = Ad_employer::where('is_remove', '0');
+
+        $find_job = "";
+        if (isset($request->category_job)) {
+            if ($request->category_job != 'Все вакансии') {
+                $find_job = $request->category_job;
+                $ad_employers = $ad_employers->WhereHas('jobs', function($query) use ($find_job){
+                     return $query->where('name', 'LIKE', '%'.$find_job.'%');
+                });
+            }
+        } else {
+            $ad_employers = $ad_employers->with('jobs');
+        }
+
+        $find_key = "";
+        if (isset($request->find)) {
+            $find_key = $request->find;
+            $ad_employers = $ad_employers->whereHas('employer', function($query) use($find_key) {
+                $query->Where('name_company', 'LIKE', "%$find_key%");
+                $query->orWhere('name', 'LIKE', "%$find_key%");
+            });
+
+        } else {
+            $ad_employers = $ad_employers->with('employer');
+        }
+
+        $ad_employers = $ad_employers->OrderBy('updated_at', 'desc')->paginate(15);
 
         if ($request->ajax()) {
             return view('admin.ad_employers.index_ajax', compact('ad_employers', 'params'));
         } else {
-            return view('admin.ad_employers.index', compact('ad_employers', 'title'));
+            return view('admin.ad_employers.index', compact('ad_employers',
+                                                                'title',
+                                                                          'all_ad',
+                                                                          'find_job',
+                                                                          'find_key',
+                                                                          'select_job'));
         }
     }
 
     /**
-     * Show the form for creating a new resource.
-     *
+     * Show the form for creating a new resource
      * @return \Illuminate\Http\Response
      */
     public function create()
     {
-        //
+        $job_titles = Job_title::query()->active()->get();
+        return view('admin.ad_employers.add', compact('job_titles'));
     }
 
     /**
@@ -59,7 +93,31 @@ class Ad_EmployersController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $params = $request->all();
+        unset($params->position_work);
+        $rules = [
+            'name' => 'required|min:3',
+        ];
+        $messages = [
+            'required' => 'Укажите обязательное поле',
+        ];
+        $validator = Validator::make($params, $rules, $messages);
+
+        if ($validator->fails()) {
+            return redirect()->route('admin.add-ad-employers')
+                ->withErrors($validator);
+        } else {
+            $ad_employer = new Ad_employer();
+            $params['employer_id'] = 1;
+            $data_ad = $ad_employer->create($params);
+            $data_ad->jobs()->sync($request->position_work);
+            //$ad_employer->jobs()->sync($request->position_work);
+
+
+            return redirect()->route('admin.ad-employers')
+                ->with('success', 'Данные были успешно сохранены');
+        }
+        return redirect()->route('admin.ad-employers');
     }
 
     /**
@@ -131,6 +189,9 @@ class Ad_EmployersController extends Controller
      */
     public function destroy(Ad_employer $ad_employer)
     {
-        //
+        $ad_employer->is_remove = 1;
+        $ad_employer->save();
+
+        return redirect()->route('admin.ad-employers');
     }
 }

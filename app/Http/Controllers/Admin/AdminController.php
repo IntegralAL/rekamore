@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Classes\Tools;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CompanyRequest;
 use App\Models\Company;
@@ -28,12 +29,15 @@ class AdminController extends Controller
     }
 
     public function register() {
-       return view('admin.register');
+       $code_emp = Tools::generator_id(10);
+       return view('admin.register', compact('code_emp'));
     }
 
     public function create(Request $request) {
 
-       $rules = [
+        $params = $request->all();
+        unset($params['code_emp']);
+        $rules = [
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
             'password' => 'required|string|min:8|confirmed',
@@ -54,23 +58,30 @@ class AdminController extends Controller
             ],
         ];
 
-        $validator = Validator::make($request->all(), $rules, $messages);
+        $validator = Validator::make($params, $rules, $messages);
 
         if ($validator->fails()) {
-            return back()->withErrors($validator)->withInput();                    //->route('admin.register')
+            return back()->withErrors($validator)->withInput();
 
         } else {
-            $params = $request->all();
+            try {
+                $user = User::create([
+                            'name' => $request->name,
+                            'email' => $request->email,
+                            'password' => Hash::make($request->password),
+                            'pubpassword' => base64_encode($request->password),
+                            'admin' => '1',
+                            'is_worker' => '0',
+                            'email_verified_at' => Carbon::now()
+                ]);
+            } finally {
+                $emp = Employer::create([
+                    'name_company' => 'Администратор',
+                    'user_id' => $user->id,
+                    'code' => $request->code_emp
+                ]);
+            }
 
-            User::create([
-                'name' => $request->name,
-                'email' => $request->email,
-                'password' => Hash::make($request->password),
-                'pubpassword' => base64_encode($request->password),
-                'admin' => '1',
-                'email_verified_at' => Carbon::now()
-
-            ]);
             return redirect()
                 ->route('admin.login')
                 ->with('success', 'Вы успешно зарегистрировались');

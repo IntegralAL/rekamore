@@ -2,6 +2,6 @@
 
 @section('content')
     <form method="POST" action="{{ route('admin.education.store') }}" enctype="multipart/form-data">
-        @include('admin.education.form')
+        @include('admin.education.form-add')
     </form>
 @endsection
