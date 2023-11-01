@@ -70,17 +70,8 @@ class EducationController extends Controller
      */
     public function edit(Education $education)
     {
-        /*$program1 = ProgramEducation::query()->where('education_id', '=', $education->id)
-            ->where('level', '=', '1')->get();
-        $program2 = ProgramEducation::query()->where('education_id', '=', $education->id)
-            ->where('level', '=', '2')->get();
-        $program3 = ProgramEducation::query()->where('education_id', '=', $education->id)
-            ->where('level', '=', '3')->get();
-        */
-
         $program = ProgramEducation::query()->where('education_id', '=', $education->id)
             ->orderBy('level')->get();
-
         return view('admin.education.edit', compact('education', 'program'));
     }
 
@@ -126,6 +117,13 @@ class EducationController extends Controller
     public function store_program(ProgramEducationRequest $request) {
         $education = $request->education_id;
         ProgramEducation::create($request->all());
+
+        return redirect()->route('admin.education.edit', ['education' => $education]);
+    }
+
+    public function delete_program(ProgramEducation $program, Education $education) {
+        $education = $education->id;
+        $program->delete();
 
         return redirect()->route('admin.education.edit', ['education' => $education]);
     }

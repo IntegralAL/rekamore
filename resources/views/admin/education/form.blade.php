@@ -139,6 +139,7 @@
                 <label class="block text-sm">
                     <h4 class="mb-4 text-lg font-semibold text-gray-600 dark:text-gray-300">Специальность: {{$pro->name}}</h4>
                     <span class="text-gray-700 dark:text-gray-400">Описание: {{$pro->text}}</span>
+                    <a href="{{ route('admin.delete-program-education', ['program' => $pro->id, 'education' => $education->id]) }}">Удалить</a>
                 </label><br><hr>
              @endforeach
                     </div>
