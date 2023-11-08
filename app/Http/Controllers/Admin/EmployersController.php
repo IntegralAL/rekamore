@@ -18,17 +18,27 @@ class EmployersController extends Controller
 {
     public function index(Request $request) {
         //$all_employer = User::where('is_worker', '0')->count();
-
+       $all_public = -1;
+       $all_status = -1;
         if ($request->ajax()) {
             $user = User::find($request->id);
             $request->offsetUnset('id');
             $user->update($request->all());
         }
 
-        $users = User::with('employers')->select(['users.*','users.id as usr_id', 'emp.id as emp_id', 'emp.logo as emp_logo', 'emp.*'])
+        $users = User::with('employers')->select(['users.*','users.id as usr_id', 'emp.id as emp_id', 'emp.code as code_id', 'emp.logo as emp_logo', 'emp.*'])
             ->join('employers as emp','emp.user_id','users.id')
-            ->where('users.is_worker', '0')->Realuser()->Notadmin();
+            ->where('users.is_worker', '0')->Realuser(); //->Notadmin();
         $all_employer = $users->count();
+
+        $all_public = Employer::where('status_hidden', '=', '0')->
+                                count();
+
+        $all_status = Employer::where(function($query) {
+                                    $query->Where('category', '=', 'Не оплачен')
+                                        ->orWhere('category', '=', 'Не определен')
+                                        ->orWhere('category', '=', 'Согласование');
+                                })->count();
 
         $find_cat = "";
         if (isset($request->category)) {
@@ -61,6 +71,8 @@ class EmployersController extends Controller
                                                             'find_key',
                                                                       'find_cat',
                                                                       'all_employer',
+                                                                      'all_public',
+                                                                      'all_status',
                                                                       'select_category'));
         }
     }
