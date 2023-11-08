@@ -25,7 +25,7 @@
                     <th class="px-4 py-3">№</th>
                     <th class="px-4 py-3">Название образования</th>
                     <th class="px-4 py-3">Редактировать</th>
-                    <th class="px-4 py-3">Дата создания</th>
+                    <th class="px-4 py-3">Дата создан/изменен</th>
                 </tr>
                 </thead>
                 <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
@@ -47,7 +47,14 @@
                             </form>
                         </td>
                          <td class="px-4 py-3">
-                            {{ date('d.m.Y', strtotime($cat->created_at))}}
+                             <div class="flex items-center text-sm">
+                                 <div>
+                                     <p class="font-semibold">{{ date('d.m.Y', strtotime($cat->created_at)) }}</p>
+                                     <p class="text-xs text-gray-600 dark:text-gray-400">
+                                         {{ date('d.m.Y', strtotime($cat->updated_at)) }}
+                                     </p>
+                                 </div>
+                             </div>
                         </td>
                     </tr>
                 @endforeach
