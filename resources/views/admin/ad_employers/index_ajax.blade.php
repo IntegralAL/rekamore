@@ -108,7 +108,6 @@
                                     </p>
                                 </div>
                             </div>
-
                         </td>
 
                         <td class="px-4 py-3 text-sm class10 text-xs">
