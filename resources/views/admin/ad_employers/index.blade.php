@@ -131,9 +131,9 @@
                                     <?php $i = 0;?>
                                     @foreach ($ad->jobs as $title)
                                            <?php if ($i==0) {?>
-                                           <p class="font-semibold">{{ mb_strimwidth($title->name, 0, 35, "...") }}</p>
+                                           <p class="font-semibold text-xs">{{ mb_strimwidth($title->name, 0, 35, "...") }}</p>
                                            <?php } else {?>
-                                               <p class="font-semibold">/ {{ mb_strimwidth($title->name, 0, 35, "...") }}</p>
+                                               <p class="font-semibold text-xs">/ {{ mb_strimwidth($title->name, 0, 35, "...") }}</p>
                                            <?php }
                                            $i++;
                                            ?>
