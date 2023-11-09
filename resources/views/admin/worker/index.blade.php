@@ -83,10 +83,10 @@
                 <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
                 @foreach($users as $user)
                     <tr class="text-gray-700 dark:text-gray-400">
-                        <td class="px-4 py-3">
+                        <td class="px-4 py-3 text-xs">
                             {{$user->id}}
                         </td>
-                        <td class="px-4 py-3">
+                        <td class="px-4 py-3 text-xs">
                             @if (isset($user->workers[0]->photo))
                                 <div class="flex items-center text-sm">
                                     <div
@@ -109,7 +109,7 @@
                             @endif
                         </td>
 
-                        <td class="px-4 py-3">
+                        <td class="px-4 py-3 text-xs">
                             <div class="flex items-center text-sm">
                                 <div>
                                     <p class="font-semibold">
@@ -127,7 +127,7 @@
                             </div>
                         </td>
 
-                        <td class="px-4 py-3">
+                        <td class="px-4 py-3 text-xs">
                             @if (isset($user->workers[0]->status_work))
                                 {{ $status_wor[$user->workers[0]->status_work] }}
                             @else
@@ -152,17 +152,17 @@
                                 </span>
                             @endif
                         </td>
-                        <td class="px-4 py-3 text-sm">
+                        <td class="px-4 py-3 text-xs">
                           @if (isset($user->jobtitles[0]->name))
                             {{ $user->jobtitles[0]->name }}
                           @else
                             Не задана
                           @endif
                         </td>
-                        <td class="px-4 py-3 text-sm">
+                        <td class="px-4 py-3 text-xs">
                             {{ date('d.m.Y h:i:s', strtotime($user->created_at)) }}
                         </td>
-                        <td class="px-4 py-3 text-sm">
+                        <td class="px-4 py-3 text-xs">
                             <!--if ($user->id > 1)-->
                                 @if (isset($user->workers[0]->id))
                                 <a href="{{ route('admin.worker-profile-edit', ['worker' => $user->workers[0]->id]) }}">Изменить</a>

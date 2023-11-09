@@ -18,13 +18,13 @@
                 <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
                 @foreach($ad_employers as $ad)
                     <tr class="text-gray-700 dark:text-gray-400">
-                        <td class="px-4 py-3 class1">
+                        <td class="px-4 py-3 class1 text-xs">
                             <input type="checkbox" class="box" name="vacan_{{$ad->id}}" id="vacan_{{$ad->id}}" value="{{$ad->id}}"/>
                         </td>
-                        <td class="px-4 py-3 class1">
+                        <td class="px-4 py-3 class1 text-xs">
                             {{$ad->id}}
                         </td>
-                        <td class="px-4 py-3 class2">
+                        <td class="px-4 py-3 class2 text-xs">
                             <div class="flex items-center text-sm">
                                 <div
                                     class="relative hidden w-8 h-8 mr-3 rounded-full md:block"
@@ -51,8 +51,8 @@
                             </div>
                         </td>
 
-                        <td class="px-4 py-3 class4">
-                            <div class="flex items-center text-sm">
+                        <td class="px-4 py-3 class4 text-xs">
+                            <div class="flex items-center text-xs">
                                 @if ($ad->jobs->count())
                                     <div>
                                         <?php $i = 0;?>
@@ -71,7 +71,7 @@
 
                         </td>
 
-                        <td class="px-4 py-3 text-sm class5">
+                        <td class="px-4 py-3 text-sm class5 text-xs">
                             @if ($ad->favorite_vacancy==1)
                                 <span class="px-2 py-1 font-semibold leading-tight text-green-700 bg-green-100 rounded-full dark:bg-green-700 dark:text-green-100">
                                     Да
@@ -83,7 +83,7 @@
                             @endif
                         </td>
 
-                        <td class="px-4 py-3 text-sm class6">
+                        <td class="px-4 py-3 text-sm class6 text-xs">
                             @if ($ad->sroch_vacancy==1)
                                 <span class="px-2 py-1 font-semibold leading-tight text-green-700 bg-green-100 rounded-full dark:bg-green-700 dark:text-green-100">
                                     Да
@@ -95,11 +95,11 @@
                             @endif
                         </td>
 
-                        <td class="px-4 py-3 text-sm class7">
+                        <td class="px-4 py-3 text-sm class7 text-xs">
                             {{ $ad->status }}
                         </td>
 
-                        <td class="px-4 py-3 text-sm class8">
+                        <td class="px-4 py-3 text-sm class8 text-xs">
                             <div class="flex items-center text-sm">
                                 <div>
                                     <p class="font-semibold">{{ date('d.m.Y', strtotime($ad->created_at)) }}</p>
@@ -108,10 +108,9 @@
                                     </p>
                                 </div>
                             </div>
-
                         </td>
 
-                        <td class="px-4 py-3 text-sm class10">
+                        <td class="px-4 py-3 text-sm class10 text-xs">
                             <a href="{{ route('admin.edit-ad-employers', ['ad_employer' => $ad->id]) }}">
                                 Изменить
                             </a>

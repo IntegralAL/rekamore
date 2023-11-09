@@ -40,6 +40,26 @@
             });
         });
     </script>
+
+    <script>
+        const btns = document.querySelectorAll('.btn_del');
+        btns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                console.log('click button');
+                let id = e.target.id;
+                let form = document.getElementById("form_modal_del");
+                form.action = "<?=$_SERVER['APP_URL']?>admin/basedata/delete/"+e.target.getAttribute('data-user');
+                //document.getElementById("title_modal").innerHTML = id;
+                console.log(e.target.getAttribute('data-employer'));
+                console.log(e.target.getAttribute('data-user'));
+
+            });
+        });
+    </script>
+@endsection
+
+@section('modal')
+    @include('admin.users.modal')
 @endsection
 
 @section('search')
@@ -67,10 +87,10 @@
                 <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
                 @foreach($users as $user)
                 <tr class="text-gray-700 dark:text-gray-400">
-                    <td class="px-4 py-3">
+                    <td class="px-4 py-3 text-xs">
                        {{$user->id}}
                     </td>
-                    <td class="px-4 py-3">
+                    <td class="px-4 py-3 text-xs">
                         <!--<div class="flex items-center text-sm">
                             <div class="relative hidden w-8 h-8 mr-3 rounded-full md:block">
                                 <div
@@ -91,7 +111,7 @@
                         {{ $user->name }}
                     </td>
 
-                    <td class="px-4 py-3">
+                    <td class="px-4 py-3 text-xs">
                         <div class="flex items-center text-sm">
                             <!--<div class="relative hidden w-8 h-8 mr-3 rounded-full md:block">
                                 <div
@@ -136,7 +156,7 @@
                         @endif
                     </td>
 
-                    <td class="px-4 py-3 text-sm">
+                    <td class="px-4 py-3 text-xs">
                         @if (isset($user->workers[0]->id))
                             <!--<a href="{{ route('admin.worker-profile-edit', ['worker' => $user->workers[0]->id]) }}">Править</a> |-->
                             <!--<a href="{{ route('admin.doc-basedata', ['user' => $user->id]) }}">Скачать</a>-->
@@ -148,17 +168,15 @@
                         @endisset
                     </td>
 
-                    <td class="px-4 py-3 text-sm">
+                    <td class="px-4 py-3 text-xs">
                         {{ date('d.m.Y', strtotime($user->created_at)) }}
                     </td>
 
-                    <td class="px-4 py-3 text-sm_">
-                        <form action="{{ route('admin.delete-basedata', ['user' => $user->id]) }}" method="POST">
-                            <a href="{{ route('admin.edit-basedata', ['user' => $user->id]) }}">Изменить</a> |
-                            @csrf
-                            @method('DELETE')
-                            <input class="btn btn-danger" type="submit" value="Удалить"/>
-                        </form>
+                    <td class="px-4 py-3 text-xs text-sm_">
+                        @if (!empty($user->id))
+                            <a href="{{ route('admin.edit-basedata', ['user' => $user->id]) }}">Изменить</a>
+                             | <a @click="openModal" style="cursor: pointer;" data-user="{{$user->id}}" class="btn_del btn btn-danger">Удалить</a>
+                        @endif
                     </td>
                 </tr>
                 @endforeach

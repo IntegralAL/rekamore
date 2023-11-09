@@ -43,7 +43,7 @@
                 console.log('click button');
                 let id = e.target.id;
                 let form = document.getElementById("form_modal_del");
-                form.action = "<?=$_SERVER['APP_URL']?>public/admin/employers/delete/"+e.target.getAttribute('data-employer')+'/'+e.target.getAttribute('data-user');
+                form.action = "<?=$_SERVER['APP_URL']?>admin/employers/delete/"+e.target.getAttribute('data-employer')+'/'+e.target.getAttribute('data-user');
                 //document.getElementById("title_modal").innerHTML = id;
                 console.log(e.target.getAttribute('data-employer'));
                 console.log(e.target.getAttribute('data-user'));
@@ -136,15 +136,15 @@
                 <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
                 @foreach($users as $user)
                     <tr class="text-gray-700 dark:text-gray-400">
-                        <td class="px-4 py-3">
+                        <td class="px-4 py-3 text-xs">
                             {{$user->id}}
                         </td>
-                        <td class="px-4 py-3">
+                        <td class="px-4 py-3 text-xs">
                           @if (isset($user->code_id))
                             {{$user->code_id}}
                           @endif
                         </td>
-                        <td class="px-4 py-3">
+                        <td class="px-4 py-3 text-xs">
                             @if (isset($user->emp_logo) && ($user->emp_logo))
                                 <div class="flex items-center text-sm">
                                     <div
@@ -167,7 +167,7 @@
                             @endif
                         </td>
 
-                        <td class="px-4 py-3">
+                        <td class="px-4 py-3 text-xs">
                         <div class="flex items-center text-sm">
                             <div>
                                 <p class="font-semibold">{{$user->name}}</p>
@@ -184,10 +184,10 @@
                         </div>
 
                         </td>
-                        <td class="px-4 py-3 text-sm">
+                        <td class="px-4 py-3 text-xs">
                             {{ $user->category }}
                         </td>
-                        <td class="px-4 py-3 text-sm">
+                        <td class="px-4 py-3 text-xs">
                             @if (!empty($user->comment_admin))
 
                                 <a style="text-decoration: underline;" href="{{ route('admin.comment-employer', ['employer' => $user->emp_id]) }}">Есть</a>
@@ -195,10 +195,10 @@
                                 Нет
                             @endif
                         </td>
-                        <td class="px-4 py-3 text-sm">
+                        <td class="px-4 py-3 text-xs">
                             {{ date('d.m.Y', strtotime($user->created_at)) }}
                         </td>
-                        <td class="px-4 py-3 text-sm">
+                        <td class="px-4 py-3 text-xs">
                             @if (!empty($user->emp_id))
                                     <a href="{{ route('admin.employer-profile', ['employer' => $user->emp_id]) }}">Изменить</a>
                                     @if ($user->emp_id > 2) | <a @click="openModal" style="cursor: pointer;" data-employer="{{$user->emp_id}}" data-user="{{$user->user_id}}" class="btn_del btn btn-danger">Удалить</a>

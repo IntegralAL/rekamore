@@ -1,7 +1,23 @@
 @extends('layout.admin', ['title' => 'Админка - Справочник образование'])
 
 @section('script')
+    <script>
+        const btns = document.querySelectorAll('.btn_del');
+        btns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                console.log('click button');
+                let id = e.target.id;
+                let form = document.getElementById("form_modal_del");
+                form.action = "<?=$_SERVER['APP_URL']?>admin/education/"+e.target.getAttribute('data-education');
+                //document.getElementById("title_modal").innerHTML = id;
+                console.log(e.target.getAttribute('data-education'));
+            });
+        });
+    </script>
+@endsection
 
+@section('modal')
+    @include('admin.education.modal')
 @endsection
 
 @section('search')
@@ -39,12 +55,10 @@
                         </td>
 
                         <td class="px-4 py-3 text-sm_">
-                            <form action="{{ route('admin.education.destroy', ['education' => $cat->id]) }}" method="POST">
-                                <a href="{{ route('admin.education.edit', ['education' => $cat->id]) }}">Изменить</a> |
-                                @csrf
-                                @method('DELETE')
-                                <input class="btn btn-danger" type="submit" value="Удалить"/>
-                            </form>
+                            @if ($cat->id)
+                              <a href="{{ route('admin.education.edit', ['education' => $cat->id]) }}">Изменить</a>
+                            | <a @click="openModal" style="cursor: pointer;" data-education="{{$cat->id}}" class="btn_del btn btn-danger">Удалить</a>
+                            @endif
                         </td>
                          <td class="px-4 py-3">
                              <div class="flex items-center text-sm">
