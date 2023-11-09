@@ -52,26 +52,26 @@
                 <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
                 @foreach($Jobs as $job)
                     <tr class="text-gray-700 dark:text-gray-400">
-                        <td class="px-4 py-3">
+                        <td class="px-4 py-3 text-xs">
                             {{$job->id}}
                         </td>
-                        <td class="px-4 py-3">
+                        <td class="px-4 py-3 text-xs">
                          @if (empty($job->parent->id))
                              Не задан
                          @else
-                            {{$job->parent->name}} ({{$job->parent->id}})
+                             {{ mb_strimwidth($job->parent->name, 0, 35, "...") }}({{$job->parent->id}})
                          @endif
                         </td>
-                        <td class="px-4 py-3">
-                            {{$job->name}}
+                        <td class="px-4 py-3 text-xs">
+                            {{ mb_strimwidth($job->name, 0, 35, "...") }}
                         </td>
-                        <td class="px-4 py-3">
+                        <td class="px-4 py-3 text-xs">
                             {{$job->sort}}
                         </td>
-                        <td class="px-4 py-3 text-sm">
+                        <td class="px-4 py-3 text-sm text-xs">
                             {{ $job->created_at }}
                         </td>
-                        <td class="px-4 py-3 text-sm_">
+                        <td class="px-4 py-3 text-sm_ text-xs">
                             <form action="{{ route('admin.job-titles.destroy', ['job_title' => $job->id]) }}" method="POST">
                                 <a href="{{ route('admin.job-titles.edit', ['job_title' => $job->id]) }}">Изменить</a> |
                                 @csrf

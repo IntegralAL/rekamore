@@ -47,20 +47,20 @@
                 <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
                 @foreach($education as $cat)
                     <tr class="text-gray-700 dark:text-gray-400">
-                        <td class="px-4 py-3">
+                        <td class="px-4 py-3 text-xs">
                             {{$cat->id}}
                         </td>
-                        <td class="px-4 py-3">
+                        <td class="px-4 py-3 text-xs">
                             {{ mb_strimwidth($cat->name, 0, 50, "...") }}
                         </td>
 
-                        <td class="px-4 py-3 text-sm_">
+                        <td class="px-4 py-3 text-sm_ text-xs">
                             @if ($cat->id)
                               <a href="{{ route('admin.education.edit', ['education' => $cat->id]) }}">Изменить</a>
                             | <a @click="openModal" style="cursor: pointer;" data-education="{{$cat->id}}" class="btn_del btn btn-danger">Удалить</a>
                             @endif
                         </td>
-                         <td class="px-4 py-3">
+                         <td class="px-4 py-3 text-xs">
                              <div class="flex items-center text-sm">
                                  <div>
                                      <p class="font-semibold">{{ date('d.m.Y', strtotime($cat->created_at)) }}</p>
