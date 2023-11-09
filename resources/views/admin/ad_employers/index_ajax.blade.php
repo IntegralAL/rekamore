@@ -11,7 +11,7 @@
                     <th class="px-4 py-3 class5">Избр.</th>
                     <th class="px-4 py-3 class6">Сроч.</th>
                     <th class="px-4 py-3 class7">Статус</th>
-                    <th class="px-4 py-3 class8">Дата создан/изменен.</th>
+                    <th class="px-4 py-3 class8">Дата создан/<br>изменен.</th>
                     <th class="px-4 py-3 class10">Изменить</th>
                 </tr>
                 </thead>
@@ -25,7 +25,7 @@
                             {{$ad->id}}
                         </td>
                         <td class="px-4 py-3 class2 text-xs">
-                            <div class="flex items-center text-sm">
+                            <div class="flex items-center text-sm text-xs">
                                 <div
                                     class="relative hidden w-8 h-8 mr-3 rounded-full md:block"
                                 >
@@ -42,7 +42,7 @@
                                         aria-hidden="true"
                                     ></div>
                                 </div>
-                                <div>
+                                <div class="text-xs">
                                     <p class="font-semibold">{{$ad->name}}</p>
                                     <p class="text-xs text-gray-600 dark:text-gray-400">
                                         {{$ad->employer->name_company}}
@@ -52,15 +52,15 @@
                         </td>
 
                         <td class="px-4 py-3 class4 text-xs">
-                            <div class="flex items-center text-xs">
+                            <div class="flex items-center text-sm text-xs">
                                 @if ($ad->jobs->count())
                                     <div>
                                         <?php $i = 0;?>
                                         @foreach ($ad->jobs as $title)
                                             <?php if ($i==0) {?>
-                                            <p class="font-semibold">{{$title->name}}</p>
+                                            <p class="font-semibold text-xs">{{ mb_strimwidth($title->name, 0, 35, "...") }}</p>
                                             <?php } else {?>
-                                            <p class="font-semibold">/ {{$title->name}}</p>
+                                            <p class="font-semibold text-xs">/ {{ mb_strimwidth($title->name, 0, 35, "...") }}</p>
                                             <?php }
                                             $i++;
                                             ?>
@@ -74,24 +74,24 @@
                         <td class="px-4 py-3 text-sm class5 text-xs">
                             @if ($ad->favorite_vacancy==1)
                                 <span class="px-2 py-1 font-semibold leading-tight text-green-700 bg-green-100 rounded-full dark:bg-green-700 dark:text-green-100">
-                                    Да
-                                    </span>
+                                Да
+                                </span>
                             @else
                                 <span class="px-2 py-1 font-semibold leading-tight text-orange-700 bg-orange-100 rounded-full dark:text-white dark:bg-orange-600">
-                                    Нет
-                                    </span>
+                                Нет
+                                </span>
                             @endif
                         </td>
 
                         <td class="px-4 py-3 text-sm class6 text-xs">
                             @if ($ad->sroch_vacancy==1)
                                 <span class="px-2 py-1 font-semibold leading-tight text-green-700 bg-green-100 rounded-full dark:bg-green-700 dark:text-green-100">
-                                    Да
-                                    </span>
+                                Да
+                                </span>
                             @else
                                 <span class="px-2 py-1 font-semibold leading-tight text-orange-700 bg-orange-100 rounded-full dark:text-white dark:bg-orange-600">
-                                    Нет
-                                    </span>
+                                Нет
+                                </span>
                             @endif
                         </td>
 
@@ -100,7 +100,7 @@
                         </td>
 
                         <td class="px-4 py-3 text-sm class8 text-xs">
-                            <div class="flex items-center text-sm">
+                            <div class="flex items-center text-xs">
                                 <div>
                                     <p class="font-semibold">{{ date('d.m.Y', strtotime($ad->created_at)) }}</p>
                                     <p class="text-xs text-gray-600 dark:text-gray-400">
@@ -108,12 +108,16 @@
                                     </p>
                                 </div>
                             </div>
+
                         </td>
 
                         <td class="px-4 py-3 text-sm class10 text-xs">
-                            <a href="{{ route('admin.edit-ad-employers', ['ad_employer' => $ad->id]) }}">
-                                Изменить
-                            </a>
+                            <form action="{{ route('admin.delete-ad-employer', ['ad_employer' => $ad->id]) }}" method="POST">
+                                <a class="text-xs" href="{{ route('admin.edit-ad-employers', ['ad_employer' => $ad->id]) }}">Изменить</a> |
+                                @csrf
+                                @method('DELETE')
+                                <input class="btn btn-danger text-xs" type="submit" value="Удалить"/>
+                            </form>
                         </td>
                     </tr>
                 @endforeach
