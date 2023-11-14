@@ -286,7 +286,7 @@
  }
  }*/
 
- tabsInput.value = '';
+ //tabsInput.value = '';
  addDisabledBtnStatus(tabsSubmitBtn);
 
  });
