@@ -137,5 +137,4 @@ class EducationController extends Controller
 
         return redirect()->route('admin.education.edit', ['education' => $education]);
     }
-
 }
