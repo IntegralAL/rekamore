@@ -121,11 +121,20 @@ class EducationController extends Controller
         return redirect()->route('admin.education.edit', ['education' => $education]);
     }
 
+    public function edit_program(ProgramEducation $program, Education $education) {
+        $id_education = $education->id;
+        return view('admin.education.program-edit', compact('id_education',  'education', 'program'));
+    }
+
+    public function update_program(ProgramEducationRequest $request, ProgramEducation $program, Education $education) {
+        $program->update($request->all());
+        return redirect()->route('admin.education.edit', ['education' => $education]);
+    }
+
     public function delete_program(ProgramEducation $program, Education $education) {
         $education = $education->id;
         $program->delete();
 
         return redirect()->route('admin.education.edit', ['education' => $education]);
     }
-
 }
