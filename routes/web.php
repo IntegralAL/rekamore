@@ -226,6 +226,7 @@ Route::group([
     // CRUD-операции над справочником Образование
     Route::resource('education', EducationController::class, ['except' => ['show']]);
 
+    Route::get('rename-program-education', [EducationController::class, 'rename_program'])->name('rename-program-education');
     Route::get('program-education', [EducationController::class, 'add_program'])->name('add-program-education');
     Route::post('program-education', [EducationController::class, 'store_program'])->name('store-program-education');
 
