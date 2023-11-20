@@ -59,6 +59,7 @@ class EmployersController extends Controller
         }
 
         //DB::enableQueryLog();
+        $all_current = $users->count();
         $users = $users->paginate(15);
         //dd(DB::getQueryLog());
 
@@ -73,6 +74,7 @@ class EmployersController extends Controller
                                                                       'all_employer',
                                                                       'all_public',
                                                                       'all_status',
+                                                                      'all_current',
                                                                       'select_category'));
         }
     }

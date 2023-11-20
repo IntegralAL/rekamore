@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\BaseUserRequest;
+use App\Models\ContentRoles;
 use App\Models\Job_title;
 use App\Models\User;
 use App\Models\Worker;
@@ -143,6 +144,23 @@ class UsersController extends Controller
             return view('admin.users.roles.index_ajax', compact('users'));
         } else {
             return view('admin.users.roles.index', compact('users'));
+        }
+    }
+
+    public function admin_roles(Request $request) {
+
+        if ($request->ajax()) {
+            $content_roles = ContentRoles::find($request->id);
+            $request->offsetUnset($request->id);
+            $content_roles->update($request->all());
+        }
+        $roles = ContentRoles::query()->OrderBy('name')->paginate(25);
+
+
+        if ($request->ajax()) {
+           return view('admin.content.roles_index_ajax', compact('roles'));
+        } else {
+            return view('admin.content.roles_index', compact('roles'));
         }
     }
 

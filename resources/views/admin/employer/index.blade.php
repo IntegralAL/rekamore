@@ -116,6 +116,10 @@
         </div>
     </div>
 
+    <div class="text-gray-700 dark:text-gray-400">
+        <p class="px-4 py-3">Количество: {{ $all_current }}</p>
+    </div>
+
     <div class="w-full overflow-hidden rounded-lg shadow-xs" id="ajax_block">
         <div class="w-full overflow-x-auto">
             <table class="w-full whitespace-no-wrap">

@@ -356,6 +356,8 @@ Route::group([
     // кабинет - роли пользователя
     Route::get('roles', [UsersController::class, 'roles'])->name('roles');
 
+    Route::get('admin_roles', [UsersController::class, 'admin_roles'])->name('admin_roles');
+
     Route::get('logs', function() {
         $files = Storage::files('logs/laravel.log');
         print_r($files);
