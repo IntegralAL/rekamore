@@ -5,7 +5,7 @@
         $(document).ready(function() {
             $(document).on('click', '.check_click', function () {
                 var this_ = $(this);
-                var value = this_.val();
+                var value_id = this_.attr('data-id');
                 var field = this_.attr('data-field');
                 var ajax_block = $('#ajax_block');
                 var bool = 0;
@@ -16,8 +16,9 @@
                 } else {
                     bool = 0;
                 }
+
                 console.log(field);
-                str_get = "id=" + value + "&" + field + "=" + bool;
+                str_get = "id=" + value_id + "&" + field + "=" + bool;
                 console.log(str_get);
 
                 $.ajax({
@@ -25,7 +26,7 @@
                     url: "{{ url()->full()}}",
                     data: str_get,
                     success: function (data) {
-                        console.log('Обновление таблицы пользователей ');
+                        console.log('Обновление таблицы ролей ');
                         //data = JSON.parse(data);
                         //console.log(data);
                         ajax_block.html(data);
@@ -71,10 +72,12 @@
                             {{ $role->url_page }}
                         </td>
                         <td class="px-4 py-3 text-xs">
-                            {{ $role->is_admin }}
+                            <input type="checkbox" class="check_click" data-id="{{$role->id}}" data-field="is_admin" name="admin_{{$role->id}}" {{ ($role->is_admin) ? "checked" : "" }}/>
+
                         </td>
                         <td class="px-4 py-3 text-xs">
-                             {{ $role->is_manager }}
+                            <input type="checkbox" class="check_click"  data-id="{{$role->id}}" data-field="is_manager" name="manager_{{$role->id}}" {{ ($role->is_manager) ? "checked" : "" }}/>
+
                         </td>
 
                         <td class="px-4 py-3 text-xs">
