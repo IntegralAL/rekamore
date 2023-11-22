@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\ContentRoles;
 use App\Models\Job_title;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -53,13 +54,22 @@ class MyServiceProvider extends ServiceProvider
         View::composer($views2,
            function($view){
                $id = Auth::user()->id;
+               $is_manager = Auth::user()->is_manager;
+               $admin = Auth::user()->admin;
+
+               $contents = ContentRoles::query()->get();
+
                $query = DB::select(DB::raw('SELECT count(*) as MsgCount
                                     FROM messages m1
                                     Where ((m1.flag_new = 1) and (m1.to_user_id = :uid))
                                     '), ['uid' => $id]
                );
 
-               $view->with(['MsgCount' => $query[0]->MsgCount, 'UserId' => $id]);
+               $view->with(['MsgCount' => $query[0]->MsgCount,
+                            'UserId' => $id,
+                            'is_manager' => $is_manager,
+                            'admin' => $admin,
+                            'contents' => $contents]);
            }
         );
     }
