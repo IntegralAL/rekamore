@@ -208,6 +208,7 @@
     @endisset
 </div>
 
+<<<<<<< HEAD
 
 <!--<script src="{{ asset('/ckeditor/ckeditor.js') }}"></script>-->
 
@@ -215,6 +216,11 @@
 
 <!--<script src="{{ asset('./ckeditor/ckeditor.js') }}"></script>-->
 
+=======
+<script src="//cdn.ckeditor.com/4.14.0/standard/ckeditor.js"></script>
+
+<!--<script src="{{ asset('./ckeditor/ckeditor.js') }}"></script>-->
+>>>>>>> 8018b079503aa01fce021d8de2a8631691fbe310
 <script>
     CKEDITOR.replace( 'text', {
         filebrowserUploadUrl: "{{route('ckeditor.image-upload', ['_token' => csrf_token() ])}}",
@@ -250,10 +256,21 @@
      e.preventDefault();
  }
 
- /*if (tabsInput.dataset.edit) {
+ if (tabsInput.dataset.edit) {
 
      tabsBtns.forEach(btn => {
          if (tabsInput.dataset.edit === btn.dataset.id) {
+             console.log('oldname: '+btn.textContent+' newname: '+tabsInputValue+' id_education: '+<?=$education->id?>+'');
+             $.ajax({
+                 url: '{{ route('admin.rename-program-education') }}',
+                 method: 'get',             /* Метод запроса (post или get) */
+                 dataType: 'html',          /* Тип данных в ответе (xml, json, script, html). */
+                 data: {oldname: btn.textContent, newname:tabsInputValue, id_education: <?=$education->id?>},     /* Данные передаваемые в массиве */
+                 success: function(data){   /* функция которая будет выполнена после успешного запроса.  */
+                     console.log(data); /* В переменной data содержится ответ от index.php. */
+                 }
+             });
+
              btn.textContent = tabsInputValue;
              btn.dataset.btn = tabsInputValue;
          }
@@ -265,7 +282,7 @@
 
      if (!tabsBtns.length) {
          tabsButtons.innerHTML += getTabsBtnTemplate(tabsInputValue, id);
-         tabsContent.innerHTML += getTabsItemTemplate(id);
+         //tabsContent.innerHTML += getTabsItemTemplate(id);
      }
 
  if (tabsBtns.length && tabsBtns.length < qty) {
@@ -284,7 +301,7 @@
          tabsContent.innerHTML += getTabsItemTemplate(id, 'hidden');
     }
  }
- }*/
+ }
 
  //tabsInput.value = '';
  addDisabledBtnStatus(tabsSubmitBtn);

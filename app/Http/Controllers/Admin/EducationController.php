@@ -8,6 +8,7 @@ use App\Http\Requests\ProgramEducationRequest;
 use App\Models\Education;
 use App\Models\ProgramEducation;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 class EducationController extends Controller
@@ -106,6 +107,22 @@ class EducationController extends Controller
     {
         $education->update(['is_remove' => 1]);
         return redirect()->route('admin.education.index');
+    }
+
+    public function rename_program(Request $request) {
+        if ($request->ajax()) {
+            $oldnamelevel = $request->oldname;
+            $newnamelevel = $request->newname;
+            $id_education = $request->id_education;
+
+            $result = DB::table('program_education')
+                ->where('education_id', '=', $id_education)
+                ->where('level', '=', $oldnamelevel)
+                ->update(['level' => $newnamelevel]);
+
+            return $result;
+        } else return "";
+
     }
 
     public function add_program(Request $request) {
