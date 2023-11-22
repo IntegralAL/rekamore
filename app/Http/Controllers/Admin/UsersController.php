@@ -150,11 +150,11 @@ class UsersController extends Controller
     public function admin_roles(Request $request) {
 
         if ($request->ajax()) {
-            $content_roles = ContentRoles::find($request->id);
-            $request->offsetUnset($request->id);
-            $content_roles->update($request->all());
+            $id = $request->id;
+            $request->offsetUnset('id');
+            ContentRoles::where('id', '=', $id)->update($request->all());
         }
-        $roles = ContentRoles::query()->OrderBy('name')->paginate(25);
+        $roles = ContentRoles::query()->OrderBy('id')->paginate(25);
 
 
         if ($request->ajax()) {

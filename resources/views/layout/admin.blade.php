@@ -32,9 +32,7 @@
                 href="{{ route('admin.index') }}">
                 Админка
             </a>
-
             <ul class="mt-6">
-                @if (($is_manager == 1) || ($admin == 1))
                 <li class="relative px-6 py-3">
                       <span
                           class="absolute inset-y-0 left-0 w-1 bg-purple-600 rounded-tr-lg rounded-br-lg"
@@ -61,227 +59,18 @@
                         <span class="ml-4">Главная страница</span>
                     </a>
                 </li>
-                @endif
             </ul>
-            <ul>
-                @if (($UserId == 1) || ($admin == 1))
-                <li class="relative px-6 py-3">
-                    <a
-                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.users') ? 'dark:text-gray-100' : null }}"
-                        href="{{ route('admin.users') }}"
-                    >
-                        <svg
-                            class="w-5 h-5"
-                            aria-hidden="true"
-                            fill="none"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
-                            <path
-                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
-                            ></path>
-                        </svg>
-                        <span class="ml-4">Пользователи</span>
-                    </a>
-                </li>
-                @endif
 
-                @if ($admin == 1)
-                <!--<li class="relative px-6 py-3">
+            <ul>
+            @foreach ($contents as $cont)
+                @if ($cont->url_page == "admin/users")
+                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                            <li class="relative px-6 py-3">
                             <a
                                 class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.users') ? 'dark:text-gray-100' : null }}"
-                                href="{{ route('admin.admin_roles') }}"
+                                href="{{ route('admin.users') }}"
                             >
-                                <svg
-                                    class="w-5 h-5"
-                                    aria-hidden="true"
-                                    fill="none"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    stroke-width="2"
-                                    viewBox="0 0 24 24"
-                                    stroke="currentColor"
-                                >
-                                    <path
-                                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
-                                    ></path>
-                                </svg>
-                                <span class="ml-4">Роли администраторов</span>
-                            </a>
-                </li>-->
-                @endif
-
-                @if ($admin == 1)
-                <li class="relative px-6 py-3">
-                        <a
-                            class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.admin-users') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.admin-users') }}"
-                        >
-                            <svg
-                                class="w-5 h-5"
-                                aria-hidden="true"
-                                fill="none"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
-                            >
-                                <path
-                                    d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
-                                ></path>
-                            </svg>
-                            <span class="ml-4">Администраторы</span>
-                        </a>
-                </li>
-                @endif
-
-                @if (($is_manager == 1) || ($admin == 1))
-                <li class="relative px-6 py-3">
-                    <a
-                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.employers') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.employers') }}"
-                    >
-                        <svg
-                            class="w-5 h-5"
-                            aria-hidden="true"
-                            fill="none"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
-                            <path
-                                d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
-                            ></path>
-                        </svg>
-                        <span class="ml-4">Работодатели</span>
-                    </a>
-                </li>
-                @endif
-
-                @if (($is_manager == 1) || ($admin == 1))
-                <li class="relative px-6 py-3">
-                    <a
-                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.workers') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.workers') }}"
-                    >
-                        <svg
-                            class="w-5 h-5"
-                            aria-hidden="true"
-                            fill="none"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
-                            <path
-                                d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"
-                            ></path>
-                            <path d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path>
-                        </svg>
-                        <span class="ml-4">Соискатели</span>
-                    </a>
-                </li>
-                @endif
-
-                @if (($is_manager) || ($admin))
-                <li class="relative px-6 py-3">
-                    <a
-                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.ad-employers') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.ad-employers') }}"
-                    >
-                        <svg
-                            class="w-5 h-5"
-                            aria-hidden="true"
-                            fill="none"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
-                            <path
-                                d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"
-                            ></path>
-                        </svg>
-                        <span class="ml-4">Вакансии</span>
-                    </a>
-                </li>
-                @endif
-
-                @if  ($admin)
-                <li class="relative px-6 py-3">
-                    <a
-                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.messages') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.messages') }}"
-                    >
-                        <svg
-                            class="w-5 h-5"
-                            aria-hidden="true"
-                            fill="none"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
-                            <path d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
-                        </svg>
-                        <span class="ml-4">Сообщения все</span>
-                    </a>
-                </li>
-                @endif
-
-                @if ($admin)
-                <li class="relative px-6 py-3">
-                    <a
-                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.admin-messages') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.admin-messages') }}"
-                    >
-                        <svg
-                            class="w-5 h-5"
-                            aria-hidden="true"
-                            fill="none"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
-                            <path d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
-                        </svg>
-                        <span class="ml-4">Заявки на рассылку</span>
-                    </a>
-                </li>
-                @endif
-
-                @if (($is_manager) || ($admin))
-                <li class="relative px-6 py-3">
-                    <a
-                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.groups') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.groups') }}"
-                    >
-                        <svg
-                            class="w-5 h-5"
-                            aria-hidden="true"
-                            fill="none"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
-                            <path
-                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
-                            ></path>
-                        </svg>
-                        <span class="ml-4">Группы пользователей</span>
-                    </a>
-                </li>
-                @endif
-
-                @if (($is_manager) || ($admin))
-                <li class="relative px-6 py-3">
-                        <a class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.media') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.media') }}">
                             <svg
                                 class="w-5 h-5"
                                 aria-hidden="true"
@@ -296,59 +85,128 @@
                                     d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
                                 ></path>
                             </svg>
-                            <span class="ml-4">Медиа</span>
+                            <span class="ml-4">Пользователи</span>
                         </a>
-                </li>
+                    </li>
+                    @endif
                 @endif
 
-                @if ($UserId == 1)
-                <li class="relative px-6 py-3">
-                    <a class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.roles') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.roles') }}">
-                        <svg
-                            class="w-5 h-5"
-                            aria-hidden="true"
-                            fill="none"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
-                            <path
-                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
-                            ></path>
-                        </svg>
-                        <span class="ml-4">Роли пользователей</span>
-                    </a>
-                </li>
+                @if ($cont->url_page == "admin/admin_roles")
+                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                    <li class="relative px-6 py-3">
+                                <a
+                                    class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.users') ? 'dark:text-gray-100' : null }}"
+                                    href="{{ route('admin.admin_roles') }}"
+                                >
+                                    <svg
+                                        class="w-5 h-5"
+                                        aria-hidden="true"
+                                        fill="none"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                    >
+                                        <path
+                                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
+                                        ></path>
+                                    </svg>
+                                    <span class="ml-4">Роли администраторов</span>
+                                </a>
+                    </li>
+                    @endif
                 @endif
 
-                @if (($is_manager) || ($admin))
-                <li class="relative px-6 py-3">
-                    <a
-                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.basedata') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.basedata') }}"
-                    >
-                        <svg
-                            class="w-5 h-5"
-                            aria-hidden="true"
-                            fill="none"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
-                            <path d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
-                        </svg>
-                        <span class="ml-4">Базы данных</span>
-                    </a>
-                </li>
+                @if ($cont->url_page == "admin/admin-users")
+                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                    <li class="relative px-6 py-3">
+                            <a
+                                class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.admin-users') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.admin-users') }}"
+                            >
+                                <svg
+                                    class="w-5 h-5"
+                                    aria-hidden="true"
+                                    fill="none"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                >
+                                    <path
+                                        d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+                                    ></path>
+                                </svg>
+                                <span class="ml-4">Администраторы</span>
+                            </a>
+                    </li>
+                    @endif
                 @endif
 
-                @if ($admin)
-                <li class="relative px-6 py-3">
+                @if ($cont->url_page == "admin/employers")
+                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                        <li class="relative px-6 py-3">
+                            <a
+                                class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.employers') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.employers') }}"
+                            >
+                                <svg
+                                    class="w-5 h-5"
+                                    aria-hidden="true"
+                                    fill="none"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                >
+                                    <path
+                                        d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+                                    ></path>
+                                </svg>
+                                <span class="ml-4">Работодатели</span>
+                            </a>
+                        </li>
+                    @endif
+                @endif
+
+                @if ($cont->url_page == "admin/workers")
+                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                        <li class="relative px-6 py-3">
+                            <a
+                                class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.workers') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.workers') }}"
+                            >
+                                <svg
+                                    class="w-5 h-5"
+                                    aria-hidden="true"
+                                    fill="none"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                >
+                                    <path
+                                        d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"
+                                    ></path>
+                                    <path d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path>
+                                </svg>
+                                <span class="ml-4">Соискатели</span>
+                            </a>
+                        </li>
+                    @endif
+                @endif
+
+                @if ($cont->url_page == "admin/ad-employers")
+                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                    <li class="relative px-6 py-3">
                         <a
-                            class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.education.index') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.education.index') }}"
+                            class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.ad-employers') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.ad-employers') }}"
                         >
                             <svg
                                 class="w-5 h-5"
@@ -364,84 +222,273 @@
                                     d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"
                                 ></path>
                             </svg>
-                            <span class="ml-4">Учебн.заведения</span>
+                            <span class="ml-4">Вакансии</span>
                         </a>
-                </li>
+                    </li>
+                    @endif
                 @endif
 
-                @if ($admin)
-                <li class="relative px-6 py-3">
-                    <a
-                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.statics') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.statics') }}"
-                    >
-                        <svg
-                            class="w-5 h-5"
-                            aria-hidden="true"
-                            fill="none"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
+                @if ($cont->url_page == "admin/messages")
+                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                    <li class="relative px-6 py-3">
+                        <a
+                            class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.messages') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.messages') }}"
                         >
-                            <path
-                                d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"
-                            ></path>
-                            <path d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path>
-                        </svg>
-                        <span class="ml-4">Статистика</span>
-                    </a>
-                </li>
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                fill="none"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                            >
+                                <path d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+                            </svg>
+                            <span class="ml-4">Сообщения все</span>
+                        </a>
+                    </li>
+                    @endif
                 @endif
 
-                @if (($is_manager) || ($admin))
-                <li class="relative px-6 py-3">
-                    <a
-                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.answers') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.answers') }}"
-                    >
-                        <svg
-                            class="w-5 h-5"
-                            aria-hidden="true"
-                            fill="none"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
+                @if ($cont->url_page == "admin/admin-messages")
+                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                        <li class="relative px-6 py-3">
+                            <a
+                                class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.admin-messages') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.admin-messages') }}"
+                            >
+                                <svg
+                                    class="w-5 h-5"
+                                    aria-hidden="true"
+                                    fill="none"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                >
+                                    <path d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+                                </svg>
+                                <span class="ml-4">Заявки на рассылку</span>
+                            </a>
+                        </li>
+                    @endif
+                @endif
+
+                @if ($cont->url_page == "admin/groups")
+                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                    <li class="relative px-6 py-3">
+                        <a
+                            class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.groups') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.groups') }}"
                         >
-                            <path d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
-                        </svg>
-                        <span class="ml-4">Модерация</span>
-                    </a>
-                </li>
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                fill="none"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                            >
+                                <path
+                                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
+                                ></path>
+                            </svg>
+                            <span class="ml-4">Группы пользователей</span>
+                        </a>
+                    </li>
+                    @endif
                 @endif
 
-                @if (($is_manager) || ($admin))
-                <li class="relative px-6 py-3">
-                    <a
-                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.reclames') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.reclames') }}"
-                    >
-                        <svg
-                            class="w-5 h-5"
-                            aria-hidden="true"
-                            fill="none"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
+                @if ($cont->url_page == "admin/media")
+                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                    <li class="relative px-6 py-3">
+                            <a class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.media') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.media') }}">
+                                <svg
+                                    class="w-5 h-5"
+                                    aria-hidden="true"
+                                    fill="none"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                >
+                                    <path
+                                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
+                                    ></path>
+                                </svg>
+                                <span class="ml-4">Медиа</span>
+                            </a>
+                    </li>
+                    @endif
+                @endif
+
+                @if ($cont->url_page == "admin/roles")
+                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                    <li class="relative px-6 py-3">
+                        <a class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.roles') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.roles') }}">
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                fill="none"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                            >
+                                <path
+                                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
+                                ></path>
+                            </svg>
+                            <span class="ml-4">Роли пользователей</span>
+                        </a>
+                    </li>
+                    @endif
+                @endif
+
+                @if ($cont->url_page == "admin/basedata")
+                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                    <li class="relative px-6 py-3">
+                        <a
+                            class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.basedata') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.basedata') }}"
                         >
-                            <path
-                                d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"
-                            ></path>
-                        </svg>
-                        <span class="ml-4">Реклама</span>
-                    </a>
-                </li>
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                fill="none"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                            >
+                                <path d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+                            </svg>
+                            <span class="ml-4">Базы данных</span>
+                        </a>
+                    </li>
+                    @endif
                 @endif
 
+                @if ($cont->url_page == "admin/education")
+                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                    <li class="relative px-6 py-3">
+                            <a
+                                class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.education.index') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.education.index') }}"
+                            >
+                                <svg
+                                    class="w-5 h-5"
+                                    aria-hidden="true"
+                                    fill="none"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                >
+                                    <path
+                                        d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"
+                                    ></path>
+                                </svg>
+                                <span class="ml-4">Учебн.заведения</span>
+                            </a>
+                    </li>
+                    @endif
+                @endif
+
+                @if ($cont->url_page == "admin/statics")
+                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                    <li class="relative px-6 py-3">
+                        <a
+                            class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.statics') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.statics') }}"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                fill="none"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                            >
+                                <path
+                                    d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"
+                                ></path>
+                                <path d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path>
+                            </svg>
+                            <span class="ml-4">Статистика</span>
+                        </a>
+                    </li>
+                    @endif
+                @endif
+
+                @if ($cont->url_page == "admin/answers")
+                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                    <li class="relative px-6 py-3">
+                        <a
+                            class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.answers') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.answers') }}"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                fill="none"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                            >
+                                <path d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+                            </svg>
+                            <span class="ml-4">Модерация</span>
+                        </a>
+                    </li>
+                    @endif
+                @endif
+
+                @if ($cont->url_page == "admin/reclames")
+                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                    <li class="relative px-6 py-3">
+                        <a
+                            class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.reclames') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.reclames') }}"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                fill="none"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                            >
+                                <path
+                                    d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"
+                                ></path>
+                            </svg>
+                            <span class="ml-4">Реклама</span>
+                        </a>
+                    </li>
+                    @endif
+                @endif
+            @endforeach
                 <!-- Справочники -->
-                @if ($admin)
+
                 <li class="relative px-6 py-3" x-data="{ open1: false }">
                     <button
                         class="inline-flex items-center justify-between w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
@@ -487,26 +534,47 @@
                             class="p-2 mt-2 space-y-2 overflow-hidden text-sm font-medium text-gray-500 rounded-md shadow-inner bg-gray-50 dark:text-gray-400 dark:bg-gray-900"
                             aria-label="submenu"
                         >
-                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.job-titles.index') ? 'dark:text-gray-100' : null }}">
-                                <a class="w-full" href="{{ route('admin.job-titles.index') }}">Должности</a>
-                            </li>
-                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.categories.index') ? 'dark:text-gray-100' : null }}">
-                                <a class="w-full" href="{{ route('admin.categories.index') }}">Категории вакансий</a>
-                            </li>
-                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.category-emp.index') ? 'dark:text-gray-100' : null }}">
-                                <a class="w-full" href="{{ route('admin.category-emp.index') }}">Категории работодателей</a>
-                            </li>
-                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.infobloks.index') ? 'dark:text-gray-100' : null }}">
-                                <a class="w-full" href="{{ route('admin.infobloks.index') }}">Блоки-Дипломы</a>
-                            </li>
+                            @foreach ($contents as $cont)
+                                @if ($cont->url_page == "admin/job-titles")
+                                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                                    <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.job-titles.index') ? 'dark:text-gray-100' : null }}">
+                                        <a class="w-full" href="{{ route('admin.job-titles.index') }}">Должности</a>
+                                    </li>
+                                    @endif
+                                @endif
 
+                                @if ($cont->url_page == "admin/categories")
+                                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                                        <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.categories.index') ? 'dark:text-gray-100' : null }}">
+                                            <a class="w-full" href="{{ route('admin.categories.index') }}">Категории вакансий</a>
+                                        </li>
+                                    @endif
+                                @endif
+
+                                @if ($cont->url_page == "admin/category-emp")
+                                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                                        <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.category-emp.index') ? 'dark:text-gray-100' : null }}">
+                                            <a class="w-full" href="{{ route('admin.category-emp.index') }}">Категории работодателей</a>
+                                        </li>
+                                    @endif
+                                @endif
+
+                                @if ($cont->url_page == "admin/infobloks")
+                                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                                         <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.infobloks.index') ? 'dark:text-gray-100' : null }}">
+                                            <a class="w-full" href="{{ route('admin.infobloks.index') }}">Блоки-Дипломы</a>
+                                        </li>
+                                    @endif
+                                @endif
+                            @endforeach
                         </ul>
                     </template>
                 </li>
-                @endif
 
-
-                @if ($admin)
                 <!-- Редактор -->
                 <li class="relative px-6 py-3">
                     <button
@@ -553,31 +621,67 @@
                             class="p-2 mt-2 space-y-2 overflow-hidden text-sm font-medium text-gray-500 rounded-md shadow-inner bg-gray-50 dark:text-gray-400 dark:bg-gray-900"
                             aria-label="submenu"
                         >
-                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.editor-site') ? 'dark:text-gray-100' : null }}">
-                                <a class="w-full" href="{{ route('admin.editor-site') }}">Редактор сайта</a>
-                            </li>
-                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.edit-blocks') ? 'dark:text-gray-100' : null }}">
-                                <a class="w-full" href="{{ route('admin.edit-blocks') }}">Шапка-футер сайта</a>
-                            </li>
+                            @foreach ($contents as $cont)
+                                @if ($cont->url_page == "admin/editor-site")
+                                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                                        <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.editor-site') ? 'dark:text-gray-100' : null }}">
+                                            <a class="w-full" href="{{ route('admin.editor-site') }}">Редактор сайта</a>
+                                        </li>
+                                    @endif
+                                @endif
 
-                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.editor-seo') ? 'dark:text-gray-100' : null }}">
-                                <a class="w-full" href="{{ route('admin.editor-seo') }}">SEO сайта</a>
-                            </li>
-                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.editor-pages') ? 'dark:text-gray-100' : null }}">
-                                <a class="w-full" href="{{ route('admin.editor-pages') }}">Редактор страниц</a>
-                            </li>
-                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.job-titles-main') ? 'dark:text-gray-100' : null }}">
-                                <a class="w-full" href="{{ route('admin.job-titles-main') }}">Должности на главной</a>
-                            </li>
-                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.employers-main') ? 'dark:text-gray-100' : null }}">
-                                <a class="w-full" href="{{ route('admin.employers-main') }}">Работодатели на главной</a>
-                            </li>
+                                @if ($cont->url_page == "admin/edit-blocks")
+                                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                                    <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.edit-blocks') ? 'dark:text-gray-100' : null }}">
+                                        <a class="w-full" href="{{ route('admin.edit-blocks') }}">Шапка-футер сайта</a>
+                                    </li>
+                                    @endif
+                                @endif
+
+                                @if ($cont->url_page == "admin/editor-seo")
+                                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                                    <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.editor-seo') ? 'dark:text-gray-100' : null }}">
+                                        <a class="w-full" href="{{ route('admin.editor-seo') }}">SEO сайта</a>
+                                    </li>
+                                    @endif
+                                @endif
+
+                                @if ($cont->url_page == "admin/editor-pages")
+                                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                                    <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.editor-pages') ? 'dark:text-gray-100' : null }}">
+                                        <a class="w-full" href="{{ route('admin.editor-pages') }}">Редактор страниц</a>
+                                    </li>
+                                    @endif
+                                @endif
+
+                                @if ($cont->url_page == "admin/job-titles-main")
+                                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                                    <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.job-titles-main') ? 'dark:text-gray-100' : null }}">
+                                        <a class="w-full" href="{{ route('admin.job-titles-main') }}">Должности на главной</a>
+                                    </li>
+                                    @endif
+                                @endif
+
+                                @if ($cont->url_page == "admin/employers-main")
+                                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                                    <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.employers-main') ? 'dark:text-gray-100' : null }}">
+                                        <a class="w-full" href="{{ route('admin.employers-main') }}">Работодатели на главной</a>
+                                    </li>
+                                    @endif
+                                @endif
+
+                            @endforeach
                         </ul>
                     </template>
                 </li>
-                @endif
-
             </ul>
+
             <!--<div class="px-6 my-6">
                 <button
                     class="flex items-center justify-between w-full px-4 py-2 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-lg active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple"
@@ -647,176 +751,247 @@
                 </li>
             </ul>
             <ul>
-                @if ($UserId == 1)
-                <li class="relative px-6 py-3">
-                    <a class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.users') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.users') }}">
-                        <svg
-                            class="w-5 h-5"
-                            aria-hidden="true"
-                            fill="none"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
-                            <path
-                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
-                            ></path>
-                        </svg>
-                        <span class="ml-4">Пользователи</span>
-                    </a>
-                </li>
+                @foreach ($contents as $cont)
+                    @if ($cont->url_page == "admin/users")
+                        @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                             (($cont->is_manager == 1) && ($is_manager == 1)))
+                            <li class="relative px-6 py-3">
+                                <a class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.users') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.users') }}">
+                                    <svg
+                                        class="w-5 h-5"
+                                        aria-hidden="true"
+                                        fill="none"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                    >
+                                        <path
+                                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
+                                        ></path>
+                                    </svg>
+                                    <span class="ml-4">Пользователи</span>
+                                </a>
+                            </li>
+                        @endif
+                    @endif
+
+                    @if ($cont->url_page == "admin/admin-users")
+                        @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                             (($cont->is_manager == 1) && ($is_manager == 1)))
+                            <li class="relative px-6 py-3">
+                                    <a
+                                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.admin-users') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.admin-users') }}"
+                                    >
+                                        <svg
+                                            class="w-5 h-5"
+                                            aria-hidden="true"
+                                            fill="none"
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            stroke-width="2"
+                                            viewBox="0 0 24 24"
+                                            stroke="currentColor"
+                                        >
+                                            <path
+                                                d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+                                            ></path>
+                                        </svg>
+                                        <span class="ml-4">Администраторы</span>
+                                    </a>
+                            </li>
+                        @endif
+                    @endif
+
+                    @if ($cont->url_page == "admin/employers")
+                        @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                             (($cont->is_manager == 1) && ($is_manager == 1)))
+                                    <li class="relative px-6 py-3">
+                            <a
+                                class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.employers') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.employers') }}"
+                            >
+                                <svg
+                                    class="w-5 h-5"
+                                    aria-hidden="true"
+                                    fill="none"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                >
+                                    <path
+                                        d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
+                                    ></path>
+                                </svg>
+                                <span class="ml-4">Работодатели</span>
+                            </a>
+                        </li>
+                        @endif
+                    @endif
+
+                    @if ($cont->url_page == "admin/workers")
+                        @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                             (($cont->is_manager == 1) && ($is_manager == 1)))
+                        <li class="relative px-6 py-3">
+                            <a
+                                class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.workers') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.workers') }}"
+                            >
+                                <svg
+                                    class="w-5 h-5"
+                                    aria-hidden="true"
+                                    fill="none"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                >
+                                    <path
+                                        d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"
+                                    ></path>
+                                    <path d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path>
+                                </svg>
+                                <span class="ml-4">Соискатели</span>
+                            </a>
+                        </li>
+                        @endif
+                    @endif
+
+                    @if ($cont->url_page == "admin/ad-employers")
+                        @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                             (($cont->is_manager == 1) && ($is_manager == 1)))
+                        <li class="relative px-6 py-3">
+                            <a
+                                class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.ad-employers') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.ad-employers') }}"
+                            >
+                                <svg
+                                    class="w-5 h-5"
+                                    aria-hidden="true"
+                                    fill="none"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                >
+                                    <path
+                                        d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"
+                                    ></path>
+                                </svg>
+                                <span class="ml-4">Вакансии</span>
+                            </a>
+                        </li>
+                       @endif
+                    @endif
+
+                    @if ($cont->url_page == "admin/messages")
+                        @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                             (($cont->is_manager == 1) && ($is_manager == 1)))
+                        <li class="relative px-6 py-3">
+                            <a
+                                class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.messages') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.messages') }}"
+                            >
+                                <svg
+                                    class="w-5 h-5"
+                                    aria-hidden="true"
+                                    fill="none"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                >
+                                    <path d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+                                </svg>
+                                <span class="ml-4">Сообщения все</span>
+                            </a>
+                        </li>
+                        @endif
+                    @endif
+
+                    @if ($cont->url_page == "admin/admin-messages")
+                        @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                             (($cont->is_manager == 1) && ($is_manager == 1)))
+                        <li class="relative px-6 py-3">
+                                <a
+                                    class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.admin-messages') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.admin-messages') }}"
+                                >
+                                    <svg
+                                        class="w-5 h-5"
+                                        aria-hidden="true"
+                                        fill="none"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                    >
+                                        <path d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+                                    </svg>
+                                    <span class="ml-4">Заявки на рассылку</span>
+                                </a>
+                        </li>
+                        @endif
+                    @endif
+
+                    @if ($cont->url_page == "admin/groups")
+                        @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                             (($cont->is_manager == 1) && ($is_manager == 1)))
+                            <li class="relative px-6 py-3">
+                            <a class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.groups') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.groups') }}">
+                                <svg
+                                    class="w-5 h-5"
+                                    aria-hidden="true"
+                                    fill="none"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                >
+                                    <path
+                                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
+                                    ></path>
+                                </svg>
+                                <span class="ml-4">Группы пользователей</span>
+                            </a>
+                        </li>
+                      @endif
                 @endif
-                <li class="relative px-6 py-3">
-                        <a
-                            class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.admin-users') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.admin-users') }}"
-                        >
-                            <svg
-                                class="w-5 h-5"
-                                aria-hidden="true"
-                                fill="none"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
-                            >
-                                <path
-                                    d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
-                                ></path>
-                            </svg>
-                            <span class="ml-4">Администраторы</span>
-                        </a>
-                </li>
 
-                <li class="relative px-6 py-3">
-                    <a
-                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.employers') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.employers') }}"
-                    >
-                        <svg
-                            class="w-5 h-5"
-                            aria-hidden="true"
-                            fill="none"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
-                            <path
-                                d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
-                            ></path>
-                        </svg>
-                        <span class="ml-4">Работодатели</span>
-                    </a>
-                </li>
-                <li class="relative px-6 py-3">
-                    <a
-                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.workers') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.workers') }}"
-                    >
-                        <svg
-                            class="w-5 h-5"
-                            aria-hidden="true"
-                            fill="none"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
-                            <path
-                                d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"
-                            ></path>
-                            <path d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path>
-                        </svg>
-                        <span class="ml-4">Соискатели</span>
-                    </a>
-                </li>
-                <li class="relative px-6 py-3">
-                    <a
-                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.ad-employers') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.ad-employers') }}"
-                    >
-                        <svg
-                            class="w-5 h-5"
-                            aria-hidden="true"
-                            fill="none"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
-                            <path
-                                d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"
-                            ></path>
-                        </svg>
-                        <span class="ml-4">Вакансии</span>
-                    </a>
-                </li>
-                <li class="relative px-6 py-3">
-                    <a
-                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.messages') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.messages') }}"
-                    >
-                        <svg
-                            class="w-5 h-5"
-                            aria-hidden="true"
-                            fill="none"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
-                            <path d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
-                        </svg>
-                        <span class="ml-4">Сообщения все</span>
-                    </a>
-                </li>
+                @if ($cont->url_page == "admin/media")
+                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                        <li class="relative px-6 py-3">
+                                <a class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.media') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.media') }}">
+                                    <svg
+                                        class="w-5 h-5"
+                                        aria-hidden="true"
+                                        fill="none"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                    >
+                                        <path
+                                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
+                                        ></path>
+                                    </svg>
+                                    <span class="ml-4">Медиа</span>
+                                </a>
+                        </li>
+                    @endif
+                @endif
 
-                <li class="relative px-6 py-3">
-                        <a
-                            class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.admin-messages') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.admin-messages') }}"
-                        >
-                            <svg
-                                class="w-5 h-5"
-                                aria-hidden="true"
-                                fill="none"
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                viewBox="0 0 24 24"
-                                stroke="currentColor"
-                            >
-                                <path d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
-                            </svg>
-                            <span class="ml-4">Заявки на рассылку</span>
-                        </a>
-                </li>
-
+                @if ($cont->url_page == "admin/roles")
+                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                         (($cont->is_manager == 1) && ($is_manager == 1)))
 
                     <li class="relative px-6 py-3">
-                    <a class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.groups') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.groups') }}">
-                        <svg
-                            class="w-5 h-5"
-                            aria-hidden="true"
-                            fill="none"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
-                            <path
-                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
-                            ></path>
-                        </svg>
-                        <span class="ml-4">Группы пользователей</span>
-                    </a>
-                </li>
-
-                <li class="relative px-6 py-3">
-                        <a class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.media') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.media') }}">
+                        <a class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.roles') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.roles') }}">
                             <svg
                                 class="w-5 h-5"
                                 aria-hidden="true"
@@ -831,52 +1006,40 @@
                                     d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
                                 ></path>
                             </svg>
-                            <span class="ml-4">Медиа</span>
+                            <span class="ml-4">Роли пользователей</span>
                         </a>
-                </li>
-
-                @if ($UserId == 1)
-                <li class="relative px-6 py-3">
-                    <a class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.roles') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.roles') }}">
-                        <svg
-                            class="w-5 h-5"
-                            aria-hidden="true"
-                            fill="none"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                        >
-                            <path
-                                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
-                            ></path>
-                        </svg>
-                        <span class="ml-4">Роли пользователей</span>
-                    </a>
-                </li>
+                    </li>
+                    @endif
                 @endif
 
-                <li class="relative px-6 py-3">
-                    <a
-                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.basedata') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.basedata') }}"
-                    >
-                        <svg
-                            class="w-5 h-5"
-                            aria-hidden="true"
-                            fill="none"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
+                @if ($cont->url_page == "admin/basedata")
+                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                    <li class="relative px-6 py-3">
+                        <a
+                            class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.basedata') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.basedata') }}"
                         >
-                            <path d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
-                        </svg>
-                        <span class="ml-4">Базы данных</span>
-                    </a>
-                </li>
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                fill="none"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                            >
+                                <path d="M4 6h16M4 10h16M4 14h16M4 18h16"></path>
+                            </svg>
+                            <span class="ml-4">Базы данных</span>
+                        </a>
+                    </li>
+                @endif
+            @endif
 
+            @if ($cont->url_page == "admin/education")
+                @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                     (($cont->is_manager == 1) && ($is_manager == 1)))
                 <li class="relative px-6 py-3">
                         <a
                             class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.education.index') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.education.index') }}"
@@ -898,28 +1061,40 @@
                             <span class="ml-4">Учебн.заведения</span>
                         </a>
                 </li>
-                <li class="relative px-6 py-3">
-                    <a
-                        class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.statics') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.statics') }}"
-                    >
-                        <svg
-                            class="w-5 h-5"
-                            aria-hidden="true"
-                            fill="none"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
+                @endif
+            @endif
+
+            @if ($cont->url_page == "admin/statics")
+                @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                     (($cont->is_manager == 1) && ($is_manager == 1)))
+                    <li class="relative px-6 py-3">
+                        <a
+                            class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.statics') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.statics') }}"
                         >
-                            <path
-                                d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"
-                            ></path>
-                            <path d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path>
-                        </svg>
-                        <span class="ml-4">Статистика</span>
-                    </a>
-                </li>
+                            <svg
+                                class="w-5 h-5"
+                                aria-hidden="true"
+                                fill="none"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                            >
+                                <path
+                                    d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"
+                                ></path>
+                                <path d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path>
+                            </svg>
+                            <span class="ml-4">Статистика</span>
+                        </a>
+                    </li>
+                @endif
+            @endif
+
+            @if ($cont->url_page == "admin/messages")
+                @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                     (($cont->is_manager == 1) && ($is_manager == 1)))
                 <li class="relative px-6 py-3">
                     <a
                         class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.messages') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.messages') }}"
@@ -939,6 +1114,12 @@
                         <span class="ml-4">Сообщения все</span>
                     </a>
                 </li>
+                @endif
+            @endif
+
+            @if ($cont->url_page == "admin/reclames")
+                @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                     (($cont->is_manager == 1) && ($is_manager == 1)))
                 <li class="relative px-6 py-3">
                     <a
                         class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.reclames') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.reclames') }}"
@@ -960,6 +1141,10 @@
                         <span class="ml-4">Реклама</span>
                     </a>
                 </li>
+                @endif
+            @endif
+            @endforeach
+
                 <!-- Справочники -->
                 <li class="relative px-6 py-3" x-data="{ open2: false }">
                     <button
@@ -1006,19 +1191,43 @@
                             class="p-2 mt-2 space-y-2 overflow-hidden text-sm font-medium text-gray-500 rounded-md shadow-inner bg-gray-50 dark:text-gray-400 dark:bg-gray-900"
                             aria-label="submenu"
                         >
-                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.job-titles.index') ? 'dark:text-gray-100' : null }}">
-                                <a class="w-full" href="{{ route('admin.job-titles.index') }}">Должности</a>
-                            </li>
-                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.categories.index') ? 'dark:text-gray-100' : null }}">
-                                <a class="w-full" href="{{ route('admin.categories.index') }}">Категории вакансий</a>
-                            </li>
-                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.category-emp.index') ? 'dark:text-gray-100' : null }}">
-                                <a class="w-full" href="{{ route('admin.category-emp.index') }}">Категории работодателей</a>
-                            </li>
-                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.infobloks.index') ? 'dark:text-gray-100' : null }}">
-                                <a class="w-full" href="{{ route('admin.infobloks.index') }}">Блоки-Дипломы</a>
-                            </li>
+                            @foreach ($contents as $cont)
+                                @if ($cont->url_page == "admin/job-titles")
+                                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                                        <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.job-titles.index') ? 'dark:text-gray-100' : null }}">
+                                            <a class="w-full" href="{{ route('admin.job-titles.index') }}">Должности</a>
+                                        </li>
+                                    @endif
+                               @endif
 
+                                @if ($cont->url_page == "admin/categories")
+                                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                                        <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.categories.index') ? 'dark:text-gray-100' : null }}">
+                                            <a class="w-full" href="{{ route('admin.categories.index') }}">Категории вакансий</a>
+                                        </li>
+                                    @endif
+                                @endif
+
+                                @if ($cont->url_page == "admin/category-emp")
+                                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                                        <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.category-emp.index') ? 'dark:text-gray-100' : null }}">
+                                            <a class="w-full" href="{{ route('admin.category-emp.index') }}">Категории работодателей</a>
+                                        </li>
+                                    @endif
+                                @endif
+
+                                @if ($cont->url_page == "admin/infobloks")
+                                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                                    <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.infobloks.index') ? 'dark:text-gray-100' : null }}">
+                                        <a class="w-full" href="{{ route('admin.infobloks.index') }}">Блоки-Дипломы</a>
+                                    </li>
+                                    @endif
+                                @endif
+                            @endforeach
                         </ul>
                     </template>
                 </li>
@@ -1071,25 +1280,62 @@
                             class="p-2 mt-2 space-y-2 overflow-hidden text-sm font-medium text-gray-500 rounded-md shadow-inner bg-gray-50 dark:text-gray-400 dark:bg-gray-900"
                             aria-label="submenu"
                         >
-                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.editor-site') ? 'dark:text-gray-100' : null }}">
-                                <a class="w-full" href="{{ route('admin.editor-site') }}">Редактор сайта</a>
-                            </li>
-                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.edit-blocks') ? 'dark:text-gray-100' : null }}">
-                                <a class="w-full" href="{{ route('admin.edit-blocks') }}">Шапка-футер сайта</a>
-                            </li>
-                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.editor-seo') ? 'dark:text-gray-100' : null }}">
-                                <a class="w-full" href="{{ route('admin.editor-seo') }}">SEO сайта</a>
-                            </li>
-                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.editor-pages') ? 'dark:text-gray-100' : null }}">
-                                <a class="w-full" href="{{ route('admin.editor-pages') }}">Редактор страниц</a>
-                            </li>
-                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.job-titles-main') ? 'dark:text-gray-100' : null }}">
-                                <a class="w-full" href="{{ route('admin.job-titles-main') }}">Должности на главной</a>
-                            </li>
-                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.employers-main') ? 'dark:text-gray-100' : null }}">
-                                <a class="w-full" href="{{ route('admin.employers-main') }}">Работодатели на главной</a>
-                            </li>
+                            @foreach ($contents as $cont)
+                                @if ($cont->url_page == "admin/editor-site")
+                                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                                        <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.editor-site') ? 'dark:text-gray-100' : null }}">
+                                            <a class="w-full" href="{{ route('admin.editor-site') }}">Редактор сайта</a>
+                                        </li>
+                                    @endif
+                                @endif
 
+                                @if ($cont->url_page == "admin/edit-blocks")
+                                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                                        <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.edit-blocks') ? 'dark:text-gray-100' : null }}">
+                                            <a class="w-full" href="{{ route('admin.edit-blocks') }}">Шапка-футер сайта</a>
+                                        </li>
+                                    @endif
+                                @endif
+
+                                @if ($cont->url_page == "admin/editor-seo")
+                                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                                        <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.editor-seo') ? 'dark:text-gray-100' : null }}">
+                                            <a class="w-full" href="{{ route('admin.editor-seo') }}">SEO сайта</a>
+                                        </li>
+                                    @endif
+                                @endif
+
+                                @if ($cont->url_page == "admin/editor-pages")
+                                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                                    <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.editor-pages') ? 'dark:text-gray-100' : null }}">
+                                        <a class="w-full" href="{{ route('admin.editor-pages') }}">Редактор страниц</a>
+                                    </li>
+                                    @endif
+                                @endif
+
+                                @if ($cont->url_page == "admin/job-titles-main")
+                                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                                    <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.job-titles-main') ? 'dark:text-gray-100' : null }}">
+                                        <a class="w-full" href="{{ route('admin.job-titles-main') }}">Должности на главной</a>
+                                    </li>
+                                    @endif
+                                 @endif
+
+                                @if ($cont->url_page == "admin/employers-main")
+                                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                                    <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.employers-main') ? 'dark:text-gray-100' : null }}">
+                                        <a class="w-full" href="{{ route('admin.employers-main') }}">Работодатели на главной</a>
+                                    </li>
+                                    @endif
+                                @endif
+
+                            @endforeach
                         </ul>
                     </template>
                 </li>
