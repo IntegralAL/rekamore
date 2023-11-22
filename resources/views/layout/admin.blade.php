@@ -989,6 +989,7 @@
                 @if ($cont->url_page == "admin/roles")
                     @if ((($cont->is_admin == 1) && ($admin == 1)) ||
                          (($cont->is_manager == 1) && ($is_manager == 1)))
+
                     <li class="relative px-6 py-3">
                         <a class="inline-flex items-center w-full text-sm font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.roles') ? 'dark:text-gray-100' : null }}" href="{{ route('admin.roles') }}">
                             <svg
