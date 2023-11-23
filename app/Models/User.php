@@ -17,6 +17,7 @@ class User extends Authenticatable
      *
      * @var array<int, string>
      */
+
     protected $fillable = [
         'name',
         'email',
@@ -40,6 +41,7 @@ class User extends Authenticatable
         'birthday',
         'file',
         'pubpassword',
+        'is_manager',
     ];
 
     /**
