@@ -27,6 +27,7 @@ class UsersController extends Controller
             $request->offsetUnset('id');
             $user->update($request->all());
         }
+
         $find_key = "";
         $users = User::query();
         if (isset($request->find)) {
@@ -34,6 +35,7 @@ class UsersController extends Controller
            $users = $users->where('name', 'LIKE', "%$find_key%")
                         ->orWhere('email', 'LIKE', "%$find_key%");
         }
+
         $users = $users->paginate(15);
 
         if ($request->ajax()) {

@@ -8,9 +8,8 @@
                     <th class="px-4 py-3 text-xs">Имя</th>
                     <th class="px-4 py-3 text-xs">Email/логин</th>
                     <th class="px-4 py-3 text-xs">Работодатель/работник/администратор</th>
-                    @if ($id_admin == 1)
-                        <th class="px-4 py-3 text-xs">Админ</th>
-                    @endif
+                    <th class="px-4 py-3 text-xs">Админ</th>
+                    <th class="px-4 py-3 text-xs">Менеджер</th>
                     <th class="px-4 py-3 text-xs">Дата регист.</th>
                 </tr>
                 </thead>
@@ -46,13 +45,17 @@
                             @endif
                         </td>
 
-                        @if ($id_admin == 1)
-                            <td class="px-4 py-3 text-xs">
-                                @if ($user->id > 1)
-                                    <input type="checkbox" class="check_click" value="{{$user->id}}" data-field="admin" name="admin_{{$user->id}}" {{ ($user->admin) ? "checked" : "" }}/>
-                                @endif
-                            </td>
-                        @endif
+                        <td class="px-4 py-3 text-xs">
+                            @if ($user->id > 1)
+                                <input type="checkbox" class="check_click" data-id="{{$user->id}}" data-field="admin" name="admin_{{$user->id}}" {{ ($user->admin) ? "checked" : "" }}/>
+                            @endif
+                        </td>
+
+                        <td class="px-4 py-3 text-xs">
+                            @if ($user->id > 1)
+                                <input type="checkbox" class="check_click" data-id="{{$user->id}}" data-field="is_manager" name="manager_{{$user->id}}" {{ ($user->is_manager) ? "checked" : "" }}/>
+                            @endif
+                        </td>
 
                         <td class="px-4 py-3 text-xs">
                             {{ date('d.m.Y', strtotime($user->created_at)) }}
@@ -64,6 +67,5 @@
         </div>
 
         <div class="grid px-4 py-3 text-xs font-semibold tracking-wide text-gray-500 uppercase border-t dark:border-gray-700 bg-gray-50 sm:grid-cols-9 dark:text-gray-400 dark:bg-gray-800">
-        <?//=$users->appends($_GET)->links('admin.pagginate'); ?>
-        <?=$users->links('admin.pagginate'); ?>
+            {{ $users->links('admin.pagginate') }}
         </div>
