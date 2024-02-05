@@ -6,7 +6,7 @@
     <title>{{ $title }}</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#377D87">
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/news/style.css') }}">
 </head>
 
 <body id="body">
@@ -21,15 +21,15 @@
         <div class="container">
             <div class="header__body">
                 <div class="header__left">
-                    <a href="#" class="header__logo">
+                    <a href="{{ route('index') }}" class="header__logo">
                         <svg>
                             <use xlink:href="{{ asset('images/sprite.svg#logo') }}"></use>
                         </svg>
                     </a>
                     <nav class="header__menu">
-                        <a href="#" class="header__menu-item">Вакансии</a>
-                        <a href="#" class="header__menu-item">Судоходные компании</a>
-                        <a href="#" class="header__menu-item">Образование</a>
+                        <a href="{{ route('vacancies') }}" class="header__menu-item">Вакансии</a>
+                        <a href="{{ route('shipping_companies') }}" class="header__menu-item">Судоходные компании</a>
+                        <a href="{{ route('education') }}" class="header__menu-item">Образование</a>
                     </nav>
                 </div>
                 <div class="header__right">
@@ -63,7 +63,7 @@
         <div class="container">
             <div class="footer__mobile">
                 <button class="footer__mobile-toper js-toggle active">
-                    <a href="#">
+                    <a href="{{ route('index') }}">
                         <svg>
                             <use xlink:href="{{ asset('images/sprite.svg#logo') }}"></use>
                         </svg>
@@ -83,12 +83,12 @@
                                     </svg></span>
                         </button>
                         <div>
-                            <a href="#">Вакансии</a>
-                            <a href="#">Условия размещения</a>
-                            <a href="#">Образование</a>
-                            <a href="#">Новости</a>
-                            <a href="#">Контакты</a>
-                            <a href="#">Публичная оферта</a>
+                            <a href="{{ route('vacancies') }}">Вакансии</a>
+                            <a href="{{ route('if_public') }}">Условия размещения</a>
+                            <a href="{{ route('education') }}">Образование</a>
+                            <a href="{{ route('news') }}">Новости</a>
+                            <a href="{{ route('contacts') }}">Контакты</a>
+                            <a href="{{ route('public_offer') }}">Публичная оферта</a>
                         </div>
                     </div>
                     <div class="footer__mobile-menu-item">
@@ -99,40 +99,40 @@
                                     </svg></span>
                         </button>
                         <div>
-                            <a href="#">Регистрация</a>
-                            <a href="#">База резюме</a>
-                            <a href="#">Стоимость размещения</a>
-                            <a href="#">Инструкции</a>
-                            <a href="#">Эффективность объявления</a>
-                            <a href="#">Публичная оферта</a>
+                            <a href="{{ route('register') }}">Регистрация</a>
+                            <a href="{{ route('bd_resume') }}">База резюме</a>
+                            <a href="{{ route('cost_public_employer') }}">Стоимость размещения</a>
+                            <a href="{{ route('instruction') }}">Инструкции</a>
+                            <a href="{{ route('effective_note') }}">Эффективность объявления</a>
+                            <a href="{{ route('public_offer_emp') }}">Публичная оферта</a>
                         </div>
                     </div>
                 </div>
                 <div class="footer__mobile-contacts">
                     <b>Контакты</b>
-                    <a href="#">+7(963)-87-43-197</a>
-                    <a href="#">info@rekamore.su</a>
+                    <a href="tel:{{ $companies[0]->telephone }}">{{ $companies[0]->telephone }}</a>
+                    <a href="mailto:{{ $companies[0]->email }}">{{ $companies[0]->email }}</a>
                 </div>
                 <div class="footer__mobile-bottom">
                     <div class="socials">
-                        <a href="#" target="_blank">
+                        <a href="{{ $companies[0]->vkontact }}" target="_blank">
                             <svg>
                                 <use xlink:href="{{ asset('images/sprite.svg#vk') }}"></use>
                             </svg>
                         </a>
-                        <a href="#" target="_blank">
+                        <a href="{{ $companies[0]->telegram }}" target="_blank">
                             <svg>
                                 <use xlink:href="{{ asset('images/sprite.svg#tg') }}"></use>
                             </svg>
                         </a>
                     </div>
                     <nav class="footer__mobile-links">
-                        <a href="#">Политика конфиденциальности</a>
+                        <a href="{{ route('private_policy') }}">Политика конфиденциальности</a>
                         <span></span>
-                        <a href="#">Пользовательское соглашение</a>
+                        <a href="{{ route('terms_of_use') }}">Пользовательское соглашение</a>
                     </nav>
                     &copy; 2023 &mdash; RekaMore.su
-                    <a href="#" class="nls" target="_blank">
+                    <a href="{{ route('index') }}" class="nls" target="_blank">
                         <svg>
                             <use xlink:href="{{ asset('images/sprite.svg#nls') }}"></use>
                         </svg>
@@ -153,38 +153,39 @@
                     <div class="footer__main-col">
                         <div class="footer__main-title">Соискателям</div>
                         <nav>
-                            <a href="#">Вакансии</a>
-                            <a href="#">Условия размещения</a>
-                            <a href="#">Образование</a>
-                            <a href="#">Новости</a>
-                            <a href="#">Контакты</a>
-                            <a href="#">Публичная оферта</a>
+                            <a href="{{ route('vacancies') }}">Вакансии</a>
+                            <a href="{{ route('if_public') }}">Условия размещения</a>
+                            <a href="{{ route('education') }}">Образование</a>
+                            <a href="{{ route('news') }}">Новости</a>
+                            <a href="{{ route('contacts') }}">Контакты</a>
+                            <a href="{{ route('public_offer') }}">Публичная оферта</a>
                         </nav>
                     </div>
                     <div class="footer__main-col">
                         <div class="footer__main-title">Работодателям</div>
                         <nav>
-                            <a href="#">Регистрация</a>
-                            <a href="#">База резюме</a>
-                            <a href="#">Стоимость размещения</a>
-                            <a href="#">Инструкции</a>
-                            <a href="#">Эффективность объявления</a>
-                            <a href="#">Публичная оферта</a>
+                            <a href="{{ route('register') }}">Регистрация</a>
+                            <a href="{{ route('bd_resume') }}">База резюме</a>
+                            <a href="{{ route('cost_public_employer') }}">Стоимость размещения</a>
+                            <a href="{{ route('instruction') }}">Инструкции</a>
+                            <a href="{{ route('effective_note') }}">Эффективность объявления</a>
+                            <a href="{{ route('public_offer_emp') }}">Публичная оферта</a>
                         </nav>
                     </div>
+
                     <div class="footer__main-col">
                         <div class="footer__main-title">Контакты</div>
                         <div class="footer__main-contacts">
-                            <a href="#">+7(963)-87-43-197</a>
-                            <a href="#">info@rekamore.su</a>
+                            <a href="tel:{{ $companies[0]->telephone }}">{{ $companies[0]->telephone }}</a>
+                            <a href="mailto:{{ $companies[0]->email }}">{{ $companies[0]->email }}</a>
                         </div>
                         <div class="socials">
-                            <a href="#" target="_blank">
+                            <a href="{{ $companies[0]->vkontact }}" target="_blank">
                                 <svg>
                                     <use xlink:href="{{ asset('images/sprite.svg#vk') }}"></use>
                                 </svg>
                             </a>
-                            <a href="#" target="_blank">
+                            <a href="{{ $companies[0]->telegram }}" target="_blank">
                                 <svg>
                                     <use xlink:href="{{ asset('images/sprite.svg#tg') }}"></use>
                                 </svg>
@@ -195,18 +196,18 @@
                 <div class="footer__main-copy">
                     <div>&copy; 2023 &mdash; RekaMore.su</div>
                     <nav>
-                        <a href="#">Политика конфиденциальности</a>
+                        <a href="{{ route('private_policy') }}">Политика конфиденциальности</a>
                         <span></span>
-                        <a href="#">Пользовательское соглашение</a>
+                        <a href="{{ route('terms_of_use') }}">Пользовательское соглашение</a>
                     </nav>
-                    <a href="#" class="nls" target="_blank">
+                    <a href="{{ route('index') }}" class="nls" target="_blank">
                         <svg>
                             <use xlink:href="{{ asset('images/sprite.svg#nls') }}"></use>
                         </svg>
                         <span>
                                 Дизайн и разработка:
                                 <b>NoLogoStudio.ru</b>
-                            </span>
+                        </span>
                     </a>
                 </div>
             </div>

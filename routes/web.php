@@ -26,6 +26,7 @@ use App\Http\Controllers\Admin\MsgAnswersController;
 use App\Http\Controllers\Admin\GroupsController;
 use App\Http\Controllers\PagesController;
 use Illuminate\Support\Facades\Storage;
+use App\Http\Controllers\EmployerController;
 
 
 /*
@@ -362,7 +363,6 @@ Route::group([
         $files = Storage::files('logs/laravel.log');
         print_r($files);
     })->name('logs');
-
 });
 
 // Инструментальные страницы
@@ -380,3 +380,48 @@ Route::get('workers/profile/{worker}', [WorkerController::class, 'profile'])->na
 
 //Страница вакансии
 Route::get('employer/ad/{ad_employer}', [AdEmployerController::class, 'ad_employer'])->name('ad-employer');
+
+//Вакансии
+Route::get('vacancies', [MainController::class, 'vacancies'])->name('vacancies');
+
+//Вакансии категория детальная
+Route::get('list-vacancies/{categories}/{job_titles?}', [MainController::class, 'list_vacancies'])->name('list-vacancies');
+
+//Судоходные компании
+Route::get('shipping-companies', [MainController::class, 'shipping_companies'])->name('shipping_companies');
+
+//Образование
+Route::get('education', [MainController::class, 'education'])->name('education');
+
+//Условия размещения для соискателей
+Route::get('if-public', [MainController::class, 'if_public'])->name('if_public');
+
+//Новости
+Route::get('news', [MainController::class, 'news'])->name('news');
+
+//Контакты
+Route::get('contacts', [MainController::class, 'contacts'])->name('contacts');
+
+//Публичная оферта
+Route::get('public-offer', [WorkerController::class, 'public_offer'])->name('public_offer');
+
+//База резюме
+Route::get('bd-resume', [MainController::class, 'bd_resume'])->name('bd_resume');
+
+//Стоимость размещения для работодателей
+Route::get('cost-public-employer', [EmployerController::class, 'cost_public_employer'])->name('cost_public_employer');
+
+//Политика конфиденциальности
+Route::get('privacy-policy', [PagesController::class, 'private_policy'])->name('private_policy');
+
+//Пользовательское соглашение
+Route::get('terms-of-use', [PagesController::class, 'terms_of_use'])->name('terms_of_use');
+
+//Инструкции
+Route::get('instruction', [EmployersController::class, 'instruction'])->name('instruction');
+
+//Эффективность объявления
+Route::get('effective-note', [EmployersController::class, 'effective_note'])->name('effective_note');
+
+//Публичная оферта
+Route::get('public-offer-emp', [EmployersController::class, 'public_offer_emp'])->name('public_offer_emp');

@@ -49,6 +49,11 @@ class Ad_employer extends Model
         return $this->hasMany(ad_response::class);
     }
 
+    // Связь модели Категории (Categories) с моделью Вакансии
+    public function cat() {
+        return $this->hasMany(Category::class, 'categories_id');
+    }
+
     public function scopeActive($query) {
         return $query->where('is_remove', '=', '0');
     }

@@ -8,10 +8,12 @@ use Illuminate\Http\Request;
 
 class WorkerController extends Controller
 {
+    //главная
     public function index() {
-
+        return;
     }
 
+    //профиль
     public function profile(Worker $worker) {
         $get_date = date('Y.m');
 
@@ -36,5 +38,10 @@ class WorkerController extends Controller
                             ->get();
 
         return view('public.workers.profile', compact('worker', 'stat'));
+    }
+
+    //публичная оферта
+    public function public_offer() {
+        return;
     }
 }

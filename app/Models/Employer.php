@@ -50,5 +50,4 @@ class Employer extends Model
     public function scopeActive($query) {
         return $query->where('is_remove', '=', '0');
     }
-
 }

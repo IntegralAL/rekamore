@@ -68,86 +68,18 @@
         <div class="vacancies__body">
             <button class="vacancies__more button button_light js-parent-toggle">Все должности</button>
             <div class="vacancies__list">
+                @if ($categories->count())
+                @foreach ($categories as $cat)
                 <a href="#" class="vacancies__item">
-                            <span style="border-color:#F4C4C2">
-                                <b>Речной флот + прибрежка</b>
-                                <i>Вакансий: <span>123</span></i>
-                            </span></a>
-                <a href="#" class="vacancies__item">
-                            <span style="border-color:#FBF1C8">
-                                <b>Пассажирский флот</b>
-                                <i>Вакансий: <span>123</span></i>
-                            </span></a>
-                <a href="#" class="vacancies__item">
-                            <span style="border-color:#ECFDEF">
-                                <b>Офисные и береговые специалисты</b>
-                                <i>Вакансий: <span>123</span></i>
-                            </span></a>
-                <a href="#" class="vacancies__item">
-                            <span style="border-color:#F3ECF6">
-                                <b>Рыболовный флот</b>
-                                <i>Вакансий: <span>123</span></i>
-                            </span></a>
-                <a href="#" class="vacancies__item">
-                            <span style="border-color:#ECFDEF">
-                                <b>Пассажирский флот</b>
-                                <i>Вакансий: <span>123</span></i>
-                            </span></a>
-                <a href="#" class="vacancies__item">
-                            <span style="border-color:#F4C4C2">
-                                <b>Рыболовный флот</b>
-                                <i>Вакансий: <span>123</span></i>
-                            </span></a>
-                <a href="#" class="vacancies__item">
-                            <span style="border-color:#FBF1C8">
-                                <b>Речной флот + прибрежка</b>
-                                <i>Вакансий: <span>123</span></i>
-                            </span></a>
-                <a href="#" class="vacancies__item">
-                            <span style="border-color:#ECFDEF">
-                                <b>Пассажирский флот</b>
-                                <i>Вакансий: <span>123</span></i>
-                            </span></a>
-                <a href="#" class="vacancies__item">
-                            <span style="border-color:#F3ECF6">
-                                <b>Рыболовный флот</b>
-                                <i>Вакансий: <span>123</span></i>
-                            </span></a>
-                <a href="#" class="vacancies__item">
-                            <span style="border-color:#ECFDEF">
-                                <b>Речной флот + прибрежка</b>
-                                <i>Вакансий: <span>123</span></i>
-                            </span></a>
-                <a href="#" class="vacancies__item">
-                            <span style="border-color:#F4C4C2">
-                                <b>Рыболовный флот</b>
-                                <i>Вакансий: <span>123</span></i>
-                            </span></a>
-                <a href="#" class="vacancies__item">
-                            <span style="border-color:#FBF1C8">
-                                <b>Офисные и береговые специалисты</b>
-                                <i>Вакансий: <span>123</span></i>
-                            </span></a>
-                <a href="#" class="vacancies__item">
-                            <span style="border-color:#ECFDEF">
-                                <b>Офисные и береговые специалисты</b>
-                                <i>Вакансий: <span>123</span></i>
-                            </span></a>
-                <a href="#" class="vacancies__item">
-                            <span style="border-color:#F3ECF6">
-                                <b>Офисные и береговые специалисты</b>
-                                <i>Вакансий: <span>123</span></i>
-                            </span></a>
-                <a href="#" class="vacancies__item">
-                            <span style="border-color:#ECFDEF">
-                                <b>Пассажирский флот</b>
-                                <i>Вакансий: <span>123</span></i>
-                            </span></a>
-                <a href="#" class="vacancies__item">
-                            <span style="border-color:#F4C4C2">
-                                <b>Речной флот + прибрежка</b>
-                                <i>Вакансий: <span>123</span></i>
-                            </span></a>
+                    <span style="border-color:#F4C4C2">
+                        <b>{{ $cat->name }}</b>
+                        <i>Вакансий: <span>{{ $cat->cnt }}</span></i>
+                    </span>
+                </a>
+                @endforeach
+                @else
+                    Тут пока нет никаких вакансий
+                @endif
             </div>
         </div>
     </div>
@@ -157,82 +89,29 @@
         <div class="title">Работодатели</div>
         <div class="swiper js-employer-swiper">
             <div class="swiper-wrapper">
-                <div class="swiper-slide">
-                    <div class="employer__item">
-                        <a href="#">
-                            <img src="images/logos/1.jpg" alt="">
-                        </a>
-                        <a href="#">
-                            <img src="images/logos/5.jpg" alt="">
-                        </a>
-                        <a href="#">
-                            <img src="images/logos/9.jpg" alt="">
-                        </a>
-                        <a href="#">
-                            <img src="images/logos/13.jpg" alt="">
-                        </a>
-                        <a href="#">
-                            <img src="images/logos/17.jpg" alt="">
-                        </a>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="employer__item">
-                        <a href="#">
-                            <img src="images/logos/2.jpg" alt="">
-                        </a>
-                        <a href="#">
-                            <img src="images/logos/6.jpg" alt="">
-                        </a>
-                        <a href="#">
-                            <img src="images/logos/10.jpg" alt="">
-                        </a>
-                        <a href="#">
-                            <img src="images/logos/14.jpg" alt="">
-                        </a>
-                        <a href="#">
-                            <img src="images/logos/18.jpg" alt="">
-                        </a>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="employer__item">
-                        <a href="#">
-                            <img src="images/logos/3.jpg" alt="">
-                        </a>
-                        <a href="#">
-                            <img src="images/logos/7.jpg" alt="">
-                        </a>
-                        <a href="#">
-                            <img src="images/logos/11.jpg" alt="">
-                        </a>
-                        <a href="#">
-                            <img src="images/logos/15.jpg" alt="">
-                        </a>
-                        <a href="#">
-                            <img src="images/logos/19.jpg" alt="">
-                        </a>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="employer__item">
-                        <a href="#">
-                            <img src="images/logos/4.jpg" alt="">
-                        </a>
-                        <a href="#">
-                            <img src="images/logos/8.jpg" alt="">
-                        </a>
-                        <a href="#">
-                            <img src="images/logos/12.jpg" alt="">
-                        </a>
-                        <a href="#">
-                            <img src="images/logos/16.jpg" alt="">
-                        </a>
-                        <a href="#">
-                            <img src="images/logos/20.jpg" alt="">
-                        </a>
-                    </div>
-                </div>
+
+                @if ($employers->count())
+                    @php
+                        $rec = 0;
+                        $count = $employers->count();
+                    @endphp
+                    @foreach($employers as $emp)
+                        @php $rec++ @endphp
+                        @if (($rec==1) || ($rec==5) || ($rec==9) || ($rec==13) || ($rec==17))
+                            <div class="swiper-slide">
+                                <div class="employer__item">
+                        @endif
+                            <a href="">
+                                <img src="{{ asset(Storage::url($emp->logo)) }}" alt="{{ $emp->name_company }}">
+                            </a>
+                        @if (($rec==4) || ($rec==8) || ($rec==12) || ($rec==16) || ($rec==20) || ($rec == $count))
+                                </div>
+                            </div>
+                        @endif
+                    @endforeach
+                @else
+                    <h5>Тут нет никаких записей</h5>
+                @endif
             </div>
             <div class="swiper-pagination"></div>
         </div>
@@ -280,90 +159,21 @@
         </div>
         <div class="swiper js-news-swiper">
             <div class="swiper-wrapper">
-                <div class="swiper-slide">
-                    <div class="news__item">
-                        <img src="images/2.jpg" alt="" class="news__item-pic">
-                        <div class="news__item-body">
-                            <time datetime="2023-05-01" class="news__item-date">01.05.2023</time>
-                            <span class="news__item-title">Как перестать нервничать во время телефонного
-                                        разговора?</span>
-                            <span class="news__item-text">Нервничаете во время телефонного разговора? В статье
-                                        расскажем о полезных советах, способах и рекомендациях, позволяющих избежать
-                                        повышенной нервозности во время телефонного звонка или</span>
-                            <a href="#" class="news__item-more button button_light">Читать далее</a>
+                @if ($news->count())
+                    @foreach ($news as $new)
+                    <div class="swiper-slide">
+                        <div class="news__item">
+                            <img src="{{ asset(Storage::url($new->image)) }}" alt="" class="news__item-pic">
+                            <div class="news__item-body">
+                                <time datetime="2023-05-01" class="news__item-date">{{ $new->created_at }}</time>
+                                <span class="news__item-title">{{ $new->title }}</span>
+                                <span class="news__item-text">{{ mb_strimwidth($new->text, 0, 100) }}</span>
+                                <a href="#" class="news__item-more button button_light">Читать далее</a>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="news__item">
-                        <img src="images/3.jpg" alt="" class="news__item-pic">
-                        <div class="news__item-body">
-                            <time datetime="2023-05-01" class="news__item-date">01.05.2023</time>
-                            <span class="news__item-title">Как перестать нервничать во время телефонного
-                                        разговора?</span>
-                            <span class="news__item-text">Нервничаете во время телефонного разговора? В статье
-                                        расскажем о полезных советах, способах и рекомендациях, позволяющих избежать
-                                        повышенной нервозности во время телефонного звонка или</span>
-                            <a href="#" class="news__item-more button button_light">Читать далее</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="news__item">
-                        <img src="images/4.jpg" alt="" class="news__item-pic">
-                        <div class="news__item-body">
-                            <time datetime="2023-05-01" class="news__item-date">01.05.2023</time>
-                            <span class="news__item-title">Как перестать нервничать во время телефонного
-                                        разговора?</span>
-                            <span class="news__item-text">Нервничаете во время телефонного разговора? В статье
-                                        расскажем о полезных советах, способах и рекомендациях, позволяющих избежать
-                                        повышенной нервозности во время телефонного звонка или</span>
-                            <a href="#" class="news__item-more button button_light">Читать далее</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="news__item">
-                        <img src="images/2.jpg" alt="" class="news__item-pic">
-                        <div class="news__item-body">
-                            <time datetime="2023-05-01" class="news__item-date">01.05.2023</time>
-                            <span class="news__item-title">Как перестать нервничать во время телефонного
-                                        разговора?</span>
-                            <span class="news__item-text">Нервничаете во время телефонного разговора? В статье
-                                        расскажем о полезных советах, способах и рекомендациях, позволяющих избежать
-                                        повышенной нервозности во время телефонного звонка или</span>
-                            <a href="#" class="news__item-more button button_light">Читать далее</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="news__item">
-                        <img src="images/3.jpg" alt="" class="news__item-pic">
-                        <div class="news__item-body">
-                            <time datetime="2023-05-01" class="news__item-date">01.05.2023</time>
-                            <span class="news__item-title">Как перестать нервничать во время телефонного
-                                        разговора?</span>
-                            <span class="news__item-text">Нервничаете во время телефонного разговора? В статье
-                                        расскажем о полезных советах, способах и рекомендациях, позволяющих избежать
-                                        повышенной нервозности во время телефонного звонка или</span>
-                            <a href="#" class="news__item-more button button_light">Читать далее</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="swiper-slide">
-                    <div class="news__item">
-                        <img src="images/4.jpg" alt="" class="news__item-pic">
-                        <div class="news__item-body">
-                            <time datetime="2023-05-01" class="news__item-date">01.05.2023</time>
-                            <span class="news__item-title">Как перестать нервничать во время телефонного
-                                        разговора?</span>
-                            <span class="news__item-text">Нервничаете во время телефонного разговора? В статье
-                                        расскажем о полезных советах, способах и рекомендациях, позволяющих избежать
-                                        повышенной нервозности во время телефонного звонка или</span>
-                            <a href="#" class="news__item-more button button_light">Читать далее</a>
-                        </div>
-                    </div>
-                </div>
+                    @endforeach
+                @endif
             </div>
             <div class="swiper-pagination"></div>
         </div>

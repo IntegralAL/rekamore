@@ -35,4 +35,12 @@ class PagesController extends Controller
         $writer = new Xlsx($spreadsheet);
         $writer->save('hello_world.xlsx');
     }
+
+    public function private_policy() {
+        return view('private_policy');
+    }
+
+    public function terms_of_use() {
+        return view('terms_of_use');
+    }
 }
