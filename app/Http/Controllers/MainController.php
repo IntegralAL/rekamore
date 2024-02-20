@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Ad_employer;
 use App\Models\Category;
+use App\Models\Education;
 use App\Models\Employer;
 use App\Models\Job_title;
 use App\Models\News;
@@ -55,37 +57,62 @@ class MainController extends Controller
     }
 
     //Вакансии категория детальная
-    public function list_vacancies(Request $request) {
-       $data = $request->all();
+    public function list_vacancies(Category $categories, Request $request) {
 
-       if ($data['categories'] == 'all') {
-           $Categories_id = 0;
-       } else {
-            $Categories_id = $data['categories'];
+       $Query = Ad_employer::with('jobs')->
+                             with('cat')->
+                             with('employer')->
+                             whereHas('jobs_code', function ($query) use ($request) {
+                               if ($request->ajax()) {
+                                   if (null !== ($request->get('job'))) {
+                                       $query->where('job_title_id', $request->get('job'));
+                                   }
+                               }
+                            })
+                            ->select('ad_employers.*');
+
+       if ($categories->id > 0) {
+           $Query = $Query->where('category_id', '=', $categories->id);
+           $Name_categori = Category::query()->where('id', '=', $categories->id)->get();
        }
 
-       if ($data['job_titles'] == 'all') {
-           $job_titles_id = 0;
-       } else {
-           $job_titles_id = $data['job_titles'];
-       }
+       $Job_title = Job_title::query()->OrderBy('name')->get();
 
-       $Query = Employer::with('jobs')->with('cat')->select('employers.*');
-       if ($Categories_id > 0) {
-           $Query = $Query->where('category_id', '=', $Categories_id);
-           $Name_categori = Category::query()->where('id', '=', $Categories_id)->get();
+       $Query_count = $Query->count();
 
-       }
+       $Query = $Query->OrderBy('updated_at')->paginate(3);
 
-       if ($job_titles_id > 0) {
-            $Query = $Query->join('ad_jobs', 'job_title_id', '=', $job_titles_id);
-       }
-
-       // Данные
-       $Job_title = Job_title::query()->get();
-       $Query = $Query->OrderBy('updated_at')->paginate(15);
        $Reclama = reclame::query()->limit(3)->get();
 
-       return view('list_vacancies', compact('Query', 'Reclama', 'Name_categori', 'Job_title'));
+
+
+       if ($request->ajax()) {
+           return view('ajax.list_vacancies', compact('Query', 'Query_count', 'Name_categori', 'Reclama', 'categories'));
+       } else {
+           //Вернуть все
+           return view('list_vacancies', compact('Query',
+                                                    'Query_count',
+                                                              'Reclama',
+                                                              'Name_categori',
+                                                              'categories',
+                                                              'Job_title'));
+       }
+    }
+
+    // Образование
+    public function education(Request $request) {
+        $educations = Education::query();
+        if ($request->has('search')) {
+            $search = trim($request->has('search'));
+            $educations = $educations->where('name', 'LIKE', "%$search%");
+        }
+        $count_edu = $educations->count();
+        $educations = $educations->paginate(6);
+        return view('education', compact('educations', 'count_edu'));
+    }
+
+    // Контакты
+    public function contacts() {
+        return view('contacts');
     }
 }

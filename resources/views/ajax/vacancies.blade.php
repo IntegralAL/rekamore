@@ -3,7 +3,7 @@
 @endphp
 @if ($categories->count())
     @foreach ($categories as $cat)
-        <a href="#" class="vacancies__item">
+        <a href="{{ route('list-vacancies', ['categories' => $cat->id]) }}" class="vacancies__item">
             <span style="border-color:{{$colors[$i]}}">
                 <b>{{ $cat->name }}</b>
                 <u>{{ $cat->min_salary }} &mdash; {{ $cat->max_salary }} ₽</u>

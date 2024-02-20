@@ -84,11 +84,11 @@
                         </button>
                         <div>
                             <a href="{{ route('vacancies') }}">Вакансии</a>
-                            <a href="{{ route('if_public') }}">Условия размещения</a>
+                            <a href="{{ route('page', ['pages' => "Usloviya-razmescheniya"]) }}">Условия размещения</a>
                             <a href="{{ route('education') }}">Образование</a>
                             <a href="{{ route('news') }}">Новости</a>
                             <a href="{{ route('contacts') }}">Контакты</a>
-                            <a href="{{ route('public_offer') }}">Публичная оферта</a>
+                            <a href="{{ route('page', ['pages' => "Publichnaya-oferta-soiskatelyam"]) }}">Публичная оферта</a>
                         </div>
                     </div>
                     <div class="footer__mobile-menu-item">
@@ -101,10 +101,10 @@
                         <div>
                             <a href="{{ route('register') }}">Регистрация</a>
                             <a href="{{ route('bd_resume') }}">База резюме</a>
-                            <a href="{{ route('cost_public_employer') }}">Стоимость размещения</a>
-                            <a href="{{ route('instruction') }}">Инструкции</a>
-                            <a href="{{ route('effective_note') }}">Эффективность объявления</a>
-                            <a href="{{ route('public_offer_emp') }}">Публичная оферта</a>
+                            <a href="{{ route('page', ['pages' => "Stoimost-razmescheniya"]) }}">Стоимость размещения</a>
+                            <a href="{{ route('page', ['pages' => "Instrukcii"]) }}">Инструкции</a>
+                            <a href="{{ route('page', ['pages' => "Effektivnost-obyavleniya"]) }}">Эффективность объявления</a>
+                            <a href="{{ route('page', ['pages' => "Publichnaya-oferta-rabotodatelyam"]) }}">Публичная оферта</a>
                         </div>
                     </div>
                 </div>
@@ -127,9 +127,9 @@
                         </a>
                     </div>
                     <nav class="footer__mobile-links">
-                        <a href="{{ route('private_policy') }}">Политика конфиденциальности</a>
+                        <a href="{{ route('page', ['pages' => "Politika-konfidencialnosti"]) }}">Политика конфиденциальности</a>
                         <span></span>
-                        <a href="{{ route('terms_of_use') }}">Пользовательское соглашение</a>
+                        <a href="{{ route('page', ['pages' => "Polzovatelskoe-soglashenie"]) }}">Пользовательское соглашение</a>
                     </nav>
                     &copy; 2023 &mdash; RekaMore.su
                     <a href="{{ route('index') }}" class="nls" target="_blank">
@@ -154,11 +154,11 @@
                         <div class="footer__main-title">Соискателям</div>
                         <nav>
                             <a href="{{ route('vacancies') }}">Вакансии</a>
-                            <a href="{{ route('if_public') }}">Условия размещения</a>
+                            <a href="{{ route('page', ['pages' => "Usloviya-razmescheniya"]) }}">Условия размещения</a>
                             <a href="{{ route('education') }}">Образование</a>
                             <a href="{{ route('news') }}">Новости</a>
                             <a href="{{ route('contacts') }}">Контакты</a>
-                            <a href="{{ route('public_offer') }}">Публичная оферта</a>
+                            <a href="{{ route('page', ['pages' => "Publichnaya-oferta-soiskatelyam"]) }}">Публичная оферта</a>
                         </nav>
                     </div>
                     <div class="footer__main-col">
@@ -166,10 +166,10 @@
                         <nav>
                             <a href="{{ route('register') }}">Регистрация</a>
                             <a href="{{ route('bd_resume') }}">База резюме</a>
-                            <a href="{{ route('cost_public_employer') }}">Стоимость размещения</a>
-                            <a href="{{ route('instruction') }}">Инструкции</a>
-                            <a href="{{ route('effective_note') }}">Эффективность объявления</a>
-                            <a href="{{ route('public_offer_emp') }}">Публичная оферта</a>
+                            <a href="{{ route('page', ['pages' => "Stoimost-razmescheniya"]) }}">Стоимость размещения</a>
+                            <a href="{{ route('page', ['pages' => "Instrukcii"]) }}">Инструкции</a>
+                            <a href="{{ route('page', ['pages' => "Effektivnost-obyavleniya"]) }}">Эффективность объявления</a>
+                            <a href="{{ route('page', ['pages' => "Publichnaya-oferta-rabotodatelyam"]) }}">Публичная оферта</a>
                         </nav>
                     </div>
 
@@ -196,9 +196,9 @@
                 <div class="footer__main-copy">
                     <div>&copy; 2023 &mdash; RekaMore.su</div>
                     <nav>
-                        <a href="{{ route('private_policy') }}">Политика конфиденциальности</a>
+                        <a href="{{ route('page', ['pages' => "Politika-konfidencialnosti"]) }}">Политика конфиденциальности</a>
                         <span></span>
-                        <a href="{{ route('terms_of_use') }}">Пользовательское соглашение</a>
+                        <a href="{{ route('page', ['pages' => "Polzovatelskoe-soglashenie"]) }}">Пользовательское соглашение</a>
                     </nav>
                     <a href="{{ route('index') }}" class="nls" target="_blank">
                         <svg>
@@ -227,7 +227,20 @@
 <script src="{{ asset('js/jquery.select2.js') }}"></script>
 <script src="{{ asset('js/swiper.js') }}"></script>
 <script src="{{ asset('js/script.js') }}"></script>
-
+<script>
+    var getUrlParameter = function getUrlParameter(sParam) {
+        var sPageURL = decodeURIComponent(window.location.search.substring(1)),
+            sURLVariables = sPageURL.split('&'),
+            sParameterName,
+            i;
+        for (i = 0; i < sURLVariables.length; i++) {
+            sParameterName = sURLVariables[i].split('=');
+            if (sParameterName[0] === sParam) {
+                return sParameterName[1] === undefined ? true : sParameterName[1];
+            }
+        }
+    };
+</script>
 @yield('scripts')
 </body>
 </html>

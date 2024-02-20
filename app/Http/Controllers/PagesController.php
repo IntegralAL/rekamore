@@ -12,7 +12,8 @@ class PagesController extends Controller
 {
     public function pages(pages $pages) {
        $page = pages::query()->where('slug', $pages->slug)->first();
-       print_r($page);
+
+       return view('pages', compact('page'));
     }
 
     public function redis() {

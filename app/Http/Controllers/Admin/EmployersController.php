@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\FlotRequest;
 use App\Models\Ad_employer;
 use App\Models\Answer;
 use App\Models\CategoryEmp;
 use App\Models\Employer;
+use App\Models\Flot;
 use App\Models\Static_ad;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -83,9 +85,54 @@ class EmployersController extends Controller
         return view('admin.employer.comment', compact('employer'));
     }
 
+    // Форма обновления
     public function form_update_employer(Employer $employer) {
+        // данные
         $select_category = CategoryEmp::query()->active()->get();
-        return view('admin.employer.edit', compact('employer', 'select_category'));
+        $flots = Flot::query()->where('employer_id', '=', $employer->id)->get();
+        return view('admin.employer.edit', compact('employer', 'select_category', 'flots'));
+    }
+
+    public function edit_flot(Flot $flot, Employer $employer) {
+        return view('admin.flot.edit', compact('flot', 'employer'));
+    }
+
+    public function add_flot(Employer $employer) {
+        return view('admin.flot.add', compact('employer'));
+    }
+
+    public function save_add_flot(FlotRequest $request) {
+        $params = $request->all();
+        $params['image'] = $request->file('image')->store("flot", 'public');
+        Flot::create($params);
+        return redirect()->route('admin.employer-profile', ['employer' => $params['employer_id']])
+            ->with('success', 'Данные были успешно сохранены');
+    }
+
+    public function delete_flot(Flot $flot, $employer_id) {
+        $flot->delete();
+        return redirect()->route('admin.employer-profile', ['employer' => $employer_id])
+            ->with('success', 'Данные были успешно сохранены');
+    }
+
+
+   public function edit_save_flot(Flot $flot, FlotRequest $request) {
+        $params = $request->all();
+
+        if ($request->has('image')) {
+            if (!empty($flot->image)) {
+                Storage::delete($flot->image);
+            }
+            $params['image'] = $request->file('image')->store("flot", 'public');
+        } else {
+            if (!empty($flot->image)) $params['image'] = $flot->image;
+        }
+
+        $flot->update($params);
+
+        return redirect()->route('admin.employer-profile', ['employer' => $params['employer_id']])
+                ->with('success', 'Данные были успешно сохранены');
+
     }
 
     public function update_employer(Employer $employer, Request $request)
@@ -221,8 +268,5 @@ class EmployersController extends Controller
             return view('admin.static.index_ads_ajax', compact('stat'));
         else
             return view('admin.static.index_ads', compact('stat', 'ads', 'periods'));
-
     }
-
-
 }

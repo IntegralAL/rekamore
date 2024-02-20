@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CategoryEmpController;
 use App\Http\Controllers\Admin\EducationController;
 use App\Http\Controllers\Admin\EmployersController;
+use App\Http\Controllers\EmployerController as FrontEmployersController;
 use App\Http\Controllers\Admin\InfoBloksController;
 use App\Http\Controllers\Admin\JobTitlesController;
 use App\Http\Controllers\Admin\UsersController;
@@ -27,6 +28,7 @@ use App\Http\Controllers\Admin\GroupsController;
 use App\Http\Controllers\PagesController;
 use Illuminate\Support\Facades\Storage;
 use App\Http\Controllers\EmployerController;
+use App\Http\Controllers\CompanyController as FrontCompanyController;
 
 
 /*
@@ -194,6 +196,12 @@ Route::group([
 
     Route::get('employers/comment/{employer}', [EmployersController::class, 'comment_read'])->name('comment-employer');
 
+    Route::get('flot/add/{employer}', [EmployersController::class, 'add_flot'])->name('flot_add');
+    Route::post('flot/add', [EmployersController::class, 'save_add_flot'])->name('flot_add_save');
+    Route::get('flot/{flot}/{employer}', [EmployersController::class, 'edit_flot'])->name('flot');
+    Route::put('flot/{flot}', [EmployersController::class, 'edit_save_flot'])->name('flot_edit');
+    Route::get('flot/{flot}/{employer_id}/delete', [EmployersController::class, 'delete_flot'])->name('flot_delete');
+
     // кабинет - соискатели
     Route::get('workers', [WorkersController::class, 'index'])->name('workers');
 
@@ -213,6 +221,11 @@ Route::group([
     Route::get('ad-employers/edit/{ad_employer}', [Ad_EmployersController::class, 'edit'])->name('edit-ad-employers');
     Route::post('ad-employers/edit/{ad_employer}', [Ad_EmployersController::class, 'update'])->name('update-ad-employers');
     Route::delete('ad-employers/delete/{ad_employer}', [Ad_EmployersController::class, 'destroy'])->name('delete-ad-employer');
+
+    // Редактирование должности в вакансии
+    Route::put('update-jobs/{ad_jobs}', [Ad_EmployersController::class, 'update_ad_jobs'])->name('update_jobs');
+    Route::get('edit-jobs/{ad_jobs}', [Ad_EmployersController::class, 'edit_jobs'])->name('edit_jobs');
+
 
     // кабинет - категории
     //Route::get('categories', [AdminController::class, 'index'])->name('categories');
@@ -385,16 +398,19 @@ Route::get('employer/ad/{ad_employer}', [AdEmployerController::class, 'ad_employ
 Route::get('vacancies', [MainController::class, 'vacancies'])->name('vacancies');
 
 //Вакансии категория детальная
-Route::get('list-vacancies/{categories}/{job_titles?}', [MainController::class, 'list_vacancies'])->name('list-vacancies');
+Route::get('list-vacancies/{categories}', [MainController::class, 'list_vacancies'])->name('list-vacancies');
+
+//Детальная страница вакансии - работодателя
+Route::get('vacancie/{vacancy}', [FrontEmployersController::class, 'vacancie'])->name('vacancie');
 
 //Судоходные компании
-Route::get('shipping-companies', [MainController::class, 'shipping_companies'])->name('shipping_companies');
+Route::get('shipping-companies', [FrontCompanyController::class, 'shipping_companies'])->name('shipping_companies');
+
+//Детальная инфа о компании
+Route::get('info-company/{company}', [FrontCompanyController::class, 'info_company'])->name('info_company');
 
 //Образование
 Route::get('education', [MainController::class, 'education'])->name('education');
-
-//Условия размещения для соискателей
-Route::get('if-public', [MainController::class, 'if_public'])->name('if_public');
 
 //Новости
 Route::get('news', [MainController::class, 'news'])->name('news');
@@ -402,26 +418,5 @@ Route::get('news', [MainController::class, 'news'])->name('news');
 //Контакты
 Route::get('contacts', [MainController::class, 'contacts'])->name('contacts');
 
-//Публичная оферта
-Route::get('public-offer', [WorkerController::class, 'public_offer'])->name('public_offer');
-
 //База резюме
 Route::get('bd-resume', [MainController::class, 'bd_resume'])->name('bd_resume');
-
-//Стоимость размещения для работодателей
-Route::get('cost-public-employer', [EmployerController::class, 'cost_public_employer'])->name('cost_public_employer');
-
-//Политика конфиденциальности
-Route::get('privacy-policy', [PagesController::class, 'private_policy'])->name('private_policy');
-
-//Пользовательское соглашение
-Route::get('terms-of-use', [PagesController::class, 'terms_of_use'])->name('terms_of_use');
-
-//Инструкции
-Route::get('instruction', [EmployersController::class, 'instruction'])->name('instruction');
-
-//Эффективность объявления
-Route::get('effective-note', [EmployersController::class, 'effective_note'])->name('effective_note');
-
-//Публичная оферта
-Route::get('public-offer-emp', [EmployersController::class, 'public_offer_emp'])->name('public_offer_emp');

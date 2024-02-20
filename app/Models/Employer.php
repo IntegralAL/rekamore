@@ -47,6 +47,16 @@ class Employer extends Model
         return $this->hasMany(Ad_employer::class);
     }
 
+    // связь Работодателя с флотом
+    public function flots(){
+        return $this->hasMany(Flot::class);
+    }
+
+    // связь Работодателя с Должностями в Вакансиях
+    //public function ad_jobs() {
+    //    return $this->belongsToMany(Ad_jobs::class, 'ad_employers');
+    //}
+
     public function scopeActive($query) {
         return $query->where('is_remove', '=', '0');
     }
