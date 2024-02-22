@@ -6,6 +6,22 @@ let scripts = function () {
     $('.js-parent-toggle').on('click', function () {
         $(this).parent().toggleClass('active');
     });
+    $('.js-parent-remove').on('click', function () {
+        $(this).parent().remove();
+    });
+    $('.js-menu-toggle').on('click', function () {
+        window.scrollTo(0,0);
+        $('#body').toggleClass('menu-is-actived');
+    });
+    $('.js-cookies-close').on('click', function () {
+        $('#body').removeClass('cookies-is-actived');
+    });
+    $('.js-works-edit').on('click', function () {
+        $(this).parent().parent().parent().addClass('active');
+    });
+    $('.js-works-remove').on('click', function () {
+        $(this).parent().parent().parent().parent().remove();
+    });
     
     $('[data-tab]').on('click',function(){
         $('[data-tab]').removeClass('active');
@@ -13,6 +29,16 @@ let scripts = function () {
         $(this).addClass('active');
         var id = $(this).data('tab');
         $('[data-body='+id+']').addClass('showed');
+    });
+
+    $('.js-password-show').on('click',function(){
+        $(this).parent().addClass('active');
+        $(this).parent().parent().find('input').attr('type','text');
+    });
+    
+    $('.js-password-hide').on('click',function(){
+        $(this).parent().removeClass('active');
+        $(this).parent().parent().find('input').attr('type','password');
     });
 
     let checkScrollTop = function () {
@@ -30,6 +56,8 @@ let scripts = function () {
     let closeAll = function () {
         $('.js-toggle').removeClass('active');
         $('.js-parent-toggle').parent().removeClass('active');
+        $('#body').removeClass('menu-is-actived');
+        $('#body').removeClass('cookies-is-actived');
     }
 
     $(document).keyup(function (e) {

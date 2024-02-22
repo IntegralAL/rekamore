@@ -10,6 +10,8 @@ use App\Models\Job_title;
 use App\Models\News;
 use App\Models\reclame;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 
 class MainController extends Controller
 {
@@ -28,6 +30,16 @@ class MainController extends Controller
         return view('index', compact('news', 'categories', 'employers'));
     }
 
+    public function search_vacancies(Request $request) {
+        if ($request->has('search')) {
+            $search = $request->get('search');
+            $job_titles = Job_title::query()->where('name', 'LIKE', "%$search%")->first();
+            if (isset($job_titles->id))
+                if ($job_titles->id > 0)
+                    return redirect()->route('vacancies', ['job' => $job_titles->id]);
+        }
+    }
+
     public function vacancies(Request $request) {
         //должности
         $Job_title = Job_title::query()->orderBy('name')->get();
@@ -38,7 +50,7 @@ class MainController extends Controller
                     ->join('ad_jobs', 'ad_jobs.ad_employer_id', '=', 'ad_employers.id');
 
         //категории и вакансии
-        if ($request->ajax()) {
+        if (($request->has('job')) && ($request->get('job') > 0)) {
               $categories = $categories->Where('job_title_id', '=', $request->get('job'))
                                         ->OrderByDesc('created_at')
                                         ->GroupBy('categories.id')
@@ -114,5 +126,56 @@ class MainController extends Controller
     // Контакты
     public function contacts() {
         return view('contacts');
+    }
+
+    // Вход в личный кабинет
+    public function input_login(Request $request)
+    {
+        $rules = [
+            'email' => 'required|string|email',
+            'password' => 'required|string',
+        ];
+
+        $messages = [
+            'required' => 'Укажите обязательное поле «:attribute»',
+            'email' => 'Введите корректный email',
+            'min' => [
+                'string' => 'Поле «:attribute» должно быть не меньше :min символов',
+                'file' => 'Файл «:attribute» должен быть не меньше :min Кбайт'
+            ],
+            'max' => [
+                'string' => 'Поле «:attribute» должно быть не больше :max символов',
+                'file' => 'Файл «:attribute» должен быть не больше :max Кбайт'
+            ],
+        ];
+
+        $validator = Validator::make($request->all(), $rules, $messages);
+
+        if ($validator->fails()) {
+            return Array("ERROR" => "Емайл невалидный");//$validator;  //back()->withErrors($validator)->withInput();
+        } else {
+            $credentials = $request->only('email', 'password');
+
+            if (Auth::attempt($credentials, $request->has('remember'))) {
+
+                if (is_null(Auth::user()->email_verified_at)) {
+                    Auth::logout();
+                    return Array("ERROR" => "Адрес почты не подтвержден");
+
+                }
+
+                if (Auth::user()->is_worker) {
+                    return Array("REDIRECT" => redirect()->route('worker.cabinet')->getTargetUrl());
+                } else {
+                    return Array("REDIRECT" => redirect()->route('employer.cabinet')->getTargetUrl());
+                }
+
+                return Array("SUCCESS" => "Вы успешно вошли в личный кабинет");
+                    //->route('index')
+                    //->with('success', 'Вы вошли в личный кабинет.');
+            } else {
+                return Array("ERROR" => "Неверный логин или пароль!");
+            }
+        }
     }
 }

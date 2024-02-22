@@ -55,7 +55,32 @@ class Worker extends Model
         return $this->belongsTo(User::class, 'user_id');
     }
 
+    // Связь Работника с сертификами (0-0 - 1)
+    public function sertificate() {
+        return $this->hasMany(sertification::class);
+    }
+
+    // Связь Работника с должностями (0-0 - 1)
+    public function job_titles() {
+        return $this->hasMany(Job_title::class, 'id');
+    }
+
+    //Связь Работника с опытом работы (1 - 0-0)
+    public function place_worker() {
+        return $this->hasMany(place_works::class);
+    }
+
     public function scopeActive($query) {
         return $query->where('is_remove', '=', '0');
+    }
+
+    //Связь Работника с предыдущими компаниями
+    public function prev_company() {
+        return $this->hasMany(PrevCompany::class);
+    }
+
+    //Связь Работника с инфоблоками (0-0 - 0-0)
+    public function infobloks() {
+        return $this->belongsToMany(infobloks::class,'dop_info',  'worker_id', 'infoblok_id');
     }
 }

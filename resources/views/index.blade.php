@@ -1,9 +1,41 @@
 @extends('layout.frontend', ['title' => 'Главная страница РекаМоре'])
 
+@section('scripts')
+    <script>
+        console.log('Test system');
+        $(document).on('click', '#button_send', function() {
+            var field_login = $('#email');
+            var field_pwd = $('#password');
+            var login_val = field_login.val();
+            var pwd_val = field_pwd.val();
+
+            console.log('login: '+login_val+' password: '+pwd_val);
+
+            $.ajax({
+                type: "GET",
+                url: "{{ route('login') }}",
+                data: "email="+login_val+"&password="+pwd_val,
+                success: function (data) {
+                    console.log('Вход в систему');
+                    console.log(data);
+                    //$('#block_1').html(data);
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                error: function (data) {
+                    data = JSON.stringify(data);
+                    console.log('Error: ' + data);
+                }
+            });
+        });
+    </script>
+@endsection
+
 @section('content')
 <section class="work">
     <div class="container">
-        <img src="images/1.png" alt="" class="work__pic">
+        <img src="{{ asset('images/1.png') }}" alt="" class="work__pic">
         <div class="work__body">
             <div class="work__title">
                 Работа в море /
@@ -16,23 +48,23 @@
                 <div>Тысячи соискателей увидят Ваше объявление</div>
                 <div>Десятки компаний выкладывают объявления каждый день</div>
             </div>
-            <form class="search work__form">
-                <input type="search" class="input" placeholder="Желаемая должность" required>
+            <form class="search work__form" action="{{ route('search_vacancies') }}" method="GET">
+                <input type="search" id="search" name="search" class="input" placeholder="Желаемая должность" required>
                 <button type="submit" class="button button_light">Посмотреть вакансии</button>
                 <span>
-                            <svg>
-                                <use xlink:href="images/sprite.svg#search"></use>
-                            </svg>
-                        </span>
+                    <svg>
+                        <use xlink:href="{{ asset('images/sprite.svg#search') }}"></use>
+                    </svg>
+                </span>
             </form>
-            <button class="button work__search">Я ищу сотрудника</button>
+            <a href="{{ route('bd_resume') }}" class="button work__search">Я ищу сотрудника</a>
             <div class="work__get">
                 <b>Скачать приложение</b>
-                <a href="#">
-                    <img src="images/google.svg" alt="">
+                <a href="">
+                    <img src="{{ asset('images/google.svg') }}" alt="">
                 </a>
-                <a href="#">
-                    <img src="images/apple.svg" alt="">
+                <a href="">
+                    <img src="{{ asset('images/apple.svg') }}" alt="">
                 </a>
             </div>
         </div>
@@ -66,7 +98,7 @@
     <div class="container">
         <div class="title">Новые вакансии</div>
         <div class="vacancies__body">
-            <button class="vacancies__more button button_light js-parent-toggle">Все должности</button>
+            <a class="vacancies__more button button_light js-parent-toggle" href="{{ route('vacancies') }}">Все должности</a>
             <div class="vacancies__list">
                 @if ($categories->count())
                 @foreach ($categories as $cat)
@@ -115,7 +147,7 @@
             </div>
             <div class="swiper-pagination"></div>
         </div>
-        <a href="#" class="employer__more button button_light">Все должности</a>
+        <a href="{{ route('shipping_companies') }}" class="employer__more button button_light">Все работодатели</a>
     </div>
 </section>
 <section class="about">
@@ -127,14 +159,14 @@
                 <div class="about__item">
                     <b>Для работодателей</b>
                     <span>Наш ресурс позволит Вам за демократичную цену найти нужных специалистов в кратчайшие
-                                сроки, подробнее об условиях можно узнать <a href="#">здесь</a>.</span>
-                    <button class="about__button button button_whited">Поиск сотрудников</button>
+                                сроки, подробнее об условиях можно узнать <a href="{{ route('page', ['pages' => 'Stoimost-razmescheniya']) }}">здесь</a>.</span>
+                    <a class="about__button button button_whited" href="{{ route('bd_resume') }}">Поиск сотрудников</a>
                 </div>
                 <div class="about__item">
                     <b>Для сотрудников</b>
                     <span>Наше преимущество — это большой объем вакансий, более 70 судоходных компаний России и
                                 СНГ ищут сотрудников через наши ресурсы</span>
-                    <button class="about__button button button_whited">Посмотреть вакансии</button>
+                    <a class="about__button button button_whited" href="{{ route('vacancies') }}">Посмотреть вакансии</a>
                 </div>
             </div>
         </div>
@@ -147,12 +179,12 @@
             <div class="navs">
                 <button class="js-news-swiper-button-prev">
                     <svg class="rotate180">
-                        <use xlink:href="images/sprite.svg#arrow"></use>
+                        <use xlink:href="{{ asset('images/sprite.svg#arrow') }}"></use>
                     </svg>
                 </button>
                 <button class="js-news-swiper-button-next">
                     <svg>
-                        <use xlink:href="images/sprite.svg#arrow"></use>
+                        <use xlink:href="{{ asset('images/sprite.svg#arrow') }}"></use>
                     </svg>
                 </button>
             </div>

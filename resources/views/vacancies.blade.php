@@ -46,10 +46,10 @@
                         </svg>
                     </div>
                     <select class="js-select2 jobs" id="jobs" name="jobs">
-                        <option value="0" disabled selected>Выберите должность</option>
+                        <option value="0">Выберите должность</option>
                         @if ($Job_title->count())
                             @foreach($Job_title as $JT)
-                                <option value="{{ $JT->id }}">{{ $JT->name }}</option>
+                                <option value="{{ $JT->id }}" @if ((isset($_GET['job'])) && ($_GET['job'] == $JT->id)) selected @endif>{{ $JT->name }}</option>
                             @endforeach
                         @endif
                     </select>

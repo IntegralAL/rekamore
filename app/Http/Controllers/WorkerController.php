@@ -8,11 +8,7 @@ use Illuminate\Http\Request;
 
 class WorkerController extends Controller
 {
-    //главная
-    public function index() {
-        return;
-    }
-
+    public $status_work = Array(0 => 'Ищу работу', 1=> 'Не указано', 2=>'Не ищу работу');
     //профиль
     public function profile(Worker $worker) {
         $get_date = date('Y.m');
@@ -40,8 +36,30 @@ class WorkerController extends Controller
         return view('public.workers.profile', compact('worker', 'stat'));
     }
 
-    //публичная оферта
-    public function public_offer() {
-        return;
+    // лист база резюме
+    public function bd_resume() {
+        $status_work = $this->status_work;
+        $resumes = Worker::query()->with('users')->with('job_titles');
+
+        $res_count = $resumes->count();
+        $resumes = $resumes->paginate(5);
+
+        return view('resume', compact('resumes', 'status_work', 'res_count'));
+    }
+
+    // анкета соискателя
+    public function resume_profile(Worker $worker) {
+        $status_work = $this->status_work;
+        $Query = Worker::query()->with('users')->with('job_titles')
+            ->with('place_worker')->with('sertificate')->with('prev_company')
+            ->with('infobloks');
+        $Query = $Query->where('id', '=', $worker->id);
+        $Query = $Query->get();
+        return view('worker', compact('Query', 'status_work'));
+    }
+
+    // скачать анкету соискателя
+    public function resume_download(Worker $worker) {
+        print_r('Резюме для скачивания');
     }
 }

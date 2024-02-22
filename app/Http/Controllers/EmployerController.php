@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Ad_employer;
 use App\Models\Category;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class EmployerController extends Controller
 {
@@ -24,5 +25,11 @@ class EmployerController extends Controller
         } else {
             return view('vacance-item', compact('title', 'Query'));
         }
+    }
+
+    public function logout() {
+        Auth::logout();
+        return redirect()->route('index')
+            ->with('success', 'Вы вышли из личного кабинета');
     }
 }

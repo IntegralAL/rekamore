@@ -397,6 +397,9 @@ Route::get('employer/ad/{ad_employer}', [AdEmployerController::class, 'ad_employ
 //Вакансии
 Route::get('vacancies', [MainController::class, 'vacancies'])->name('vacancies');
 
+//Вакансии поиск на главной
+Route::get('search-vacancies', [MainController::class, 'search_vacancies'])->name('search_vacancies');
+
 //Вакансии категория детальная
 Route::get('list-vacancies/{categories}', [MainController::class, 'list_vacancies'])->name('list-vacancies');
 
@@ -419,4 +422,34 @@ Route::get('news', [MainController::class, 'news'])->name('news');
 Route::get('contacts', [MainController::class, 'contacts'])->name('contacts');
 
 //База резюме
-Route::get('bd-resume', [MainController::class, 'bd_resume'])->name('bd_resume');
+Route::get('bd-resume', [WorkerController::class, 'bd_resume'])->name('bd_resume');
+
+//Анкета соискателя
+Route::get('resume-profile/{worker}', [WorkerController::class, 'resume_profile'])->name('resume_profile');
+
+//Скачать резюме
+Route::get('resume-download/{worker}', [WorkerController::class, 'resume_download'])->name('resume_download');
+
+//Вход в кабинет
+Route::get('login', [MainController::class, 'input_login'])->name('login');
+
+// Выход из кабинета
+Route::get('logout', [EmployerController::class, 'logout'])->name('logout');
+
+// Личный кабинет работника
+Route::group([
+    'as' => 'worker.', // имя маршрута, например auth.index
+    'prefix' => 'worker', // префикс маршрута, например auth/index
+    'middleware' => ['auth'], ['is_worker'],
+], function() {
+    Route::get('cabinet', [])->name('cabinet');
+});
+
+// Личный кабинет работодателя
+Route::group([
+    'as' => 'employer.', // имя маршрута, например auth.index
+    'prefix' => 'employer', // префикс маршрута, например auth/index
+    'middleware' => ['auth'], !['is_worker'],
+], function() {
+   Route::get('cabinet', [])->name('cabinet');
+});
