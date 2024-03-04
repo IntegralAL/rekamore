@@ -333,12 +333,16 @@ class EmployerController extends Controller
 
     //Избранные люди
     public function favorites(Request $request) {
-        $items = RusDate::count_item_fav();
-        $it = $_COOKIE['favorite_worker'];
-        $it = str_replace('"', "", $it);
-        $it = str_replace('[', "", $it);
-        $it = str_replace(']', "", $it);
-        $Arr =  explode(",", $it);
+        if (isset($_COOKIE['favorite_worker'])) {
+            $items = RusDate::count_item_fav();
+            $it = $_COOKIE['favorite_worker'];
+            $it = str_replace('"', "", $it);
+            $it = str_replace('[', "", $it);
+            $it = str_replace(']', "", $it);
+            $Arr = explode(",", $it);
+        } else {
+            $Arr = Array();
+        }
 
         $Workers = Worker::query();
         $Workers = $Workers->whereIn('id', $Arr);
