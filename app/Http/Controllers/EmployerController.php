@@ -386,7 +386,7 @@ class EmployerController extends Controller
 
         // Данные
         $users = $users->Baseuser()->
-                        orderBy(Worker::select('position_work')->whereColumn('workers.user_id', 'users.id'))->
+                        orderBy(Worker::select('position_work')->whereColumn('Workers.user_id', 'users.id'))->
                         paginate(5);
 
         return view('employers.bd', compact('users'));
