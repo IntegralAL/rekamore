@@ -140,9 +140,15 @@
                             <div class="swiper-slide">
                                 <div class="employer__item">
                         @endif
-                            <a href="">
+                            @if (!empty($emp->logo))
+                            <a href="{{ route('ad-employer', ['ad_employer' => $emp->id]) }}">
                                 <img src="{{ asset(Storage::url($emp->logo)) }}" alt="{{ $emp->name_company }}">
                             </a>
+                            @else
+                                <a href="{{ route('ad-employer', ['ad_employer' => $emp->id]) }}">
+                                    <img src="{{ asset('images/logo_emp.png') }}" alt="{{ $emp->name_company }}">
+                                </a>
+                            @endif
                         @if (($rec==4) || ($rec==8) || ($rec==12) || ($rec==16) || ($rec==20) || ($rec == $count))
                                 </div>
                             </div>
