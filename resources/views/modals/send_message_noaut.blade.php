@@ -1,0 +1,10 @@
+<div id="question" class="modal modal_bg">
+    <div class="modal__body">
+        <div class="modal__title">Отправить сообщение "Наяда"</div>
+        <div class="modal__text">Вы должны быть авторизованы, чтобы отправить личное сообщение</div>
+        <div class="modal__buttons">
+            <a href="#" class="button">Войти</a>
+            <a href="#" class="button button_light">Зарегистрироваться</a>
+        </div>
+    </div>
+</div>
