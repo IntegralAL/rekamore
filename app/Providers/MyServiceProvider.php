@@ -4,7 +4,9 @@ namespace App\Providers;
 
 use App\Models\Company;
 use App\Models\ContentRoles;
+use App\Models\Employer;
 use App\Models\Job_title;
+use App\Models\Worker;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\View;
@@ -83,6 +85,28 @@ class MyServiceProvider extends ServiceProvider
 
                 $view->with(['UserId' => $id, 'companies' => $companies]);
             }
+        );
+
+        $view1 = ['employers.menu', 'employers.emblema', 'employers.send_all'];
+        View::composer($view1,
+            function($view){
+                $user = Auth::user();
+                $id = $user->id;
+                $employer = Employer::query()->where('user_id', $id)->get();
+                $id_employer = $employer[0]->id;
+                $view->with(['id_employer' => $id_employer, 'Employer' => $employer]);
+            }
+        );
+
+        $view_worker = ['workers.emblema'];
+        View::composer($view_worker,
+                     function($view_worker) {
+                         $user = Auth::user();
+                         $id = $user->id;
+                         $Worker = Worker::query()->where('user_id', $id)->get();
+                         $id_worker = $Worker[0]->id;
+                         $view_worker->with(['id_worker' => $id_worker, 'Worker' => $Worker, 'User' => $user]);
+                     }
         );
     }
 }

@@ -6,7 +6,9 @@
     <title>{{ $title }}</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#377D87">
-    <link rel="stylesheet" href="{{ asset('css/news/style.css') }}">
+    <script src="{{ asset('js/jquery.js') }}"></script>
+    <script type="text/javascript" src="{{ asset('js/jquery.cookie.js') }}"></script>
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 
 <body id="body">
@@ -42,6 +44,9 @@
                         </svg>
                         <span>Уведомления</span>
                     </button>
+                    <a href="@if ($UserId->is_worker) {{ route('worker.cabinet') }} @else {{ route('employer.cabinet') }} @endif" class="header__notifs">
+                        Кабинет
+                    </a>
                     @endguest
                     <div class="header__right-line"></div>
                     <button class="header__burger">
@@ -58,8 +63,7 @@
             </div>
         </div>
     </header>
-   @yield('content')
-
+    @yield('content')
 </div> <!-- END TOP WRAPPER -->
 
 <div> <!-- BEGIN BOTTOM WRAPPER -->
@@ -474,7 +478,6 @@
 </div> <!-- END MODALS WRAPPER -->
 
 
-<script src="{{ asset('js/jquery.js') }}"></script>
 <script src="{{ asset('js/jquery.maskedinput.js') }}"></script>
 <script src="{{ asset('js/jquery.fancybox.js') }}"></script>
 <script src="{{ asset('js/jquery.select2.js') }}"></script>

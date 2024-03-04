@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Message;
 use App\Models\Static_worker;
 use App\Models\Worker;
 use Illuminate\Http\Request;
@@ -61,5 +62,59 @@ class WorkerController extends Controller
     // скачать анкету соискателя
     public function resume_download(Worker $worker) {
         print_r('Резюме для скачивания');
+    }
+
+    // Кабинет работника
+    public function cabinet(Worker $worker) {
+        return view('workers.cabinet', compact('worker'));
+    }
+
+    // Сохранение данных
+    public function cabinet_save(Worker $worker, Request $request) {
+
+    }
+
+    // Сообщения данные
+    public function messages($type_message) {
+        $user_id = Auth()->user()->id;
+
+        $messages_input = Message::query()->with('vacancies')->with('user_from')->
+        Where('to_user_id', $user_id)->OrderByDesc('created_at');
+
+        $messages_output = Message::query()->with('vacancies')->
+        with('user_to')->where('user_id', $user_id)->
+        OrderByDesc('created_at');
+
+
+        $count_input = $messages_input->count();
+        $count_output = $messages_output->count();
+
+        if ($type_message == 'input') {
+            $messages = $messages_input->paginate(15);
+        }
+
+        if ($type_message == 'output') {
+            $messages = $messages_output->paginate(15);
+        }
+        // Вернуть все 100%
+        return view('workers.messages', compact('messages', 'count_input', 'count_output', 'type_message', 'user_id'));
+    }
+
+    // Избранный
+    public function favorite() {
+
+        return view('workers.favorite');
+    }
+
+
+    // Сменить пароль
+    public function new_password() {
+        return view('workers.new_password');
+    }
+
+    // Удаление профиля
+    public function delete_profile() {
+
+        return view('workers.delete_profile');
     }
 }

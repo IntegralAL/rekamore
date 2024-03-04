@@ -30,6 +30,8 @@ class FlotRequest extends FormRequest
                 'mimes:jpeg,jpg,png',
                 'max:20000'
             ],
+            'region' => 'required|min:3|max:255',
+            'power' => 'required|min:3|max:255'
         ];
     }
 

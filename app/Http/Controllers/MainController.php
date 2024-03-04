@@ -152,7 +152,7 @@ class MainController extends Controller
         $validator = Validator::make($request->all(), $rules, $messages);
 
         if ($validator->fails()) {
-            return Array("ERROR" => "Емайл невалидный");//$validator;  //back()->withErrors($validator)->withInput();
+            return redirect()->route('index')->with('Error', "Email или пароль невалидный");
         } else {
             $credentials = $request->only('email', 'password');
 
@@ -160,21 +160,20 @@ class MainController extends Controller
 
                 if (is_null(Auth::user()->email_verified_at)) {
                     Auth::logout();
-                    return Array("ERROR" => "Адрес почты не подтвержден");
-
+                    return json_encode(Array("ERROR" => "Адрес почты не подтвержден"));
                 }
 
                 if (Auth::user()->is_worker) {
-                    return Array("REDIRECT" => redirect()->route('worker.cabinet')->getTargetUrl());
+                    return json_encode(Array("REDIRECT" => redirect()->route('worker.cabinet')->getTargetUrl()));
                 } else {
-                    return Array("REDIRECT" => redirect()->route('employer.cabinet')->getTargetUrl());
+                    return json_encode(Array("REDIRECT" => redirect()->route('employer.cabinet')->getTargetUrl()));
                 }
 
-                return Array("SUCCESS" => "Вы успешно вошли в личный кабинет");
+                return json_encode(Array("SUCCESS" => "Вы успешно вошли в личный кабинет"));
                     //->route('index')
                     //->with('success', 'Вы вошли в личный кабинет.');
             } else {
-                return Array("ERROR" => "Неверный логин или пароль!");
+                return json_encode(Array("ERROR" => "Неверный логин или пароль!"));
             }
         }
     }

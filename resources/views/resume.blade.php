@@ -28,7 +28,84 @@
             });
         });
     </script>
+
+    <script>
+        $(document).ready(function() {
+            $(document).on('click', '.js_box_favorites', function () {
+                var _this = $(this);
+                var id_worker = _this.attr('data-val');
+
+                if (_this.hasClass('active')) {
+                    add_in_array(id_worker);
+                    console.log('Добавлено в избранное id=' + id_worker);
+                } else {
+                    delete_in_array(id_worker);
+                    console.log('Удалено из избранных id='+id_worker)
+                }
+                var str = $.cookie('favorite_worker');
+                console.log("Вывод куков "+str);
+
+            });
+        });
+
+        //помеченный элемент
+        function selected_item(obj) {
+            var arr = read_array();
+            var index = arr.indexOf(obj);
+
+            if (index > 0)
+                return "active";
+            else
+                return "";
+        }
+
+        // запись элемента массива в cookie
+        function add_in_array(obj){
+            var arr = read_array();//получаем текущее состояние массива
+            arr[arr.length]=obj; //добавляем элемент в конец
+            //var str = JSON.stringify(arr);//конвертируем в строку
+            //$.cookie('arr',str);//записываем массив в куки
+            $.cookie('favorite_worker', JSON.stringify(arr));
+
+        }
+
+        // удаление элемента из массива в cookie
+        function delete_in_array(obj) {
+            var arr = read_array();
+            var unique = [...new Set(arr)]
+            var index = unique.indexOf(obj);
+
+            unique.splice(index, 1);
+
+            //var str = JSON.stringify(arr);//конвертируем в строку
+            //$.cookie('arr',str);//записываем массив в куки
+            $.cookie('favorite_worker', JSON.stringify(unique));
+
+        }
+
+        function read_array(){
+            var dataArr=$.cookie('favorite_worker');//считываем данные из куков
+
+            //если массив  не был обнаружен, иницилизируем его
+            if(dataArr===null){
+                dataArr = init_array(); //возвращаем инициализированный пустой маасив
+            }
+            //возвращаем полученный массив
+            //return JSON.parse(dataArr);
+            return JSON.parse(dataArr);
+        }
+
+        //другими словами создаем пустой массив
+        function init_array(){
+            //var str = JSON.stringify(new Array());//конвертируем в строку
+            var str = JSON.stringify(new Array());
+            $.cookie('favorite_house',str);//записываем массив в куки
+
+            return str;
+        }
+    </script>
 @endsection
+
 
 @section('content')
     <section class="thing">
@@ -101,7 +178,7 @@
                         @foreach ($resumes as $res)
                             <div class="main__resume-base-body-item">
                             <div class="main__resume-base-body-item-buttons">
-                                <button type="button" class="like js-toggle">
+                                <button type="button" class="like js-toggle js_box_favorites <?=\App\Classes\RusDate::selected_item($res->id);?>"" data-val="{{ $res->id }}">
                                     <svg>
                                         <use xlink:href="{{ asset('images/sprite.svg#heart') }}"></use>
                                     </svg>
@@ -149,303 +226,7 @@
                         @endif
                     </div>
                 </div>
-                <div class="main__resume-base-body" data-body="2">
-                    <div class="main__resume-base-body-two">
-                        <div class="main__resume-base-body-item">
-                            <div class="main__resume-base-body-item-buttons">
-                                <button type="button" class="like js-toggle">
-                                    <svg>
-                                        <use xlink:href="images/sprite.svg#heart"></use>
-                                    </svg>
-                                </button>
-                                <button type="button" class="chat js-toggle">
-                                    <svg>
-                                        <use xlink:href="images/sprite.svg#chat"></use>
-                                    </svg>
-                                </button>
-                            </div>
-                            <div class="main__resume-base-body-item-wrapper">
-                                <img src="images/face.jpg" alt="" class="main__resume-base-body-item-photo">
-                                <div class="main__resume-base-body-item-inner">
-                                    <div>
-                                        <b>Статус</b>
-                                        <span>Ищу работу</span>
-                                    </div>
-                                    <div>
-                                        <b>Имя работника</b>
-                                        <span>Назаров Платон Фёдорович</span>
-                                    </div>
-                                    <div>
-                                        <b>Номер телефона</b>
-                                        <span><a href="#">+7 (000) 123 45 67</a></span>
-                                    </div>
-                                    <div>
-                                        <b>Электронный адрес</b>
-                                        <span><a href="#">info@rekamore.su</a></span>
-                                    </div>
-                                    <div>
-                                        <b>Город проживания</b>
-                                        <span>Новосибирск</span>
-                                    </div>
-                                    <div>
-                                        <b>Опыт работы на танкерах</b>
-                                        <span>12 лет</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <a href="#" class="button button_light main__resume-base-body-item-link">Перейти в
-                                резюме</a>
-                        </div>
-                        <div class="main__resume-base-body-item">
-                            <div class="main__resume-base-body-item-buttons">
-                                <button type="button" class="like js-toggle">
-                                    <svg>
-                                        <use xlink:href="images/sprite.svg#heart"></use>
-                                    </svg>
-                                </button>
-                                <button type="button" class="chat js-toggle">
-                                    <svg>
-                                        <use xlink:href="images/sprite.svg#chat"></use>
-                                    </svg>
-                                </button>
-                            </div>
-                            <div class="main__resume-base-body-item-wrapper">
-                                <img src="images/face.jpg" alt="" class="main__resume-base-body-item-photo">
-                                <div class="main__resume-base-body-item-inner">
-                                    <div>
-                                        <b>Статус</b>
-                                        <span>Ищу работу</span>
-                                    </div>
-                                    <div>
-                                        <b>Имя работника</b>
-                                        <span>Назаров Платон Фёдорович</span>
-                                    </div>
-                                    <div>
-                                        <b>Номер телефона</b>
-                                        <span><a href="#">+7 (000) 123 45 67</a></span>
-                                    </div>
-                                    <div>
-                                        <b>Электронный адрес</b>
-                                        <span><a href="#">info@rekamore.su</a></span>
-                                    </div>
-                                    <div>
-                                        <b>Город проживания</b>
-                                        <span>Новосибирск</span>
-                                    </div>
-                                    <div>
-                                        <b>Опыт работы на танкерах</b>
-                                        <span>12 лет</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <a href="#" class="button button_light main__resume-base-body-item-link">Перейти в
-                                резюме</a>
-                        </div>
-                        <div class="main__resume-base-body-item">
-                            <div class="main__resume-base-body-item-buttons">
-                                <button type="button" class="like js-toggle">
-                                    <svg>
-                                        <use xlink:href="images/sprite.svg#heart"></use>
-                                    </svg>
-                                </button>
-                                <button type="button" class="chat js-toggle">
-                                    <svg>
-                                        <use xlink:href="images/sprite.svg#chat"></use>
-                                    </svg>
-                                </button>
-                            </div>
-                            <div class="main__resume-base-body-item-wrapper">
-                                <img src="images/face.jpg" alt="" class="main__resume-base-body-item-photo">
-                                <div class="main__resume-base-body-item-inner">
-                                    <div>
-                                        <b>Статус</b>
-                                        <span>Ищу работу</span>
-                                    </div>
-                                    <div>
-                                        <b>Имя работника</b>
-                                        <span>Назаров Платон Фёдорович</span>
-                                    </div>
-                                    <div>
-                                        <b>Номер телефона</b>
-                                        <span><a href="#">+7 (000) 123 45 67</a></span>
-                                    </div>
-                                    <div>
-                                        <b>Электронный адрес</b>
-                                        <span><a href="#">info@rekamore.su</a></span>
-                                    </div>
-                                    <div>
-                                        <b>Город проживания</b>
-                                        <span>Новосибирск</span>
-                                    </div>
-                                    <div>
-                                        <b>Опыт работы на танкерах</b>
-                                        <span>12 лет</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <a href="#" class="button button_light main__resume-base-body-item-link">Перейти в
-                                резюме</a>
-                        </div>
-                        <div class="main__resume-base-body-item">
-                            <div class="main__resume-base-body-item-buttons">
-                                <button type="button" class="like js-toggle">
-                                    <svg>
-                                        <use xlink:href="images/sprite.svg#heart"></use>
-                                    </svg>
-                                </button>
-                                <button type="button" class="chat js-toggle">
-                                    <svg>
-                                        <use xlink:href="images/sprite.svg#chat"></use>
-                                    </svg>
-                                </button>
-                            </div>
-                            <div class="main__resume-base-body-item-wrapper">
-                                <img src="images/face.jpg" alt="" class="main__resume-base-body-item-photo">
-                                <div class="main__resume-base-body-item-inner">
-                                    <div>
-                                        <b>Статус</b>
-                                        <span>Ищу работу</span>
-                                    </div>
-                                    <div>
-                                        <b>Имя работника</b>
-                                        <span>Назаров Платон Фёдорович</span>
-                                    </div>
-                                    <div>
-                                        <b>Номер телефона</b>
-                                        <span><a href="#">+7 (000) 123 45 67</a></span>
-                                    </div>
-                                    <div>
-                                        <b>Электронный адрес</b>
-                                        <span><a href="#">info@rekamore.su</a></span>
-                                    </div>
-                                    <div>
-                                        <b>Город проживания</b>
-                                        <span>Новосибирск</span>
-                                    </div>
-                                    <div>
-                                        <b>Опыт работы на танкерах</b>
-                                        <span>12 лет</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <a href="#" class="button button_light main__resume-base-body-item-link">Перейти в
-                                резюме</a>
-                        </div>
-                        <div class="main__resume-base-body-item">
-                            <div class="main__resume-base-body-item-buttons">
-                                <button type="button" class="like js-toggle">
-                                    <svg>
-                                        <use xlink:href="images/sprite.svg#heart"></use>
-                                    </svg>
-                                </button>
-                                <button type="button" class="chat js-toggle">
-                                    <svg>
-                                        <use xlink:href="images/sprite.svg#chat"></use>
-                                    </svg>
-                                </button>
-                            </div>
-                            <div class="main__resume-base-body-item-wrapper">
-                                <img src="images/face.jpg" alt="" class="main__resume-base-body-item-photo">
-                                <div class="main__resume-base-body-item-inner">
-                                    <div>
-                                        <b>Статус</b>
-                                        <span>Ищу работу</span>
-                                    </div>
-                                    <div>
-                                        <b>Имя работника</b>
-                                        <span>Назаров Платон Фёдорович</span>
-                                    </div>
-                                    <div>
-                                        <b>Номер телефона</b>
-                                        <span><a href="#">+7 (000) 123 45 67</a></span>
-                                    </div>
-                                    <div>
-                                        <b>Электронный адрес</b>
-                                        <span><a href="#">info@rekamore.su</a></span>
-                                    </div>
-                                    <div>
-                                        <b>Город проживания</b>
-                                        <span>Новосибирск</span>
-                                    </div>
-                                    <div>
-                                        <b>Опыт работы на танкерах</b>
-                                        <span>12 лет</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <a href="#" class="button button_light main__resume-base-body-item-link">Перейти в
-                                резюме</a>
-                        </div>
-                        <div class="main__resume-base-body-item">
-                            <div class="main__resume-base-body-item-buttons">
-                                <button type="button" class="like js-toggle">
-                                    <svg>
-                                        <use xlink:href="images/sprite.svg#heart"></use>
-                                    </svg>
-                                </button>
-                                <button type="button" class="chat js-toggle">
-                                    <svg>
-                                        <use xlink:href="images/sprite.svg#chat"></use>
-                                    </svg>
-                                </button>
-                            </div>
-                            <div class="main__resume-base-body-item-wrapper">
-                                <img src="images/face.jpg" alt="" class="main__resume-base-body-item-photo">
-                                <div class="main__resume-base-body-item-inner">
-                                    <div>
-                                        <b>Статус</b>
-                                        <span>Ищу работу</span>
-                                    </div>
-                                    <div>
-                                        <b>Имя работника</b>
-                                        <span>Назаров Платон Фёдорович</span>
-                                    </div>
-                                    <div>
-                                        <b>Номер телефона</b>
-                                        <span><a href="#">+7 (000) 123 45 67</a></span>
-                                    </div>
-                                    <div>
-                                        <b>Электронный адрес</b>
-                                        <span><a href="#">info@rekamore.su</a></span>
-                                    </div>
-                                    <div>
-                                        <b>Город проживания</b>
-                                        <span>Новосибирск</span>
-                                    </div>
-                                    <div>
-                                        <b>Опыт работы на танкерах</b>
-                                        <span>12 лет</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <a href="#" class="button button_light main__resume-base-body-item-link">Перейти в
-                                резюме</a>
-                        </div>
-                        <div class="pagination">
-                            <a href="#" class="pagination__nav pagination__nav_prev">
-                                <svg>
-                                    <use xlink:href="images/sprite.svg#arrow-bold"></use>
-                                </svg>
-                            </a>
-                            <span class="pagination__item active">1</span>
-                            <a href="#" class="pagination__item">2</a>
-                            <a href="#" class="pagination__item">3</a>
-                            <a href="#" class="pagination__item">4</a>
-                            <a href="#" class="pagination__item">5</a>
-                            <span class="pagination__dots">
-                                    <svg>
-                                        <use xlink:href="images/sprite.svg#dots"></use>
-                                    </svg>
-                                </span>
-                            <a href="#" class="pagination__item">25</a>
-                            <a href="#" class="pagination__nav pagination__nav_next">
-                                <svg>
-                                    <use xlink:href="images/sprite.svg#arrow-bold"></use>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
+
             </div>
         </div>
     </main>

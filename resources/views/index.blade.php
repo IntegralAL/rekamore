@@ -17,7 +17,14 @@
                 data: "email="+login_val+"&password="+pwd_val,
                 success: function (data) {
                     console.log('Вход в систему');
-                    console.log(data);
+                    let d = JSON.parse(data);
+                    if(typeof d['REDIRECT'] !== "undefined") {
+                        location.href = d['REDIRECT'];
+                    }
+                    if (typeof d['ERROR'] !== "undefined") {
+                        $('#message_error').html(d['ERROR']);
+                    }
+                    console.log(d['REDIRECT']);
                     //$('#block_1').html(data);
                 },
                 headers: {
