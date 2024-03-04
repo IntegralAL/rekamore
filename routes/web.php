@@ -374,7 +374,6 @@ Route::group([
 
     Route::get('logs', function() {
         $files = Storage::files('logs/laravel.log');
-        print_r($files);
     })->name('logs');
 });
 
@@ -442,7 +441,24 @@ Route::group([
     'prefix' => 'worker', // префикс маршрута, например auth/index
     'middleware' => ['auth'], ['is_worker'],
 ], function() {
-    Route::get('cabinet', [])->name('cabinet');
+    // 1 страница - Моя анкета
+    Route::get('cabinet', [WorkerController::class, 'cabinet'])->name('cabinet');
+    Route::get('cabinet/{worker}', [WorkerController::class, 'cabinet_save'])->name('cabinet_save');
+
+    // 2 страница - Сообщения
+    Route::get('cabinet/messages/{type_message}', [WorkerController::class, 'messages'])->name('messages');
+
+    // 3 страница - Избранные вакансии
+    Route::get('cabinet/favorite', [WorkerController::class, 'favorite'])->name('favorite');
+
+    // 4 страница - Сменить пароль
+    Route::get('cabinet/new_password', [WorkerController::class, 'new_password'])->name('new_password');
+
+    // 5 страница - Удалить профиль
+    Route::get('cabinet/delete_profile', [WorkerController::class, 'delete_profile'])->name('delete_profile');
+
+    // 6 страница - Выход
+
 });
 
 // Личный кабинет работодателя
@@ -451,5 +467,61 @@ Route::group([
     'prefix' => 'employer', // префикс маршрута, например auth/index
     'middleware' => ['auth'], !['is_worker'],
 ], function() {
-   Route::get('cabinet', [])->name('cabinet');
+   // 1 страница  - Профиль
+   Route::get('cabinet', [EmployerController::class, 'cabinet'])->name('cabinet');
+   Route::post('cabinet/{Employer}', [EmployerController::class, 'cabinet_save'])->name('cabinet_save');
+   Route::post('flot_add_ajax', [EmployerController::class, 'save_add_flot'])->name('save_add_flot');
+   Route::get('flot_delete_ajax/{Flot}', [EmployerController::class, 'delete_flot'])->name('delete_flot');
+
+   // 2 страница - Добавление вакансий
+   Route::get('cabinet/vacancie', [EmployerController::class, 'cabinet_vacancie'])->name('cabinet_vacancie');
+   Route::post('cabinet/vacancie', [EmployerController::class, 'cabinet_vacancy_save'])->name('vacancy_save');
+   Route::post('vacancie', [EmployerController::class, 'cabinet_vacancy_save1'])->name('vac_save');
+
+   // 3 страница - Мои вакансии
+   Route::get('cabinet/vacancy_list', [EmployerController::class, 'vacancy_list'])->name('vacancy_list');
+   Route::get('cabinet/vacancy/{ad_employer}', [EmployerController::class, 'vacancy_edit'])->name('vacancy_edit');
+   Route::get('cabinet/vacancy-delete/{ad_employer}', [EmployerController::class, 'vacancy_delete'])->name('vacancy_delete');
+   Route::get('cabinet/vacancy-up/{ad_employer}', [EmployerController::class, 'vacancy_up'])->name('vacancy_up');
+   Route::get('cabinet/vacancy-eye/{ad_employer}/{status}', [EmployerController::class, 'vacancy_eye'])->name('vacancy_eye');
+   Route::get('cabinet/vacancy-edit/{ad_employer}', [EmployerController::class, 'vacancy_edit'])->name('vacancy_edit');
+
+   // 4 страница - Отклики на вакансии
+   Route::get('cabinet/answers/{employer}', [EmployerController::class, 'answers'])->name('answers');
+   Route::get('cabinet/status/{employer}', [EmployerController::class, 'supple_status2'])->name('supple');
+   Route::get('status/{employer}/{ad_response}/{flag}', [EmployerController::class, 'supple_status'])->name('status_msg');
+
+   // 5 страница - Сообщения
+    Route::get('cabinet/messages/{type_message}', [EmployerController::class, 'messages'])->name('messages');
+    Route::get('cabinet/dialog/{user1}/{user2}', [EmployerController::class, 'dialog'])->name('dialog');
+    Route::post('cabinet/send-message', [EmployerController::class, 'send_message'])->name('send_message');
+    Route::post('test123', [EmployerController::class, 'test123'])->name('test123');
+
+    // 6 страница - Избранный
+    Route::get('cabinet/favorites', [EmployerController::class, 'favorites'])->name('favorites');
+
+    //7 страница - База данных
+    Route::get('cabinet/bd', [EmployerController::class, 'bd'])->name('bd');
+
+    //8 страница - База резюме
+    Route::get('cabinet/bd-tupe', [EmployerController::class, 'bd_tupe'])->name('bd-tupe');
+
+    // 9 рассылка сообщений
+    Route::get('cabinet/send-all-messages', [EmployerController::class, 'send_all_messages'])->name('send_all_messages');
+    Route::post('cabinet/send-all-messages/send', [EmployerController::class, 'send_all_post'])->name('send_all_post');
+
+    // 10 страница FAQ  вопросы
+    Route::get('cabinet/faq', [EmployerController::class, 'faq'])->name('faq');
+
+    // 11 страница - Настройка уведомлений
+    Route::get('cabinet/subscribe', [EmployerController::class, 'subscribe'])->name('subscribe');
+    Route::get('cabinet/subscribe/save', [EmployerController::class, 'save_subscribe'])->name('save_subscribe');
+
+    // 12 страница - Сменить пароль
+    Route::get('cabinet/password-reset', [EmployerController::class, 'password_reset'])->name('password_reset');
+    Route::get('cabinet/password-reset/new', [EmployerController::class, 'new_password'])->name('new_password');
+
+    // 13 страница - Удаление профиля
+    Route::get('cabinet/delete-people', [EmployerController::class, 'delete_people'])->name('delete_people');
+    Route::get('cabinet/action-delete-people', [EmployerController::class, 'action_delete_user'])->name('action_delete_user');
 });

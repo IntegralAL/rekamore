@@ -9,6 +9,14 @@ class ad_response extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        'message_id',
+        'ad_employer_id',
+        'job_title_id',
+        'flag',
+        'created_at',
+        'updated_at'
+    ];
     /*
      * Связь таблицы Отклик на вакансию (ad_response) с таблицей Вакансия (ad_employer)
     */

@@ -38,4 +38,9 @@ class Message extends Model
     public function response() {
         return $this->hasMany(ad_response::class);
     }
+
+    // Связь модели Сообщения (Message) с моделью Вакансии (Ad_employer)
+    public function vacancies() {
+        return $this->belongsToMany(Ad_employer::class, 'ad_responses');
+    }
 }

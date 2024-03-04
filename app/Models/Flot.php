@@ -13,6 +13,8 @@ class Flot extends Model
         'employer_id',
         'name',
         'text',
-        'image'
+        'image',
+        'region',
+        'power'
     ];
 }

@@ -81,9 +81,7 @@ class AdminController extends Controller
                     'code' => $request->code_emp
                 ]);
             }
-
-            return redirect()
-                ->route('admin.login')
+            return redirect()->route('admin.login')
                 ->with('success', 'Вы успешно зарегистрировались');
         }
     }

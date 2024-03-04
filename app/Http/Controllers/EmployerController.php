@@ -2,10 +2,33 @@
 
 namespace App\Http\Controllers;
 
+use App\Classes\RusDate;
+use App\Classes\Tools;
+use App\Http\Requests\FlotRequest;
+use App\Http\Requests\MessagesRequiest;
+use App\Http\Requests\VacansiaRequiest;
+use App\Mail\MailSotrudnichestvo;
+use App\Mail\SendAllMessages;
 use App\Models\Ad_employer;
+use App\Models\Ad_jobs;
+use App\Models\ad_response;
 use App\Models\Category;
+use App\Models\Education;
+use App\Models\Employer;
+use App\Models\employers_main;
+use App\Models\Flot;
+use App\Models\Job_title;
+use App\Models\Message;
+use App\Models\Worker;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Foundation\Auth\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
+use App\Models\User as User_Model;
+use Illuminate\Support\Facades\Validator;
 
 class EmployerController extends Controller
 {
@@ -31,5 +54,450 @@ class EmployerController extends Controller
         Auth::logout();
         return redirect()->route('index')
             ->with('success', 'Вы вышли из личного кабинета');
+    }
+
+    public function cabinet() {
+        $id = Auth()->user()->id;
+        $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
+                                        WhereHas('users',
+                                            function (Builder $query) use ($id) {$query->Where('id', $id);
+                                        })->get();
+        return view('employers.cabinet45', compact('Employer'));
+    }
+
+    public function cabinet_save(Employer $Employer, Request $request) {
+        $params = $request->all();
+        $params['user_id'] = Auth()->user()->id;
+        $id = $Employer->id;
+
+        if ($request->has('logo')) {
+            if (!empty($Employer->logo)) {
+                Storage::delete($Employer->logo);
+            }
+            $params['logo'] = $request->file('logo')->store("employer/$id", 'public');
+        }
+
+        $Employer->update($params);
+
+        return redirect()->route('employer.cabinet')->with('success', 'Данные были успешно сохранены');
+    }
+
+    public function save_add_flot(FlotRequest $request) {
+        // отмена
+        $params = $request->all();
+
+        if ($request->has('image')) {
+            $params['image'] = $request->file('image')->store("flot", 'public');
+        }
+        Flot::create($params);
+        $data_flots = Flot::query()->where('employer_id', $request->get('employer_if'))->get();
+        return redirect()->route('employer.cabinet')->with('success', 'Новый корабль был добавлен');
+    }
+
+    public function delete_flot(Flot $Flot) {
+        $data_flots = Flot::query()->where('employer_id', $Flot->employer_id)->get();
+
+        if (isset($Flot->id)) $Flot->delete();
+        return redirect()->route('employer.cabinet')->with('success', 'Корабль был удален');
+    }
+
+    // Форма добавления вакансий
+    public function cabinet_vacancie() {
+        $id = Auth()->user()->id;
+        $jobs = Job_title::query()->OrderBy('name')->get();
+
+        $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
+        WhereHas('users',
+            function (Builder $query) use ($id) {$query->Where('id', $id);
+            })->get();
+
+        return view('employers.add_vacancy', compact('Employer', 'jobs'));
+    }
+
+    // Сохранение вакансии
+    public function cabinet_vacancy_save1(VacansiaRequiest $request) {
+        $params = $request->all();
+        $jobs['min_salary'] = $params['min_salary'];
+        $jobs['max_salary'] = $params['max_salary'];
+        $jobs['flot'] = $params['flot'];
+        $jobs['power'] = $params['power'];
+        $jobs['sytki'] = $params['sytki'];
+        $jobs['start'] = $params['start'];
+        $jobs['job_title_id'] = $params['job_title_id'];
+        $jobs['description'] = $params['description'];
+        $jobs['region'] = $params['city'];
+        unset($params['min_salary']);
+        unset($params['max_salary']);
+        unset($params['flot']);
+        unset($params['sytki']);
+        unset($params['start']);
+        unset($params['job_title_id']);
+        unset($params['description']);
+
+        $id = Ad_employer::create($params)->id;
+        $jobs['ad_employer_id'] = $id;
+        Ad_jobs::create($jobs);
+
+        return redirect()->route('employer.cabinet_vacancie');
+    }
+
+    // Список вакансий
+    public function vacancy_list(Request $request) {
+        $id = Auth()->user()->id;
+        $Employer = Employer::query()->where('user_id', $id)->first();
+        $vacancy_list = Ad_employer::query()->where('employer_id', $Employer->id)->OrderByDESC('updated_at')->get();
+
+        return view('employers.list_vacancy', compact('vacancy_list', 'Employer'));
+    }
+
+    // Карточка вакансии
+    public function vacancy_edit(Ad_employer $ad_employer) {
+        $id = Auth()->user()->id;
+        $jobs = Job_title::query()->OrderBy('name')->get();
+        $Employer = Employer::query()->where('user_id', $id)->first();
+
+        return view('employers.edit_vacancy', compact('ad_employer', 'Employer', 'jobs'));
+    }
+
+    // Сохранение карточки вакансии
+    public function vacancy_save(Request $request, Ad_employer $ad_employer) {
+        $all = $request->all();
+        $ad_employer->update($all);
+        return redirect()->route('employer.cabinet_vacancie');
+    }
+
+    // Удаление карточки вакансии
+    public function vacancy_delete(Ad_employer $ad_employer) {
+        $ad_employer->delete();
+
+        return redirect()->route('employer.vacancy_list')
+            ->with('success', 'Данные были успешно сохранены');
+    }
+
+    // Обновление даты
+    public function vacancy_up(Ad_employer $ad_employer) {
+        $up = date('m/d/Y h:i:s', time());;
+        $vac_emp = Ad_employer::findOrFail($ad_employer->id);
+        $vac_emp->updated_at = $up;
+        $vac_emp->save();
+
+        return redirect()->route('employer.vacancy_list');
+        // начало конца
+    }
+
+    //Видимость вакансии
+    public function vacancy_eye(Ad_employer $ad_employer, $status) {
+        $vac_emp = Ad_employer::findOrFail($ad_employer->id);
+        $vac_emp->active_is = $status;
+        $vac_emp->save();
+
+        return redirect()->route('employer.vacancy_list');
+    }
+
+    //Вакансия редактирования (шаблон)
+    public function vacancy_update(Ad_employer $id) {
+
+    }
+
+    //Отклики на вакансию - лист
+    public function answers(Employer $employer, Request $request) {
+        $user_id = Auth()->user()->id;
+        $answer = Ad_employer::query()->where('employer_id', $employer->id);
+        if ($request->has('search')) {
+            $search = trim($request->get('search'));
+            if (!empty($search)) $answer = $answer->where('name', 'LIKE', "%$search%");
+        }
+
+        $answer = $answer->with('response')->get();
+
+        return view('employers.list_answer', compact('answer', 'user_id', 'employer'));
+    }
+
+    //Обновление статуса
+    public function supple_status(employer $employer, ad_response $ad_response,  $flag) {
+        $ad_response->update(Array('flag' => $flag));
+        return redirect()->route('employer.answers', ['employer' => $employer->id]);
+    }
+
+    //Страницы сообщений список
+    public function messages($type_message) {
+        $user_id = Auth()->user()->id;
+
+        $messages_input = Message::query()->with('vacancies')->with('user_from')->
+                                Where('to_user_id', $user_id)->OrderByDesc('created_at');
+
+        $messages_output = Message::query()->with('vacancies')->
+                                    with('user_to')->where('user_id', $user_id)->
+                                    OrderByDesc('created_at');
+
+
+        $count_input = $messages_input->count();
+        $count_output = $messages_output->count();
+
+        if ($type_message == 'input') {
+            $messages = $messages_input->paginate(15);
+        }
+
+        if ($type_message == 'output') {
+            $messages = $messages_output->paginate(15);
+        }
+
+        return view('employers.messages', compact('messages', 'count_input', 'count_output', 'type_message', 'user_id'));
+    }
+
+    // Диалог между пользователями
+    public function dialog(User_Model $user1, User_Model $user2) {
+        if (isset($user2->id)) {
+            $companion = User_Model::query()->with('workers')->
+                                        with('employers')->
+                                        where('id', $user2->id)->first();
+        }
+
+        $Messages = Message::query()->with('response')->where(function($query) use ($user1, $user2) {
+            $query->where('user_id', $user1->id)->where('to_user_id', $user2->id);
+        })->orWhere(function($query) use ($user1, $user2) {
+            $query->where('user_id', $user2->id)->where('to_user_id', $user1->id);
+        })->OrderBy('created_at')->get();
+
+        $id_vac = null;
+        foreach ($Messages as $it) {
+            if (isset($it->response)) {
+                foreach ($it->response as $r) {
+                    if (isset($r->ad_employer_id)) {
+                        $id_vac = $r->ad_employer_id;
+                        break;
+                    }
+                }
+            }
+            if (!is_null($id_vac)) break;
+        }
+
+        $ad_employer = null;
+        if (!is_null($id_vac)) $ad_employer = Ad_employer::query()->where('id', $id_vac)->first();
+        $sender = $user1;
+
+        return view('employers.dialog', compact('companion', 'sender', 'Messages', 'ad_employer'));
+    }
+
+    // Отправка сообщения от работодателя
+    public function send_message(MessagesRequiest $request) {
+        $params = $request->all();
+        dd($params);
+        $user1 = $params['user_id'];
+        $user2 = $params['to_user_id'];
+
+        if ($request->has('file')) {
+            $params['file'] = $request->file('file')->store("messages", 'public');
+        }
+        Message::create($params);
+        return redirect()->route('employer.dialog', ['user1' => $user1, 'user2' => $user2]);
+    }
+
+    public function test123(Request $request) {
+        $params = $request->all();
+        $user1 = $params['user_id'];
+        $user2 = $params['to_user_id'];
+
+        $rules = [
+            'text' => 'required|min:1|max:150000',
+            'file' => 'file|mimes:doc,docx,xlsx,csv,txt,xlx,xls,pdf|max:150000'
+        ];
+        $messages = [
+            'required' => 'Укажите обязательное поле',
+            'min' => [
+                'string' => 'Поле «:attribute» должно быть не меньше :min символов',
+                'integer' => 'Поле «:attribute» должно быть :min или больше',
+                'file' => 'Файл «:attribute» должен быть не меньше :min Кбайт'
+            ],
+            'max' => [
+                'string' => 'Поле «:attribute» должно быть не больше :max символов',
+                'integer' => 'Поле «:attribute» должно быть :max или меньше',
+                'file' => 'Файл «:attribute» должен быть не больше :max Кбайт'
+            ]
+        ];
+
+        $validator = Validator::make($request->all(), $rules, $messages);
+
+        if ($validator->fails()) {
+            return redirect()->route('employer.dialog', ['user1' => $user1, 'user2' => $user2])
+                ->withErrors($validator);
+        } else {
+            if ($request->has('file')) {
+                $params['file'] = $request->file('file')->store("messages", 'public');
+            }
+            Message::create($params);
+            return redirect()->route('employer.dialog', ['user1' => $user1, 'user2' => $user2]);
+
+        }
+    }
+
+    //Избранные люди
+    public function favorites(Request $request) {
+        $items = RusDate::count_item_fav();
+        $it = $_COOKIE['favorite_worker'];
+        $it = str_replace('"', "", $it);
+        $it = str_replace('[', "", $it);
+        $it = str_replace(']', "", $it);
+        $Arr =  explode(",", $it);
+
+        $Workers = Worker::query();
+        $Workers = $Workers->whereIn('id', $Arr);
+
+        if (($request->has('search')) && (!empty($request->get('search')))) {
+            $search = $request->get('search');
+
+            $Workers =  $Workers->WhereHas('users',
+                function (Builder $query) use ($search) {
+                    $query->Where('surname', 'LIKE', "%$search%")
+                        ->orWhere('name_man', 'LIKE', "%$search%")
+                        ->orWhere('surname2', 'LIKE', "%$search%");
+                });
+        } else {
+            $Workers = $Workers->with('users');
+        }
+
+        $Workers = $Workers->get();
+        return view('employers.favorite', compact('Workers'));
+    }
+
+    // База данных
+    public function bd(Request $request) {
+        // для типа BelongsTo
+        //$documents = Document::query()->orderBy(Location::select('name')
+        //    ->whereColumn('locations.id', 'documents.location_id')
+        //);
+
+        // для типа HasOne/Many
+        // $documents = Document::::query()->orderBy(Location::select('name')
+        //   ->whereColumn('locations.document_id', 'documents.id')
+        //);
+
+        $users = User_Model::query()->with('workers');
+        if (isset($request->find)) {
+            $find_key = $request->find;
+            $users = $users->where('name', 'LIKE', "%$find_key%")
+                ->orWhere('email', 'LIKE', "%$find_key%")
+                ->orWhere('telephone', 'LIKE', "%$find_key%");
+        }
+
+        // Данные
+        $users = $users->Baseuser()->
+                        orderBy(Worker::select('position_work')->whereColumn('workers.user_id', 'users.id'))->
+                        paginate(5);
+
+        return view('employers.bd', compact('users'));
+    }
+
+    //Настройка уведомлений
+    public function subscribe() {
+        return view('employers.subcribe');
+    }
+
+    //Установка уведомлений сохранение
+    public function save_subscribe(Request $request) {
+        dd($request->all());
+        $msg = $request->validate([
+            'subscribe_email' => 'required|email|min:5|max:255',
+        ]);
+        return redirect()->route('employer.subscribe')->with('Вы успешно подписались на рассылку');
+    }
+
+    //Сбросить форму с паролем
+    public function password_reset() {
+        $email = Auth()->user()->email;
+        return view('employers.password-reset', compact('email'));
+    }
+
+    //Обновление пароля
+    public function new_password(Request $request) {
+        $use = Auth()->user();
+        $request->validate([
+            'password' => 'required|string',
+            'new_password' => 'required|string',
+            'new_password2' => 'required|string'
+        ]);
+
+        if ($request->get('new_password') == $request->get('new_password2'))
+            if ($request->get('password') !== $request->get('new_password')) {
+                $credentials = $request->only('email', 'password');
+                if (Auth::attempt($credentials)) {
+
+                    if (!is_null($use->email_verified_at)){
+
+                        $user_data = User_Model::find($use->id);
+                        $user_data->update([
+                            'password' => Hash::make($request->get('new_password')),
+                            'pubpassword' => base64_encode($request->get('new_password')),
+                        ]);
+                        return redirect()
+                            ->route('employer.password_reset')
+                            ->with('success', 'Поздравляю! Вы обновили свой пароль!');
+                    }
+
+                    return redirect()
+                        ->route('employer.password_reset')
+                        ->withError('Данная учетная запись не было верифицированна!');
+                }
+            }
+
+        return redirect()
+            ->route('employer.password_reset')
+            ->withErrors('Не совпадение данных, обновите пароли!');
+    }
+
+    // Форма Удаление пипла
+    public function delete_people() {
+        $login = Auth()->user()->email;
+        return view('employers.delete_people', compact('login'));
+    }
+
+    // Удаление аккаунта
+    public function action_delete_user(Request $request) {
+        $Answer = $request->all();
+        $user_id = Auth()->user()->id;
+        $request->validate([
+            'password' => 'required|string',
+        ]);
+
+        $credentials = $request->only('email', 'password');
+        if (Auth::attempt($credentials)) {
+            Auth::logout();
+            $it = User_Model::find($user_id);
+            //$it->delete();
+            return redirect()->route('index')->with('success', 'Вы успешно удалили свой аккаунт');
+        } else {
+            return redirect()->route('employer.delete_people')
+                ->withErrors( 'Неверный пароль! Нужен корректный пароль');
+        }
+    }
+
+    // FAQ - Вопросы/ответы для работодателей и соискателей
+    public function faq() {
+        return view('employers.faq');
+    }
+
+    // Рассылка сообщений
+    public function send_all_messages() {
+        return view('employers.send_all');
+    }
+
+    // Отправка сообщений для информации
+    public function send_all_post(Request $request) {
+        $data = $request->all();
+
+        $emails = User_Model::query()->where('is_worker', '1')->get();
+
+        foreach ($emails as $e) {
+            Mail::to($e->email)->send(new SendAllMessages($data));
+        }
+
+        return redirect()->route('employer.send_all_messages')->with('success', 'Письма были отправлены');
+    }
+
+    // База резюме
+    public function bd_tupe(Request $request) {
+        $Resume = User_Model::query()->with('workers')->where('is_bd', '=', '1')->get();
+
+        return view('employers.bd_tupe', compact('Resume'));
     }
 }
