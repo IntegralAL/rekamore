@@ -78,6 +78,7 @@
                     @endphp
                     @if ($users->count())
                         @foreach ($users as $key => $it)
+                          @if (isset($it->workers[0]->position_work))
                                 @if ($categories !== $it->workers[0]->position_work)
                                        @php
                                            $categories = $it->workers[0]->position_work;
@@ -160,6 +161,7 @@
                                         </div>
                                         </div>
                                     </div>
+                          @endif
                         @endforeach
                     @endif
                 </div>
