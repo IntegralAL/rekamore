@@ -208,19 +208,9 @@
     @endisset
 </div>
 
-<<<<<<< HEAD
-
-<!--<script src="{{ asset('/ckeditor/ckeditor.js') }}"></script>-->
-
 <script src="//cdn.ckeditor.com/4.14.0/standard/ckeditor.js"></script>
 
 <!--<script src="{{ asset('./ckeditor/ckeditor.js') }}"></script>-->
-
-=======
-<script src="//cdn.ckeditor.com/4.14.0/standard/ckeditor.js"></script>
-
-<!--<script src="{{ asset('./ckeditor/ckeditor.js') }}"></script>-->
->>>>>>> 8018b079503aa01fce021d8de2a8631691fbe310
 <script>
     CKEDITOR.replace( 'text', {
         filebrowserUploadUrl: "{{route('ckeditor.image-upload', ['_token' => csrf_token() ])}}",

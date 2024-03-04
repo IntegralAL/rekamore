@@ -2,11 +2,8 @@
     <div class="modal__body">
         <div class="modal__title left">Войти</div>
         <form class="modal__sign">
-<<<<<<< HEAD
-=======
             <div id="message_error" name="message_error">
             </div>
->>>>>>> e3c7b0ffb6cc8d6ffa38081411b3e113215722e6
             <div class="modal__sign-item">
                 <input type="email" class="input" id="email" name="email" placeholder="E-mail" required>
             </div>
