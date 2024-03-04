@@ -435,9 +435,7 @@ Route::get('login', [MainController::class, 'input_login'])->name('login');
 // Выход из кабинета
 Route::get('logout', [EmployerController::class, 'logout'])->name('logout');
 
-// Регистрация соискателя
-Route::get('register-worker', [WorkerController::class, 'register_worker'])->name('register_worker');
-
+Route::get( 'register_worker', [WorkerController::class, 'register_worker'])->name('register_worker');
 
 // Личный кабинет работника
 Route::group([
@@ -454,14 +452,16 @@ Route::group([
 
     // 3 страница - Избранные вакансии
     Route::get('cabinet/favorite', [WorkerController::class, 'favorite'])->name('favorite');
+    Route::get('кабинет/favorite', [WorkerController::class, 'colorado'])->name('colorado');
 
     // 4 страница - Сменить пароль
-    Route::get('cabinet/new_password', [WorkerController::class, 'new_password'])->name('new_password');
+    Route::get('кабинет/new_password', [WorkerController::class, 'new_password'])->name('new_password');
 
     // 5 страница - Удалить профиль
-    Route::get('cabinet/delete_profile', [WorkerController::class, 'delete_profile'])->name('delete_profile');
+    Route::get('кабинет/delete_profile', [WorkerController::class, 'delete_profile'])->name('delete_profile');
 
     // 6 страница - Выход
+
 });
 
 // Личный кабинет работодателя

@@ -33,7 +33,7 @@
                     </i>
                     <span>Сообщения</span>
                 </a>
-                <a href="{{ route('worker.favorite') }}" class="cabinet__menu-item @if ($item==3) active @endif">
+                <a href="{{ route('worker.colorado') }}" class="cabinet__menu-item @if ($item==3) active @endif">
                     <i>
                         <svg>
                             <use xlink:href="{{ asset('images/sprite.svg#cabinet-6') }}"></use>
