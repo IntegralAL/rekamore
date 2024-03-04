@@ -47,7 +47,7 @@
         <div class="modal__text">
             <span>У Вас ещё нет аккаунта?</span>
             &nbsp;
-            <a href="">Создать аккаунт</a>
+            <a data-fancybox data-src="#reg" data-options='{"touch":false,"autoFocus":false}'>Создать аккаунт</a>
         </div>
     </div>
 </div>

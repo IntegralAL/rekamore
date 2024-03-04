@@ -435,6 +435,10 @@ Route::get('login', [MainController::class, 'input_login'])->name('login');
 // Выход из кабинета
 Route::get('logout', [EmployerController::class, 'logout'])->name('logout');
 
+// Регистрация соискателя
+Route::get('register-worker', [WorkerController::class, 'register_worker'])->name('register_worker');
+
+
 // Личный кабинет работника
 Route::group([
     'as' => 'worker.', // имя маршрута, например auth.index
@@ -458,7 +462,6 @@ Route::group([
     Route::get('cabinet/delete_profile', [WorkerController::class, 'delete_profile'])->name('delete_profile');
 
     // 6 страница - Выход
-
 });
 
 // Личный кабинет работодателя

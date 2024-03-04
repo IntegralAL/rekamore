@@ -14,7 +14,7 @@
             <div class="cabinet__wrapper">
                 <div class="cabinet__side">
                     <div class="cabinet__side-toper">
-                        @include('employers.emblema')
+                        @include('workers.emblema')
 
                     </div>
 

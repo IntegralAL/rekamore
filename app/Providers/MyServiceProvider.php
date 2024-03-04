@@ -108,5 +108,14 @@ class MyServiceProvider extends ServiceProvider
                          $view_worker->with(['id_worker' => $id_worker, 'Worker' => $Worker, 'User' => $user]);
                      }
         );
+
+        $view_job_title = ['modals.register'];
+        View::composer($view_job_title,
+            function($view_job_title) {
+                $Job_titles = Job_title::query()->get();
+                $view_job_title->with(['Job_titles' => $Job_titles]);
+            }
+        );
+
     }
 }

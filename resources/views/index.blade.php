@@ -36,6 +36,62 @@
                 }
             });
         });
+
+        $(document).on('click', '#button_reg_worker', function() {
+            var field_login = $('#email_worker');
+            var field_pwd = $('#password_worker');
+            var field_confirm_pwd = $('#password_confirmation_worker');
+            var field_politik_worker = $('#politik_worker');
+            var field_telephone_worker = $('#telephone_worker');
+            var field_job_titles_worker = $('#job_titles_worker');
+            var field_surname_worker = $('#surname_worker');
+            var field_name_man = $('#name_man_worker');
+            var field_surname2_worker = $('#surname2_worker');
+
+            var login = field_login.val();
+            var pwd = field_pwd.val();
+            var confirm_pwd = field_confirm_pwd.val();
+            var politik = field_politik_worker.val();
+            var telephone = field_telephone_worker.val();
+            var job_titles = field_job_titles_worker.val();
+            var surname = field_surname_worker.val();
+            var name_man = field_name_man.val();
+            var surname2 = field_surname2_worker.val();
+
+
+            console.log('login: '+login+' password: '+pwd);
+
+            $.ajax({
+                type: "GET",
+                url: "{{ route('register_worker') }}",
+                data: "email="+login+"&password="+pwd+"&confirmed="+confirm_pwd+"&politik="+politik+
+                       "&telephone="+telephone+"&job_titles="+job_titles+"&surname="+surname+"&name_man="+name_man+
+                       "&surname2="+surname2+"&subscribe_email="+login,
+                success: function (data) {
+                    console.log('Вход в систему');
+                    let d = JSON.parse(data);
+                    if(typeof d['REDIRECT'] !== "undefined") {
+                        console.log(d['REDIRECT']);
+                        //location.href = d['REDIRECT'];
+                    }
+                    if (typeof d['ERROR'] !== "undefined") {
+                        console.log(d['ERROR']);
+                        //$('#message_error').html(d['ERROR']);
+                    }
+                    console.log(d['REDIRECT']);
+                    //$('#block_1').html(data);
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                error: function (data) {
+                    data = JSON.stringify(data);
+                    console.log('Error: ' + data);
+                }
+            });
+
+            return false;
+        });
     </script>
 @endsection
 
