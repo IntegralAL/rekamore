@@ -17,4 +17,9 @@ class Category extends Model
     public function scopeActive($query) {
         return $query->where('is_remove', '=', '0');
     }
+
+    // Один ко многим Категории - к - вакансиям
+    public function ad_employers() {
+        return $this->hasMany(ad_employer::class);
+    }
 }

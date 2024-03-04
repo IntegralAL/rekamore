@@ -8,4 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 class Flot extends Model
 {
     use HasFactory;
+
+    protected $fillable = [
+        'employer_id',
+        'name',
+        'text',
+        'image'
+    ];
 }

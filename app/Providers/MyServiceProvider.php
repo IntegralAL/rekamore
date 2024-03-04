@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Company;
 use App\Models\ContentRoles;
 use App\Models\Job_title;
 use Illuminate\Support\Facades\Auth;
@@ -71,6 +72,17 @@ class MyServiceProvider extends ServiceProvider
                             'admin' => $admin,
                             'contents' => $contents]);
            }
+        );
+
+        $views3 = ['layout.frontend'];
+
+        View::composer($views3,
+            function($view){
+                $id = Auth::user();
+                $companies = Company::query()->limit(1)->get();
+
+                $view->with(['UserId' => $id, 'companies' => $companies]);
+            }
         );
     }
 }

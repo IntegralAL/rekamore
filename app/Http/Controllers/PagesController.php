@@ -12,7 +12,8 @@ class PagesController extends Controller
 {
     public function pages(pages $pages) {
        $page = pages::query()->where('slug', $pages->slug)->first();
-       print_r($page);
+
+       return view('pages', compact('page'));
     }
 
     public function redis() {
@@ -34,5 +35,13 @@ class PagesController extends Controller
 
         $writer = new Xlsx($spreadsheet);
         $writer->save('hello_world.xlsx');
+    }
+
+    public function private_policy() {
+        return view('private_policy');
+    }
+
+    public function terms_of_use() {
+        return view('terms_of_use');
     }
 }

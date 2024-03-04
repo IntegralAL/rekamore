@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Ad_employer;
+use App\Models\Ad_jobs;
 use App\Models\Employer;
 use App\Models\Job_title;
 use App\Models\User;
@@ -66,6 +67,7 @@ class Ad_EmployersController extends Controller
         if ($request->ajax()) {
             return view('admin.ad_employers.index_ajax', compact('ad_employers', 'params'));
         } else {
+            // конец
             return view('admin.ad_employers.index', compact('ad_employers',
                                                                 'title',
                                                                           'all_ad',
@@ -178,20 +180,49 @@ class Ad_EmployersController extends Controller
             return redirect()->route('admin.ad-employers')
                 ->with('success', 'Данные были успешно сохранены');
         }
+
         return redirect()->route('admin.ad-employers');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  \App\Models\Ad_employer  $ad_employer
-     * @return \Illuminate\Http\Response
-     */
     public function destroy(Ad_employer $ad_employer)
     {
         $ad_employer->is_remove = 1;
         $ad_employer->save();
 
         return redirect()->route('admin.ad-employers');
+    }
+
+
+    public function update_ad_jobs(Ad_jobs $ad_jobs, Request $request) {
+        $params = $request->all();
+
+        $rules = [
+            'min_salary' => 'required|integer|min:0|max:99999999',
+            'max_salary' => 'required|integer|min:0|max:99999999',
+
+        ];
+        $messages = [
+            'required' => 'Укажите обязательное поле',
+            'min' => 'Минимальное значение 0',
+            'max' => 'Превышено максимальное значение',
+            'integer' => 'Это должно быть числом'
+        ];
+
+        $validator = Validator::make($params, $rules, $messages);
+
+        if ($validator->fails()) {
+            return redirect()->route('admin.edit_jobs', ['ad_jobs' => $ad_jobs->id])
+                ->withErrors($validator);
+        } else {
+            $ad_jobs->update($params);
+            return redirect()->route('admin.ad-employers')
+                ->with('success', 'Данные были успешно сохранены');
+        }
+
+        return redirect()->route('admin.ad-employers');
+    }
+
+    public function edit_jobs(Ad_jobs $ad_jobs) {
+        return view('admin.ad_jobs.edit', compact('ad_jobs'));
     }
 }

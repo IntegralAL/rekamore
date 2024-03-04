@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CategoryEmpController;
 use App\Http\Controllers\Admin\EducationController;
 use App\Http\Controllers\Admin\EmployersController;
+use App\Http\Controllers\EmployerController as FrontEmployersController;
 use App\Http\Controllers\Admin\InfoBloksController;
 use App\Http\Controllers\Admin\JobTitlesController;
 use App\Http\Controllers\Admin\UsersController;
@@ -26,6 +27,8 @@ use App\Http\Controllers\Admin\MsgAnswersController;
 use App\Http\Controllers\Admin\GroupsController;
 use App\Http\Controllers\PagesController;
 use Illuminate\Support\Facades\Storage;
+use App\Http\Controllers\EmployerController;
+use App\Http\Controllers\CompanyController as FrontCompanyController;
 
 
 /*
@@ -193,6 +196,12 @@ Route::group([
 
     Route::get('employers/comment/{employer}', [EmployersController::class, 'comment_read'])->name('comment-employer');
 
+    Route::get('flot/add/{employer}', [EmployersController::class, 'add_flot'])->name('flot_add');
+    Route::post('flot/add', [EmployersController::class, 'save_add_flot'])->name('flot_add_save');
+    Route::get('flot/{flot}/{employer}', [EmployersController::class, 'edit_flot'])->name('flot');
+    Route::put('flot/{flot}', [EmployersController::class, 'edit_save_flot'])->name('flot_edit');
+    Route::get('flot/{flot}/{employer_id}/delete', [EmployersController::class, 'delete_flot'])->name('flot_delete');
+
     // кабинет - соискатели
     Route::get('workers', [WorkersController::class, 'index'])->name('workers');
 
@@ -212,6 +221,11 @@ Route::group([
     Route::get('ad-employers/edit/{ad_employer}', [Ad_EmployersController::class, 'edit'])->name('edit-ad-employers');
     Route::post('ad-employers/edit/{ad_employer}', [Ad_EmployersController::class, 'update'])->name('update-ad-employers');
     Route::delete('ad-employers/delete/{ad_employer}', [Ad_EmployersController::class, 'destroy'])->name('delete-ad-employer');
+
+    // Редактирование должности в вакансии
+    Route::put('update-jobs/{ad_jobs}', [Ad_EmployersController::class, 'update_ad_jobs'])->name('update_jobs');
+    Route::get('edit-jobs/{ad_jobs}', [Ad_EmployersController::class, 'edit_jobs'])->name('edit_jobs');
+
 
     // кабинет - категории
     //Route::get('categories', [AdminController::class, 'index'])->name('categories');
@@ -362,7 +376,6 @@ Route::group([
         $files = Storage::files('logs/laravel.log');
         print_r($files);
     })->name('logs');
-
 });
 
 // Инструментальные страницы
@@ -380,3 +393,63 @@ Route::get('workers/profile/{worker}', [WorkerController::class, 'profile'])->na
 
 //Страница вакансии
 Route::get('employer/ad/{ad_employer}', [AdEmployerController::class, 'ad_employer'])->name('ad-employer');
+
+//Вакансии
+Route::get('vacancies', [MainController::class, 'vacancies'])->name('vacancies');
+
+//Вакансии поиск на главной
+Route::get('search-vacancies', [MainController::class, 'search_vacancies'])->name('search_vacancies');
+
+//Вакансии категория детальная
+Route::get('list-vacancies/{categories}', [MainController::class, 'list_vacancies'])->name('list-vacancies');
+
+//Детальная страница вакансии - работодателя
+Route::get('vacancie/{vacancy}', [FrontEmployersController::class, 'vacancie'])->name('vacancie');
+
+//Судоходные компании
+Route::get('shipping-companies', [FrontCompanyController::class, 'shipping_companies'])->name('shipping_companies');
+
+//Детальная инфа о компании
+Route::get('info-company/{company}', [FrontCompanyController::class, 'info_company'])->name('info_company');
+
+//Образование
+Route::get('education', [MainController::class, 'education'])->name('education');
+
+//Новости
+Route::get('news', [MainController::class, 'news'])->name('news');
+
+//Контакты
+Route::get('contacts', [MainController::class, 'contacts'])->name('contacts');
+
+//База резюме
+Route::get('bd-resume', [WorkerController::class, 'bd_resume'])->name('bd_resume');
+
+//Анкета соискателя
+Route::get('resume-profile/{worker}', [WorkerController::class, 'resume_profile'])->name('resume_profile');
+
+//Скачать резюме
+Route::get('resume-download/{worker}', [WorkerController::class, 'resume_download'])->name('resume_download');
+
+//Вход в кабинет
+Route::get('login', [MainController::class, 'input_login'])->name('login');
+
+// Выход из кабинета
+Route::get('logout', [EmployerController::class, 'logout'])->name('logout');
+
+// Личный кабинет работника
+Route::group([
+    'as' => 'worker.', // имя маршрута, например auth.index
+    'prefix' => 'worker', // префикс маршрута, например auth/index
+    'middleware' => ['auth'], ['is_worker'],
+], function() {
+    Route::get('cabinet', [])->name('cabinet');
+});
+
+// Личный кабинет работодателя
+Route::group([
+    'as' => 'employer.', // имя маршрута, например auth.index
+    'prefix' => 'employer', // префикс маршрута, например auth/index
+    'middleware' => ['auth'], !['is_worker'],
+], function() {
+   Route::get('cabinet', [])->name('cabinet');
+});

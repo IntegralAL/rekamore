@@ -41,6 +41,11 @@ class Ad_employer extends Model
         return $this->belongsToMany(Job_title::class, 'ad_jobs');
     }
 
+    // Связь модели Вакансии с моделью Коды должностей и вакансий
+    public function jobs_code() {
+        return $this->hasMany(Ad_jobs::class);
+    }
+
     /*
     * Связь модели Вакансия (Ad_employers) с моделью Отклик на Вакансию (Ad_response)
       один-ко-многим
@@ -49,7 +54,17 @@ class Ad_employer extends Model
         return $this->hasMany(ad_response::class);
     }
 
+    // Связь модели Категории (Categories) с моделью Вакансии
+    public function cat() {
+        return $this->hasMany(Category::class, 'id');
+    }
+
     public function scopeActive($query) {
         return $query->where('is_remove', '=', '0');
+    }
+
+    //
+    public function ad_job() {
+        return $this->hasMany(Ad_jobs::class);
     }
 }

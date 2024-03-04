@@ -22,4 +22,8 @@ class Education extends Model
     public function scopeActive($query) {
         return $query->where('is_remove', '=', '0');
     }
+
+    public function program_education() {
+        return $this->hasMany(ProgramEducation::class);
+    }
 }
