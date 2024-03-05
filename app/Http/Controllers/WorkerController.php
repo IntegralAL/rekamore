@@ -117,7 +117,7 @@ class WorkerController extends Controller
     // Избранный
     public function favorite()
     {
-
+        dd('dgfghfghfgh');
         return view('workers.favorite');
     }
 
@@ -198,6 +198,11 @@ class WorkerController extends Controller
                             'pubpassword' => base64_encode($data['password']),
                         ]);
         dd($Code_user);
+    }
+
+    public function colorado() {
+        return view('workers.favorite');
+
     }
 }
 
