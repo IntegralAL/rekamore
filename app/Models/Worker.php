@@ -83,4 +83,5 @@ class Worker extends Model
     public function infobloks() {
         return $this->belongsToMany(infobloks::class,'dop_info',  'worker_id', 'infoblok_id');
     }
+
 }

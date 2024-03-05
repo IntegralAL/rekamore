@@ -70,6 +70,7 @@
     <footer class="footer">
         <div class="container">
             <div class="footer__mobile">
+
                 <button class="footer__mobile-toper js-toggle active">
                     <a href="{{ route('index') }}">
                         <svg>
@@ -153,6 +154,7 @@
             </div>
             <div class="footer__main">
                 <div class="footer__main-body">
+
                     <a href="" class="footer__main-logo">
                         <svg>
                             <use xlink:href="{{ asset('images/sprite.svg#logo') }}"></use>
@@ -201,6 +203,7 @@
                         </div>
                     </div>
                 </div>
+                <pre>{{ print_r($_COOKIE) }}</pre>
                 <div class="footer__main-copy">
                     <div>&copy; 2023 &mdash; RekaMore.su</div>
                     <nav>

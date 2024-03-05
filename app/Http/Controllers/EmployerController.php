@@ -20,7 +20,10 @@ use App\Models\Flot;
 use App\Models\Job_title;
 use App\Models\Message;
 use App\Models\Worker;
+use Carbon\Carbon;
+use Illuminate\Auth\Events\Registered;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Auth\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -279,6 +282,85 @@ class EmployerController extends Controller
         return view('employers.dialog', compact('companion', 'sender', 'Messages', 'ad_employer'));
     }
 
+    // Регистрация работодателя
+    public function register_employer(Request $request) {
+        $params = $request->all();
+
+        $rules = [
+            'surname' => ['required', 'string', 'max:255'],
+            'name_man' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+            'name_company' => ['required', 'string', 'max:255'],
+            'password' => ['required', 'string', 'min:8'],
+        ];
+
+
+        $messages = [
+            'required' => 'Укажите обязательное поле',
+            'min' => [
+                'string' => 'Поле «:attribute» должно быть не меньше :min символов',
+                'integer' => 'Поле «:attribute» должно быть :min или больше',
+                'file' => 'Файл «:attribute» должен быть не меньше :min Кбайт'
+            ],
+            'max' => [
+                'string' => 'Поле «:attribute» должно быть не больше :max символов',
+                'integer' => 'Поле «:attribute» должно быть :max или меньше',
+                'file' => 'Файл «:attribute» должен быть не больше :max Кбайт'
+            ]
+        ];
+
+        if ($request->get('password') !== $request->get('confirmed')){
+            return json_encode(Array("ERROR" => "Error: Не совпадают пароль и подтверждение пароля"));
+        }
+
+        $validator = Validator::make($request->all(), $rules, $messages);
+
+        if ($validator->fails()) {
+            return json_encode(Array("ERROR" => "Error1: Регистрация оборвалась ошибкой! Не все обязательные поля заполнены. Либо вы уже были зарегистрированы в системе."));
+        } else {
+            $user = $this->create($params);
+            event(new Registered($user));
+
+            Auth::guard()->login($user);
+        }
+        if ($user) {
+            return json_encode(Array("REDIRECT" => redirect()->route('employer.cabinet')->getTargetUrl()));;
+        } else {
+            return json_encode(Array("ERROR" => "Error2: Данные были утеряны!"));
+        }
+    }
+
+    // Создание пользователя
+    protected function create(array $data)
+    {
+        $Use = new User_Model();
+        $Code_user = $Use->create([
+            'name' => $data['surname']." ".$data['name_man'],
+            'name_man' => $data['name_man'],
+            'surname' => $data['surname'],
+            'surname2' => $data['surname2'],
+            'subscribe_email' => $data['email'],
+            'email' => $data['email'],
+            'telephone' => $data['telephone'],
+            'is_worker' => 0,
+            'password' => Hash::make($data['password']),
+            'pubpassword' => base64_encode($data['password']),
+            'email_verified_at' => Carbon::now()
+        ]);
+
+        if ($Code_user->id > 0) {
+            $Employer = new Employer();
+            $Employer->user_id = $Code_user->id;
+            $Employer->name_company = $data['name_company'];
+            $Employer->email = $data['email'];
+            $Employer->telephone = $data['telephone'];
+            $Employer->code = Tools::generator_id(10);
+            $Employer->save();
+
+            return $Code_user;
+        }
+    }
+
     // Отправка сообщения от работодателя
     public function send_message(MessagesRequiest $request) {
         $params = $request->all();
@@ -448,6 +530,8 @@ class EmployerController extends Controller
             ->route('employer.password_reset')
             ->withErrors('Не совпадение данных, обновите пароли!');
     }
+
+
 
     // Форма Удаление пипла
     public function delete_people() {

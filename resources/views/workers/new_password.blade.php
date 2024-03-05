@@ -25,17 +25,20 @@
                         <h2 class="title cabinet__title">Сменить пароль</h2>
                     </div>
                     <div class="cabinet__body-item">
-                        <form class="cabinet__inputs">
+                        @include('messages_error')
+                        <form class="cabinet__inputs" action="{{ route('worker.save_new_password') }}" method="POST">
+                            @csrf
+                            <input type="hidden" name="email" id="email" value="{{ $email }}"/>
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Старый пароль</label>
                                 <div class="form-group__item">
-                                    <input type="password" class="input" placeholder="**********" required>
+                                    <input type="password" name="password" id="password" class="input" placeholder="**********" required>
                                     <button type="button" class="eye">
                                         <svg class="js-password-show">
-                                            <use xlink:href="images/sprite.svg#eye"></use>
+                                            <use xlink:href="{{ asset('images/sprite.svg#eye') }}"></use>
                                         </svg>
                                         <svg class="js-password-hide">
-                                            <use xlink:href="images/sprite.svg#eye-2"></use>
+                                            <use xlink:href="{{ asset('images/sprite.svg#eye-2') }}"></use>
                                         </svg>
                                     </button>
                                 </div>
@@ -43,13 +46,13 @@
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Новый пароль</label>
                                 <div class="form-group__item">
-                                    <input type="password" class="input" placeholder="**********" required>
+                                    <input type="password" name="new_password" id="new_password" class="input" placeholder="**********" required>
                                     <button type="button" class="eye">
                                         <svg class="js-password-show">
-                                            <use xlink:href="images/sprite.svg#eye"></use>
+                                            <use xlink:href="{{ asset('images/sprite.svg#eye') }}"></use>
                                         </svg>
                                         <svg class="js-password-hide">
-                                            <use xlink:href="images/sprite.svg#eye-2"></use>
+                                            <use xlink:href="{{ asset('images/sprite.svg#eye-2') }}"></use>
                                         </svg>
                                     </button>
                                 </div>
@@ -57,13 +60,13 @@
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Повторите новый пароль</label>
                                 <div class="form-group__item">
-                                    <input type="password" class="input" placeholder="**********" required>
+                                    <input type="password" name="new_password2" id="new_password2" class="input" placeholder="**********" required>
                                     <button type="button" class="eye">
                                         <svg class="js-password-show">
-                                            <use xlink:href="images/sprite.svg#eye"></use>
+                                            <use xlink:href="{{ asset('images/sprite.svg#eye') }}"></use>
                                         </svg>
                                         <svg class="js-password-hide">
-                                            <use xlink:href="images/sprite.svg#eye-2"></use>
+                                            <use xlink:href="{{ asset('images/sprite.svg#eye-2') }}"></use>
                                         </svg>
                                     </button>
                                 </div>
