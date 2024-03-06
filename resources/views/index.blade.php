@@ -20,8 +20,10 @@
                     let d = JSON.parse(data);
                     if(typeof d['REDIRECT'] !== "undefined") {
                         location.href = d['REDIRECT'];
+                        console.log(d['REDIRECT']);
                     }
                     if (typeof d['ERROR'] !== "undefined") {
+                        console.log(d['ERROR']);
                         $('#message_error').html(d['ERROR']);
                     }
                     console.log(d['REDIRECT']);

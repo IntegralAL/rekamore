@@ -8,4 +8,12 @@ use Illuminate\Database\Eloquent\Model;
 class sertification extends Model
 {
     use HasFactory;
+
+    protected $fillable = [
+        'date_begin',
+        'end_begin',
+        'worker_id',
+        'name',
+        'education'
+    ];
 }

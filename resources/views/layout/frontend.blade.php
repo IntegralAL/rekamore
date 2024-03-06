@@ -9,6 +9,11 @@
     <script src="{{ asset('js/jquery.js') }}"></script>
     <script type="text/javascript" src="{{ asset('js/jquery.cookie.js') }}"></script>
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <style>
+        .err_red {
+            border: red 2px solid;
+        }
+    </style>
 </head>
 
 <body id="body">

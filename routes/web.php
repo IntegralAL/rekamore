@@ -452,7 +452,7 @@ Route::group([
 ], function() {
     // 1 страница - Моя анкета
     Route::get('cabinet', [WorkerController::class, 'cabinet'])->name('cabinet');
-    Route::get('cabinet/{worker}', [WorkerController::class, 'cabinet_save'])->name('cabinet_save');
+    Route::post('cabinet/{worker}', [WorkerController::class, 'cabinet_save'])->name('cabinet_save');
 
     // 2 страница - Сообщения
     Route::get('cabinet/messages/{type_message}', [WorkerController::class, 'messages'])->name('messages');
@@ -470,8 +470,19 @@ Route::group([
     Route::get('кабинет/delete_profile', [WorkerController::class, 'delete_profile'])->name('delete_profile');
     Route::post('кабинет/delete_profile/delete', [WorkerController::class, 'delete_profile_result'])->name('deleteprofile_result');
 
-    // 6 страница - Выход
+    // Резюме -pdf
+    Route::get('кабинет/download/{worker}', [WorkerController::class, 'download'])->name('download');
 
+    // Поднятие анкеты
+    Route::get('кабинет/up/{worker}', [WorkerController::class, 'up'])->name('up');
+
+    // Добавление сертификата
+    Route::get('кабинет/add_sertificate', [WorkerController::class, 'add_serificate'])->name('add_serificate');
+    Route::get('кабинет/delete_sertificate/{doc}', [WorkerController::class, 'delete_sertificate'])->name('delete_sertificate');
+
+    // Добавление документа-диплома
+    Route::get('кабинет/add_diplom/{worker}', [WorkerController::class, 'add_diplom'])->name('add_diplom');
+    Route::post('кабинет/add_diplom', [WorkerController::class, 'add_diplom_save'])->name('dop_info_save');
 });
 
 // Личный кабинет работодателя
