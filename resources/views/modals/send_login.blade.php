@@ -36,7 +36,7 @@
                         </label>
                     </div>
                     <div>
-                        <a href="" class="modal__sign-bottom-link">Забыли пароль?</a>
+                        <a data-fancybox data-src="#reset" data-options='{"touch":false,"autoFocus":false}' class="modal__sign-bottom-link">Забыли пароль?</a>
                     </div>
                 </div>
             </div>

@@ -1,8 +1,8 @@
 .thing {
 	padding-top: 15px;
 	padding-bottom: 30px;
-	background: linear-gradient(95deg, #f2f5fc 59.82%, #ebf2fc 99.99%);
-	color: $gray;
+	background: $gradient;
+	color: $black;
 	overflow: hidden;
 	position: relative;
 	@media (min-width: $laptop) {
@@ -16,9 +16,6 @@
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		@media (min-width: $laptop) {
-			min-height: 330px;
-		}
 	}
 	&__breadcrumbs {
 		width: 100%;
@@ -26,17 +23,21 @@
 		position: relative;
 		z-index: 2;
 		@media (min-width: $tablet) {
-			margin-bottom: 50px;
+			margin-bottom: 60px;
 		}
 	}
 	&__title {
 		width: 100%;
-		font-size: 40px;
+		font-size: 32px;
 		font-weight: 700;
 		margin: 0;
-		max-width: 700px;
+		max-width: 780px;
 		position: relative;
 		z-index: 2;
+		line-height: 1.1;
+		@media (min-width: $tablet) {
+			font-size: 40px;
+		}
 		@media (min-width: $desktop) {
 			font-size: 64px;
 		}
@@ -45,12 +46,13 @@
 		width: 100%;
 		font-weight: 700;
 		font-size: 14px;
+		line-height: 1.4;
 		margin: 15px 0 0 0;
-		max-width: 700px;
+		max-width: 780px;
 		position: relative;
 		z-index: 2;
 		@media (min-width: $tablet) {
-			margin-top: 20px;
+			margin-top: 15px;
 		}
 		@media (min-width: $laptop) {
 			font-weight: 400;
@@ -99,11 +101,11 @@
 	}
 	&__pic {
 		width: 60px;
-		margin-bottom: 10px;
 		aspect-ratio: 1/1;
 		object-fit: contain;
 		position: relative;
 		z-index: 1;
+		margin-bottom: 15px;
 		@media (min-width: $tablet) {
 			width: 160px;
 			position: absolute;
@@ -120,6 +122,21 @@
 			left: 50%;
 			margin-left: 200px;
 		}
+		&_two {
+			object-fit: cover;
+			border-radius: 30px;
+			aspect-ratio: 44/37;
+			width: 100%;
+			max-width: 440px;
+			@media (min-width: $tablet) {
+				position: static;
+				transform: translate(0, 0);
+			}
+			@media (min-width: $desktop) {
+				position: absolute;
+				transform: translate(0, -50%);
+			}
+		}
 	}
 	&__buttons {
 		width: 100%;
@@ -133,15 +150,67 @@
 			margin-top: 30px;
 			gap: 30px;
 		}
-		&-item {
-			svg {
-				width: 16px;
-				height: 16px;
-				@media (min-width: $tablet) {
-					width: 24px;
-					height: 24px;
-				}
+		.button {
+			@media (min-width: $laptop) {
+				padding: 0 22px;
 			}
+		}
+	}
+	&__checkbox {
+		margin-top: 20px;
+		.checkbox__icon {
+			border-color: $green;
+		}
+		.checkbox__text {
+			color: $green;
+		}
+	}
+	&__profile {
+		display: flex;
+		flex-direction: column;
+		@media (min-width: $tablet) {
+			flex-direction: row;
+			align-items: flex-start;
+		}
+		&-photo {
+			width: 210px;
+			border-radius: 8px;
+			aspect-ratio: 1/1;
+		}
+		&-body {
+			display: flex;
+			flex-direction: column;
+			margin-top: 15px;
+			@media (min-width: $tablet) {
+				width: calc(100% - 210px);
+				padding-left: 35px;
+			}
+		}
+	}
+	&__profile &__title {
+		max-width: none;
+		@media (min-width: $tablet) {
+			margin-top: -20px;
+		}
+	}
+	&__profile &__text {
+		max-width: none;
+	}
+	&__bottom {
+		display: flex;
+		align-items: center;
+		gap: 15px;
+		margin-top: 15px;
+		@media (min-width: $tablet) {
+			margin-top: 30px;
+		}
+	}
+	&__select {
+		width: 100%;
+		max-width: 640px;
+		margin-top: 20px;
+		@media (min-width: $tablet) {
+			margin-top: 30px;
 		}
 	}
 }

@@ -104,6 +104,26 @@
             return str;
         }
     </script>
+    <script>
+        $(document).on('click', '.js_it_button', function() {
+            var this_ = $(this);
+            var code_user_id = this_.attr('data-uid');
+            var code_to_user_id = this_.attr('data-tuid');
+            var code_vacancy = this_.attr('data-vacancy');
+            var user_id = $('#_user_id');
+            var to_user_id = $('#_to_user_id');
+            var vacancy = $('#_vacancy');
+
+            console.log('code_to_user_id='+code_to_user_id);
+            console.log('code_user_id='+code_user_id);
+            console.log('code_vacancy='+code_vacancy);
+            console.log('Клик на кнопке...');
+
+            user_id.val(code_user_id);
+            to_user_id.val(code_to_user_id);
+            vacancy.val(code_vacancy);
+        });
+    </script>
 @endsection
 
 
@@ -143,7 +163,6 @@
             </form>
         </div>
     </section>
-
     <main class="main">
         <div class="container">
             <div class="main__resume-base">
@@ -183,7 +202,7 @@
                                         <use xlink:href="{{ asset('images/sprite.svg#heart') }}"></use>
                                     </svg>
                                 </button>
-                                <button type="button" class="chat js-toggle">
+                                <button type="button" class="chat js-toggle js_it_button" data-fancybox data-src="#send2" data-vacancy="0" data-uid="{{ $idiot}}" data-tuid="{{ $res->id }}"  data-options='{"touch":false,"autoFocus":false}'>
                                     <svg>
                                         <use xlink:href="{{ asset('images/sprite.svg#chat') }}"></use>
                                     </svg>

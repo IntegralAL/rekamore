@@ -8,6 +8,7 @@
 @import url(fonts.css);
 @import url(jquery.fancybox.css);
 @import url(jquery.select2.css);
+@import url(star-rating.min.css);
 @import url(swiper.css);
 html {
   line-height: 1.15; /* 1 */
@@ -2176,6 +2177,22 @@ h1 {
 }
 .table__controls-item:nth-of-type(4) svg {
   width: 80%;
+}
+
+.gl-star-rating--stars:before, .gl-star-rating--stars:after {
+  display: none;
+}
+.gl-star-rating--stars span {
+  width: 22px !important;
+  height: 22px !important;
+  background-size: 22px 22px !important;
+}
+@media (min-width: 768px) {
+  .gl-star-rating--stars span {
+    width: 30px !important;
+    height: 30px !important;
+    background-size: 30px 30px !important;
+  }
 }
 
 .header {
@@ -5223,7 +5240,10 @@ h1 {
           align-items: center;
 }
 .employer__item img {
-  width: 295px;
+  width: 100%;
+  aspect-ratio: 295/98;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 .employer__more {
   height: 38px;

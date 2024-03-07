@@ -226,11 +226,11 @@
                                                 <span class="main__employer-page-two-item-tag">#{{ $item->job_title->name }}</span>
                                             </div>
                                             <div class="main__employer-page-two-item-buttons">
-                                                <button type="button"
-                                                        class="button main__employer-page-two-item-button">Оставить
+                                                <button type="button" data-fancybox data-src="#send" data-vacancy="{{ $item->job_title->id }}" data-uid="{{ $user_id }}" data-tuid="{{ $company[0]->users->id }}"  data-options='{"touch":false,"autoFocus":false}'
+                                                        class="button main__employer-page-two-item-button js_send_it_button">Оставить
                                                     отклик</button>
-                                                <a href="#"
-                                                   class="button button_light main__employer-page-two-item-button">Подробнее</a>
+                                                <!--<a href="#"
+                                                   class="button button_light main__employer-page-two-item-button">Подробнее</a>-->
                                             </div>
                                             <div class="main__employer-page-two-item-bottom">
                                                 <div class="main__employer-page-two-item-bottom-date">{{ $job->updated_at }}</div>
@@ -244,11 +244,10 @@
                                         </div>
                                     @endforeach
                                   @endforeach
-                                <button type="button"
-                                        class="button button_light button_more main__employer-page-two-more js-toggle js-parent-toggle">
+                                <!--<button type="button" class="button button_light button_more main__employer-page-two-more js-toggle js-parent-toggle">
                                     <span>Показать ещё</span>
                                     <span>Скрыть</span>
-                                </button>
+                                </button>-->
                             </div>
                         </div>
                     </div>

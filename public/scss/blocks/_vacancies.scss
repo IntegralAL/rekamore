@@ -7,6 +7,7 @@
 		display: flex;
 		flex-direction: column-reverse;
 		gap: 20px;
+		width: 100%;
 		margin-top: 20px;
 		@media (min-width: $laptop) {
 			margin-top: 30px;
@@ -15,15 +16,10 @@
 	}
 	&__more {
 		width: 100%;
-		height: 38px;
-		@media (min-width: $laptop) {
-			width: 250px;
+		@media (min-width: $tablet) {
+			width: auto;
 			margin: 0 auto;
-			height: 44px;
 		}
-	}
-	&__body.active > &__more {
-		display: none;
 	}
 	&__list {
 		display: flex;
@@ -31,12 +27,15 @@
 		gap: 15px;
 		@media (min-width: $tablet) {
 			display: grid;
-			grid-template-columns: 1fr 1fr;
+			grid-template-columns: repeat(2, 1fr);
 		}
 		@media (min-width: $laptop) {
 			display: grid;
-			grid-template-columns: 1fr 1fr 1fr;
+			grid-template-columns: repeat(3, 1fr);
 			gap: 20px;
+		}
+		@media (min-width: $desktop) {
+			grid-template-columns: repeat(4, 1fr);
 		}
 	}
 	&__item {
@@ -53,7 +52,15 @@
 		&:nth-of-type(5),
 		&:nth-of-type(6),
 		&:nth-of-type(7),
-		&:nth-of-type(8) {
+		&:nth-of-type(8),
+		&:nth-of-type(9),
+		&:nth-of-type(10),
+		&:nth-of-type(11),
+		&:nth-of-type(12),
+		&:nth-of-type(13),
+		&:nth-of-type(14),
+		&:nth-of-type(15),
+		&:nth-of-type(16) {
 			display: flex;
 		}
 		> span {
@@ -61,8 +68,12 @@
 			padding: 20px 14px;
 			display: flex;
 			flex-direction: column;
+			align-items: flex-start;
 			gap: 5px;
 			justify-content: space-between;
+			@media (min-width: $laptop) {
+				gap: 10px;
+			}
 		}
 		b {
 			font-weight: 700;
@@ -74,9 +85,17 @@
 		&:hover b {
 			color: $green;
 		}
+		u {
+			text-decoration: none;
+			font-size: 14px;
+			@media (min-width: $laptop) {
+				font-size: 18px;
+			}
+		}
 		i {
 			font-size: 12px;
 			font-style: normal;
+			border-bottom: 1px dashed $green;
 			@media (min-width: $laptop) {
 				font-size: 16px;
 			}

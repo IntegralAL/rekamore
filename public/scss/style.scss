@@ -2,6 +2,7 @@
 @import url(fonts.css);
 @import url(jquery.fancybox.css);
 @import url(jquery.select2.css);
+@import url(star-rating.min.css);
 @import url(swiper.css);
 
 $tablet: 768px;
@@ -12,14 +13,22 @@ $min-width: 320px;
 $circe: "Circe", sans-serif;
 
 $transition: 0.3s;
-$shadow: 0px 4px 16px 0px rgba(0, 0, 0, 0.25);
+$shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.2);
+$gradient: linear-gradient(95deg, #f2f5fc 59.82%, #ebf2fc 99.99%);
 
 $black: #3a3b3c;
 $white: #ffffff;
 $green: #377d87;
 $light: #acc0e6;
-$gray: #6b6c6d;
+$silver: #9c9d9d;
 $blue: #4d88d9;
+$red: #eb5757;
+.green {
+  color: $green;
+}
+.red {
+  color: $red;
+}
 
 $rotate180: rotate(180deg);
 .rotate180 {
@@ -108,8 +117,13 @@ a,
 input[type="button"],
 input[type="submit"],
 button {
+  user-select: none;
   transition: $transition;
   cursor: pointer;
+}
+
+[type=tel] {
+  letter-spacing: 1px;
 }
 
 .br,
@@ -131,7 +145,7 @@ svg {
   }
 }
 
-@import "blocks/global";
+@import "global";
 @import "blocks/header";
 @import "blocks/footer";
 @import "blocks/main";
@@ -143,3 +157,6 @@ svg {
 @import "blocks/news";
 @import "blocks/info";
 @import "blocks/thing";
+@import "blocks/404";
+@import "blocks/modals";
+@import "blocks/cabinet";

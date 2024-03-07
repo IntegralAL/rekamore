@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Classes\Tools;
+use App\Mail\MailRegistration;
+use App\Mail\MailRepair;
 use App\Models\Ad_employer;
 use App\Models\Category;
 use App\Models\Education;
@@ -9,8 +12,11 @@ use App\Models\Employer;
 use App\Models\Job_title;
 use App\Models\News;
 use App\Models\reclame;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use App\Classes\StatusUser;
 
@@ -218,5 +224,43 @@ class MainController extends Controller
                 return json_encode(Array("ERROR" => "Неверный логин или пароль!"));
             }
         }
+    }
+
+    // Восстановление пароля
+    public function repair_password(Request $request) {
+        $rules = [
+            'email' => 'required|string|email',
+        ];
+
+        $messages = [
+            'required' => 'Укажите обязательное поле «:attribute»',
+            'email' => 'Введите корректный email',
+            'min' => [
+                'string' => 'Поле «:attribute» должно быть не меньше :min символов',
+                'file' => 'Файл «:attribute» должен быть не меньше :min Кбайт'
+            ],
+            'max' => [
+                'string' => 'Поле «:attribute» должно быть не больше :max символов',
+                'file' => 'Файл «:attribute» должен быть не больше :max Кбайт'
+            ],
+        ];
+
+        $validator = Validator::make($request->all(), $rules, $messages);
+
+        if ($validator->fails()) {
+            return redirect()->back()->with('Error', "Email невалидный");
+        } else {
+            $new_password = Tools::generator_id(10);
+            $hash_password = Hash::make($new_password);
+            $user = User::query()->where('email', $request->get('email'))->first();
+            $EditRec = User::find($user->id);
+            $EditRec->password = $hash_password;
+            $EditRec->save();
+
+            foreach ([$request->get('email')] as $recipient) {
+                Mail::to($recipient)->send(new MailRepair($new_password));
+            }
+        }
+
     }
 }

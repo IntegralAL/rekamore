@@ -438,6 +438,9 @@ Route::get('logout', [EmployerController::class, 'logout'])->name('logout');
 Route::get( 'register_worker', [WorkerController::class, 'register_worker'])->name('register_worker');
 Route::get('register_employer', [EmployerController::class, 'register_employer'])->name('register_employer');
 
+//восстановление пароля
+Route::get('repair-password', [MainController::class, 'repair_password'])->name('repair_password');
+
 // Борьба против колорадских жуков
 Route::get('clear_cookie', function() {
     \App\Classes\Cookies_vacancy::clear_vacancy();
@@ -558,4 +561,7 @@ Route::group([
     // 13 страница - Удаление профиля
     Route::get('cabinet/delete-people', [EmployerController::class, 'delete_people'])->name('delete_people');
     Route::get('cabinet/action-delete-people', [EmployerController::class, 'action_delete_user'])->name('action_delete_user');
+
+    // Отправил сообщение
+    Route::post('сообщение/', [EmployerController::class, 'new_message'])->name('new_message');
 });

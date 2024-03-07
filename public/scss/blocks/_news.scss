@@ -72,6 +72,7 @@
 			color: #6b6c6d;
 			font-size: 13px;
 			margin-top: 10px;
+			@include lines(4);
 			@media (min-width: $desktop) {
 				font-size: 16px;
 			}

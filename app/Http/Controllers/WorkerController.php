@@ -64,13 +64,24 @@ class WorkerController extends Controller
     // лист база резюме
     public function bd_resume()
     {
+        if (isset(Auth()->user()->id)) {
+            $idiot = Auth()->user()->id;
+        } else {
+            $idiot = 0;
+        }
+
         $status_work = $this->status_work;
-        $resumes = Worker::query()->with('users')->with('job_titles');
+        $resumes = Worker::query()->with('users')->with('job_titles')->
+        WhereHas('users',
+                function (Builder $query) {
+                    $query->Where('is_worker', '=', '1')->
+                            Where('is_bd', '=', '0');
+          });
 
         $res_count = $resumes->count();
         $resumes = $resumes->paginate(5);
 
-        return view('resume', compact('resumes', 'status_work', 'res_count'));
+        return view('resume', compact('resumes', 'status_work', 'res_count', 'idiot'));
     }
 
     // анкета соискателя
