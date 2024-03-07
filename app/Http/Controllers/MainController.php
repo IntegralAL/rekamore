@@ -12,6 +12,7 @@ use App\Models\reclame;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
+use App\Classes\StatusUser;
 
 class MainController extends Controller
 {
@@ -70,23 +71,41 @@ class MainController extends Controller
 
     //Вакансии категория детальная
     public function list_vacancies(Category $categories, Request $request) {
+       if (isset(Auth()->user()->id))
+           $uid = Auth()->user()->id;
+       else
+           $uid = 0;
 
        $Query = Ad_employer::with('jobs')->
                              with('cat')->
                              with('employer')->
                              whereHas('jobs_code', function ($query) use ($request) {
                                if ($request->ajax()) {
-                                   if (null !== ($request->get('job'))) {
+                                   if (null !== ($request->get('job')) && ($request->get('job') !== 0)) {
                                        $query->where('job_title_id', $request->get('job'));
                                    }
                                }
                             })
                             ->select('ad_employers.*');
 
+
+
        if ($categories->id > 0) {
            $Query = $Query->where('category_id', '=', $categories->id);
            $Name_categori = Category::query()->where('id', '=', $categories->id)->get();
        }
+
+        if ($request->get('sort')) {
+            $sort = $request->get('sort');
+            switch ($sort) {
+                case 'name_up': $Query = $Query->orderBy('name')->orderBy('id'); break;
+                case 'name_down': $Query = $Query->orderByDesc('name')->orderby('id'); break;
+                case 'created_at_up': $Query = $Query->OrderBy('created_at')->orderBy('id'); break;
+                case 'created_at_down': $Query = $Query->orderByDesc('created_at')->orderBy('id'); break;
+                case 'default': $Query = $Query->orderBy('id')->orderby('updated_at'); break;
+                default: $Query = $Query->orderBy('id')->orderby('updated_at'); break;
+            }
+        }
 
        $Job_title = Job_title::query()->OrderBy('name')->get();
 
@@ -99,7 +118,12 @@ class MainController extends Controller
 
 
        if ($request->ajax()) {
-           return view('ajax.list_vacancies', compact('Query', 'Query_count', 'Name_categori', 'Reclama', 'categories'));
+           return view('ajax.list_vacancies', compact('Query',
+                                                          'Query_count',
+                                                                    'Name_categori',
+                                                                    'Reclama',
+                                                                    'categories',
+                                                                    'uid'));
        } else {
            //Вернуть все
            return view('list_vacancies', compact('Query',
@@ -107,20 +131,38 @@ class MainController extends Controller
                                                               'Reclama',
                                                               'Name_categori',
                                                               'categories',
-                                                              'Job_title'));
+                                                              'Job_title',
+                                                              'uid'));
        }
     }
 
     // Образование
     public function education(Request $request) {
         $educations = Education::query();
-        if ($request->has('search')) {
-            $search = trim($request->has('search'));
+        if (($request->has('search')) && (!empty($request->get('search')))) {
+            $search = trim($request->get('search'));
             $educations = $educations->where('name', 'LIKE', "%$search%");
         }
+
+        if ($request->get('sort')) {
+            $sort = $request->get('sort');
+            switch ($sort) {
+                case 'name_up': $educations = $educations->orderBy('name')->orderBy('id'); break;
+                case 'name_down': $educations = $educations->orderByDesc('name')->orderby('id'); break;
+                case 'created_at_up': $educations = $educations->OrderBy('created_at')->orderBy('id'); break;
+                case 'created_at_down': $educations = $educations->orderByDesc('created_at')->orderBy('id'); break;
+                case 'default': $educations = $educations->orderBy('id')->orderby('updated_at'); break;
+                default: $educations = $educations->orderBy('id')->orderby('updated_at'); break;
+            }
+        }
+
         $count_edu = $educations->count();
         $educations = $educations->paginate(6);
-        return view('education', compact('educations', 'count_edu'));
+        if ($request->ajax()) {
+            return view('ajax.education', compact('educations'));
+        } else {
+            return view('education', compact('educations', 'count_edu'));
+        }
     }
 
     // Контакты

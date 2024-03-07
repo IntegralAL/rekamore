@@ -56,5 +56,4 @@
     </div>
 </section>
 </div>
-
 @endsection

@@ -1,7 +1,7 @@
-<div id="send" class="modal">
+<div id="send2" class="modal">
     <div class="modal__body">
-        <div class="modal__title">Отправить сообщение "Наяда"</div>
-        <div class="modal__text">Если у вас возникли вопросы насчет вакансии, вы можете задать их работодателю</div>
+        <div class="modal__title">Отправить сообщение соискателю</div>
+        <div class="modal__text">Если у вас есть предложение для соискателя, вы можете сделать предложение</div>
         <form class="modal__form">
             <div class="modal__form-item error">
                 <input id="i1" type="text" class="input" placeholder="Тема" required>

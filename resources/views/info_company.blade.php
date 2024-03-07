@@ -62,6 +62,23 @@
 
             }
         });
+
+        //end
+        $(document).on('click', '.js_send_it_button', function() {
+            var this_ = $(this);
+            var code_user_id = this_.attr('data-uid');
+            var code_to_user_id = this_.attr('data-tuid');
+            var code_vacancy = this_.attr('data-vacancy');
+            var user_id = $('#send_user_id');
+            var to_user_id = $('#send_to_user_id');
+            var vacancy = $('#send_vacancy');
+
+            console.log('Клик на кнопки...');
+
+            user_id.val(code_user_id);
+            to_user_id.val(code_to_user_id);
+            vacancy.val(code_vacancy);
+        });
     </script>
 @endsection
 
@@ -93,7 +110,7 @@
                         </svg>
                         {{ $company[0]->ads->count() }} вакансии
                     </button>
-                    <a href="" class="button">
+                    <a data-fancybox data-src="#send" data-vacancy="0" data-uid="{{ $user_id }}" data-tuid="{{ $company[0]->users->id }}"  data-options='{"touch":false,"autoFocus":false}' class="js_send_it_button button">
                         Написать сообщение
                     </a>
                 </div>

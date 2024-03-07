@@ -3,13 +3,16 @@
 namespace App\Http\Controllers;
 
 use App\Classes\RusDate;
+use App\Http\Requests\DocumentsRequest;
 use App\Models\Ad_employer;
+use App\Models\ad_response;
 use App\Models\Category;
 use App\Models\Dop_info;
 use App\Models\Employer;
 use App\Models\infobloks;
 use App\Models\Job_title;
 use App\Models\Message;
+use App\Models\place_works;
 use App\Models\reclame;
 use App\Models\sertification;
 use App\Models\Static_worker;
@@ -491,6 +494,61 @@ class WorkerController extends Controller
         $count = Dop_info::query()->where('worker_id', $request->get('worker_id'))->where('infoblok_id', $request->get('infoblok_id'))->count();
         if ($count == 0) $dop_info = Dop_info::create($params);
         return redirect()->route('worker.cabinet');
+    }
+
+    // Добавление стандартного документа
+    public function add_document(Worker $worker) {
+        return view('workers.docs', compact('worker'));
+    }
+
+    //Сохранение стандартого документа
+    public function add_document_save(DocumentsRequest $request) {
+        $params = $request->all();
+        $place_work = place_works::create($params);
+        return redirect()->route('worker.cabinet')->with('success', 'Вы успешно добавили запись!');
+    }
+
+    // Редактирование документа
+    public function edit_document(place_works $doc, Worker $worker) {
+        return view('workers.docs-edit', compact('doc', 'worker'));
+    }
+
+    //Сохранение отредактированного документа
+    public function edit_document_save(DocumentsRequest $request, place_works $doc) {
+        $params = $request->all();
+        $doc->update($params);
+
+        return redirect()->route('worker.cabinet')->with('success', 'Вы успешно отредактировали запись!');
+    }
+
+    // Удаление документа
+    public function delete_document(place_works $doc) {
+        $doc->delete();
+        return redirect()->route('worker.cabinet')->with('success', 'Вы успешно удалили запись!');
+    }
+
+    //Отправка нового сообщения
+    public function new_message(Request $request) {
+        $params = $request->all();
+
+        $id = $params['send_user_id'];
+        $message = new Message();
+        $message->user_id = $params['send_user_id'];
+        $message->to_user_id = $params['send_to_user_id'];
+        $message->title = $params['send_title'];
+        $message->text = $params['send_text'];
+        if ($request->has('send_file')) {
+            $message->file = $request->file('send_file')->store("worker/$id", 'public');
+        }
+        $message->flag_new = 1;
+        $id_message = $message->save();
+
+        $data['message_id'] = $id_message;
+        $data['ad_employer_id'] = $params['send_vacancy'];
+        $data['job_title_id'] = $params['send_job_title_id'];
+        $data['flag'] = 1;
+        $ad_responce = ad_response::create($data);
+        return redirect()->route('worker.messages', ['type_message' => 'output']);
     }
 }
 

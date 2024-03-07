@@ -78,7 +78,7 @@
             <p class="thing__text">С другой стороны, социально-экономическое развитие не оставляет шанса для
                 существующих финансовых и административных условий.</p>
             <div class="search thing__search">
-                <input type="search" id="search" name="search" class="input" value="{{ (isset($_GET['search'])) ? $_GET['search'] : '' }}" placeholder="Введите наименование работодателя" required>
+                <input type="search" id="search" name="search" class="input" value="{{ (isset($_GET['search'])) ? $_GET['search'] : '' }}" placeholder="Введите наименование работодателя">
                 <button type="submit" class="button">Найти</button>
                 <span>
                     <svg>
@@ -122,7 +122,11 @@
                     @foreach($emps as $emp)
                     <div class="main__employers-item">
                                 <span class="main__employers-item-inner">
-                                    <img src="{{ asset(Storage::url($emp->logo)) }}" alt="{{ $emp->name_company }}" class="main__employers-item-pic">
+                                    @if (!empty($emp->logo))
+                                        <img src="{{ asset(Storage::url($emp->logo)) }}" alt="{{ $emp->name_company }}" class="main__employers-item-pic">
+                                    @else
+                                        <img src="{{ asset('images/default_ship.jpg') }}" alt="{{ $emp->name_company }}" class="main__employers-item-pic">
+                                    @endif
                                     <span class="main__employers-item-body">
                                         <b>{{ $emp->name_company }}</b>
                                         <i>{{ $emp->ads->count() }} вакансия(ий)</i>
@@ -153,7 +157,11 @@
                         @foreach($emps as $emp)
                             <div class="main__employers-item">
                                 <span class="main__employers-item-inner">
-                                    <img src="{{ asset(Storage::url($emp->logo)) }}" alt="{{ $emp->name_company }}" class="main__employers-item-pic">
+                                    @if (!empty($emp->logo))
+                                        <img src="{{ asset(Storage::url($emp->logo)) }}" alt="{{ $emp->name_company }}" class="main__employers-item-pic">
+                                    @else
+                                        <img src="{{ asset('images/default_ship.jpg') }}" alt="{{ $emp->name_company }}" class="main__employers-item-pic">
+                                    @endif
                                     <span class="main__employers-item-body">
                                         <b>{{ $emp->name_company }}</b>
                                         <i>{{ $emp->ads->count() }} вакансия(ий)</i>

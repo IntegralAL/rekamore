@@ -9,7 +9,7 @@ class CompanyController extends Controller
 {
     public function shipping_companies(Request $request) {
         $emps = Employer::query()->with('ads');
-        if ($request->get('search')) {
+        if (($request->has('search')) && (!empty($request->get('search')))) {
             $search = $request->get('search');
             $emps = $emps->where('name_company', 'LIKE', "%$search%");
         }
@@ -41,9 +41,10 @@ class CompanyController extends Controller
     }
 
     public function info_company(Employer $company) {
-        $company = Employer::with('ads')->with('flots')
+        $user_id = Auth()->user()->id;
+        $company = Employer::with('ads')->with('flots')->with('users')
                             ->where('id', '=', $company->id)->get();
         $title = $company[0]->name_company;
-        return view('info_company', compact('company', 'title'));
+        return view('info_company', compact('company', 'user_id', 'title'));
     }
 }

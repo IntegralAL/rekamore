@@ -443,16 +443,16 @@
                                 <div class="cabinet__works-spoiler active">
                                     <div class="cabinet__works-spoiler-left">
                                         <div class="cabinet__works-spoiler-buttons">
-                                            <button type="button" class="button button_light js-works-remove">
+                                            <a href="{{ route('worker.delete_document', ['doc' => $company->id]) }}" class="button button_light js-works-remove">
                                                 <svg>
                                                     <use xlink:href="{{ asset('images/sprite.svg#del') }}"></use>
                                                 </svg>
-                                            </button>
-                                            <button type="button" class="button button_light js-works-edit">
+                                            </a>
+                                            <a href="{{ route('worker.edit_document', ['doc' => $company->id, 'worker' => $Worker[0]->id]) }}" type="button" class="button button_light js-works-edit">
                                                 <svg>
                                                     <use xlink:href="{{ asset('images/sprite.svg#pencil') }}"></use>
                                                 </svg>
-                                            </button>
+                                            </a>
                                         </div>
                                         <div class="cabinet__works-spoiler-text">Место работы {{ $i }}</div>
                                     </div>
@@ -519,7 +519,7 @@
                             @endforeach
                         @endif
 
-                        <div class="cabinet__works-item">
+                        <!--<div class="cabinet__works-item">
                                 <div class="cabinet__works-spoiler">
                                     <div class="cabinet__works-spoiler-left">
                                         <div class="cabinet__works-spoiler-text">Новая работа</div>
@@ -585,8 +585,8 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            <button type="button" id="new_work" name="new_work" class="button button_light cabinet__works-add">Новое место работы</button>
+                            </div>-->
+                            <a href="{{ route('worker.add_document', ['worker' => $Worker[0]->id]) }}" id="new_work" name="new_work" class="button button_light cabinet__works-add">Новое место работы</a>
                         </div>
                     </div>
 
