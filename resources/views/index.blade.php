@@ -72,14 +72,73 @@
                     let d = JSON.parse(data);
                     if(typeof d['REDIRECT'] !== "undefined") {
                         console.log(d['REDIRECT']);
-                        //location.href = d['REDIRECT'];
+                        location.href = d['REDIRECT'];
                     }
                     if (typeof d['ERROR'] !== "undefined") {
                         console.log(d['ERROR']);
-                        //$('#message_error').html(d['ERROR']);
+                        $('#block-info').css({'display': 'block'});
+                        $('#messages_error_reg').html(d['ERROR']);
                     }
                     console.log(d['REDIRECT']);
-                    //$('#block_1').html(data);
+
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                error: function (data) {
+                    data = JSON.stringify(data);
+                    console.log('Error: ' + data);
+                }
+            });
+
+            return false;
+        });
+
+        $(document).on('click', '#button_reg_employer', function() {
+            var field_login = $('#email_employer');
+            var field_pwd = $('#password_employer');
+            var field_confirm_pwd = $('#password_confirmation_employer');
+            var field_politik_employer = $('#politik_employer');
+            var field_telephone_employer = $('#telephone_employer');
+            var field_company_employer = $('#company_employer');
+            var field_surname_employer = $('#surname_employer');
+            var field_name_man_employer = $('#name_man_employer');
+            var field_surname2_employer = $('#surname2_employer');
+
+            var login = field_login.val();
+            var pwd = field_pwd.val();
+            var confirm_pwd = field_confirm_pwd.val();
+            var politik = field_politik_employer.val();
+            var telephone = field_telephone_employer.val();
+            var company_employer = field_company_employer.val();
+            var surname = field_surname_employer.val();
+            var name_man = field_name_man_employer.val();
+            var surname2 = field_surname2_employer.val();
+
+
+            console.log('login: '+login+' password: '+pwd);
+
+
+            $.ajax({
+                type: "GET",
+                url: "{{ route('register_employer') }}",
+                data: "email="+login+"&password="+pwd+"&confirmed="+confirm_pwd+"&politik="+politik+
+                    "&telephone="+telephone+"&name_company="+company_employer+"&surname="+surname+"&name_man="+name_man+
+                    "&surname2="+surname2+"&subscribe_email="+login,
+                success: function (data) {
+                    console.log('Вход в систему');
+                    let d = JSON.parse(data);
+                    if(typeof d['REDIRECT'] !== "undefined") {
+                        console.log(d['REDIRECT']);
+                        location.href = d['REDIRECT'];
+                    }
+                    if (typeof d['ERROR'] !== "undefined") {
+                        console.log(d['ERROR']);
+                        $('#block-info').css({'display': 'block'});
+                        $('#messages_error_reg').html(d['ERROR']);
+                    }
+                    console.log(d['REDIRECT']);
+
                 },
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')

@@ -436,6 +436,13 @@ Route::get('login', [MainController::class, 'input_login'])->name('login');
 Route::get('logout', [EmployerController::class, 'logout'])->name('logout');
 
 Route::get( 'register_worker', [WorkerController::class, 'register_worker'])->name('register_worker');
+Route::get('register_employer', [EmployerController::class, 'register_employer'])->name('register_employer');
+
+// Борьба против колорадских жуков и их геориевской ленточки
+Route::get('clear_cookie', function() {
+    \App\Classes\Cookies_vacancy::clear_vacancy();
+    return redirect()->route('index');
+})->name('clear_cookie');
 
 // Личный кабинет работника
 Route::group([
@@ -449,16 +456,19 @@ Route::group([
 
     // 2 страница - Сообщения
     Route::get('cabinet/messages/{type_message}', [WorkerController::class, 'messages'])->name('messages');
-
+    Route::get('cabinet/dialog/{user1}/{user2}', [WorkerController::class, 'dialog'])->name('dialog');
     // 3 страница - Избранные вакансии
     Route::get('cabinet/favorite', [WorkerController::class, 'favorite'])->name('favorite');
+    // Продолжение борьбы против колорадов - избранные вакансии
     Route::get('кабинет/favorite', [WorkerController::class, 'colorado'])->name('colorado');
 
     // 4 страница - Сменить пароль
     Route::get('кабинет/new_password', [WorkerController::class, 'new_password'])->name('new_password');
+    Route::post('кабинет/new_password/save', [WorkerController::class, 'save_new_password'])->name('save_new_password');
 
     // 5 страница - Удалить профиль
     Route::get('кабинет/delete_profile', [WorkerController::class, 'delete_profile'])->name('delete_profile');
+    Route::post('кабинет/delete_profile/delete', [WorkerController::class, 'delete_profile_result'])->name('deleteprofile_result');
 
     // 6 страница - Выход
 

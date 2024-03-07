@@ -42,6 +42,8 @@ class User extends Authenticatable
         'file',
         'pubpassword',
         'is_manager',
+        'subscribe_email',
+        'subscribe',
     ];
 
     /**

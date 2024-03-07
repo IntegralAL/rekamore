@@ -1,7 +1,7 @@
 @extends('layout.frontend', ['title' => $title])
 
 @section('scripts')
-
+    @include('js.favorite-vacancy')
 @endsection
 
 @section('content')
@@ -58,6 +58,7 @@
                     </div>
                 @endif
                 <h2 class="main__employer-page-title">Описание вакансии</h2>
+
             </div>
 
             @foreach ($Query as $Q)
@@ -103,17 +104,19 @@
                         @endforeach
                     @endif
                 </div>
+                <br>
                 <div class="main__employer-page-two-item-buttons">
                     <button type="button" class="button main__employer-page-two-item-button">Откликнуться</button>
                 </div>
                 <div class="main__employer-page-two-item-bottom">
                     <div class="main__employer-page-two-item-bottom-date">{{ $Q->created_at }}</div>
-                    <button type="button" class="like main__employer-page-two-item-bottom-like js-toggle">
+                    <button type="button" data-val="{{ $Q->id }}" class="like main__employer-page-two-item-bottom-like js_vacancy_favorites js-toggle <?=\App\Classes\RusDate::selected_vacancy($Q->id);?>">
                         <svg>
                             <use xlink:href="{{ asset('images/sprite.svg#heart') }}"></use>
                         </svg>
                     </button>
                 </div>
+
             </div>
 
             @endforeach

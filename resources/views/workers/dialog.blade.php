@@ -1,0 +1,191 @@
+@extends('layout.frontend', ['title' => 'Диалог-переписка - РекаМоре'])
+
+@section('scripts')
+    <script>
+        console.log('Test system');
+        $(document).on('change', '#send_btn', function() {
+            var this_ = $(this);
+            var val_ = this_.val();
+            console.log('sort items '+val_);
+
+            $.ajax({
+                type: "GET",
+                url: "{{ route('shipping_companies') }}",
+                data: "sort="+val_+"&block=1",
+                success: function (data) {
+                    console.log('Выбор сортировки');
+                    console.log(data);
+                    $('#block_1').html(data);
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                error: function (data) {
+                    data = JSON.stringify(data);
+                    console.log('Error: ' + data);
+                }
+            });
+
+            $.ajax({
+                type: "GET",
+                url: "{{ route('shipping_companies') }}",
+                data: "sort="+val_+"&block=2",
+                success: function (data) {
+                    console.log('Выбор сортировки2');
+                    console.log(data);
+                    history.pushState({}, '', "{{ route('shipping_companies') }}?sort="+val_+"@if (isset($_GET['page']))&page={{ $_GET['page'] }}@endif");
+                    $('#block_2').html(data);
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                error: function (data) {
+                    data = JSON.stringify(data);
+                    console.log('Error: ' + data);
+                }
+            });
+        });
+    </script>
+@endsection
+
+@section('content')
+    <section class="cabinet">
+        <div class="container">
+            <ul class="breadcrumbs cabinet__breadcrumbs">
+                <li><a href="{{ route('index') }}">Главная</a></li>
+                <li><b>Личный кабинет</b></li>
+            </ul>
+            <div class="cabinet__wrapper">
+                <div class="cabinet__side">
+                    <div class="cabinet__side-toper">
+                        @include('workers.emblema')
+                    </div>
+                    @include('workers.menu', ['item' => 2])
+                </div>
+                <div class="cabinet__body">
+                    <div class="cabinet__body-item">
+                        <h2 class="title cabinet__title">Сообщения</h2>
+                    </div>
+                    <div class="cabinet__body-item">
+                        <a href="{{ route('worker.messages', ['type_message' => 'input']) }}" class="back">
+                            <svg>
+                                <use xlink:href="{{ asset('images/sprite.svg#back') }}"></use>
+                            </svg>
+                            <span>
+                                    К списку чатов
+                            </span>
+                        </a>
+                        <div class="chatbox">
+                            <div class="chatbox__toper">
+                                @if ($companion->is_worker)
+                                    <div class="chatbox__toper-info messages__item-info">
+                                        <div class="messages__item-photo">
+                                            <svg>
+                                                <use xlink:href="{{ asset('images/sprite.svg#pic') }}"></use>
+                                            </svg>
+                                            <img src="{{ asset('images/default_man.jpg') }}" alt="">
+                                        </div>
+                                        <div class="messages__item-text">
+                                            <div>{{ $companion->surname." ".$companion->name_man." ".$companion->surname2." (".$companion->id.")" }} </div>
+                                            <div><span>Вакансия:</span> @if (!is_null($ad_employer)) <a href="{{ route('vacancie', ['vacancy' => $ad_employer->id]) }}">{{ $ad_employer->name}}</a> @else Не указано @endif</div>
+                                        </div>
+                                    </div>
+                                    @if (isset($companion->worker->id))
+                                    <a href="{{ route('resume_profile', ['worker' => $companion->worker->id]) }}" class="button chatbox__toper-button">
+                                        <svg>
+                                            <use xlink:href="{{ asset('images/sprite.svg#cabinet-1') }}"></use>
+                                        </svg>
+                                        Перейти в резюме
+                                    </a>
+                                    @endif
+                                @else
+                                    <div class="chatbox__toper-info messages__item-info">
+                                        <div class="messages__item-photo">
+                                            <svg>
+                                                <use xlink:href="{{ asset('images/sprite.svg#pic') }}"></use>
+                                            </svg>
+                                            <img src="{{ asset('images/default_man.jpg') }}" alt="">
+                                        </div>
+                                        <div class="messages__item-text">
+                                            <div>{{ $companion->surname." ".$companion->name_man." ".$companion->surname2." (".$companion->id.")" }} </div>
+                                            <div><span>Статус:</span> Работодатель или Администратор</div>
+                                        </div>
+                                    </div>
+                                    @if (isset($companion->employer->id))
+                                    <a href="" class="button chatbox__toper-button">
+                                        <svg>
+                                            <use xlink:href="{{ asset('images/sprite.svg#cabinet-1') }}"></use>
+                                        </svg>
+                                        Перейти в резюме
+                                    </a>
+                                    @endif
+                                @endif
+                            </div>
+
+                            <div class="chatbox__list" id="dialogs" name="dialogs">
+                               @if ($Messages->count())
+                                    @foreach ($Messages as $it)
+                                        @if ($it->user_id == $companion->id)
+                                            <div class="chatbox__item">
+                                                <div class="chatbox__item-photo">
+                                                    <svg>
+                                                        <use xlink:href="{{ asset('images/sprite.svg#pic') }}"></use>
+                                                    </svg>
+                                                    <img src="{{ asset('images/default_man.jpg') }}" alt="">
+                                                </div>
+                                                <div class="chatbox__item-body">
+                                                    <div class="chatbox__item-text">{{ $it->text }}</div>
+                                                </div>
+                                                <div class="chatbox__item-time">{{ $it->created_at }}</div>
+                                            </div>
+                                        @else
+                                            <div class="chatbox__item chatbox__item_reverse">
+                                                <div class="chatbox__item-photo">
+                                                    <svg>
+                                                        <use xlink:href="{{ asset('images/sprite.svg#pic') }}"></use>
+                                                    </svg>
+                                                    <img src="{{ asset('images/default_man.jpg') }}" alt="">
+                                                </div>
+                                                <div class="chatbox__item-body">
+                                                    <div class="chatbox__item-text">{{ $it->text }}</div>
+                                                    @if ((isset($it->file)) && (!empty($it->file)))
+                                                        <a href="{{ asset(Storage::url($it->file)) }}" class="chatbox__item-text">
+                                                            <svg>
+                                                                <use xlink:href="{{ asset('images/sprite.svg#clip') }}"></use>
+                                                            </svg>
+                                                        </a>
+                                                    @endif
+                                                </div>
+                                                <div class="chatbox__item-time">{{ $it->created_at }}</div>
+                                            </div>
+                                        @endif
+
+                                    @endforeach
+                                @endif
+                            </div>
+                            <form action="{{ route('employer.test123') }}" class="chatbox__bottom" enctype="multipart/form-data" method="POST" >
+                                @csrf
+                                <label class="chatbox__bottom-file">
+                                    <input id="file" name="file" type="file">
+                                    <svg>
+                                        <use xlink:href="{{ asset('images/sprite.svg#clip') }}"></use>
+                                    </svg>
+                                </label>
+                                <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
+                                <input type="hidden" id="user_id" name="user_id" value="{{ $sender->id }}"/>
+                                <input type="hidden" id="to_user_id" name="to_user_id" value="{{ $companion->id }}"/>
+                                <input id="text" name="text" type="text" class="input chatbox__bottom-text" placeholder="Ответить">
+                                <button type="submit" id="send_btn" name="send_btn" class="chatbox__bottom-send">
+                                    <svg>
+                                        <use xlink:href="{{ asset('images/sprite.svg#arrow') }}"></use>
+                                    </svg>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </div>
+@endsection

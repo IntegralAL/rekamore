@@ -99,7 +99,7 @@
         function init_array(){
             //var str = JSON.stringify(new Array());//конвертируем в строку
             var str = JSON.stringify(new Array());
-            $.cookie('favorite_house',str);//записываем массив в куки
+            $.cookie('favorite_worker',str);//записываем массив в куки
 
             return str;
         }
@@ -178,7 +178,7 @@
                         @foreach ($resumes as $res)
                             <div class="main__resume-base-body-item">
                             <div class="main__resume-base-body-item-buttons">
-                                <button type="button" class="like js-toggle js_box_favorites <?=\App\Classes\RusDate::selected_item($res->id);?>"" data-val="{{ $res->id }}">
+                                <button type="button" class="like js-toggle js_box_favorites <?=\App\Classes\RusDate::selected_item($res->id);?>" data-val="{{ $res->id }}">
                                     <svg>
                                         <use xlink:href="{{ asset('images/sprite.svg#heart') }}"></use>
                                     </svg>

@@ -26,29 +26,32 @@
                         <p class="cabinet__text"><b>Вы уверены, что хотите удалить свой профиль?</b></p>
                         <div class="notify notify_red">
                             <svg>
-                                <use xlink:href="images/sprite.svg#i"></use>
+                                <use xlink:href="{{ asset('images/sprite.svg#i') }}"></use>
                             </svg>
                             <span>Это действие не может быть отменено!</span>
                         </div>
-                        <form class="cabinet__inputs">
+                        @include('messages_error')
+                        <form class="cabinet__inputs" action="{{ route('worker.deleteprofile_result') }}" method="POST">
+                            @csrf
+                            <input type="hidden" name="email" id="email" value="{{ $login }}"/>
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Пожалуйста, введите пароль от учётной записи для подтверждения:</label>
                                 <div class="form-group__item">
-                                    <input type="password" class="input" placeholder="**********" required>
+                                    <input type="password" class="input" name="password" id="password" placeholder="**********" required>
                                     <button type="button" class="eye">
                                         <svg class="js-password-show">
-                                            <use xlink:href="images/sprite.svg#eye"></use>
+                                            <use xlink:href="{{ asset('images/sprite.svg#eye') }}"></use>
                                         </svg>
                                         <svg class="js-password-hide">
-                                            <use xlink:href="images/sprite.svg#eye-2"></use>
+                                            <use xlink:href="{{ asset('images/sprite.svg#eye-2') }}"></use>
                                         </svg>
                                     </button>
                                 </div>
                             </div>
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <div class="buttons">
-                                    <button type="submit" class="button">Отменить</button>
-                                    <a href="#" class="button button_light">Удалить профиль</a>
+                                    <a href="{{ route('worker.cabinet') }}" class="button">Отменить</a>
+                                    <button type="submit" class="button button_light">Удалить профиль</button>
                                 </div>
                             </div>
                         </form>

@@ -1,6 +1,12 @@
 <div id="reg" class="modal">
     <div class="modal__body">
         <div class="modal__title left">Регистрация</div>
+        <div class="notify notify_red" style="display:none" id="block-info">
+            <svg>
+                <use xlink:href="{{ asset('images/sprite.svg#i') }}"></use>
+            </svg><br>
+            <span id="messages_error_reg" name="messages_error_reg"></span>
+        </div>
         <div class="modal__tabs">
             <button type="button" class="modal__tabs-item button button_light active" data-tab="1">Кандидат</button>
             <button type="button" class="modal__tabs-item button button_light" data-tab="2">Работодатель</button>
@@ -93,9 +99,9 @@
                     <input type="tel" name="telephone_worker" id="telephone_worker" class="input" placeholder="+7 (___) ___-__-__" required>
                 </div>
             </div>
-            <div class="modal__reg-item">
+            <!--<div class="modal__reg-item">
                 <img src="images/catpcha.jpg" alt="" class="captcha">
-            </div>
+            </div>-->
 
             <div class="modal__reg-item">
                 <label class="checkbox">
@@ -119,19 +125,19 @@
             <div class="modal__reg-item form-group">
                 <label class="form-group__label">Электронная почта</label>
                 <div class="form-group__item">
-                    <input type="email" class="input" placeholder="info@rekamore.su" required>
+                    <input type="email" id="email_employer" name="email_employer" class="input" placeholder="info@rekamore.su" required>
                 </div>
             </div>
             <div class="modal__reg-item form-group">
                 <label class="form-group__label">Пароль</label>
                 <div class="form-group__item">
-                    <input type="password" class="input" placeholder="**********" required>
+                    <input type="password" id="password_employer" name="password_employer" class="input" placeholder="**********" required>
                     <button type="button" class="eye">
                         <svg class="js-password-show">
-                            <use xlink:href="images/sprite.svg#eye"></use>
+                            <use xlink:href="{{ asset('images/sprite.svg#eye') }}"></use>
                         </svg>
                         <svg class="js-password-hide">
-                            <use xlink:href="images/sprite.svg#eye-2"></use>
+                            <use xlink:href="{{ asset('images/sprite.svg#eye-2') }}"></use>
                         </svg>
                     </button>
                 </div>
@@ -139,45 +145,70 @@
             <div class="modal__reg-item form-group">
                 <label class="form-group__label">Подтвердить пароль</label>
                 <div class="form-group__item">
-                    <input type="password" class="input" placeholder="**********" required>
+                    <input type="password" id="password_confirmation_employer" name="password_confirmation_employer" class="input" placeholder="**********" required>
                     <button type="button" class="eye">
                         <svg class="js-password-show">
-                            <use xlink:href="images/sprite.svg#eye"></use>
+                            <use xlink:href="{{ asset('images/sprite.svg#eye') }}"></use>
                         </svg>
                         <svg class="js-password-hide">
-                            <use xlink:href="images/sprite.svg#eye-2"></use>
+                            <use xlink:href="{{ asset('images/sprite.svg#eye-2') }}"></use>
                         </svg>
                     </button>
                 </div>
             </div>
+
+
             <div class="modal__reg-item form-group">
-                <label class="form-group__label">Номер телефона</label>
+                <label class="form-group__label">Фамилия работодателя</label>
                 <div class="form-group__item">
-                    <input type="tel" class="input" placeholder="+7 (___) ___-__-__" required>
+                    <input type="text" id="surname_employer" name="surname_employer" class="input" placeholder="Шестаков" required>
                 </div>
             </div>
+
+            <div class="modal__reg-item form-group">
+                <label class="form-group__label">Имя работодателя</label>
+                <div class="form-group__item">
+                    <input type="text" id="name_man_employer" name="name_man_employer" class="input" placeholder="Андрей" required>
+                </div>
+            </div>
+
+            <div class="modal__reg-item form-group">
+                <label class="form-group__label">Отчество работодателя</label>
+                <div class="form-group__item">
+                    <input type="text" id="surname2_employer" name="surname2_employer" class="input" placeholder="Васильевич">
+                </div>
+            </div>
+
             <div class="modal__reg-item form-group">
                 <label class="form-group__label">Название судоходной компании</label>
                 <div class="form-group__item">
-                    <input type="text" class="input" placeholder="ООО Река Море" required>
+                    <input type="text" name="company_employer" id="company_employer" class="input" placeholder="ООО Река Море" required>
                 </div>
             </div>
-            <div class="modal__reg-item">
-                <img src="images/catpcha.jpg" alt="" class="captcha">
+
+            <div class="modal__reg-item form-group">
+                <label class="form-group__label">Номер телефона</label>
+                <div class="form-group__item">
+                    <input type="tel" name="telephone_employer" id="telephone_employer" class="input" placeholder="+7 (___) ___-__-__" required>
+                </div>
             </div>
+            <!--<div class="modal__reg-item">
+                <img src="images/catpcha.jpg" alt="" class="captcha">
+            </div>-->
+
             <div class="modal__reg-item">
                 <label class="checkbox">
-                    <input type="checkbox" class="checkbox__input" required>
+                    <input type="checkbox" name="politik_employer" id="politik_employer" class="checkbox__input" required>
                     <span class="checkbox__icon">
                                 <svg>
-                                    <use xlink:href="images/sprite.svg#v"></use>
+                                    <use xlink:href="{{ asset('images/sprite.svg#v') }}"></use>
                                 </svg>
                             </span>
                     <span class="checkbox__text">
-                                <span>
-                                    Я согласен(на) с <a href="#">Политикой конфиденциальности</a>
-                                </span>
-                            </span>
+                        <span>
+                            Я согласен(на) с <a href="{{ route('page', ['pages' => 'Politika-konfidencialnosti']) }}">Политикой конфиденциальности</a>
+                        </span>
+                    </span>
                 </label>
             </div>
             <button type="submit" id="button_reg_employer" name="button_reg_employer" class="button">Зарегистрироваться</button>

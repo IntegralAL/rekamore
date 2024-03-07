@@ -28,6 +28,7 @@
             });
         });
     </script>
+    @include('js.favorite-vacancy')
 @endsection
 @section('content')
     <section class="thing">
@@ -81,7 +82,7 @@
                         </div>
                     </div>
                 </div>
-                <div id="main_ockar" name="main_ockar" style="width:100%;">
+                <div id="main_ockar" class="main__vacancies" name="main_ockar" style="width:100%;">
                 @foreach ($Query as $Q)
                 <div class="main__vacancies-item main__employer-page-two-item">
                     <a href="{{ route('list-vacancies', ['categories' => $categories->id]) }}" class="back main__employer-page-two-item-back">
@@ -147,7 +148,7 @@
                     </div>
                     <div class="main__employer-page-two-item-bottom">
                         <div class="main__employer-page-two-item-bottom-date">{{ $Q->created_at }}</div>
-                        <button type="button" class="like main__employer-page-two-item-bottom-like js-toggle">
+                        <button type="button" data-val="{{ $Q->id }}"  class="like main__employer-page-two-item-bottom-like js-toggle js_vacancy_favorites <?=App\Classes\Cookies_vacancy::selected_vacancy($Q->id);?>">
                             <svg>
                                 <use xlink:href="{{ asset('images/sprite.svg#heart') }}"></use>
                             </svg>
@@ -158,6 +159,7 @@
                     <div style="margin-top: 20px">
                         {{ $Query->appends($_GET)->links('paginate') }}
                     </div>
+
                 </div><!-- конец -->
             </div>
         </div>
