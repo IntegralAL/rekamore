@@ -226,9 +226,15 @@
                                                 <span class="main__employer-page-two-item-tag">#{{ $item->job_title->name }}</span>
                                             </div>
                                             <div class="main__employer-page-two-item-buttons">
+                                                @if ($user_id == 0)
+                                                    <button type="button" data-fancybox data-src="#sign" data-options='{"touch":false,"autoFocus":false}'
+                                                            class="button main__employer-page-two-item-button js_send_it_button">Оставить
+                                                        отклик123</button>
+                                                @else
                                                 <button type="button" data-fancybox data-src="#send" data-vacancy="{{ $item->job_title->id }}" data-uid="{{ $user_id }}" data-tuid="{{ $company[0]->users->id }}"  data-options='{"touch":false,"autoFocus":false}'
                                                         class="button main__employer-page-two-item-button js_send_it_button">Оставить
-                                                    отклик</button>
+                                                    отклик41-42-41</button>
+                                                @endif
                                                 <!--<a href="#"
                                                    class="button button_light main__employer-page-two-item-button">Подробнее</a>-->
                                             </div>

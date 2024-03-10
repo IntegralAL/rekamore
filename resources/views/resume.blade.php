@@ -124,6 +124,71 @@
             vacancy.val(code_vacancy);
         });
     </script>
+    <script>
+        $(document).on('change', '#sort_ajax', function() {
+            var this_ = $(this);
+            var val_ = this_.val();
+            console.log('sort items '+val_);
+
+            $.ajax({
+                type: "GET",
+                url: "{{ route('bd_resume') }}",
+                data: "sort="+val_+"&block=1",
+                success: function (data) {
+                    console.log('Выбор сортировки');
+                    console.log(data);
+                    $('#block1').html(data);
+                    history.pushState({}, '', "{{ route('bd_resume') }}?sort="+val_+"@if (isset($_GET['page']))&page={{ $_GET['page'] }}@endif");
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                error: function (data) {
+                    data = JSON.stringify(data);
+                    console.log('Error: ' + data);
+                }
+            });
+
+            $.ajax({
+                type: "GET",
+                url: "{{ route('bd_resume') }}",
+                data: "sort="+val_+"&block=2",
+                success: function (data) {
+                    console.log('Выбор сортировки');
+                    console.log(data);
+                    $('#block2').html(data);
+                    history.pushState({}, '', "{{ route('bd_resume') }}?sort="+val_+"@if (isset($_GET['page']))&page={{ $_GET['page'] }}@endif");
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                error: function (data) {
+                    data = JSON.stringify(data);
+                    console.log('Error: ' + data);
+                }
+            });
+
+        });
+
+        $(document).ready(function(){
+            var sel = $('#select2-sort_ajax-container');
+            var key = getUrlParameter('sort');
+            console.log(sel);
+            console.log(key);
+
+            if (key !=='') {
+                console.log(key);
+                switch (key) {
+                    case "default": sel.html('Сортировка (по умолчанию)'); break;
+                    case "name_up": sel.html('По имени (возрастание)'); break;
+                    case "name_down": sel.html('По дате (убывание)'); break;
+                    case "created_at_up": sel.html('По дате (возрастание)'); break;
+                    case "created_at_down": sel.html('По дате (убывание)'); break;
+                }
+
+            }
+        });
+    </script>
 @endsection
 
 
@@ -173,10 +238,10 @@
                         <div class="select filters__select">
                             <select class="js-select2" id="sort_ajax" name="sort_ajax">
                                 <option value="default">Сортировка (по умолчанию)</option>
-                                <option value="name (asc)">По имени (возрастание)</option>
-                                <option value="name (desc)">По имени (убывание)</option>
-                                <option value="created_at (asc)">По дате (возрастание)</option>
-                                <option value="created_at (desc)">По дате (убывание)</option>
+                                <option value="name_up">По имени (возрастание)</option>
+                                <option value="name_down">По имени (убывание)</option>
+                                <option value="created_at_up">По дате (возрастание)</option>
+                                <option value="created_at_down">По дате (убывание)</option>
                             </select>
                         </div>
                         <button type="button" class="filters__item active" data-tab="1">
@@ -192,7 +257,7 @@
                     </div>
                 </div>
                 <div class="main__resume-base-body showed" data-body="1">
-                    <div class="main__resume-base-body-one">
+                    <div class="main__resume-base-body-one" id="block1" name="block1">
                         @if ($resumes->count())
                         @foreach ($resumes as $res)
                             <div class="main__resume-base-body-item">
@@ -245,7 +310,61 @@
                         @endif
                     </div>
                 </div>
+                <div class="main__resume-base-body" data-body="2">
+                    <div class="main__resume-base-body-two" id="block2" name="block2">
+                        @if ($resumes->count())
+                            @foreach ($resumes as $res)
+                            <div class="main__resume-base-body-item">
+                                <div class="main__resume-base-body-item-buttons">
+                                    <button type="button" class="like js-toggle js_box_favorites <?=\App\Classes\RusDate::selected_item($res->id);?>" data-val="{{ $res->id }}">
+                                        <svg>
+                                            <use xlink:href="{{ asset('images/sprite.svg#heart') }}"></use>
+                                        </svg>
+                                    </button>
+                                    <button type="button" class="chat js-toggle js_it_button" data-fancybox data-src="#send2" data-vacancy="0" data-uid="{{ $idiot}}" data-tuid="{{ $res->id }}"  data-options='{"touch":false,"autoFocus":false}'>
+                                        <svg>
+                                            <use xlink:href="{{ asset('images/sprite.svg#chat') }}"></use>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div class="main__resume-base-body-item-wrapper">
+                                    <img src="@isset ($res->photo) {{ asset(Storage::url($res->photo)) }} @else {{ asset('images/default_man.jpg')}} @endif" alt="" class="main__resume-base-body-item-photo">
+                                    <div class="main__resume-base-body-item-inner">
+                                        <div>
+                                            <b>Статус</b>
+                                            <span>{{ $status_work[$res->status_work] }}</span>
+                                        </div>
+                                        <div>
+                                            <b>Имя работника</b>
+                                            <span>@if (isset($res->users)){{ $res->users->surname." ".$res->users->name_man." ".$res->users->surname2 }} @endif</span>
+                                        </div>
+                                        <div>
+                                            <b>Номер телефона</b>
+                                            <span><a href="tel:{{ $res->telephone }}">{{ $res->telephone }}</a></span>
+                                        </div>
+                                        <div>
+                                            <b>Электронный адрес</b>
+                                            <span><a href="mailto:{{ $res->email }}">{{ $res->email }}</a></span>
+                                        </div>
+                                        <div>
+                                            <b>Город проживания</b>
+                                            <span>{{ $res->city }}</span>
+                                        </div>
+                                        <div>
+                                            <b>Опыт работы</b>
+                                            <span>{{ $res->experience }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="{{ route('resume_profile', ['worker' => $res->id]) }}" class="button button_light main__resume-base-body-item-link">Перейти в
+                                    резюме</a>
+                            </div>
+                            @endforeach
 
+                            {{ $resumes->appends($_GET)->links('paginate') }}
+                        @endif
+                    </div>
+                </div>
             </div>
         </div>
     </main>

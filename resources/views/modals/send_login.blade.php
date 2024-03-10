@@ -5,7 +5,7 @@
             <div id="message_error" name="message_error">
             </div>
             <div class="modal__sign-item">
-                <input type="email" class="input" id="email" name="email" placeholder="E-mail" required>
+                <input type="email" class="input" id="email_input" name="email" placeholder="E-mail" required>
             </div>
             <div class="modal__sign-item">
                 <input type="password" class="input" id="password" name="password" placeholder="Пароль" required>

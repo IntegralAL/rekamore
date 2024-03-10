@@ -179,6 +179,9 @@ class MainController extends Controller
     // Вход в личный кабинет
     public function input_login(Request $request)
     {
+        $params = $request->all();
+
+
         $rules = [
             'email' => 'required|string|email',
             'password' => 'required|string',
@@ -198,6 +201,7 @@ class MainController extends Controller
         ];
 
         $validator = Validator::make($request->all(), $rules, $messages);
+
 
         if ($validator->fails()) {
             return redirect()->route('index')->with('Error', "Email или пароль невалидный");
@@ -260,6 +264,8 @@ class MainController extends Controller
             foreach ([$request->get('email')] as $recipient) {
                 Mail::to($recipient)->send(new MailRepair($new_password));
             }
+            return redirect()->route('index');
+
         }
 
     }
