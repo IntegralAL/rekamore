@@ -416,6 +416,7 @@ Route::get('education', [MainController::class, 'education'])->name('education')
 
 //Новости
 Route::get('news', [MainController::class, 'news'])->name('news');
+Route::get('detail-new/{new}', [MainController::class, 'detail_new'])->name('detail_new');
 
 //Контакты
 Route::get('contacts', [MainController::class, 'contacts'])->name('contacts');
@@ -441,7 +442,7 @@ Route::get('register_employer', [EmployerController::class, 'register_employer']
 //восстановление пароля
 Route::get('repair-password', [MainController::class, 'repair_password'])->name('repair_password');
 
-// Борьба против колорадских жуков
+// Борьба
 Route::get('clear_cookie', function() {
     \App\Classes\Cookies_vacancy::clear_vacancy();
     return redirect()->route('index');

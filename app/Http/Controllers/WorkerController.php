@@ -19,6 +19,7 @@ use App\Models\Static_worker;
 use App\Models\User;
 use App\Models\User as User_Model;
 use App\Models\Worker;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Database\Eloquent\Builder;
@@ -129,7 +130,13 @@ class WorkerController extends Controller
     // скачать анкету соискателя
     public function resume_download(Worker $worker)
     {
-        print_r('Резюме для скачивания');
+        $arr_house = ['0' => '$1000000000000000000'];
+
+        view()->share('house',$arr_house);
+
+        $pdf = PDF::loadView('layout.pdf', $arr_house); //->setPaper('a4', 'landscape');
+
+        return $pdf->stream();
     }
 
     // Кабинет работника
@@ -475,9 +482,12 @@ class WorkerController extends Controller
         return view('workers.dialog', compact('companion', 'sender', 'Messages', 'ad_employer'));
     }
 
-    // Даунлоады
+    // Даунылоады
     public function download(Worker $worker) {
-
+        $arr_house = ['0' => 'Проверка, проверка, проверка, проверка, проверка...'];
+        view()->share('house',$arr_house);
+        $pdf = PDF::loadView('layout.pdf', $arr_house)->setPaper('a4', 'landscape');
+        return $pdf->stream();
     }
 
     // Поднятие анкеты

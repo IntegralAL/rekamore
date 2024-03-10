@@ -269,4 +269,45 @@ class MainController extends Controller
         }
 
     }
+
+    // Вывод новостей
+    public function news(Request $request) {
+        $Query = News::query();
+        if ($request->has('search')) {
+            $search = $request->get('search');
+            $Query = $Query->where('title', 'LIKE', "%$search%")->
+                             orWhere('text', 'LIKE', "%$search%");
+        }
+
+        if ($request->ajax()) {
+            if ($request->get('sort')) {
+                $sort = $request->get('sort');
+                switch ($sort) {
+                    case 'name_up': $Query = $Query->orderBy('title')->orderBy('id'); break;
+                    case 'name_down': $Query = $Query->orderByDesc('title')->orderby('id'); break;
+                    case 'created_at_up': $Query = $Query->OrderBy('created_at')->orderBy('id'); break;
+                    case 'created_at_down': $Query = $Query->orderByDesc('created_at')->orderBy('id'); break;
+                    case 'default': $Query = $Query->orderBy('id')->orderby('updated_at'); break;
+                    default: $Query = $Query->orderBy('id')->orderby('updated_at'); break;
+                }
+            }
+        }
+        $Query_count = $Query->count();
+        $Query = $Query->paginate(6);
+
+        if ($request->ajax()) {
+            return view('ajax.news-list', compact('Query', 'Query_count'));
+        } else {
+            return view('news-list', compact('Query', 'Query_count'));
+        }
+    }
+
+    //Детальная новость
+    public function detail_new(News $new) {
+        // Выборка
+        $Query = News::query()->where('id', $new->id)->get();
+        $title = $Query[0]->title;
+        $All_Query = News::query()->paginate(8);
+        return view('detail_new', compact('Query', 'All_Query', 'title'));
+    }
 }

@@ -178,7 +178,7 @@
                                 <time datetime="2023-05-01" class="news__item-date">{{ $new->created_at }}</time>
                                 <span class="news__item-title">{{ $new->title }}</span>
                                 <span class="news__item-text">{{ mb_strimwidth($new->text, 0, 100) }}</span>
-                                <a href="#" class="news__item-more button button_light">Читать далее</a>
+                                <a href="{{ route('detail_new', ['new' => $new->id]) }}" class="news__item-more button button_light">Читать далее</a>
                             </div>
                         </div>
                     </div>
@@ -187,7 +187,7 @@
             </div>
             <div class="swiper-pagination"></div>
         </div>
-        <div class="news__all button button_light">Все новости</div>
+        <a href="{{ route('news') }}" class="news__all button button_light">Все новости</a>
     </div>
 </section>
 <section class="info">
