@@ -150,6 +150,8 @@
         </div>
     </div>
 </section>
+
+@if ($news->count())
 <section class="news">
     <div class="container">
         <div class="news__toper">
@@ -167,9 +169,10 @@
                 </button>
             </div>
         </div>
+
         <div class="swiper js-news-swiper">
             <div class="swiper-wrapper">
-                @if ($news->count())
+
                     @foreach ($news as $new)
                     <div class="swiper-slide">
                         <div class="news__item">
@@ -183,13 +186,16 @@
                         </div>
                     </div>
                     @endforeach
-                @endif
+
             </div>
             <div class="swiper-pagination"></div>
         </div>
         <a href="{{ route('news') }}" class="news__all button button_light">Все новости</a>
+
     </div>
 </section>
+@endif
+
 <section class="info">
     <div class="container">
         <img src="images/5.png" alt="" class="info__pic">
