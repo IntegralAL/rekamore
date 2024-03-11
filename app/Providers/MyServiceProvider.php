@@ -76,14 +76,14 @@ class MyServiceProvider extends ServiceProvider
            }
         );
 
-        $views3 = ['layout.frontend'];
+        $views3 = ['layout.frontend', 'index'];
 
         View::composer($views3,
             function($view){
                 $id = Auth::user();
                 $companies = Company::query()->limit(1)->get();
-
-                $view->with(['UserId' => $id, 'companies' => $companies]);
+                $jobs = Job_title::query()->get();
+                $view->with(['UserId' => $id, 'companies' => $companies, 'jobs' => $jobs]);
             }
         );
 

@@ -9,6 +9,11 @@
     <script src="{{ asset('js/jquery.js') }}"></script>
     <script type="text/javascript" src="{{ asset('js/jquery.cookie.js') }}"></script>
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <style>
+        .err_red {
+            border: red 2px solid;
+        }
+    </style>
 </head>
 
 <body id="body">
@@ -227,8 +232,11 @@
 </div> <!-- END BOTTOM WRAPPER -->
 
 <div hidden> <!-- BEGIN MODALS WRAPPER -->
-    <!-- Отправить сообщение соискателю -->
+    <!-- Соискатель отправляет сообщение работодателю -->
     @include('modals.send_worker')
+
+    <!-- Работодатель отправляет сообщение соискателю -->
+    @include('modals.send_employer')
 
     <!-- Сообщение-предупреждение о том, что сообщения только можно отправить авторизованным пользователям -->
     @include('modals.send_message_noaut')
@@ -248,41 +256,18 @@
     <!-- Благодарность по отправке сообщения менеджеру -->
     @include('modals.thank_you_send_manager')
 
+    <!-- Благодарность после регистрации -->
+    @include('modals.thank_you_send_for_employer')
 
-    <div id="thanks-3" class="modal modal_bg">
-        <div class="modal__body">
-            <div class="modal__title">Спасибо!</div>
-            <div class="modal__text">Вы успешно зарегистрировались</div>
-            <div class="modal__text left"><span>Ваш аккаунт требует подтверждение администратора сайта. Администратор сайта должен изменить статус работодателя, чтобы вы смогли авторизоваться в системе.</span></div>
-            <div class="modal__text left"><span>После подтверждения администратором, вам прейдет сообщение на электронную почту, о подтверждении регистрации.</span></div>
-            <a href="#" class="button button_light modal__button">Войти</a>
-        </div>
-    </div>
+    <!-- Благодарность после регистрации для работника -->
+    @include('modals.thank_you_send_for_worker')
 
-    <div id="thanks-4" class="modal modal_bg">
-        <div class="modal__body">
-            <div class="modal__title">Спасибо!</div>
-            <div class="modal__text">Ваше сообщение успешно отправлено администратору сайта на подтверждение.</div>
-            <a href="#" class="button button_light modal__button">На главную</a>
-        </div>
-    </div>
-    <div id="delete" class="modal modal_bg">
-        <div class="modal__body">
-            <div class="modal__title">Удалить профиль?</div>
-            <div class="modal__text">Вы действительно хотите удалить свой профиль?</div>
-            <div class="modal__buttons">
-                <button href="button" class="button">Да</button>
-                <button href="button" class="button button_light">Нет</button>
-            </div>
-        </div>
-    </div>
-    <div id="is-deleted" class="modal modal_bg">
-        <div class="modal__body">
-            <div class="modal__title">Профиль удален</div>
-            <div class="modal__text">Вы успешно удалили свой профиль.</div>
-            <a href="#" class="button button_light modal__button">На главную</a>
-        </div>
-    </div>
+    <!-- Подтверждение удаления профиля -->
+    @include('modals.delete_profile')
+
+    <!-- Подверждение об удалении профиля -->
+    @include('modals.success_delete_profile')
+
 </div> <!-- END MODALS WRAPPER -->
 
 
@@ -306,5 +291,7 @@
     };
 </script>
 @yield('scripts')
+
+@include('js.modals')
 </body>
 </html>

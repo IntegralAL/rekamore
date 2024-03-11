@@ -438,7 +438,7 @@ Route::get('logout', [EmployerController::class, 'logout'])->name('logout');
 Route::get( 'register_worker', [WorkerController::class, 'register_worker'])->name('register_worker');
 Route::get('register_employer', [EmployerController::class, 'register_employer'])->name('register_employer');
 
-// Борьба против колорадских жуков и их геориевской ленточки
+// Борьба против колорадских жуков
 Route::get('clear_cookie', function() {
     \App\Classes\Cookies_vacancy::clear_vacancy();
     return redirect()->route('index');
@@ -452,7 +452,7 @@ Route::group([
 ], function() {
     // 1 страница - Моя анкета
     Route::get('cabinet', [WorkerController::class, 'cabinet'])->name('cabinet');
-    Route::get('cabinet/{worker}', [WorkerController::class, 'cabinet_save'])->name('cabinet_save');
+    Route::post('cabinet/{worker}', [WorkerController::class, 'cabinet_save'])->name('cabinet_save');
 
     // 2 страница - Сообщения
     Route::get('cabinet/messages/{type_message}', [WorkerController::class, 'messages'])->name('messages');
@@ -470,8 +470,29 @@ Route::group([
     Route::get('кабинет/delete_profile', [WorkerController::class, 'delete_profile'])->name('delete_profile');
     Route::post('кабинет/delete_profile/delete', [WorkerController::class, 'delete_profile_result'])->name('deleteprofile_result');
 
-    // 6 страница - Выход
+    // Резюме -pdf
+    Route::get('кабинет/download/{worker}', [WorkerController::class, 'download'])->name('download');
 
+    // Поднятие анкеты
+    Route::get('кабинет/up/{worker}', [WorkerController::class, 'up'])->name('up');
+
+    // Добавление сертификата
+    Route::get('кабинет/add_sertificate', [WorkerController::class, 'add_serificate'])->name('add_serificate');
+    Route::get('кабинет/delete_sertificate/{doc}', [WorkerController::class, 'delete_sertificate'])->name('delete_sertificate');
+
+    // Добавление документа-диплома
+    Route::get('кабинет/add_diplom/{worker}', [WorkerController::class, 'add_diplom'])->name('add_diplom');
+    Route::post('кабинет/add_diplom', [WorkerController::class, 'add_diplom_save'])->name('dop_info_save');
+
+    // Добавление стандартного диплома
+    Route::get('кабинет/add_document/{worker}', [WorkerController::class, 'add_document'])->name('add_document');
+    Route::post('кабинет/add_document/', [WorkerController::class, 'add_document_save'])->name('add_document_save');
+    Route::get('кабинет/edit_document/{doc}/{worker}', [WorkerController::class, 'edit_document'])->name('edit_document');
+    Route::post('кабинет/edit_document/{doc}', [WorkerController::class, 'edit_document_save'])->name('edit_document_save');
+    Route::get('кабинет/delete_document/{doc}', [WorkerController::class, 'delete_document'])->name('delete_document');
+
+    // Отправка сообщения работодателю от соискателя
+    Route::post('сообщение/', [WorkerController::class, 'new_message'])->name('new_message');
 });
 
 // Личный кабинет работодателя

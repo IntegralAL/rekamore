@@ -3,12 +3,18 @@
 namespace App\Http\Controllers;
 
 use App\Classes\RusDate;
+use App\Http\Requests\DocumentsRequest;
 use App\Models\Ad_employer;
+use App\Models\ad_response;
 use App\Models\Category;
+use App\Models\Dop_info;
 use App\Models\Employer;
+use App\Models\infobloks;
 use App\Models\Job_title;
 use App\Models\Message;
+use App\Models\place_works;
 use App\Models\reclame;
+use App\Models\sertification;
 use App\Models\Static_worker;
 use App\Models\User;
 use App\Models\User as User_Model;
@@ -20,6 +26,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 
 class WorkerController extends Controller
@@ -88,19 +95,90 @@ class WorkerController extends Controller
     public function cabinet()
     {
         $id = Auth()->user()->id;
-        $Worker = Worker::query()->with('sertificate')->
+        $Worker = Worker::query()->with('users')->with('sertificate')->with('prev_company')->
         with('infobloks')->with('place_worker')->
         WhereHas('users',
             function (Builder $query) use ($id) {$query->Where('id', $id);
             })->get();
-        dd($Worker);
-        return view('workers.cabinet', compact('Worker'));
+
+        $Job_titles = Job_title::query()->OrderBy('name')->get();
+        $Infoblocks = infobloks::query()->OrderBy('name')->get();
+
+        return view('workers.cabinet', compact('Worker', 'Job_titles', 'Infoblocks'));
     }
 
     // Сохранение данных
     public function cabinet_save(Worker $worker, Request $request)
     {
+        $id = $worker->id;
+        $params = $request->all();
 
+        $job_title_id = $request->get('job_title_id');
+
+        unset($params['new_diplom']);
+        unset($params['new_data_begin']);
+        unset($params['new_data_end']);
+        unset($params['new_job_title']);
+        unset($params['new_teplohod']);
+        unset($params['new_GWT']);
+        unset($params['new_KBT']);
+        unset($params['new_Begin_work']);
+        unset($params['new_End_work']);
+        unset($params['new_name_company']);
+
+        $rules = [
+            'surname' => ['required', 'string', 'max:255'],
+            'name_man' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255'],
+
+        ];
+
+        $messages = [
+            'required' => 'Укажите обязательное поле',
+            'min' => [
+                'string' => 'Поле «:attribute» должно быть не меньше :min символов',
+                'integer' => 'Поле «:attribute» должно быть :min или больше',
+                'file' => 'Файл «:attribute» должен быть не меньше :min Кбайт'
+            ],
+            'max' => [
+                'string' => 'Поле «:attribute» должно быть не больше :max символов',
+                'integer' => 'Поле «:attribute» должно быть :max или меньше',
+                'file' => 'Файл «:attribute» должен быть не больше :max Кбайт'
+            ]
+        ];
+
+        $validator = Validator::make($params, $rules, $messages);
+
+        if ($validator->fails()) {
+            return redirect()->route('worker.cabinet')->withErrors($validator);
+        } else {
+
+            if ($request->has('photo')) {
+                if (!empty($Worker->photo)) {
+                    Storage::delete($Worker->photo);
+                }
+                $params['photo'] = $request->file('photo')->store("worker/$id", 'public');
+            }
+
+            if ($request->has('file')) {
+                if (!empty($Worker->file)) {
+                    Storage::delete($Worker->file);
+                }
+                $params['file'] = $request->file('file')->store("worker/$id", 'public');
+            }
+
+            $id_wor = $worker->update($params);
+
+            $use = User_Model::find($id_wor);
+            $use->surname = $request->get('surname');
+            $use->name_man = $request->get('name_man');
+            $use->surname2 = $request->get('surname2');
+
+            $use->save();
+            $worker->job_titles()->sync($job_title_id);
+
+            return redirect()->route('worker.cabinet')->with('success', 'Данные были успешно сохранены');
+        }
     }
 
     // Сообщения данные
@@ -133,10 +211,8 @@ class WorkerController extends Controller
     // Избранный
     public function favorite()
     {
-        dd('dgfghfghfgh');
         return view('workers.favorite');
     }
-
 
     // Сменить пароль
     public function new_password()
@@ -361,9 +437,118 @@ class WorkerController extends Controller
         return view('workers.dialog', compact('companion', 'sender', 'Messages', 'ad_employer'));
     }
 
-    public function colorado() {
-        return view('workers.favorite');
+    // Даунлоады
+    public function download(Worker $worker) {
 
+    }
+
+    // Поднятие анкеты
+    public function up(Worker $worker) {
+        $worker->updated_at = Carbon::now();
+        $worker->save();
+        return redirect()->route('worker.cabinet')->with('success', 'Ваша анкета была поднята выше остальных');
+    }
+
+    // Добавление сертификата
+    public function add_serificate(Request $request) {
+        $params = $request->all();
+        $params['date_begin'] = date('d.m.Y', strtotime($params['date_begin']));
+        $params['end_begin'] = date('d.m.Y', strtotime($params['end_begin']));
+        $Sertificate = new sertification();
+        $Sertificate->create($params);
+        $Docs = sertification::query()->where('worker_id', $request->get('worker_id'))->get();
+        return view('ajax.documents', compact('Docs'));
+    }
+
+
+    // Удалить сертификат
+    public function delete_sertificate(sertification $doc) {
+        $doc->delete();
+
+        return redirect()->route('worker.cabinet');
+    }
+
+    // Добавление диплома
+    public function add_diplom_ajax(Request $request) {
+        // конец
+        $params = $request->all();
+        $count = Dop_info::query()->where('worker_id', $request->get('worker_id'))->where('infoblok_id', $request->get('infoblok_id'))->count();
+
+        if ($count == 0) $dop_info = Dop_info::create($params);
+        $Infoblocks = infobloks::query()->get();
+        $Worker = Worker::query()->where('id', $request->get('worker_id'))->get();
+        $data = Dop_info::query()->where('worker_id', $request->has('worker_id'));
+        return view('ajax.dop_info', compact('data', 'Infoblocks', 'Worker'));
+    }
+
+    // Добавление диплома без ajax
+    public function add_diplom(Worker $worker) {
+        $worker_id = $worker->id;
+        $Infoblocks = infobloks::query()->get();
+        return view('workers.dop_info', compact('worker_id', 'worker', 'Infoblocks'));
+    }
+    // Сохранить
+    // Сохраняю диплом
+    public function add_diplom_save(Request $request) {
+        $params = $request->all();
+        $count = Dop_info::query()->where('worker_id', $request->get('worker_id'))->where('infoblok_id', $request->get('infoblok_id'))->count();
+        if ($count == 0) $dop_info = Dop_info::create($params);
+        return redirect()->route('worker.cabinet');
+    }
+
+    // Добавление стандартного документа
+    public function add_document(Worker $worker) {
+        return view('workers.docs', compact('worker'));
+    }
+
+    //Сохранение стандартого документа
+    public function add_document_save(DocumentsRequest $request) {
+        $params = $request->all();
+        $place_work = place_works::create($params);
+        return redirect()->route('worker.cabinet')->with('success', 'Вы успешно добавили запись!');
+    }
+
+    // Редактирование документа
+    public function edit_document(place_works $doc, Worker $worker) {
+        return view('workers.docs-edit', compact('doc', 'worker'));
+    }
+
+    //Сохранение отредактированного документа
+    public function edit_document_save(DocumentsRequest $request, place_works $doc) {
+        $params = $request->all();
+        $doc->update($params);
+
+        return redirect()->route('worker.cabinet')->with('success', 'Вы успешно отредактировали запись!');
+    }
+
+    // Удаление документа
+    public function delete_document(place_works $doc) {
+        $doc->delete();
+        return redirect()->route('worker.cabinet')->with('success', 'Вы успешно удалили запись!');
+    }
+
+    //Отправка нового сообщения
+    public function new_message(Request $request) {
+        $params = $request->all();
+
+        $id = $params['send_user_id'];
+        $message = new Message();
+        $message->user_id = $params['send_user_id'];
+        $message->to_user_id = $params['send_to_user_id'];
+        $message->title = $params['send_title'];
+        $message->text = $params['send_text'];
+        if ($request->has('send_file')) {
+            $message->file = $request->file('send_file')->store("worker/$id", 'public');
+        }
+        $message->flag_new = 1;
+        $id_message = $message->save();
+
+        $data['message_id'] = $id_message;
+        $data['ad_employer_id'] = $params['send_vacancy'];
+        $data['job_title_id'] = $params['send_job_title_id'];
+        $data['flag'] = 1;
+        $ad_responce = ad_response::create($data);
+        return redirect()->route('worker.messages', ['type_message' => 'output']);
     }
 }
 

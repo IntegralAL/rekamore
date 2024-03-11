@@ -67,7 +67,7 @@
 
                 <div class="cabinet__body">
                     <div class="cabinet__body-item">
-                        <h2 class="title cabinet__title">Сообщения123</h2>
+                        <h2 class="title cabinet__title">Сообщения</h2>
                     </div>
                     <div class="cabinet__body-item">
                         <div class="cabinet__filters">

@@ -48,14 +48,33 @@ class VacansiaRequiest extends FormRequest
             ],
 
             'salary' => [
+                'numeric',
                 'min:3',
                 'max:255',
+            ],
+
+            'min_salary' => [
+                'numeric',
+                'min:0',
+                'max:9999999',
+            ],
+
+            'max_salary' => [
+                'numeric',
+                'min:0',
+                'max:9999999',
             ],
 
             'city' => [
                 'min:3',
                 'max:255',
             ],
+
+            'job_title_id' => [
+                'numeric',
+                'min:1',
+                'max:9999999'
+            ]
         ];
     }
 

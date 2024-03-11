@@ -1,3 +1,7 @@
+@php
+  use App\Classes\StatusUser;
+@endphp
+
 @extends('layout.frontend', ['title' => 'Вакансии РекаМоре'])
 
 @section('scripts')
@@ -17,6 +21,7 @@
                     console.log('Выбор сделан!');
                     console.log(data);
                     main_oskar.html(data);
+                    history.pushState({}, '', "{{ route('education') }}?sort="+val_+"@if (isset($_GET['page']))&page={{ $_GET['page'] }}@endif");
                 },
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -27,13 +32,75 @@
                 }
             });
         });
+
+        $(document).on('click', '.js_send_it_button', function() {
+             var this_ = $(this);
+             var code_user_id = this_.attr('data-uid');
+             var code_to_user_id = this_.attr('data-tuid');
+             var code_vacancy = this_.attr('data-vacancy');
+             var user_id = $('#send_user_id');
+             var to_user_id = $('#send_to_user_id');
+             var vacancy = $('#send_vacancy');
+
+            console.log('Клик на кнопки...');
+
+            user_id.val(code_user_id);
+            to_user_id.val(code_to_user_id);
+            vacancy.val(code_vacancy);
+        });
+
+        $(document).on('change', '#sort_ajax', function() {
+            var this_ = $(this);
+            var val_ = this_.val();
+            console.log('sort items '+val_);
+
+            $.ajax({
+                type: "GET",
+                url: "{{ route('list-vacancies', ['categories' => $categories->id]) }}",
+                data: "sort="+val_+"&block=1",
+                success: function (data) {
+                    console.log('Выбор сортировки');
+                    console.log(data);
+                    $('#main_ockar').html(data);
+                    history.pushState({}, '', "{{ route('list-vacancies', ['categories' => $categories->id]) }}?sort="+val_+"@if (isset($_GET['page']))&page={{ $_GET['page'] }}@endif");
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                error: function (data) {
+                    data = JSON.stringify(data);
+                    console.log('Error: ' + data);
+                }
+            });
+        });
+
+
+
+        $(document).ready(function(){
+            var sel = $('#select2-sort_ajax-container');
+            var key = getUrlParameter('sort');
+            console.log(sel);
+            console.log(key);
+
+            if (key !=='') {
+                console.log(key);
+                switch (key) {
+                    case "default": sel.html('Сортировка (по умолчанию)'); break;
+                    case "name_up": sel.html('По имени (возрастание)'); break;
+                    case "name_down": sel.html('По дате (убывание)'); break;
+                    case "created_at_up": sel.html('По дате (возрастание)'); break;
+                    case "created_at_down": sel.html('По дате (убывание)'); break;
+                }
+
+            }
+        });
     </script>
     @include('js.favorite-vacancy')
 @endsection
 @section('content')
     <section class="thing">
         <div class="container">
-            <form class="thing__body">
+            <form class="thing__body" action="{{ route('list-vacancies', ['categories' => $Name_categori[0]->id]) }}" method="POST">
                 <ul class="breadcrumbs thing__breadcrumbs">
                     <li><a href="{{ route('index') }}">Главная</a></li>
                     <li><a href="{{ route('vacancies') }}">Вакансии</a></li>
@@ -49,7 +116,7 @@
                         </svg>
                     </div>
                     <select class="js-select2" id="jobs" name="jobs">
-                        <option value="0" disabled selected>Выберите должность</option>
+                        <option value="0" selected>Выберите должность</option>
                         @if ($Job_title->count())
                             @foreach($Job_title as $JT)
                                 <option value="{{ $JT->id }}">{{ $JT->name }}</option>
@@ -74,14 +141,15 @@
                         <div class="select filters__select">
                             <select class="js-select2" id="sort_ajax" name="sort_ajax">
                                 <option value="default">Сортировка (по умолчанию)</option>
-                                <option value="name (asc)">По имени (возрастание)</option>
-                                <option value="name (desc)">По имени (убывание)</option>
-                                <option value="created_at (asc)">По дате (возрастание)</option>
-                                <option value="created_at (desc)">По дате (убывание)</option>
+                                <option value="name_up">По имени (возрастание)</option>
+                                <option value="name_down">По имени (убывание)</option>
+                                <option value="created_at_up">По дате (возрастание)</option>
+                                <option value="created_at_down">По дате (убывание)</option>
                             </select>
                         </div>
                     </div>
                 </div>
+
                 <div id="main_ockar" class="main__vacancies" name="main_ockar" style="width:100%;">
                 @foreach ($Query as $Q)
                 <div class="main__vacancies-item main__employer-page-two-item">
@@ -142,8 +210,18 @@
                         @endif
                     </div>
                     <div class="main__employer-page-two-item-buttons">
-                        <button type="button"
-                                class="button main__employer-page-two-item-button">Откликнуться</button>
+                        @guest
+                            <button type="button" data-fancybox data-src="#question" data-options='{"touch":false,"autoFocus":false}'
+                                    class="button main__employer-page-two-item-button">Откликнуться</button>
+                        @else
+                            @if (App\Classes\StatusUser::Status()==1)
+                                <button type="button" data-fancybox data-src="#send" data-vacancy="{{ $Q->id }}" data-uid="{{ $uid }}" data-tuid="{{ $Q->employer->user_id }}"  data-options='{"touch":false,"autoFocus":false}'
+                                    class="button main__employer-page-two-item-button js_send_it_button">Откликнуться</button>
+                            @else
+                                <button type="button" data-fancybox data-src="#send2" data-vacancy="{{ $Q->id }}" data-uid="{{ $uid }}" data-tuid="{{ $Q->employer->user_id }}"  data-options='{"touch":false,"autoFocus":false}'
+                                        class="button main__employer-page-two-item-button js_send_it_button">Откликнуться</button>
+                            @endif
+                        @endguest
                         <a href="{{ route('vacancie', ['vacancy' => $Q->id]) }}" class="button button_light main__employer-page-two-item-button">Подробнее</a>
                     </div>
                     <div class="main__employer-page-two-item-bottom">
@@ -159,7 +237,6 @@
                     <div style="margin-top: 20px">
                         {{ $Query->appends($_GET)->links('paginate') }}
                     </div>
-
                 </div><!-- конец -->
             </div>
         </div>

@@ -62,7 +62,7 @@ class Worker extends Model
 
     // Связь Работника с должностями (0-0 - 1)
     public function job_titles() {
-        return $this->hasMany(Job_title::class, 'id');
+        return $this->belongsToMany(Job_title::class, 'title_workers');
     }
 
     //Связь Работника с опытом работы (1 - 0-0)

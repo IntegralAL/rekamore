@@ -10,31 +10,13 @@
 
             $.ajax({
                 type: "GET",
-                url: "{{ route('shipping_companies') }}",
+                url: "{{ route('education') }}",
                 data: "sort="+val_+"&block=1",
                 success: function (data) {
                     console.log('Выбор сортировки');
                     console.log(data);
-                    $('#block_1').html(data);
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                error: function (data) {
-                    data = JSON.stringify(data);
-                    console.log('Error: ' + data);
-                }
-            });
-
-            $.ajax({
-                type: "GET",
-                url: "{{ route('shipping_companies') }}",
-                data: "sort="+val_+"&block=2",
-                success: function (data) {
-                    console.log('Выбор сортировки2');
-                    console.log(data);
-                    history.pushState({}, '', "{{ route('shipping_companies') }}?sort="+val_+"@if (isset($_GET['page']))&page={{ $_GET['page'] }}@endif");
-                    $('#block_2').html(data);
+                    $('#block').html(data);
+                    history.pushState({}, '', "{{ route('education') }}?sort="+val_+"@if (isset($_GET['page']))&page={{ $_GET['page'] }}@endif");
                 },
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -49,6 +31,8 @@
         $(document).ready(function(){
             var sel = $('#select2-sort_ajax-container');
             var key = getUrlParameter('sort');
+            console.log(sel);
+            console.log(key);
 
             if (key !=='') {
                 console.log(key);
@@ -103,8 +87,10 @@
                     </div>
                 </div>
             </div>
-            @if ($educations->count())
-            <div class="main__ads">
+
+
+            <div class="main__ads" id="block" name="block">
+                @if ($educations->count())
                     @foreach($educations as $edu)
                         <div class="main__ads-item">
                             <div class="main__ads-item-pic">
@@ -123,11 +109,12 @@
                         </div>
                     @endforeach
 
+                    {{ $educations->appends($_GET)->links('paginate') }}
+                @else
+                    <H2>Нет данных</H2>
+                @endif
             </div>
-            {{ $educations->appends($_GET)->links('paginate') }}
-            @else
-                <H2>Нет данных</H2>
-            @endif
+
             <!--<div class="pagination">
                 <a href="#" class="pagination__nav pagination__nav_prev">
                     <svg>
