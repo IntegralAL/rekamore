@@ -10,8 +10,8 @@
         <img src="{{ asset('images/1.png') }}" alt="" class="work__pic">
         <div class="work__body">
             <div class="work__title">
-                Работа в море /
-                <span class="br">Работа на реке</span>
+                <h4>Работа в море /
+                <span class="br">Работа на реке</span></h4>
             </div>
             <div class="work__text">Профессиональная сеть морского сообщества «RekaMore.su» приветствует вас —
                 тех, кто не представляет себе жизнь без моря, тех, кто готов связать свою жизнь с работой в
@@ -68,7 +68,7 @@
 </section>
 <section class="vacancies">
     <div class="container">
-        <div class="title">Новые вакансии</div>
+        <div class="title"><h4>Новые вакансии</h4></div>
         <div class="vacancies__body">
             <a class="vacancies__more button button_light js-parent-toggle" href="{{ route('vacancies') }}">Все должности</a>
             <div class="vacancies__list">
@@ -90,7 +90,7 @@
 </section>
 <section class="employer">
     <div class="container">
-        <div class="title">Работодатели</div>
+        <div class="title"><h4>Работодатели</h4></div>
         <div class="swiper js-employer-swiper">
             <div class="swiper-wrapper">
 
@@ -131,20 +131,20 @@
 <section class="about">
     <div class="container">
         <div class="about__wrapper">
-            <div class="title about__title">О нас</div>
+            <div class="title about__title"><h4>О нас</h4></div>
             <div class="about__body">
                 <div class="about__line"></div>
                 <div class="about__item">
                     <b>Для работодателей</b>
                     <span>Наш ресурс позволит Вам за демократичную цену найти нужных специалистов в кратчайшие
                                 сроки, подробнее об условиях можно узнать <a href="{{ route('page', ['pages' => 'Stoimost-razmescheniya']) }}">здесь</a>.</span>
-                    <a class="about__button button button_whited" href="{{ route('bd_resume') }}">Поиск сотрудников</a>
+                    <a class="about__button button button_whited" style="text-decoration: none" href="{{ route('bd_resume') }}">Поиск сотрудников</a>
                 </div>
                 <div class="about__item">
                     <b>Для сотрудников</b>
                     <span>Наше преимущество — это большой объем вакансий, более 70 судоходных компаний России и
                                 СНГ ищут сотрудников через наши ресурсы</span>
-                    <a class="about__button button button_whited" href="{{ route('vacancies') }}">Посмотреть вакансии</a>
+                    <a class="about__button button button_whited" style="text-decoration: none" href="{{ route('vacancies') }}">Ищу работу</a>
                 </div>
             </div>
         </div>
@@ -153,7 +153,7 @@
 <section class="news">
     <div class="container">
         <div class="news__toper">
-            <div class="title">Новости и статьи</div>
+            <div class="title"><h4>Новости и статьи</h4></div>
             <div class="navs">
                 <button class="js-news-swiper-button-prev">
                     <svg class="rotate180">
@@ -194,7 +194,7 @@
     <div class="container">
         <img src="images/5.png" alt="" class="info__pic">
         <div class="info__body">
-            <div class="title info__title">Мы в социальных сетях</div>
+            <div class="title info__title"><h4>Мы в социальных сетях</h4></div>
             <div class="info__item">
                 <div class="info__text">Телеграм — Подпишитесь на наш телеграм канал и получайте уведомления о
                     новых вакансиях прямо на свой смартфон</div>
