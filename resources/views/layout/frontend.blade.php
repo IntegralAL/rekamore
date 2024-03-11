@@ -208,7 +208,7 @@
                         </div>
                     </div>
                 </div>
-                <pre>{{ print_r($_COOKIE) }}</pre>
+
                 <div class="footer__main-copy">
                     <div>&copy; 2023 &mdash; RekaMore.su</div>
                     <nav>
