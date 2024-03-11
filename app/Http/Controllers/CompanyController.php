@@ -41,10 +41,16 @@ class CompanyController extends Controller
     }
 
     public function info_company(Employer $company) {
-        $user_id = Auth()->user()->id;
+        if (isset(Auth()->user()->id)) {
+            $user_id = Auth()->user()->id;
+        } else {
+            $user_id = 0;
+        }
         $company = Employer::with('ads')->with('flots')->with('users')
                             ->where('id', '=', $company->id)->get();
+
         $title = $company[0]->name_company;
-        return view('info_company', compact('company', 'user_id', 'title'));
+
+        return view('info_company_new', compact('company', 'user_id', 'title'));
     }
 }

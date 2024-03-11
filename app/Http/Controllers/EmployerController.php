@@ -588,4 +588,44 @@ class EmployerController extends Controller
 
         return view('employers.bd_tupe', compact('Resume'));
     }
+
+    //////////////////////////////////////////////////////////////////
+    //
+    //
+    // Отправил сообщение
+    //
+    //
+    //
+    //
+    //////////////////////////////////////////////////////////////////
+    public function new_message(Request $request) {
+        $params = $request->all();
+
+        $id = $params['_user_id'];
+        $message = new Message();
+        $message->user_id = $params['_user_id'];
+        $message->to_user_id = $params['_to_user_id'];
+        $message->title = $params['title'];
+        $message->text = $params['text'];
+        if ($request->has('_file')) {
+            $message->file = $request->file('_file')->store("worker/$id", 'public');
+        }
+        $message->flag_new = 1;
+        $id_message = $message->save();
+
+        $data['message_id'] = $id_message;
+        $data['ad_employer_id'] = $params['_vacancy'];
+        $data['job_title_id'] = 0;
+
+        $data['flag'] = 1;
+        $ad_responce = ad_response::create($data);
+        return redirect()->route('employer.messages', ['type_message' => 'output']);
+    }
+
+    // Восстановление пароля
+    public function repair_password(Request $request) {
+        $params = $request->get('email');
+
+
+    }
 }

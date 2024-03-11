@@ -19,6 +19,7 @@ use App\Models\Static_worker;
 use App\Models\User;
 use App\Models\User as User_Model;
 use App\Models\Worker;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Database\Eloquent\Builder;
@@ -62,15 +63,56 @@ class WorkerController extends Controller
     }
 
     // лист база резюме
-    public function bd_resume()
+    public function bd_resume(Request $request)
     {
+        if (isset(Auth()->user()->id)) {
+            $idiot = Auth()->user()->id;
+        } else {
+            $idiot = 0;
+        }
+
         $status_work = $this->status_work;
-        $resumes = Worker::query()->with('users')->with('job_titles');
+        $resumes = Worker::query()->with('users')->with('job_titles')
+        ->WhereHas('users',
+                function (Builder $query) {
+                    $query->Where('is_worker', '=', '1')->
+                            Where('is_bd', '=', '0');
+        });
+
+        if ($request->get('sort')) {
+            $sort = $request->get('sort');
+            switch ($sort) {
+                case 'name_up':
+                    $resumes = $resumes->whereHas('users', function (Builder $query) {
+                        $query = $query->orderBy('surname')->orderBy('id');
+                    });
+                    break;
+                case 'name_down':
+                    $resumes = $resumes->whereHas('users', function (Builder $query) {
+                        $query = $query->orderByDesc('surname')->orderby('id');
+                    });
+                    break;
+                case 'created_at_up': $resumes = $resumes->OrderBy('created_at')->orderBy('id'); break;
+                case 'created_at_down': $resumes = $resumes->orderByDesc('created_at')->orderBy('id'); break;
+                case 'default': $resumes = $resumes->orderBy('id')->orderby('updated_at'); break;
+                default: $resumes = $resumes->orderBy('id')->orderby('updated_at'); break;
+            }
+        }
 
         $res_count = $resumes->count();
-        $resumes = $resumes->paginate(5);
+        $resumes = $resumes->paginate(6);
+        if ($request->ajax()) {
+            // Условия обставлены
+            if ($request->has('block') && ($request->get('block') == 1)) {
+                return view('ajax.resume_1', compact('resumes', 'status_work', 'res_count', 'idiot'));
+            }
 
-        return view('resume', compact('resumes', 'status_work', 'res_count'));
+            if ($request->has('block') && ($request->get('block') == 2)) {
+                return view('ajax.resume_2', compact('resumes', 'status_work', 'res_count', 'idiot'));
+            }
+        } else {
+            return view('resume', compact('resumes', 'status_work', 'res_count', 'idiot'));
+        }
     }
 
     // анкета соискателя
@@ -88,7 +130,13 @@ class WorkerController extends Controller
     // скачать анкету соискателя
     public function resume_download(Worker $worker)
     {
-        print_r('Резюме для скачивания');
+        $arr_house = ['0' => '$1000000000000000000'];
+
+        view()->share('house',$arr_house);
+
+        $pdf = PDF::loadView('layout.pdf', $arr_house); //->setPaper('a4', 'landscape');
+
+        return $pdf->stream();
     }
 
     // Кабинет работника
@@ -233,7 +281,7 @@ class WorkerController extends Controller
         if ($request->get('new_password') == $request->get('new_password2'))
             if ($request->get('password') !== $request->get('new_password')) {
                 $credentials = $request->only('email', 'password');
-                if (Auth::attempt($credentials)) {
+                if (Auth::attempt($credentials, $request->has('save_me'))) {
 
                     if (!is_null($use->email_verified_at)){
 
@@ -310,9 +358,6 @@ class WorkerController extends Controller
                 'file' => 'Файл «:attribute» должен быть не больше :max Кбайт'
             ]
         ];
-
-
-
 
         if ($request->get('password') !== $request->get('confirmed')){
             return json_encode(Array("ERROR" => "Error: Не совпадают пароль и подтверждение пароля"));
@@ -437,9 +482,12 @@ class WorkerController extends Controller
         return view('workers.dialog', compact('companion', 'sender', 'Messages', 'ad_employer'));
     }
 
-    // Даунлоады
+    // Даунылоады
     public function download(Worker $worker) {
-
+        $arr_house = ['0' => 'Проверка, проверка, проверка, проверка, проверка...'];
+        view()->share('house',$arr_house);
+        $pdf = PDF::loadView('layout.pdf', $arr_house)->setPaper('a4', 'landscape');
+        return $pdf->stream();
     }
 
     // Поднятие анкеты

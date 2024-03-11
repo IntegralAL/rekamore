@@ -1,7 +1,7 @@
 <script>
     console.log('Test system');
     $(document).on('click', '#button_send', function() {
-        var field_login = $('#email');
+        var field_login = $('#email_input');
         var field_pwd = $('#password');
         var login_val = field_login.val();
         var pwd_val = field_pwd.val();
@@ -14,6 +14,7 @@
             data: "email="+login_val+"&password="+pwd_val,
             success: function (data) {
                 console.log('Вход в систему');
+                console.log(data);
                 let d = JSON.parse(data);
                 if(typeof d['REDIRECT'] !== "undefined") {
                     location.href = d['REDIRECT'];
@@ -23,7 +24,7 @@
                     console.log(d['ERROR']);
                     $('#message_error').html(d['ERROR']);
                 }
-                console.log(d['REDIRECT']);
+                //console.log(d['REDIRECT']);
                 //$('#block_1').html(data);
             },
             headers: {

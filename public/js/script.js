@@ -10,7 +10,7 @@ let scripts = function () {
         $(this).parent().remove();
     });
     $('.js-menu-toggle').on('click', function () {
-        window.scrollTo(0,0);
+        window.scrollTo(0, 0);
         $('#body').toggleClass('menu-is-actived');
     });
     $('.js-cookies-close').on('click', function () {
@@ -22,23 +22,23 @@ let scripts = function () {
     $('.js-works-remove').on('click', function () {
         $(this).parent().parent().parent().parent().remove();
     });
-    
-    $('[data-tab]').on('click',function(){
+
+    $('[data-tab]').on('click', function () {
         $('[data-tab]').removeClass('active');
         $('[data-body]').removeClass('showed');
         $(this).addClass('active');
         var id = $(this).data('tab');
-        $('[data-body='+id+']').addClass('showed');
+        $('[data-body=' + id + ']').addClass('showed');
     });
 
-    $('.js-password-show').on('click',function(){
+    $('.js-password-show').on('click', function () {
         $(this).parent().addClass('active');
-        $(this).parent().parent().find('input').attr('type','text');
+        $(this).parent().parent().find('input').attr('type', 'text');
     });
-    
-    $('.js-password-hide').on('click',function(){
+
+    $('.js-password-hide').on('click', function () {
         $(this).parent().removeClass('active');
-        $(this).parent().parent().find('input').attr('type','password');
+        $(this).parent().parent().find('input').attr('type', 'password');
     });
 
     let checkScrollTop = function () {
@@ -74,12 +74,19 @@ let scripts = function () {
         e.preventDefault();
     });
 
-    if ($('[type=tel]').is('[type=tel]')){
+    if ($('[type=tel]').is('[type=tel]')) {
         $('[type=tel]').mask('+7 (999) 999-99-99');
     }
-    
-    if ($('.js-select2').is('.js-select2')){
+
+    if ($('.js-select2').is('.js-select2')) {
         $('.js-select2').select2();
+    }
+
+    const starRating = document.querySelectorAll(".js-stars");
+    if (starRating.length) {
+        starRating.forEach(item => {
+            new StarRating(item);
+        });
     }
 
 };

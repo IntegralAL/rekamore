@@ -38,9 +38,9 @@
              var code_user_id = this_.attr('data-uid');
              var code_to_user_id = this_.attr('data-tuid');
              var code_vacancy = this_.attr('data-vacancy');
-             var user_id = $('#send_user_id');
-             var to_user_id = $('#send_to_user_id');
-             var vacancy = $('#send_vacancy');
+             var user_id = $('#_user_id');
+             var to_user_id = $('#_to_user_id');
+             var vacancy = $('#_vacancy');
 
             console.log('Клик на кнопки...');
 

@@ -19,7 +19,9 @@
 			align-items: center;
 		}
 		img {
-			width: 295px;
+			width: 100%;
+			aspect-ratio: 295/98;
+			object-fit: contain;
 		}
 	}
 	&__more {

@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Classes\Tools;
+use App\Mail\MailRegistration;
+use App\Mail\MailRepair;
 use App\Models\Ad_employer;
 use App\Models\Category;
 use App\Models\Education;
@@ -9,8 +12,11 @@ use App\Models\Employer;
 use App\Models\Job_title;
 use App\Models\News;
 use App\Models\reclame;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 use App\Classes\StatusUser;
 
@@ -173,6 +179,9 @@ class MainController extends Controller
     // Вход в личный кабинет
     public function input_login(Request $request)
     {
+        $params = $request->all();
+
+
         $rules = [
             'email' => 'required|string|email',
             'password' => 'required|string',
@@ -192,6 +201,7 @@ class MainController extends Controller
         ];
 
         $validator = Validator::make($request->all(), $rules, $messages);
+
 
         if ($validator->fails()) {
             return redirect()->route('index')->with('Error', "Email или пароль невалидный");
@@ -218,5 +228,86 @@ class MainController extends Controller
                 return json_encode(Array("ERROR" => "Неверный логин или пароль!"));
             }
         }
+    }
+
+    // Восстановление пароля
+    public function repair_password(Request $request) {
+        $rules = [
+            'email' => 'required|string|email',
+        ];
+
+        $messages = [
+            'required' => 'Укажите обязательное поле «:attribute»',
+            'email' => 'Введите корректный email',
+            'min' => [
+                'string' => 'Поле «:attribute» должно быть не меньше :min символов',
+                'file' => 'Файл «:attribute» должен быть не меньше :min Кбайт'
+            ],
+            'max' => [
+                'string' => 'Поле «:attribute» должно быть не больше :max символов',
+                'file' => 'Файл «:attribute» должен быть не больше :max Кбайт'
+            ],
+        ];
+
+        $validator = Validator::make($request->all(), $rules, $messages);
+
+        if ($validator->fails()) {
+            return redirect()->back()->with('Error', "Email невалидный");
+        } else {
+            $new_password = Tools::generator_id(10);
+            $hash_password = Hash::make($new_password);
+            $user = User::query()->where('email', $request->get('email'))->first();
+            $EditRec = User::find($user->id);
+            $EditRec->password = $hash_password;
+            $EditRec->save();
+
+            foreach ([$request->get('email')] as $recipient) {
+                Mail::to($recipient)->send(new MailRepair($new_password));
+            }
+            return redirect()->route('index');
+
+        }
+
+    }
+
+    // Вывод новостей
+    public function news(Request $request) {
+        $Query = News::query();
+        if ($request->has('search')) {
+            $search = $request->get('search');
+            $Query = $Query->where('title', 'LIKE', "%$search%")->
+                             orWhere('text', 'LIKE', "%$search%");
+        }
+
+        if ($request->ajax()) {
+            if ($request->get('sort')) {
+                $sort = $request->get('sort');
+                switch ($sort) {
+                    case 'name_up': $Query = $Query->orderBy('title')->orderBy('id'); break;
+                    case 'name_down': $Query = $Query->orderByDesc('title')->orderby('id'); break;
+                    case 'created_at_up': $Query = $Query->OrderBy('created_at')->orderBy('id'); break;
+                    case 'created_at_down': $Query = $Query->orderByDesc('created_at')->orderBy('id'); break;
+                    case 'default': $Query = $Query->orderBy('id')->orderby('updated_at'); break;
+                    default: $Query = $Query->orderBy('id')->orderby('updated_at'); break;
+                }
+            }
+        }
+        $Query_count = $Query->count();
+        $Query = $Query->paginate(6);
+
+        if ($request->ajax()) {
+            return view('ajax.news-list', compact('Query', 'Query_count'));
+        } else {
+            return view('news-list', compact('Query', 'Query_count'));
+        }
+    }
+
+    //Детальная новость
+    public function detail_new(News $new) {
+        // Выборка
+        $Query = News::query()->where('id', $new->id)->get();
+        $title = $Query[0]->title;
+        $All_Query = News::query()->paginate(8);
+        return view('detail_new', compact('Query', 'All_Query', 'title'));
     }
 }
