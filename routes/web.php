@@ -442,6 +442,8 @@ Route::get('register_employer', [EmployerController::class, 'register_employer']
 
 //восстановление пароля
 Route::get('repair-password', [MainController::class, 'repair_password'])->name('repair_password');
+// Звезда сообщения
+Route::post('stars-answer', [WorkerController::class, 'stars_answer'])->name('stars_answer');
 
 // Борьба
 Route::get('clear_cookie', function() {

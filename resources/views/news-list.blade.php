@@ -144,16 +144,14 @@
                                     <img src="{{ asset('images/8.jpg') }}" alt="{{ $Q->title }}" class="news__item-pic">
                                 @endif
                                 <div class="news__item-body">
-                                    <time datetime="2023-05-01" class="news__item-date">{{ $Q->created_at }}</time>
+                                    <time datetime="{{ date('d.m.Y H:i:s', strtotime($Q->created_at)) }}" class="news__item-date">{{ date('d.m.Y H:i:s', strtotime($Q->created_at)) }}</time>
                                     <span class="news__item-title">{{ $Q->title }}</span>
                                     <span class="news__item-text">{!! $Q->text !!}</span>
                                     <a href="{{ route('detail_new', ['new' => $Q->id]) }}" class="news__item-more button button_light">Читать далее</a>
                                 </div>
                             </div>
                             @endforeach
-
                         </div>
-
                         {{ $Query->appends($_GET)->links('paginate') }}
                         @else
                             <div class="news__items">

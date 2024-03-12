@@ -7,6 +7,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#377D87">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <style>
+        body{font-family:'DejaVu Sans',sans-serif;background:#fff;font-size:1.6rem;font-weight:400;color:#363A3F}
+    </style>
 </head>
 
 <body id="body" class="pdf">
@@ -176,13 +179,6 @@
         </div>
     </div>
 </main>
-<script src="{{ asset('js/jquery.js') }}"></script>
-<script src="{{ asset('js/jquery.maskedinput.js') }}"></script>
-<script src="{{ asset('js/jquery.fancybox.js') }}"></script>
-<script src="{{ asset('js/jquery.select2.js') }}"></script>
-<script src="{{ asset('js/swiper.js') }}"></script>
-<script src="{{ asset('js/star-rating.min.js') }}"></script>
-<script src="{{ asset('js/script.js') }}"></script>
 </body>
 
 </html>

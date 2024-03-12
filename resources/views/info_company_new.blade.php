@@ -241,7 +241,7 @@
                                                    class="button button_light main__employer-page-two-item-button">Подробнее</a>-->
                                             </div>
                                             <div class="main__employer-page-two-item-bottom">
-                                                <div class="main__employer-page-two-item-bottom-date">{{ $job->updated_at }}</div>
+                                                <div class="main__employer-page-two-item-bottom-date">{{ date('d.m.Y H:i:s', strtotime($job->updated_at)) }}</div>
                                                 <button type="button"
                                                         class="like main__employer-page-two-item-bottom-like js-toggle">
                                                     <svg>
