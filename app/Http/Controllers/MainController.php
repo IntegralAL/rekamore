@@ -58,15 +58,10 @@ class MainController extends Controller
 
         //категории и вакансии
         if (($request->has('job')) && ($request->get('job') > 0)) {
-              $categories = $categories->Where('job_title_id', '=', $request->get('job'))
-                                        ->OrderByDesc('created_at')
-                                        ->GroupBy('categories.id')
-                                        ->get();
-        } else {
-                $categories = $categories->OrderByDesc('created_at')
-                                           ->GroupBy('categories.id')
-                                           ->get();
+              $categories = $categories->Where('job_title_id', '=', $request->get('job'));
         }
+
+        $categories = $categories->OrderByDesc('created_at')->GroupBy('categories.id')->get();
 
         if ($request->ajax()) {
             return view('ajax.vacancies', compact('categories'));

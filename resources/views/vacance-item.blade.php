@@ -109,7 +109,7 @@
                     <button type="button" class="button main__employer-page-two-item-button">Откликнуться</button>
                 </div>
                 <div class="main__employer-page-two-item-bottom">
-                    <div class="main__employer-page-two-item-bottom-date">{{ $Q->created_at }}</div>
+                    <div class="main__employer-page-two-item-bottom-date">{{ date('d.m.Y H:i:s', strtotime($Q->created_at)) }}</div>
                     <button type="button" data-val="{{ $Q->id }}" class="like main__employer-page-two-item-bottom-like js_vacancy_favorites js-toggle <?=\App\Classes\RusDate::selected_vacancy($Q->id);?>">
                         <svg>
                             <use xlink:href="{{ asset('images/sprite.svg#heart') }}"></use>

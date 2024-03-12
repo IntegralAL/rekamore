@@ -9,6 +9,7 @@
     <script src="{{ asset('js/jquery.js') }}"></script>
     <script type="text/javascript" src="{{ asset('js/jquery.cookie.js') }}"></script>
     <link rel="stylesheet" href="{{ asset('css/style_new.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/star-rating.min.css') }}">
     <style>
         .err_red {
             border: red 2px solid;
@@ -276,6 +277,7 @@
 <script src="{{ asset('js/jquery.select2.js') }}"></script>
 <script src="{{ asset('js/swiper.js') }}"></script>
 <script src="{{ asset('js/script.js') }}"></script>
+<script src="{{ asset('js/star-rating.min.js') }}"></script>
 <script>
     var getUrlParameter = function getUrlParameter(sParam) {
         var sPageURL = decodeURIComponent(window.location.search.substring(1)),

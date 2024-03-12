@@ -1,7 +1,11 @@
 @if ($paginator->hasPages())
 <div class="pagination">
     @if ($paginator->onFirstPage())
-
+        <a href="{{ $paginator->previousPageUrl() }}" class="pagination__nav pagination__nav_prev">
+            <svg>
+                <use xlink:href="{{ asset('images/sprite.svg#arrow-bold') }}"></use>
+            </svg>
+        </a>
     @else
     <a href="{{ $paginator->previousPageUrl() }}" class="pagination__nav pagination__nav_prev">
         <svg>
@@ -45,7 +49,11 @@
                 </svg>
             </a>
     @else
-
+            <a href="{{ $paginator->nextPageUrl() }}" class="pagination__nav pagination__nav_next">
+                <svg>
+                    <use xlink:href="{{ asset('images/sprite.svg#arrow-bold') }}"></use>
+                </svg>
+            </a>
     @endif
 </div>
 @endif

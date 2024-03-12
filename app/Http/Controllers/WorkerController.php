@@ -14,6 +14,7 @@ use App\Models\Job_title;
 use App\Models\Message;
 use App\Models\place_works;
 use App\Models\reclame;
+use App\Models\ResponseWork;
 use App\Models\sertification;
 use App\Models\Static_worker;
 use App\Models\User;
@@ -379,6 +380,31 @@ class WorkerController extends Controller
         }
     }
 
+
+    // Звездная оценка и ответ
+    public function stars_answer(Request $request) {
+        $params = $request->all();
+        $rules = [
+            'message' => ['required', 'string', 'max:255'],
+        ];
+
+        $messages = [
+            'required' => 'Укажите обязательное поле',
+            'min' => [
+                'string' => 'Поле «:attribute» должно быть не меньше :min символов',
+                'integer' => 'Поле «:attribute» должно быть :min или больше',
+                'file' => 'Файл «:attribute» должен быть не меньше :min Кбайт'
+            ],
+            'max' => [
+                'string' => 'Поле «:attribute» должно быть не больше :max символов',
+                'integer' => 'Поле «:attribute» должно быть :max или меньше',
+                'file' => 'Файл «:attribute» должен быть не больше :max Кбайт'
+            ]
+        ];
+        $response_worker = ResponseWork::create($params);
+        return redirect()->route('resume_profile', ['worker' => $request->get('worker_id')])->with('success', 'Ваше сообщение было отправлено!');
+    }
+
     // Создание пользователя
     protected function create(array $data)
     {
@@ -447,7 +473,7 @@ class WorkerController extends Controller
 
     }
 
-    //Переписка пись-пись-пись
+    //Переписка
     public function dialog(User_Model $user1, User_Model $user2) {
         if (isset($user2->id)) {
             $companion = User_Model::query()->with('workers')->
@@ -597,5 +623,6 @@ class WorkerController extends Controller
         $ad_responce = ad_response::create($data);
         return redirect()->route('worker.messages', ['type_message' => 'output']);
     }
+
 }
 

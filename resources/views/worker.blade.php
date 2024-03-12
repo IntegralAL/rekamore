@@ -222,9 +222,7 @@
                 <div class="main__resume-profile-info">
                     <h2 class="main__resume-profile-info-title">Данные о прошлых компаниях</h2>
                     <div class="main__resume-profile-info-body">
-
-                        @if (isset($Query[0]->prev_company))
-                            @if ($Query[0]->prev_company->count())
+                        @if ((isset($Query[0]->prev_company)) && ($Query[0]->prev_company->count()))
                                 @foreach ($Query[0]->prev_company as $it)
                                     <div class="main__resume-profile-info-body-item">
                                     <h3 class="main__resume-profile-info-body-subtitle">{{ $it->name_company }}</h3>
@@ -247,23 +245,44 @@
                                     </ul>
                                     </div>
                                 @endforeach
-                            @endif
+                        @else
+                            <div class="main__resume-profile-info-body-item">
+                                <h3 class="main__resume-profile-info-body-subtitle">Нету данных о компании</h3>
+                            </div>
                         @endif
                     </div>
                 </div>
+
+
+
+
+
+
+
+
                 <div class="main__resume-profile-review">
+                    <form action="{{ route('stars_answer') }}" method="POST">
+                    @csrf
                     <h2 class="main__resume-profile-review-title">Оставить отзыв о работнике</h2>
                     <div class="rate">
                         <div class="rate__label">Ваша оценка:</div>
                         <div class="rate__stars">
-                            <img src="{{ asset('images/stars.svg') }}" alt="">
+                            <select name="stars" id="stars" class="star-rating js-stars">
+                                <option value="5">5</option>
+                                <option value="4">4</option>
+                                <option value="3">3</option>
+                                <option value="2">2</option>
+                                <option value="1" selected>1</option>
+                            </select>
                         </div>
                     </div>
+                    <input type="hidden" name="worker_id" id="worker_id" value="{{ $Query[0]->id }}"/>
                     <div class="main__resume-profile-review-body">
                         <h3>Ваш отзыв</h3>
-                        <textarea class="textarea" placeholder="Текст отзыва&hellip;" required></textarea>
+                        <textarea class="textarea" name="message" id="message" placeholder="Текст отзыва&hellip;" required></textarea>
                         <button type="submit" class="button">Оставить отзыв</button>
                     </div>
+                    </form>
                 </div>
             </div>
         </div>

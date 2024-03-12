@@ -178,7 +178,7 @@
                         <div class="news__item">
                             <img src="{{ asset(Storage::url($new->image)) }}" alt="" class="news__item-pic">
                             <div class="news__item-body">
-                                <time datetime="2023-05-01" class="news__item-date">{{ $new->created_at }}</time>
+                                <time datetime="{{ date('d.m.Y H:i:s', strtotime($new->created_at)) }}" class="news__item-date">{{ date('d.m.Y H:i:s', strtotime($new->created_at)) }}</time>
                                 <span class="news__item-title">{{ $new->title }}</span>
                                 <span class="news__item-text">{{ mb_strimwidth($new->text, 0, 100) }}</span>
                                 <a href="{{ route('detail_new', ['new' => $new->id]) }}" class="news__item-more button button_light">Читать далее</a>

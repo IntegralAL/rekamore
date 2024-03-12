@@ -57,7 +57,7 @@
                     <li><b>{{ $title }}</b></li>
                 </ul>
                 <img src="{{ asset(Storage::url($Query[0]->image)) }}" alt="{{ $title }}" class="thing__pic thing__pic_two">
-                <time class="thing__date">{{ $Query[0]->created_at }}</time>
+                <time class="thing__date">{{ date('d.m.Y H:i:s', strtotime($Query[0]->created_at)) }}</time>
                 <h1 class="thing__title">{{ $title }}</h1>
                 <p class="thing__text">{{ mb_strimwidth($Query[0]->text, 0, 100, "...") }}</p>
             </div>
@@ -74,7 +74,6 @@
                     </div>
                 </div>
             </div>
-
     </main>
         <section class="news">
             <div class="container">
@@ -101,7 +100,7 @@
                             <div class="news__item">
                                 <img src="{{ asset(Storage::url($Q_item->image)) }}" alt="{{ $Q_item->title }}" class="news__item-pic">
                                 <div class="news__item-body">
-                                    <time datetime="2023-05-01" class="news__item-date">{{ $Q_item->created_at }}</time>
+                                    <time datetime="{{ date('d.m.Y H:i:s', strtotime($Q_item->created_at)) }}" class="news__item-date">{{ date('d.m.Y H:i:s', strtotime($Q_item->created_at)) }}</time>
                                     <span class="news__item-title">{{ $Q_item->title }}</span>
                                     <span class="news__item-text">{!! $Q_item->text !!}</span>
                                     <a href="{{ route('detail_new', ['new' => $Q_item->id]) }}" class="news__item-more button button_light">Читать далее</a>
