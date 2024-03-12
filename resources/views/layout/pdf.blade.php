@@ -8,7 +8,140 @@
     <meta name="theme-color" content="#377D87">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <style>
-        body{font-family:'DejaVu Sans',sans-serif;background:#fff;font-size:1.6rem;font-weight:400;color:#363A3F}
+        body {
+            font-family:'DejaVu Sans',sans-serif;
+            background:#fff;
+            font-size:1.6rem;
+            font-weight:400;
+            color:#363A3F;
+        }
+
+        .main {
+            padding: 30px 0;
+        }
+
+        .thing {
+            color: #3a3b3c;
+            /* background-color: #f2f5fc; */
+        }
+
+        .thing__profile {
+
+        }
+
+        .thing__profile-photo {
+            width: 200px;
+            border-radius: 8px;
+            float: left;
+            margin-right: 20px;
+        }
+
+        .thing__profile-body {
+
+        }
+
+        .thing__title {
+            width: 100%;
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin: 0;
+        }
+
+        .thing__text {
+            font-size: 14px;
+            line-height: 1.4;
+            margin: 15px 0 0 0;
+        }
+
+        .main__spoiler {
+            margin: 0px 0px 32px 0px;
+        }
+
+        .main__spoiler-body {
+
+        }
+
+        .main__table {
+            border-collapse: collapse;
+            table-layout: fixed;
+            font-size: 14px;
+            width: 100%;
+            background: #ffffff;
+        }
+
+        .main__table thead {
+            color: #ffffff;
+            font-size: 16px;
+            background-color: #377d87;
+        }
+
+        .main__table th {
+            padding: 8px 16px;
+        }
+
+        .main__table td {
+            width: 40%;
+            padding: 8px 16px;
+            border: 1px solid #cecece;
+        }
+
+        .main__table td b {
+            font-weight: 700;
+        }
+
+        .main__table b {
+            display: block;
+        }
+
+        .main__table a {
+            color: #377d87;
+            text-decoration: underline;
+        }
+
+        .main__table td + td {
+            width: 60%;
+        }
+
+        .main__table_three td {
+            width: 25% !important;
+        }
+
+        .main__table_three td:last-child {
+            width: 50% !important;
+        }
+
+        .main h2 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 30px;
+        }
+
+        .main p {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.4;
+            margin: 15px 0 0 0;
+        }
+
+        .main__resume-profile-info {
+            margin: 30px 0px 0px 0px;
+        }
+
+        .main__resume-profile-info-title {
+            margin: 0px 0px 20px 0px;
+            margin-bottom: 50px;
+            font-weight: 700;
+            font-size: 30px;
+        }
+
+        .main__resume-profile-info-body-subtitle {
+            color: #4d88d9;
+            margin: 0px 0px 10px 0px;
+            font-weight: 700;
+            font-size: 22px;
+        }
+
     </style>
 </head>
 
@@ -19,8 +152,11 @@
             <img src="{{ asset('images/face.jpg') }}" alt="" class="thing__profile-photo">
             <div class="thing__profile-body">
                 <h1 class="thing__title">Назаров Платон Фёдорович</h1>
+                <div style="clear:both;"></div>
                 <p class="thing__text">Сложно сказать, почему ключевые особенности структуры проекта рассмотрены
                     исключительно в разрезе маркетинговых и финансовых предпосылок.</p>
+                <p class="thing__text">Сложно сказать, почему ключевые особенности структуры проекта рассмотрены
+                исключительно в разрезе маркетинговых и финансовых предпосылок.</p>
             </div>
         </div>
     </div>
@@ -30,10 +166,15 @@
         <div class="main__resume-profile">
             <div class="main__content">
                 <div class="main__spoiler">
-                    <button type="button" class="main__spoiler-toper js-toggle active">Основная
-                        информация</button>
+                    <!-- <button type="button" class="main__spoiler-toper js-toggle active">Основная
+                        информация</button> -->
                     <div class="main__spoiler-body">
                         <table class="main__table">
+                            <thead>
+                                <tr>
+                                    <th colspan="2">Основная информация</th>
+                                </tr>
+                            </thead>
                             <tbody>
                             <tr>
                                 <td>Имя:</td>
@@ -76,9 +217,14 @@
                     </div>
                 </div>
                 <div class="main__spoiler">
-                    <button type="button" class="main__spoiler-toper js-toggle">Сертификаты / документы</button>
+                    <!-- <button type="button" class="main__spoiler-toper js-toggle">Сертификаты / документы</button> -->
                     <div class="main__spoiler-body">
                         <table class="main__table">
+                            <thead>
+                                <tr>
+                                    <th colspan="2">Сертификаты / документы</th>
+                                </tr>
+                            </thead>
                             <tbody>
                             <tr>
                                 <td>Среднее специальное образование</td>
@@ -97,9 +243,14 @@
                     </div>
                 </div>
                 <div class="main__spoiler">
-                    <button type="button" class="main__spoiler-toper js-toggle">Опыт работы</button>
+                    <!-- <button type="button" class="main__spoiler-toper js-toggle">Опыт работы</button> -->
                     <div class="main__spoiler-body">
                         <table class="main__table main__table_three">
+                            <thead>
+                                <tr>
+                                    <th colspan="3">Опыт работы</th>
+                                </tr>
+                            </thead>
                             <tbody>
                             <tr>
                                 <td>Июнь 2019 — по настоящее время
@@ -137,7 +288,12 @@
                     швартовки/отшвартовки, доставка/снятие лоцманов, доставка снабжения. Буксировка барж,
                     плавкранов.Есть опыт морской буксировки.Знание ПК, офисных програм и т.д.Коммуникабелен,
                     вредных привычек не имею, легко обучаем.</p>
-                <div class="button main__resume-profile-about-button">Написать сообщение</div>
+                <p class="main__resume-profile-about-text">Привет! Меня зовут Саша, мне 41 год, женат, имею 3
+                    детей.Большой опыт на Азимутальных буксирах(ВРК). Большой опыт портовых работ:
+                    швартовки/отшвартовки, доставка/снятие лоцманов, доставка снабжения. Буксировка барж,
+                    плавкранов.Есть опыт морской буксировки.Знание ПК, офисных програм и т.д.Коммуникабелен,
+                    вредных привычек не имею, легко обучаем.</p>
+                <!-- <div class="button main__resume-profile-about-button">Написать сообщение</div> -->
             </div>
             <div class="main__resume-profile-info">
                 <h2 class="main__resume-profile-info-title">Данные о прошлых компаниях</h2>
