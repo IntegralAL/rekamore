@@ -73,7 +73,7 @@
                     </i>
                     <span>База данных</span>
                 </a>
-                <a href="{{ route('employer.bd-tupe') }}" class="cabinet__menu-item @if ($item==8) active @endif">
+                <a href="{{ route('bd_resume') }}" target="_blank" class="cabinet__menu-item @if ($item==8) active @endif">
                     <i>
                         <svg>
                             <use xlink:href="{{ asset('images/sprite.svg#cabinet-8') }}"></use>

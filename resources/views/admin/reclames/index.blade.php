@@ -37,8 +37,8 @@
                 console.log('click button');
                 //let id = e.target.id;
                 let form = document.getElementById("form_modal_del");
-                form.action = "<?=$_SERVER['APP_URL'];?>admin/reclames/delete/"+e.target.getAttribute('data-reclame');
-                //document.getElementById("title_modal").innerHTML = id;
+                form.action = "{{ env('APP_URL') }}admin/reclames/delete/"+e.target.getAttribute('data-reclame');
+                document.getElementById("title_modal").innerHTML = id;
                 console.log(e.target.getAttribute('data-employer'));
                 console.log(e.target.getAttribute('data-user'));
 
@@ -61,8 +61,9 @@
         Добавить рекламу
     </a>
     <br>
-    <pre><? //print_r($_SERVER);?></pre>
+
     <div class="w-full overflow-hidden rounded-lg shadow-xs" id="ajax_block">
+
 
         <div class="w-full overflow-x-auto">
             <table class="w-full whitespace-no-wrap">

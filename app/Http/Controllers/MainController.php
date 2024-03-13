@@ -114,17 +114,24 @@ class MainController extends Controller
 
        $Query = $Query->OrderBy('updated_at')->paginate(3);
 
-       $Reclama = reclame::query()->limit(3)->get();
+       $Reclama = reclame::query()->get();
 
 
 
        if ($request->ajax()) {
-           return view('ajax.list_vacancies', compact('Query',
-                                                          'Query_count',
-                                                                    'Name_categori',
-                                                                    'Reclama',
-                                                                    'categories',
-                                                                    'uid'));
+           if ($request->has('title')) {
+               return view('ajax.list_category', compact(
+                   'Name_categori'
+               ));
+           } else {
+               return view('ajax.list_vacancies', compact('Query',
+                   'Query_count',
+                   'Name_categori',
+                   'Reclama',
+                   'categories',
+                   'Job_title',
+                   'uid'));
+           }
        } else {
            //Вернуть все
            return view('list_vacancies', compact('Query',
@@ -179,7 +186,7 @@ class MainController extends Controller
 
         $rules = [
             'email' => 'required|string|email',
-            'password' => 'required|string',
+            'password' => 'required|string|min:3|max:25',
         ];
 
         $messages = [

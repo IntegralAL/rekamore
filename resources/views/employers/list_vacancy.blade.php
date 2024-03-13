@@ -101,10 +101,10 @@
                         </div>
                         @if ($vacancy_list->count())
                             <div class="table table_spoiler">
-                                <button type="button" class="table__button js-toggle js-parent-toggle button button_light button_more">
+                                <!--<button type="button" class="table__button js-toggle js-parent-toggle button button_light button_more">
                                     <span>Показать ещё</span>
                                     <span>Свернуть</span>
-                                </button>
+                                </button>-->
                                 <div class="table__scroll">
                                     <div class="table__body table__body_min-width">
                                         <table>

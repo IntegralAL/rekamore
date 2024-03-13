@@ -24,7 +24,7 @@ class VacansiaRequiest extends FormRequest
 
     public function rules()
     {
-        return [
+        $Arr = [
             'name' => [
                 'required',
                 'min:3',
@@ -76,6 +76,29 @@ class VacansiaRequiest extends FormRequest
                 'max:9999999'
             ]
         ];
+
+        return [
+            'name' => [
+            'required',
+            'min:3',
+            'max:255',
+        ],
+
+            'category_id' => [
+                'numeric',
+                'min:0',
+                'max:9999999',
+            ],
+
+            'telephone' => [
+                'min:3',
+                'max:255',
+            ],
+
+            'email' => [
+                'min:3',
+                'max:255',
+            ],];
     }
 
     public function messages() {

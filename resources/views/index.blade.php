@@ -29,7 +29,11 @@
                     </svg>
                 </span>
             </form>
+            @guest
+            <a data-fancybox data-src="#question2" data-options='{"touch":false,"autoFocus":false}' class="button work__search">Я ищу сотрудника</a>
+            @else
             <a href="{{ route('bd_resume') }}" class="button work__search">Я ищу сотрудника</a>
+            @endguest
             <div class="work__get">
                 <b>Скачать приложение</b>
                 <a href="">
@@ -74,7 +78,7 @@
             <div class="vacancies__list">
                 @if ($categories->count())
                 @foreach ($categories as $cat)
-                <a href="#" class="vacancies__item">
+                <a href="{{ route('list-vacancies', ['categories' => $cat->id]) }}" class="vacancies__item">
                     <span style="border-color:#F4C4C2">
                         <b>{{ $cat->name }}</b>
                         <i>Вакансий: <span>{{ $cat->cnt }}</span></i>

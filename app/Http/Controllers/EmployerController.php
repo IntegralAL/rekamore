@@ -6,6 +6,7 @@ use App\Classes\RusDate;
 use App\Classes\Tools;
 use App\Http\Requests\FlotRequest;
 use App\Http\Requests\MessagesRequiest;
+use App\Http\Requests\VacancyRequestEdit;
 use App\Http\Requests\VacansiaRequiest;
 use App\Mail\MailSotrudnichestvo;
 use App\Mail\SendAllMessages;
@@ -108,17 +109,17 @@ class EmployerController extends Controller
     public function cabinet_vacancie() {
         $id = Auth()->user()->id;
         $jobs = Job_title::query()->OrderBy('name')->get();
-
+        $categories = Category::query()->get();
         $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
         WhereHas('users',
             function (Builder $query) use ($id) {$query->Where('id', $id);
             })->get();
 
-        return view('employers.add_vacancy', compact('Employer', 'jobs'));
+        return view('employers.add_vacancy', compact('Employer', 'jobs' , 'categories'));
     }
 
     // Сохранение вакансии
-    public function cabinet_vacancy_save1(VacansiaRequiest $request) {
+    public function cabinet_vacancy_save1(VacancyRequestEdit $request) {
         $params = $request->all();
         $jobs['min_salary'] = $params['min_salary'];
         $jobs['max_salary'] = $params['max_salary'];
@@ -157,9 +158,20 @@ class EmployerController extends Controller
     public function vacancy_edit(Ad_employer $ad_employer) {
         $id = Auth()->user()->id;
         $jobs = Job_title::query()->OrderBy('name')->get();
-        $Employer = Employer::query()->where('user_id', $id)->first();
+        $categories = Category::query()->get();
+        $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
+                                    where('user_id', $id)->first();
 
-        return view('employers.edit_vacancy', compact('ad_employer', 'Employer', 'jobs'));
+        return view('employers.edit_vacancy', compact('ad_employer', 'categories','Employer', 'jobs'));
+    }
+
+    // Сохранение-редактирование записи
+    public function vacancy_save_me(VacancyRequestEdit $request, Ad_employer $ad_employer) {
+        $all = $request->all();
+
+        $ad_employer->update($all);
+
+        return redirect()->route('employer.vacancy_list');
     }
 
     // Сохранение карточки вакансии

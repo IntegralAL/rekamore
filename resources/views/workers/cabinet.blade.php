@@ -135,7 +135,7 @@
                             <h2 class="title cabinet__title">Моя анкета</h2>
                             <div class="cabinet__anketa-buttons">
                                 <a href="{{ route('worker.up', ['worker' => $Worker[0]->id]) }}" class="button">Поднять резюме</a>
-                                <a href="{{ route('worker.download', ['worker' => $Worker[0]->id]) }}" class="button">
+                                <a href="{{ route('resume_download', ['worker' => $Worker[0]->id]) }}" target="_blank" class="button">
                                     <svg>
                                         <use xlink:href="{{ asset('images/sprite.svg#share') }}"></use>
                                     </svg>
@@ -153,19 +153,19 @@
                                         <use xlink:href="{{ asset('images/sprite.svg#eye-3') }}"></use>
                                     </svg>
                                     <span>Просмотров:</span>
-                                    <b>@if (isset($Worker[0]->users->static_user)) 1 @else 0 @endif</b>
+                                    <b>@if (isset($stat[0]->lookin)) {{ $stat[0]->lookin }} @else 0 @endif</b>
                                 </div>
                                 <div class="cabinet__stats-item">
                                     <svg>
                                         <use xlink:href="{{ asset('images/sprite.svg#warning') }}"></use>
                                     </svg>
                                     <span>Отзывов:</span>
-                                    <b>@if (isset($Worker[0]->users->static_user)) 1 @else 0 @endif</b>
+                                    <b>@if (isset($stat[0]->message)) {{ $stat[0]->message }} @else 0 @endif</b>
                                 </div>
                             </div>
-                            <div class="cabinet__stats-subtitle">Анкета заполнена на @if (!empty($Worker[0]->persent_anketa)) {{ $Worker[0]->persent_anketa }}% @else 0% @endif</div>
+                            <div class="cabinet__stats-subtitle">Анкета заполнена на {{ $persent }}%</div>
                             <div class="cabinet__stats-line">
-                                <span style="width:@if (!empty($Worker[0]->persent_anketa)) {{ $Worker[0]->persent_anketa }}% @else 0% @endif"></span>
+                                <span style="width:{{ $persent }}%"></span>
                             </div>
                             <div class="cabinet__stats-bottom">Заполните профиль, чтобы повысить процент анкеты на 80%</div>
                         </div>

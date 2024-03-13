@@ -24,6 +24,7 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -124,24 +125,53 @@ class WorkerController extends Controller
             ->with('infobloks');
         $Query = $Query->where('id', '=', $worker->id);
         $Query = $Query->get();
+
+        $get_date = date('Y.m');
+        $c = Static_worker::query()->where('year_month', '=', $get_date)
+            ->where('user_id', '=', $worker->id)
+            ->get();
+
+        if ($c->count() > 0) {
+            $upd = Static_worker::find($c[0]->id);
+            $upd->lookin = $upd->lookin + 1;
+            $upd->save();
+        } else {
+            $crt = new Static_worker();
+            $crt->lookin = 1;
+            $crt->year_month = $get_date;
+            $crt->user_id = $worker->user_id;
+            $crt->save();
+        }
+
+        $stat = Static_worker::query()->where('year_month', '=', $get_date)
+            ->where('user_id', '=', $worker->id)
+            ->get();
+
         return view('worker', compact('Query', 'status_work'));
     }
 
     // скачать анкету соискателя
     public function resume_download(Worker $worker)
     {
-        $arr_house = ['0' => '$1000000000000000000'];
+        $status_work = $this->status_work;
+        $Query = Worker::query()->with('users')->with('job_titles')
+            ->with('place_worker')->with('sertificate')->with('prev_company')
+            ->with('infobloks');
+        $Query = $Query->where('id', '=', $worker->id);
+        $Query = $Query->get()->toArray();
 
-        view()->share('house',$arr_house);
+        view()->share('Query',$Query);
 
-        $pdf = PDF::loadView('layout.pdf', $arr_house); //->setPaper('a4', 'landscape');
+        $pdf = PDF::loadView('layout.pdf', $Query); //->setPaper('a4', 'landscape');
 
         return $pdf->stream();
     }
 
     // Кабинет работника
-    public function cabinet()
+    public function cabinet(Request $request)
     {
+        $get_date = date('Y.m');
+
         $id = Auth()->user()->id;
         $Worker = Worker::query()->with('users')->with('sertificate')->with('prev_company')->
         with('infobloks')->with('place_worker')->
@@ -152,7 +182,39 @@ class WorkerController extends Controller
         $Job_titles = Job_title::query()->OrderBy('name')->get();
         $Infoblocks = infobloks::query()->OrderBy('name')->get();
 
-        return view('workers.cabinet', compact('Worker', 'Job_titles', 'Infoblocks'));
+        $stat = Static_worker::query()->where('year_month', '=', $get_date)
+            ->where('user_id', '=', $Worker[0]->id)
+            ->get();
+
+        $persent = 10;
+        if ((!empty($Worker[0]->status_work)) && (!empty($Worker[0]->telephone)) &&
+            (!empty($Worker[0]->email)) && (!empty($Worker[0]->experience)) &&
+            (!empty($Worker[0]->city)) && (!empty($Worker[0]->old_year))) {
+            $persent = $persent + 40;
+        }
+
+        if ($Worker[0]->sertificate->count() > 0) {
+            $persent = $persent + 15;
+        }
+
+        if ($Worker[0]->infobloks->count() > 0) {
+            $persent = $persent + 20;
+        }
+
+        if ($Worker[0]->prev_company->count() > 0) {
+            $persent = $persent + 10;
+        }
+
+        if (!empty($Worker[0]->photo)) {
+            // 5%
+            $persent = $persent + 5;
+        }
+
+        if ($request->has('print')) {
+           dd($Worker);
+        } else {
+            return view('workers.cabinet', compact('Worker', 'persent', 'Job_titles', 'Infoblocks', 'stat'));
+        }
     }
 
     // Сохранение данных

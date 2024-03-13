@@ -65,6 +65,31 @@
                                                 @endforeach
                                             @endif
                                         </select>
+                                        @error('job_title_id')
+                                        <span class="text-xs text-red-600 dark:text-red-400">
+                                              {{ $message }}
+                                        </span>
+                                        @enderror
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                                <label class="form-group__label">Категория (локация)</label>
+                                <div class="form-group__item">
+                                    <div class="select">
+                                        <select class="js-select2" name="category_id" id="category_id">
+                                            @php $i = 1 @endphp
+                                            @if ($categories->count())
+                                                @foreach($categories as $j)
+                                                    @if ($i == 1) <option selected> Выберите категорию из списка</option>
+                                                    @else
+                                                        <option value="{{ $j->id }}">{{ $j->name }}</option>
+                                                    @endif
+                                                    @php $i++ @endphp
+                                                @endforeach
+                                            @endif
+                                        </select>
                                         @error('category_id')
                                         <span class="text-xs text-red-600 dark:text-red-400">
                                               {{ $message }}
@@ -73,6 +98,7 @@
                                     </div>
                                 </div>
                             </div>
+
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Телефон</label>
                                 <div class="form-group__item">
@@ -205,7 +231,7 @@
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Описание вакансии</label>
                                 <div class="form-group__item">
-                                    <textarea class="textarea" name="text" id="text">{{ old('text') ?? $Employer[0]->text ?? '' }}</textarea>
+                                    <textarea class="textarea" name="text" id="text">{{ $Employer[0]->text ?? '' }}</textarea>
                                     @error('text')
                                     <span class="text-xs text-red-600">
                                           {{ $message }}
@@ -218,7 +244,7 @@
                                 <label class="form-group__label">Дополнительная информация</label>
                                 <div class="form-group__item">
                                     <textarea class="textarea" name="description" id="description">{{ old('description') ?? '' }}</textarea>
-                                    @error('text')
+                                    @error('description')
                                     <span class="text-xs text-red-600">
                                           {{ $message }}
                                     </span>

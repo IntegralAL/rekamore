@@ -10,6 +10,7 @@
         $(document).on('change', '#jobs', function() {
             var val = $(this).val();
             var main_oskar = $('#main_ockar');
+            var ti_head = $('#title_head');
 
             console.log('Code='+val);
             console.log('Click change...');
@@ -19,9 +20,9 @@
                 data: "job="+val,
                 success: function (data) {
                     console.log('Выбор сделан!');
-                    console.log(data);
+
                     main_oskar.html(data);
-                    history.pushState({}, '', "{{ route('education') }}?sort="+val_+"@if (isset($_GET['page']))&page={{ $_GET['page'] }}@endif");
+                    history.pushState({}, '', "{{ route('list-vacancies', ['categories' => $categories->id]) }}?sort="+val+"@if (isset($_GET['page']))&page={{ $_GET['page'] }}@endif");
                 },
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -31,6 +32,30 @@
                     console.log('Error: ' + data);
                 }
             });
+
+            if ((val == '') || (val == '0')) {
+                title_head.html('Все категории');
+            } else {
+                $.ajax({
+                    type: "GET",
+                    url: "{{ route('list-vacancies', ['categories' => $categories->id]) }}",
+                    data: "job=" + val +"&title=1",
+                    success: function (data) {
+
+                        console.log(data);
+                    },
+
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+
+                    error: function (data) {
+                        data = JSON.stringify(data);
+                        console.log('Error: ' + data);
+                    }
+                });
+
+            }
         });
 
         $(document).on('click', '.js_send_it_button', function() {
@@ -129,11 +154,11 @@
     </section>
     <main class="main">
         <div class="container">
-            <div class="main__vacancies">
-                @if (isset($job))
-                    <h2 class="main__vacancies-title">Категория вакансий {{ $job }}</h2>
+            <div class="main__vacancies" >
+                @if (isset($Name_categori[0]->name))
+                    <h2 class="main__vacancies-title">Категория вакансий {{ $Name_categori[0]->name }}</h2>
                 @else
-                    <h2 class="main__vacancies-title">Все категории</h2>
+                    <h2 class="main__vacancies-title" id="title_head" name="title_head">Все категории</h2>
                 @endif
                 <div class="filters main__vacancies-filters">
                     <div class="filters__label" id="col-vo" name="col-vo">Показано @if ($Query_count < 3) {{$Query_count}} @else 3 @endif из @isset($Query_count) {{ $Query_count }} @else 0 @endisset результатов поиска</div>
@@ -150,9 +175,26 @@
                     </div>
                 </div>
 
-                <div id="main_ockar" class="main__vacancies" name="main_ockar" style="width:100%;">
+                <div class="main__vacancies" style="width:100%;" id="main_ockar" name="main_oskar">
+                @php $i = ($Query->currentPage() * $Query->perPage() - $Query->count() - 1) @endphp
+
                 @foreach ($Query as $Q)
+                    @foreach ($Reclama as $Rec)
+                        @if ($Rec->position == $i)
+                            <div class="main__vacancies-thing">
+                                <img src="{{ asset(Storage::url($Rec->image)) }}" alt="{{ $Rec->title }}" class="main__vacancies-thing-pic">
+                                <div class="main__vacancies-thing-body">
+                                    <h2>{{ $Rec->title }}</h2>
+                                    <div>
+                                        {!! $Rec->text !!}
+                                    </div>
+                                    <a href="{{ $Rec->link }}" class="button">Узнать больше</a>
+                                </div>
+                            </div>
+                        @endif
+                    @endforeach
                 <div class="main__vacancies-item main__employer-page-two-item">
+
                     <a href="{{ route('list-vacancies', ['categories' => $categories->id]) }}" class="back main__employer-page-two-item-back">
                         <svg>
                             <use xlink:href="{{ asset('images/sprite.svg#back') }}"></use>
@@ -161,12 +203,14 @@
                                 Вернуться к списку вакансий
                         </span>
                     </a>
+
                     <div class="main__employer-page-two-item-toper">
                         @if (isset($Q->employer))
                             <img src="{{ asset(Storage::url($Q->employer->logo)) }}" alt="{{ $Q->employer->name }}">
                         @endif
                         <span>@if (!empty($Q->name)) {{ $Q->name }} @endif</span>
                     </div>
+
                     <div class="main__employer-page-two-item-text">
                         <div class="main__employer-page-two-item-text-name">Судоходная компания ведет набор
                             специалистов на следующие должности:</div>
@@ -178,6 +222,7 @@
                         @endif
                        </div>
                     </div>
+
                     <div class="main__employer-page-two-item-text">
                         <div class="main__employer-page-two-item-text-name">Мы предлагаем:</div>
                         <div class="main__employer-page-two-item-text-body">
@@ -233,11 +278,12 @@
                         </button>
                     </div>
                 </div>
+                        @php $i++ @endphp
                 @endforeach
                     <div style="margin-top: 20px">
                         {{ $Query->appends($_GET)->links('paginate') }}
-                    </div>
-                </div><!-- конец -->
+                    </div><!-- конец -->
+                </div>
             </div>
         </div>
     </main>

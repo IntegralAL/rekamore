@@ -75,7 +75,8 @@
                                 <a href="{{ route('list-vacancies', ['categories' => $cat->id]) }}" class="vacancies__item">
                                     <span style="border-color:{{$colors[$i]}}">
                                         <b>{{ $cat->name }}</b>
-                                        <u>{{ $cat->min_salary }} &mdash; {{ $cat->max_salary }} ₽</u>
+                                        <u>@if (!empty($cat->min_salary)) {{ $cat->min_salary }} @else 0 @endif &mdash;
+                                            @if (!empty($cat->max_salary)) {{ $cat->max_salary }} @else 0 @endif ₽</u>
                                         <i>Вакансий: <span>{{ $cat->cnt }}</span></i>
                                     </span>
                                 </a>

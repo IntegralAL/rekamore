@@ -18,7 +18,7 @@
                        placeholder="Название вакансии" value="{{ old('name') ?? '' }}"
                 />
                 @error('name')
-                <span class="text-xs text-red-600 dark:text-red-400">
+                <span class="text-xs text-red-600">
                   {{ $message }}
                 </span>
                 @enderror
@@ -36,6 +36,22 @@
                     @foreach($job_titles as $job)
                         <option value="{{$job->id}}" @if (old('position_work') == $job->id) selected @endif >
                             {{ $job->name }} ({{$job->id}})
+                        </option>
+                    @endforeach
+                </select>
+            </label><br>
+
+            <label class="block mt-4 text-sm">
+                <span class="text-gray-700 dark:text-gray-400">
+                  Категории локации
+                </span>
+                <select
+                    class="block w-full mt-1 text-sm dark:text-gray-300 dark:border-gray-600 dark:bg-gray-700 form-multiselect focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray"
+                    name="category_id" id="category_id"
+                >
+                    @foreach($categories as $it)
+                        <option value="{{$it->id}}" @if (old('category_id') == $it->id) selected @endif >
+                            {{ $it->name }} ({{$it->id}})
                         </option>
                     @endforeach
                 </select>

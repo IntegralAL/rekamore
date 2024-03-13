@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Ad_employer;
 use App\Models\Ad_jobs;
+use App\Models\Category;
 use App\Models\Employer;
 use App\Models\Job_title;
 use App\Models\User;
@@ -77,14 +78,11 @@ class Ad_EmployersController extends Controller
         }
     }
 
-    /**
-     * Show the form for creating a new resource
-     * @return \Illuminate\Http\Response
-     */
     public function create()
     {
         $job_titles = Job_title::query()->active()->get();
-        return view('admin.ad_employers.add', compact('job_titles'));
+        $categories = Category::query()->get();
+        return view('admin.ad_employers.add', compact('job_titles', 'categories'));
     }
 
     /**
@@ -143,12 +141,12 @@ class Ad_EmployersController extends Controller
     {
         $sel = Array();
         $job_titles = Job_title::active()->get();
-
+        $categories = Category::query()->get();
         foreach ($ad_employer->jobs as $j) {
             $sel[] = $j->id;
         }
 
-        return view('admin.ad_employers.edit', compact('ad_employer', 'job_titles', 'sel'));
+        return view('admin.ad_employers.edit', compact('ad_employer', 'categories', 'job_titles', 'sel'));
     }
 
     /**
