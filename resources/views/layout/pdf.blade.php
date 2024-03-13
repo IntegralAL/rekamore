@@ -129,10 +129,12 @@
         }
 
         .main__resume-profile-info-title {
+            margin-bottom: 20px !important;
+            color: #3a3b3c;
+        }
+
+        .main__resume-profile-info-body-item {
             margin: 0px 0px 20px 0px;
-            margin-bottom: 50px;
-            font-weight: 700;
-            font-size: 30px;
         }
 
         .main__resume-profile-info-body-subtitle {
@@ -140,6 +142,34 @@
             margin: 0px 0px 10px 0px;
             font-weight: 700;
             font-size: 22px;
+        }
+
+        .main__resume-profile-info-body-inner {
+            margin: 0;
+            padding: 0;
+            font-size: 12px;
+        }
+
+        .main__resume-profile-info-body-inner li {
+            list-style-type: none;
+            margin: 0px 0px 20px 0px;
+        }
+
+        .main__resume-profile-info-body-inner b {
+            display: block;
+            margin: 0px 0px 6px 0px;
+            color: #377d87;
+            font-size: 14px;
+        }
+
+        .main__resume-profile-info-body-inner span {
+            display: block;
+        }
+
+        .main__resume-profile-info-body-inner a {
+            display: block;
+            text-decoration: none;
+            color: inherit;
         }
 
     </style>
