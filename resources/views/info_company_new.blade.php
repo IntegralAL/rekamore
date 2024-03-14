@@ -99,7 +99,12 @@
                     </div>
                 @endif
 
-                <img src="{{ asset(Storage::url($company[0]->logo)) }}" alt="{{ $company[0]->name_company }}" class="thing__pic">
+                @if (!empty($company[0]->logo))
+                    <img src="{{ asset(Storage::url($company[0]->logo)) }}" alt="{{ $company[0]->name_company }}" class="thing__pic">
+                @else
+                    <img src="{{ asset('images/logo_emp.png') }}" alt="{{ $company[0]->name_company }}" class="thing__pic">
+                @endif
+
                 <h1 class="thing__title">{{ $company[0]->name_company }}</h1>
                 <p class="thing__text">{{ $company[0]->text }}</p>
                 <div class="thing__buttons">
@@ -190,8 +195,11 @@
                                     @foreach ($job->ad_job as $item)
                                         <div class="main__employer-page-two-item">
                                             <div class="main__employer-page-two-item-toper">
-                                                <!-- end -->
-                                                <img src="{{ asset(Storage::url($company[0]->logo)) }}" alt="{{ $job->name }}">
+                                                @if (!empty($company[0]->logo))
+                                                    <img src="{{ asset(Storage::url($company[0]->logo)) }}" alt="{{ $job->name }}">
+                                                @else
+                                                    <img src="{{ asset('images/default_ship.jpg') }}" alt="{{ $job->name }}">
+                                                @endif
                                                 <span>{{ $job->name }}</span>
                                             </div>
                                             <div class="main__employer-page-two-item-title">{{ $item->flot }}</div>
