@@ -1,7 +1,14 @@
 @extends('layout.frontend', ['title' => 'Образование и образовательные программы - РекаМоре'])
 
 @section('scripts')
-
+    <script src="https://cdn.ckeditor.com/ckeditor5/23.0.0/classic/ckeditor.js"></script>
+    <script>
+        ClassicEditor
+            .create( document.querySelector( '#txtarea' ) )
+            .catch( error => {
+                console.error( error );
+            } );
+    </script>
 @endsection
 @section('content')
     <section class="cabinet">
@@ -118,7 +125,7 @@
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">О компании</label>
                                 <div class="form-group__item">
-                                    <textarea name="text" class="textarea" required>{{ old('text') ?? $Employer[0]->text ?? '' }}</textarea>
+                                    <textarea name="text" id="txtarea" name="txtarea" class="textarea ckeditor" required>{{ old('text') ?? $Employer[0]->text ?? '' }}</textarea>
                                     @error('text')
                                     <span class="text-xs text-red-600">
                                           {{ $message }}
