@@ -27,7 +27,7 @@
 
                 </div>
 
-                <form class="cabinet__body" action="{{ route('employer.vac_save') }}" method="POST">
+                <form class="cabinet__body" action="{{ route('employer.vacancy_save_me', ['ad_employer' => $ad_employer]) }}" method="POST">
                     @csrf
                     <input type="hidden" name="employer_id" value="{{ $Employer->id }}"/>
                     <div class="cabinet__body-item">
@@ -74,6 +74,31 @@
                             </div>
 
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                                <label class="form-group__label">Категория (локация)</label>
+                                <div class="form-group__item">
+                                    <div class="select">
+                                        <select class="js-select2" name="category_id" id="category_id">
+                                            @php $i = 1 @endphp
+                                            @if ($categories->count())
+                                                @foreach($categories as $j)
+                                                    @if ($i == 1) <option selected> Выберите категорию из списка</option>
+                                                    @else
+                                                        <option value="{{ $j->id }}">{{ $j->name }}</option>
+                                                    @endif
+                                                    @php $i++ @endphp
+                                                @endforeach
+                                            @endif
+                                        </select>
+                                        @error('category_id')
+                                        <span class="text-xs text-red-600 dark:text-red-400">
+                                              {{ $message }}
+                                        </span>
+                                        @enderror
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Телефон</label>
                                 <div class="form-group__item">
                                     <input type="text" class="input" name="telephone" id="telephone" value="{{ old('telephone') ?? $Employer->telephone ?? '' }}" placeholder="Свой телефон">
@@ -97,10 +122,10 @@
                                 </div>
                             </div>
 
-                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                            <!--<div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Зарплата среднестатистическая</label>
                                 <div class="form-group__item">
-                                    <input type="text" class="input" name="salary" id="salary" value="{{ old('salary') ?? '' }}" placeholder="Среднестатистическая зарплата">
+                                    <input type="text" class="input" name="salary" id="salary" value="old('salary') ?? '' }}" placeholder="Среднестатистическая зарплата">
                                     @error('salary')
                                     <span class="text-xs text-red-600">
                                           {{ $message }}
@@ -112,7 +137,7 @@
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Минимальная зарплата</label>
                                 <div class="form-group__item">
-                                    <input type="text" class="input" name="min_salary" id="min_salary" value="{{ old('min_salary') ?? '' }}" placeholder="Минимальная зарплата">
+                                    <input type="text" class="input" name="min_salary" id="min_salary" value=" old('min_salary') ?? '' }}" placeholder="Минимальная зарплата">
                                     @error('min_salary')
                                     <span class="text-xs text-red-600">
                                           {{ $message }}
@@ -124,7 +149,7 @@
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Максимальная зарплата</label>
                                 <div class="form-group__item">
-                                    <input type="text" class="input" name="max_salary" id="max_salary" value="{{ old('max_salary') ?? '' }}" placeholder="Максимальная зарплата">
+                                    <input type="text" class="input" name="max_salary" id="max_salary" value=" old('max_salary') ?? '' }}" placeholder="Максимальная зарплата">
                                     @error('salary')
                                     <span class="text-xs text-red-600 dark:text-red-400">
                                           {{ $message }}
@@ -136,7 +161,7 @@
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Город-регион</label>
                                 <div class="form-group__item">
-                                    <input type="text" class="input" name="city" id="city" value="{{ old('city') ?? $Employer[0]->city ?? '' }}" placeholder="Севастополь">
+                                    <input type="text" class="input" name="city" id="city" value=" old('city') ?? $Employer[0]->city ?? '' }}" placeholder="Севастополь">
                                     @error('city')
                                     <span class="text-xs text-red-600">
                                           {{ $message }}
@@ -148,7 +173,7 @@
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Мощность</label>
                                 <div class="form-group__item">
-                                    <input type="text" class="input" name="power" id="power" value="{{ old('power') ?? '' }}" placeholder="POWER-45">
+                                    <input type="text" class="input" name="power" id="power" value=" old('power') ?? '' }}" placeholder="POWER-45">
                                     @error('power')
                                     <span class="text-xs text-red-600">
                                           {{ $message }}
@@ -160,7 +185,7 @@
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Суточные выплаты</label>
                                 <div class="form-group__item">
-                                    <input type="text" class="input" name="sytki" id="sytki" value="{{ old('sytki') ?? '' }}" placeholder="2000">
+                                    <input type="text" class="input" name="sytki" id="sytki" value=" old('sytki') ?? '' }}" placeholder="2000">
                                     @error('power')
                                     <span class="text-xs text-red-600">
                                           {{ $message }}
@@ -172,21 +197,21 @@
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Начало отплытия</label>
                                 <div class="form-group__item">
-                                    <input type="text" class="input" name="start" id="start" value="{{ old('start') ?? '' }}" placeholder="20 сентября 2024">
+                                    <input type="text" class="input" name="start" id="start" value=" old('start') ?? $Employer->ads->start ?? '' }}" placeholder="20 сентября 2024">
                                     @error('power')
                                     <span class="text-xs text-red-600">
                                           {{ $message }}
                                     </span>
                                     @enderror
                                 </div>
-                            </div>
+                            </div>-->
 
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Корабль для посадки</label>
                                 <div class="form-group__item">
                                     <div class="select">
                                         <select class="js-select2" name="flot" id="flot">
-                                            <option value="" selected> Не указан корабль</option>
+
                                             @if ($Employer->flots->count())
                                                 @foreach($Employer->flots as $j)
                                                     <option value="{{ $j->name }}">{{ $j->name }} ({{ $j->id }})</option>
@@ -214,17 +239,17 @@
                                 </div>
                             </div>
 
-                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                            <!--<div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Дополнительная информация</label>
                                 <div class="form-group__item">
-                                    <textarea class="textarea" name="description" id="description">{{ old('description') ?? '' }}</textarea>
-                                    @error('text')
+                                    <textarea class="textarea" name="description" id="description"> old('description') ?? '' }}</textarea>
+                                    @error('description')
                                     <span class="text-xs text-red-600">
                                           {{ $message }}
                                     </span>
                                     @enderror
                                 </div>
-                            </div>
+                            </div>-->
                         </div>
                         <a class="button cabinet__submit" href="{{ route('employer.vacancy_list') }}">Назад</a>
                         <button type="submit" class="button cabinet__submit">Опубликовать</button>

@@ -179,14 +179,20 @@
 <section class="thing thing_pdf">
     <div class="container">
         <div class="thing__profile">
-            <img src="{{ asset('images/face.jpg') }}" alt="" class="thing__profile-photo">
+            <img src="{{ asset(Storage::url($Query[0]['photo'])) }}" alt="" class="thing__profile-photo">
             <div class="thing__profile-body">
+<<<<<<< HEAD
                 <h1 class="thing__title">Назаров Платон Фёдорович</h1>
                 <div style="clear:both;"></div>
                 <p class="thing__text">Сложно сказать, почему ключевые особенности структуры проекта рассмотрены
                     исключительно в разрезе маркетинговых и финансовых предпосылок.</p>
                 <p class="thing__text">Сложно сказать, почему ключевые особенности структуры проекта рассмотрены
                 исключительно в разрезе маркетинговых и финансовых предпосылок.</p>
+=======
+                <h1 class="thing__title">{{ $Query[0]['users']['surname']." ".$Query[0]['users']['name_man']." ".$Query[0]['users']['surname2'] }}</h1>
+                <div style="clear:both;"></div>
+                <p class="thing__text">{{ $Query[0]['text'] }}</p>
+>>>>>>> 7571b20fd5c13ed6f79784db64504d6f9f64f2de
             </div>
         </div>
     </div>
@@ -201,111 +207,109 @@
                     <div class="main__spoiler-body">
                         <table class="main__table">
                             <thead>
-                                <tr>
-                                    <th colspan="2">Основная информация</th>
-                                </tr>
+                            <tr>
+                                <th colspan="2">Основная информация</th>
+                            </tr>
                             </thead>
                             <tbody>
                             <tr>
                                 <td>Имя:</td>
-                                <td><b>Оксана</b></td>
+                                <td><b>{{ $Query[0]['users']['name_man'] }}</b></td>
                             </tr>
                             <tr>
                                 <td>Должность:</td>
-                                <td><b>Повар</b></td>
+                                <td>
+                                    @foreach ($Query[0]['job_titles'] as $it)
+                                    <b>{{ $it['name'] }}</b><br>
+                                    @endforeach
+                                </td>
                             </tr>
                             <tr>
                                 <td>Телефон:</td>
-                                <td><b><a href="#">+7 (000) 123 45 67</a></b></td>
+                                <td><b><a>{{ $Query[0]['telephone'] }}</a></b>
+                                    <b><a>{{ $Query[0]['telephone2'] }}</a></b>
+                                </td>
                             </tr>
                             <tr>
                                 <td>E-mail:</td>
-                                <td><b><a href="#">info@rekamore.su</a></b></td>
+                                <td><b><a>{{ $Query[0]['email'] }}</a></b></td>
                             </tr>
                             <tr>
                                 <td>Возраст:</td>
-                                <td><b>30</b></td>
+                                <td><b>{{ $Query[0]['old_year'] }}</b></td>
                             </tr>
                             <tr>
                                 <td>Статус:</td>
-                                <td><b>Ищу работу</b></td>
+                                <td>
+                                    @php $code = $Query[0]['status_work']; @endphp
+                                    <b>@if ($code == 0) Ищу работу @elseif($code == 1) Не указано @else Не ищу работу @endif</b></td>
                             </tr>
                             <tr>
                                 <td>Город проживания:</td>
-                                <td><b>Петропавловск-камчатский</b></td>
+                                <td><b>{{ $Query[0]['city'] }}</b></td>
                             </tr>
                             <tr>
                                 <td>Уровень английского:</td>
-                                <td><b>Не указано</b></td>
+                                <td><b>{{ $Query[0]['en_is'] }}</b></td>
                             </tr>
                             <tr>
                                 <td>Опыт работы:</td>
-                                <td><b>1 год</b></td>
+                                <td><b>{{ $Query[0]['old_year'] }}</b></td>
                             </tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
                 <div class="main__spoiler">
-                    <!-- <button type="button" class="main__spoiler-toper js-toggle">Сертификаты / документы</button> -->
+
                     <div class="main__spoiler-body">
                         <table class="main__table">
                             <thead>
-                                <tr>
-                                    <th colspan="2">Сертификаты / документы</th>
-                                </tr>
+                            <tr>
+                                <th colspan="2">Сертификаты / документы</th>
+                            </tr>
                             </thead>
                             <tbody>
-                            <tr>
-                                <td>Среднее специальное образование</td>
-                                <td><a href="#">Ссылка на диплом</a></td>
-                            </tr>
-                            <tr>
-                                <td>Курсы повышения квалификации</td>
-                                <td><a href="#">Ссылка на диплом</a></td>
-                            </tr>
-                            <tr>
-                                <td>Прохождение переподготовки</td>
-                                <td><a href="#">Ссылка на сертификат</a></td>
-                            </tr>
+                                @if (count($Query[0]['sertificate']))
+                                    @foreach($Query[0]['sertificate'] as $it)
+                                        <tr>
+                                            <td>{{ $it['name']." ".$it['education']  }}</td>
+                                            <td><a>{{ date('d.m.Y H:i:s', strtotime($it['date_begin']))."-".date('d.m.Y H:i:s', strtotime($it['end_begin'])) }}</a></td>
+                                        </tr>
+                                    @endforeach
+                                @else
+                                    <tr>
+                                        <td> - </td>
+                                        <td> - </td>
+                                    </tr>
+                                @endif
                             </tbody>
                         </table>
                     </div>
                 </div>
                 <div class="main__spoiler">
-                    <!-- <button type="button" class="main__spoiler-toper js-toggle">Опыт работы</button> -->
+
                     <div class="main__spoiler-body">
                         <table class="main__table main__table_three">
                             <thead>
-                                <tr>
-                                    <th colspan="3">Опыт работы</th>
-                                </tr>
+                            <tr>
+                                <th colspan="3">Опыт работы</th>
+                            </tr>
                             </thead>
                             <tbody>
-                            <tr>
-                                <td>Июнь 2019 — по настоящее время
-                                    <br>4 года 10 месяцев</td>
-                                <td><b>ООО "Невский мазут"</b>
-                                    Санкт-Петербург</td>
-                                <td><b>Вахтенный механик (танкер)</b>
-                                    Переведён на т/х " SULA " в должности Вахтенный механик. Полный комплект морских документов для работы на нефтеналивных судах ( диплом без ограничений ).</td>
-                            </tr>
-                            <tr>
-                                <td>Октябрь 2014 — по настоящее время
-                                    <br>9 лет 6 месяцев</td>
-                                <td><b>ООО "Невский мазут"</b>
-                                    Санкт-Петербург</td>
-                                <td><b>Сменный механик (танкер)</b>
-                                    Ремонт и эксплуатация судовых энергетических установок . Работа с документами, топливными отчётами. Управление персоналом.</td>
-                            </tr>
-                            <tr>
-                                <td>Январь 2012 — октябрь 2014
-                                    <br>2 года 10 месяцев</td>
-                                <td><b>ООО "Портовый флот"</b>
-                                    Санкт-Петербург</td>
-                                <td><b>Моторист-матрос-котельный машинист.</b>
-                                    Эксплуатация, ремонт судовых механизмов, несение вахты.</td>
-                            </tr>
+                                @if (count($Query[0]['place_worker']) > 0)
+                                    @foreach($Query[0]['place_worker'] as $it)
+                                        <tr>
+                                            <td>{{ $it['begin_work']." - ".$it['end_work'] }}
+                                                </td>
+                                            <td><b>{{ $it['name_company'] }}</b>
+                                                </td>
+                                            <td><b>{{ $it['job_title'] }}</b>
+                                                Судно: {{ $it['teplohod'] }}
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                @endif
                             </tbody>
                         </table>
                     </div>
@@ -313,58 +317,35 @@
             </div>
             <div class="main__resume-profile-about">
                 <h2 class="main__resume-profile-about-title">О себе</h2>
-                <p class="main__resume-profile-about-text">Привет! Меня зовут Саша, мне 41 год, женат, имею 3
-                    детей.Большой опыт на Азимутальных буксирах(ВРК). Большой опыт портовых работ:
-                    швартовки/отшвартовки, доставка/снятие лоцманов, доставка снабжения. Буксировка барж,
-                    плавкранов.Есть опыт морской буксировки.Знание ПК, офисных програм и т.д.Коммуникабелен,
-                    вредных привычек не имею, легко обучаем.</p>
-                <p class="main__resume-profile-about-text">Привет! Меня зовут Саша, мне 41 год, женат, имею 3
-                    детей.Большой опыт на Азимутальных буксирах(ВРК). Большой опыт портовых работ:
-                    швартовки/отшвартовки, доставка/снятие лоцманов, доставка снабжения. Буксировка барж,
-                    плавкранов.Есть опыт морской буксировки.Знание ПК, офисных програм и т.д.Коммуникабелен,
-                    вредных привычек не имею, легко обучаем.</p>
-                <!-- <div class="button main__resume-profile-about-button">Написать сообщение</div> -->
+                <p class="main__resume-profile-about-text">{{ $Query[0]['text'] }}</p>
             </div>
             <div class="main__resume-profile-info">
                 <h2 class="main__resume-profile-info-title">Данные о прошлых компаниях</h2>
                 <div class="main__resume-profile-info-body">
-                    <div class="main__resume-profile-info-body-item">
-                        <h3 class="main__resume-profile-info-body-subtitle">Судоходное агентство “Транс-Флот”</h3>
-                        <ul class="main__resume-profile-info-body-inner">
-                            <li>
-                                <b>Руководитель</b>
-                                <span>Егоров Тимур Николаевич</span>
-                            </li>
-                            <li>
-                                <b>Телефон того, кто может дать рекомендацию</b>
-                                <span>
-                                        <a href="#">+7 (000) 123 45 67</a>
-                                        <a href="#">+7 (000) 123 45 67</a>
-                                    </span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="main__resume-profile-info-body-item">
-                        <h3 class="main__resume-profile-info-body-subtitle">Аквамарин Шип Менеджмент</h3>
-                        <ul class="main__resume-profile-info-body-inner">
-                            <li>
-                                <b>Руководитель</b>
-                                <span>Федотов Артём Никитич</span>
-                            </li>
-                            <li>
-                                <b>Телефон того, кто может дать рекомендацию</b>
-                                <span>
-                                        <a href="#">+7 (000) 123 45 67</a>
-                                        <a href="#">+7 (000) 123 45 67</a>
-                                    </span>
-                            </li>
-                        </ul>
-                    </div>
+                    @if ((isset($Query[0]['prev_company'])) && (count($Query[0]['prev_company']) > 0))
+                        @foreach ($Query[0]['prev_company'] as $it)
+                            <div class="main__resume-profile-info-body-item">
+                                <h3 class="main__resume-profile-info-body-subtitle">{{ $it['name_company'] }}</h3>
+                                <ul class="main__resume-profile-info-body-inner">
+                                    <li>
+                                        <b>Руководитель</b>
+                                        <span>{{ $it['direct'] }}</span>
+                                    </li>
+                                    <li>
+                                        <b>Телефон того, кто может дать рекомендацию</b>
+                                        <span>
+                                                <a>{{ $it['telephone'] }}</a>
+                                                <a>{{ $it['telephone2'] }}</a>
+                                        </span>
+                                    </li>
+                                </ul>
+                            </div>
+                        @endforeach
+                    @endif
                 </div>
             </div>
         </div>
     </div>
 </main>
 </body>
-
 </html>

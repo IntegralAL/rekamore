@@ -49,7 +49,6 @@
         $(document).ready(function(){
             var sel = $('#select2-sort_ajax-container');
             var key = getUrlParameter('sort');
-
             if (key !=='') {
                 console.log(key);
                 switch (key) {
@@ -153,18 +152,22 @@
                         </span>
                     </div>
                 </div>
+
                 <div class="main__employer-page-item">
                     <b>Описание</b>
                     <span>
-                          {{ $company[0]->text }}
+                          {!! $company[0]->text !!}
                     </span>
                 </div>
+
                 <div>
+
                     <div class="main__employer-page-tabs">
                         <button type="button" class="main__employer-page-tabs-item active"
                                 data-tab="1">Флот</button>
                         <button type="button" class="main__employer-page-tabs-item" data-tab="2">Вакансии</button>
                     </div>
+
                     <div class="main__employer-page-body">
                         <div class="main__employer-page-body-item showed" data-body="1">
                             <div class="main__employer-page-one">
@@ -179,6 +182,7 @@
                                 @endif
                             </div>
                         </div>
+
 
                         <div class="main__employer-page-body-item" data-body="2">
                             <div class="main__employer-page-two">

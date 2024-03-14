@@ -253,13 +253,6 @@
                     </div>
                 </div>
 
-
-
-
-
-
-
-
                 <div class="main__resume-profile-review">
                     <form action="{{ route('stars_answer') }}" method="POST">
                     @csrf

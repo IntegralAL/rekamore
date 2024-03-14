@@ -44,15 +44,13 @@
                     @guest
 
                     @else
-                    <button class="header__notifs header__notifs_actived">
+                    <a href="@if ($UserId->is_worker) {{ route('worker.cabinet') }} @else {{ route('employer.cabinet') }} @endif" class="header__notifs header__notifs_actived">
                         <svg>
                             <use xlink:href="{{ asset('images/sprite.svg#ring') }}"></use>
                         </svg>
                         <span>Уведомления</span>
-                    </button>
-                    <a href="@if ($UserId->is_worker) {{ route('worker.cabinet') }} @else {{ route('employer.cabinet') }} @endif" class="header__notifs">
-                        Кабинет
                     </a>
+
                     @endguest
                     <div class="header__right-line"></div>
                     <button class="header__burger">
@@ -234,13 +232,15 @@
 
 <div hidden> <!-- BEGIN MODALS WRAPPER -->
     <!-- Соискатель отправляет сообщение работодателю -->
-    @include('modals.send_worker')
+    @include('modals.send_worker_new')
 
     <!-- Работодатель отправляет сообщение соискателю -->
-    @include('modals.send_employer')
+    @include('modals.send_employer_new')
 
     <!-- Сообщение-предупреждение о том, что сообщения только можно отправить авторизованным пользователям -->
     @include('modals.send_message_noaut')
+
+    @include('modals.send_message_noaut2')
 
     <!-- Форма авторизации -->
     @include('modals.send_login')

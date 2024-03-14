@@ -1,6 +1,6 @@
 <div id="send" class="modal">
     <div class="modal__body">
-        <div class="modal__title">Отправить сообщение "Наяда"</div>
+        <div class="modal__title">Отправить сообщение работодателю</div>
         <div class="modal__text">Если у вас возникли вопросы насчет вакансии, вы можете задать их работодателю</div>
         <form class="modal__form">
             <div class="modal__form-item error">
