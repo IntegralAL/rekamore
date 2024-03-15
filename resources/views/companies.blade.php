@@ -123,9 +123,13 @@
                     <div class="main__employers-item">
                                 <span class="main__employers-item-inner">
                                     @if (!empty($emp->logo))
-                                        <img src="{{ asset(Storage::url($emp->logo)) }}" alt="{{ $emp->name_company }}" class="main__employers-item-pic">
+                                        <a href="{{ route('info_company', ['company' => $emp->id]) }}">
+                                            <img src="{{ asset(Storage::url($emp->logo)) }}" alt="{{ $emp->name_company }}" class="main__employers-item-pic">
+                                        </a>
                                     @else
-                                        <img src="{{ asset('images/default_ship.jpg') }}" alt="{{ $emp->name_company }}" class="main__employers-item-pic">
+                                        <a href="{{ route('info_company', ['company' => $emp->id]) }}">
+                                            <img src="{{ asset('images/default_ship.jpg') }}" alt="{{ $emp->name_company }}" class="main__employers-item-pic">
+                                        </a>
                                     @endif
                                     <span class="main__employers-item-body">
                                         <b>{{ $emp->name_company }}</b>
