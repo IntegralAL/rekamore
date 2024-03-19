@@ -566,6 +566,7 @@ Route::group([
     // 13 страница - Удаление профиля
     Route::get('cabinet/delete-people', [EmployerController::class, 'delete_people'])->name('delete_people');
     Route::get('cabinet/action-delete-people', [EmployerController::class, 'action_delete_user'])->name('action_delete_user');
+    Route::get('cabinet/action-ajax-delete-people', [EmployerController::class, 'ajax_delete_user'])->name('ajax_delete_user');
 
     // Отправил сообщение
     Route::post('сообщение/', [EmployerController::class, 'new_message'])->name('new_message');

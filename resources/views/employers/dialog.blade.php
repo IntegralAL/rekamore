@@ -57,9 +57,9 @@
             </ul>
             <div class="cabinet__wrapper">
                 <div class="cabinet__side">
-                    <div class="cabinet__side-toper">
+
                         @include('employers.emblema')
-                    </div>
+
                     @include('employers.menu', ['item' => 5])
                 </div>
                 <div class="cabinet__body">

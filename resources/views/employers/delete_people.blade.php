@@ -1,7 +1,46 @@
 @extends('layout.frontend', ['title' => 'Удаление пользователя - РекаМоре'])
 
 @section('scripts')
+  <script>
+      console.log('Validation password');
+      $(document).on('submit', '#form_del', function() {
+          var this_ = $(this);
+          var email = $('#email').val();
+          var password = $('#password').val();
 
+          $.ajax({
+              type: "GET",
+              url: "{{ route('employer.ajax_delete_user') }}",
+              data: "email=" + email + "&password=" + password +"&preview=1",
+              success: function (data) {
+                  console.log('Предупреждение!');
+                  let d = JSON.parse(data);
+
+                  if(typeof d['SUCCESS'] !== "undefined") {
+                      $('#password_delete').val(d['password']);
+                      $('#email_delete').val(d['email']);
+                      $('#button_submit_hidden').click();
+                      console.log(d['SUCCESS']);
+                  }
+
+                  if (typeof d['ERROR'] !== "undefined") {
+                      console.log(d['ERROR']);
+                      $('#block_light').css('display', 'block');
+                      $('#mess_arr').html(d['ERROR']);
+                  }
+              },
+              headers: {
+                  'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+              },
+              error: function (data) {
+                  data = JSON.stringify(data);
+                  console.log('Error: ' + data);
+                  $('#mess_arr').html(data);
+              }
+          });
+          return false;
+      });
+  </script>
 @endsection
 
 @section('content')
@@ -12,12 +51,11 @@
                 <li><b>Личный кабинет</b></li>
             </ul>
             <div class="cabinet__wrapper">
+
                 <div class="cabinet__side">
                     <div class="cabinet__side-toper">
                         @include('employers.emblema')
-
                     </div>
-
                     @include('employers.menu', ['item' => 13])
                 </div>
 
@@ -31,8 +69,16 @@
                             </svg>
                             <span>Это действие не может быть отменено!</span>
                         </div>
-                        @include('messages_error')
-                        <form class="cabinet__inputs" action="{{ route('employer.action_delete_user') }}" method="GET">
+
+                        <div class="notify" id="block_light" name="block_light" style="display:none">
+                            <svg>
+                                <use xlink:href="{{ asset('images/sprite.svg#i') }}"></use>
+                            </svg>
+                            <span id="mess_arr" name="mess_arr">
+                            </span>
+                        </div>
+
+                        <form class="cabinet__inputs" id="form_del" name="form_del" method="GET">
                             @csrf
                             <input type="hidden" name="email" id="email" value="{{ $login }}"/>
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
@@ -52,7 +98,8 @@
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <div class="buttons">
                                     <a href="{{ route('employer.cabinet') }}" class="button">Отменить</a>
-                                    <button type="submit"  class="button button_light">Удалить профиль</button>
+                                    <button type="submit" id="button_submit"  class="button button_light">Удалить профиль</button>
+                                    <button style="display:none;" type="submit" id="button_submit_hidden" data-fancybox data-src="#delete" data-options='{"touch":false,"autoFocus":false}'  class="button button_light">Удалить профиль</button>
                                 </div>
                             </div>
                         </form>

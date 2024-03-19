@@ -15,7 +15,6 @@
                 <div class="cabinet__side">
                     <div class="cabinet__side-toper">
                         @include('employers.emblema')
-
                     </div>
 
                     @include('employers.menu', ['item' => 9])

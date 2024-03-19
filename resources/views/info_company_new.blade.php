@@ -179,15 +179,22 @@
                                 @if ($company[0]->flots->count())
                                     @foreach ($company[0]->flots as $flot)
                                         <a href="" class="main__employer-page-one-item">
-                                            <img src="{{ asset(Storage::url($flot->image)) }}" alt="{{ $flot->name }}">
+                                            @if (!empty($flot->image))
+                                                <img src="{{ asset(Storage::url($flot->image)) }}" alt="{{ $flot->name }}">
+                                            @else
+                                                <img src="{{ asset('images/default_ship.jpg') }}" alt="{{ $flot->name }}">
+                                            @endif
+                                            <b>{{ $flot->name }}</b>
                                             <b>{{ $flot->region }}</b>
+                                            <span><i>DWT</i> {{ $flot->DWT }}</span>
+                                            <span><i>Мощность ГД</i> {{ $flot->POWER_GD }}</span>
+                                            <span><i>IMO</i> {{ $flot->IMO }}</span>
                                             <span>{{ $flot->power }}</span>
                                         </a>
                                     @endforeach
                                 @endif
                             </div>
                         </div>
-
 
                         <div class="main__employer-page-body-item" data-body="2">
                             <div class="main__employer-page-two">

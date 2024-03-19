@@ -20,14 +20,7 @@
             <div class="cabinet__wrapper">
                 <div class="cabinet__side">
                     <div class="cabinet__side-toper">
-                        <div class="cabinet__side-toper-pic">
-                            @if (!empty($Employer[0]->logo))
-                                <img src="{{ asset(Storage::url($Employer[0]->logo)) }}" width="150" alt="{{ $Employer[0]->name_company }}">
-                            @else
-                                <img src="{{ asset('images/logo_emp.png') }}" width="150" alt="{{ $Employer[0]->name_company }}"/>
-                            @endif
-                        </div>
-                        <b>{{ $Employer[0]->name_company }}</b>
+                        @include('employers.emblema')
                     </div>
 
                     @include('employers.menu', ['item' => 1])
@@ -235,6 +228,39 @@
                                         @enderror
                                     </div>
                                 </div>
+                                <div class="form-group">
+                                    <label class="form-group__label">DWT</label>
+                                    <div class="form-group__item">
+                                        <input type="text" name="DWT" id="flot_DWT" class="input" placeholder="4000 т">
+                                        @error('DWT')
+                                        <span class="text-xs text-red-600">
+                                            {{ $message }}
+                                        </span>
+                                        @enderror
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-group__label">Мощность ГД</label>
+                                    <div class="form-group__item">
+                                        <input type="text" name="POWER_GD" id="flot_POWER_GD" class="input" placeholder="14000 кВт">
+                                        @error('POWER_GD')
+                                        <span class="text-xs text-red-600">
+                                            {{ $message }}
+                                        </span>
+                                        @enderror
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-group__label">IMO</label>
+                                    <div class="form-group__item">
+                                        <input type="text" name="IMO" id="flot_IMO" class="input" placeholder="8814275">
+                                        @error('IMO')
+                                        <span class="text-xs text-red-600">
+                                            {{ $message }}
+                                        </span>
+                                        @enderror
+                                    </div>
+                                </div>
                                 <button type="submit" class="button" id="ajax_flot" name="ajax_flot">Добавить флот</button>
                             </div>
 
@@ -256,7 +282,11 @@
                                             <img src="{{ asset('images/default_ship.jpg') }}" alt="{{ $it->name }}"/>
                                         @endif
                                         <b>{{ $it->name }}</b>
-                                        <span>{{ $it->text }}</span>
+                                        <span>{{ $it->region }}</span>
+                                        <span><i>DWT</i>{{ $it->DWT }}</span>
+                                        <span><i>Мощность ГД</i>{{ $it->POWER_GD }}</span>
+                                        <span><i>IMO</i>{{ $it->IMO }}</span>
+                                        <span>{{ $it->power }}</span>
                                     </div>
                                  @endforeach
                               @endif
@@ -266,6 +296,8 @@
                 </div>
             </div>
         </div>
+
     </section>
-    </div> <!-- END TOP WRAPPER -->
+</div>
+    <!-- END TOP WRAPPER -->
 @endsection

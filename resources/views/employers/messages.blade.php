@@ -1,5 +1,4 @@
 @extends('layout.frontend', ['title' => 'Сообщения от пользователей - РекаМоре'])
-
 @section('scripts')
     <script>
         console.log('Test system');
@@ -59,8 +58,8 @@
                 <div class="cabinet__side">
                     <div class="cabinet__side-toper">
                         @include('employers.emblema')
-
                     </div>
+
 
                     @include('employers.menu', ['item' => 5])
                 </div>
