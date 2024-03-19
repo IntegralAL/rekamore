@@ -89,6 +89,19 @@
                                     @enderror
                                 </div>
                             </div>
+
+                            <div class="cabinet__inputs-item form-group">
+                                <label class="form-group__label">Электронная почта (alt)</label>
+                                <div class="form-group__item">
+                                    <input type="email" name="email_2" class="input" placeholder="info@rekamore.su" value="{{ old('email_2') ?? $Employer[0]->email_2 ?? '' }}">
+                                    @error('email')
+                                    <span class="text-xs text-red-600">
+                                          {{ $message }}
+                                    </span>
+                                    @enderror
+                                </div>
+                            </div>
+
                             <div class="cabinet__inputs-item form-group">
                                 <label class="form-group__label">Номер телефона</label>
                                 <div class="form-group__item">
@@ -100,6 +113,19 @@
                                     @enderror
                                 </div>
                             </div>
+
+                            <div class="cabinet__inputs-item form-group">
+                                <label class="form-group__label">Номер телефона (alt)</label>
+                                <div class="form-group__item">
+                                    <input type="tel" name="telephone_2" class="input" placeholder="+7 (___) ___-__-__" value="{{ old('telephone_2') ?? $Employer[0]->telephone_2 ?? '' }}">
+                                    @error('telephone')
+                                    <span class="text-xs text-red-600">
+                                          {{ $message }}
+                                    </span>
+                                    @enderror
+                                </div>
+                            </div>
+
                             <div class="cabinet__inputs-item form-group">
                                 <label class="form-group__label">Адрес компании</label>
                                 <div class="form-group__item">

@@ -30,7 +30,9 @@ class Employer extends Model
         'category',
         'comment_admin',
         'code',
-        'status_hidden'
+        'status_hidden',
+        'email_2',
+        'telephone_2'
         ];
 
     /*
