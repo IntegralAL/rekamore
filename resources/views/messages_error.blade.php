@@ -12,7 +12,7 @@
         <svg>
             <use xlink:href="{{ asset('images/sprite.svg#i') }}"></use>
         </svg>
-        <span>
+        <span id="mess_arr" name="mess_arr">
             @foreach ($errors->all() as $error)
                 {{ $error }}<br>
             @endforeach

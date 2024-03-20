@@ -58,14 +58,9 @@
             <div class="cabinet__wrapper">
                 <div class="cabinet__side">
                     <div class="cabinet__side-toper">
-                        <div class="cabinet__side-toper-pic">
-                            @if (isset($employer->logo))
-                                <img src="{{ asset(Storage::url($employer->logo)) }}" width="150" alt="{{ $employer->name_company }}">
-                            @else
-                                <img src="{{ asset('images/logo_emp.png') }}" width="150" alt="{{ $employer->name_company }}"/>
-                            @endif
-                        </div>
-                        <b>{{ $employer->name_company }}</b>
+
+                            @include('employers.emblema')
+
                     </div>
 
                     @include('employers.menu', ['item' => 4])

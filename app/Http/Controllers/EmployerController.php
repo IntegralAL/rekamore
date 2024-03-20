@@ -571,6 +571,24 @@ class EmployerController extends Controller
         }
     }
 
+    public function ajax_delete_user(Request $request) {
+        $Answer = $request->all();
+        $user_id = Auth()->user()->id;
+        $request->validate([
+            'password' => 'required|string',
+        ]);
+        $credentials = $request->only('email', 'password');
+        if (Auth::attempt($credentials)) {
+
+            return json_encode(Array('SUCCESS' => 'Вы успешно удалили свой аккаунт',
+                                     'email' => $request->get('email'),
+                                     'password' => $request->get('password')));
+        } else {
+            return json_encode(Array('ERROR' => 'Неверный пароль! Нужен корректный пароль'));
+        }
+    }
+
+
     // FAQ - Вопросы/ответы для работодателей и соискателей
     public function faq() {
         return view('employers.faq');

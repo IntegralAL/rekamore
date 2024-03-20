@@ -15,6 +15,10 @@ class Flot extends Model
         'text',
         'image',
         'region',
-        'power'
+        'power',
+        'DWT',
+        'POWER_GD',
+        'IMO',
+        'DW'
     ];
 }
