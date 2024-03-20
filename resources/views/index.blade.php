@@ -102,20 +102,22 @@
                     @php
                         $rec = 0;
                         $count = $employers->count();
+
                     @endphp
+
                     @foreach($employers as $emp)
                         @php $rec++ @endphp
                         @if (($rec==1) || ($rec==5) || ($rec==9) || ($rec==13) || ($rec==17))
                             <div class="swiper-slide">
                                 <div class="employer__item">
                         @endif
-                            @if (!empty($emp->logo))
-                            <a href="{{ route('ad-employer', ['ad_employer' => $emp->id]) }}">
-                                <img src="{{ asset(Storage::url($emp->logo)) }}" alt="{{ $emp->name_company }}">
+                            @if (!empty($emp->employer->logo))
+                            <a href="{{ route('ad-employer', ['ad_employer' => $emp->employer->id]) }}">
+                                <img src="{{ asset(Storage::url($emp->employer->logo)) }}" alt="{{ $emp->employer->name_company }}">
                             </a>
                             @else
-                                <a href="{{ route('ad-employer', ['ad_employer' => $emp->id]) }}">
-                                    <img src="{{ asset('images/logo_emp.png') }}" alt="{{ $emp->name_company }}">
+                                <a href="{{ route('ad-employer', ['ad_employer' => $emp->employer->id]) }}">
+                                    <img src="{{ asset('images/logo_emp.png') }}" alt="{{ $emp->employer->name_company }}">
                                 </a>
                             @endif
                         @if (($rec==4) || ($rec==8) || ($rec==12) || ($rec==16) || ($rec==20) || ($rec == $count))
