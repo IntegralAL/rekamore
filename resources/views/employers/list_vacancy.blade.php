@@ -10,31 +10,13 @@
 
             $.ajax({
                 type: "GET",
-                url: "{{ route('shipping_companies') }}",
-                data: "sort="+val_+"&block=1",
+                url: "{{ route('employer.vacancy_list') }}",
+                data: "sort="+val_,
                 success: function (data) {
                     console.log('Выбор сортировки');
                     console.log(data);
-                    $('#block_1').html(data);
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                error: function (data) {
-                    data = JSON.stringify(data);
-                    console.log('Error: ' + data);
-                }
-            });
-
-            $.ajax({
-                type: "GET",
-                url: "{{ route('shipping_companies') }}",
-                data: "sort="+val_+"&block=2",
-                success: function (data) {
-                    console.log('Выбор сортировки2');
-                    console.log(data);
-                    history.pushState({}, '', "{{ route('shipping_companies') }}?sort="+val_+"@if (isset($_GET['page']))&page={{ $_GET['page'] }}@endif");
-                    $('#block_2').html(data);
+                    history.pushState({}, '', "{{ route('employer.vacancy_list') }}?sort="+val_+"@if (isset($_GET['page']))&page={{ $_GET['page'] }}@endif");
+                    $('#main_ockar').html(data);
                 },
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -86,16 +68,17 @@
                                 <div class="select">
                                     <select class="js-select2" id="sort_ajax" name="sort_ajax">
                                         <option value="default">Сортировка (по умолчанию)</option>
-                                        <option value="name (asc)">По имени (возрастание)</option>
-                                        <option value="name (desc)">По имени (убывание)</option>
-                                        <option value="created_at (asc)">По дате (возрастание)</option>
-                                        <option value="created_at (desc)">По дате (убывание)</option>
+                                        <option value="name_up">По имени (возрастание)</option>
+                                        <option value="name_down">По имени (убывание)</option>
+                                        <option value="created_at_up">По дате (возрастание)</option>
+                                        <option value="created_at_down">По дате (убывание)</option>
                                     </select>
                                 </div>
                             </div>
                         </div>
-                        @if ($vacancy_list->count())
-                            <div class="table table_spoiler">
+
+                            <div class="table table_spoiler" id="main_ockar" name="main_oskar">
+                            @if ($vacancy_list->count())
                                 <!--<button type="button" class="table__button js-toggle js-parent-toggle button button_light button_more">
                                     <span>Показать ещё</span>
                                     <span>Свернуть</span>
@@ -115,7 +98,7 @@
                                             @foreach($vacancy_list as $it)
                                             <tr>
                                                 <td>{{ $it->name }}</td>
-                                                <td>{{ $it->created_at }} / {{ $it->updated_at }}</td>
+                                                <td>{{ date('d.m.Y H:i:s', strtotime($it->created_at)) }} / {{ date('d.m.Y H:i:s', strtotime($it->updated_at)) }}</td>
                                                 <td>
                                                    @if ($it->active_is)
                                                         <span class="table__status green"><i></i>Опубликовано</span>
@@ -168,15 +151,16 @@
                                         </table>
                                     </div>
                                 </div>
+                                @else
+
+                                    <div class="notify">
+                                        <svg>
+                                            <use xlink:href="{{ asset('images/sprite.svg#i') }}"></use>
+                                        </svg>
+                                        <span>Вы ещё не разместили ни одной вакансии</span>
+                                    </div>
+                                @endif
                             </div>
-                        @else
-                        <div class="notify">
-                            <svg>
-                                <use xlink:href="{{ asset('images/sprite.svg#i') }}"></use>
-                            </svg>
-                            <span>Вы ещё не разместили ни одной вакансии</span>
-                        </div>
-                        @endif
                     </div>
                 </div>
             </div>

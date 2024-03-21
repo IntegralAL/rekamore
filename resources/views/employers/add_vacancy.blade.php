@@ -95,6 +95,26 @@
                             </div>
 
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                                <label class="form-group__label">Позиция на корабле</label>
+                                <div class="form-group__item">
+                                    <div class="select">
+                                        <select class="js-select2" name="position_ship" id="position_ship">
+                                             <option> Выберите позицию из списка</option>
+                                             <option value="Палуба">Палуба</option>
+                                             <option value="МО">МО</option>
+                                             <option value="Рядовые">Рядовые</option>
+                                             <option value="Прочие">Прочие</option>
+                                        </select>
+                                        @error('postion_ship')
+                                        <span class="text-xs text-red-600 dark:text-red-400">
+                                              {{ $message }}
+                                        </span>
+                                        @enderror
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Телефон</label>
                                 <div class="form-group__item">
                                     <input type="text" class="input" name="telephone" id="telephone" value="{{ old('telephone') ?? $Employer[0]->telephone ?? '' }}" placeholder="Свой телефон">

@@ -20,7 +20,8 @@ class Ad_jobs extends Model
         'region',
         'sytki',
         'start',
-        'description'
+        'description',
+        'position_ship'
     ];
 
     public function job_title() {

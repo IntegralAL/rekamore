@@ -17,7 +17,11 @@
                 @if (isset($Query[0]->employer))
                 <h2 class="main__employer-page-title">О компании</h2>
                 <div class="main__employer-page-two-item-toper">
-                    <img src="{{ asset(Storage::url($Query[0]->employer->logo)) }}" alt="{{ $Query[0]->employer->name }}">
+                    @if (!empty($Query[0]->employer->logo))
+                        <img src="{{ asset(Storage::url($Query[0]->employer->logo)) }}" alt="{{ $Query[0]->employer->name }}">
+                    @else
+                        <img src="{{ asset('images/default_ship.jpg') }}" alt="{{ $Query[0]->employer->name }}">
+                    @endif
                     <span>{{ $Query[0]->employer->name_company }}</span>
                 </div>
 
@@ -97,11 +101,16 @@
                         {!! $Q->contacts_telephones !!}
                     </div>
                 </div>
+
                 <div class="main__employer-page-two-item-tags">
-                    @if (isset($Q->jobs))
-                        @foreach ($Q->jobs as $key => $j)
-                            <span class="main__employer-page-two-item-tag">#{{ $j->name }}</span>
-                        @endforeach
+                    @if (!empty($Q->jobs_code[0]->position_ship))
+                        <span class="main__employer-page-two-item-tag">#{{ $Q->jobs_code[0]->position_ship }}</span>
+                    @else
+                        @if (isset($Q->jobs))
+                            @foreach ($Q->jobs as $key => $j)
+                                <span class="main__employer-page-two-item-tag">#{{ $j->name }}</span>
+                            @endforeach
+                        @endif
                     @endif
                 </div>
                 <br>
