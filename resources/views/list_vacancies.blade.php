@@ -189,7 +189,7 @@
                                 @endif
                                 <div class="main__vacancies-thing-body">
                                     <h2>{{ $Rec->title }}</h2>
-                                    <div>
+                                    <div class="main__vacancies-thing-scroll">
                                         {!! $Rec->text !!}
                                     </div>
                                     <a href="{{ $Rec->link }}" class="button">Узнать больше</a>

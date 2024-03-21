@@ -57,6 +57,8 @@
             </form>
         </div>
     </section>
+
+
     <main class="main">
         <div class="container">
             <div class="main__vacancies">
@@ -66,32 +68,24 @@
                         <span>Показать ещё</span>
                         <span>Скрыть</span>
                     </button>-->
-
                     <div class="vacancies__list" id="block_ajax" name="block_ajax">
-                        @php $colors = Array('#F4C4C2', '#FBF1C8', '#ECFDEF', '#F3ECF6', '#ECFDEF');
-                             $i = 0;
-                        @endphp
-                        @if ($categories->count())
-                            @foreach ($categories as $cat)
-                                <a href="{{ route('list-vacancies', ['categories' => $cat->id]) }}" class="vacancies__item">
-                                    <span style="border-color:{{$colors[$i]}}">
-                                        <b>{{ $cat->name }}</b>
-                                        <u>@if (!empty($cat->min_salary)) {{ $cat->min_salary }} @else 0 @endif &mdash;
-                                            @if (!empty($cat->max_salary)) {{ $cat->max_salary }} @else 0 @endif ₽</u>
-                                        <i>Вакансий: <span>{{ $cat->cnt }}</span></i>
-                                    </span>
-                                </a>
-                                @php $i++;
-                                     if ($i > 4) {$i = 0;}
-                                @endphp
-                            @endforeach
-                        @else
-                            Тут пока нет никаких вакансий
-                        @endif
+                        <div class="vacancies__list-col">
+                            @include('block_real', ['flot' => $flot_paluba, 'title' => 'Палуба'])
+                        </div>
+                        <div class="vacancies__list-col">
+                            @include('block_real', ['flot' => $flot_MO, 'title' => 'МО'])
+                        </div>
+                        <div class="vacancies__list-col">
+                            @include('block_real', ['flot' => $flot_radovie, 'title' => 'Рядовые'])
+                        </div>
+                        <div class="vacancies__list-col">
+                            @include('block_real', ['flot' => $flot_prochee, 'title' => 'Прочее'])
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </main>
-    </div>
+
+</div>
 @endsection
