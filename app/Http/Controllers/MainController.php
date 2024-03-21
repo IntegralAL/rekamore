@@ -9,6 +9,7 @@ use App\Models\Ad_employer;
 use App\Models\Category;
 use App\Models\Education;
 use App\Models\Employer;
+use App\Models\employers_main;
 use App\Models\Job_title;
 use App\Models\News;
 use App\Models\reclame;
@@ -32,7 +33,8 @@ class MainController extends Controller
             ->GroupBy('categories.id')
             ->get();
 
-        $employers = Employer::query()->orderBy('id')->limit(20)->get();
+        $employers = employers_main::query()->with('employer')->orderBy('id')->limit(8)->get();
+
 
         return view('index', compact('news', 'categories', 'employers'));
     }
