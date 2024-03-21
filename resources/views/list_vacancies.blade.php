@@ -182,7 +182,11 @@
                     @foreach ($Reclama as $Rec)
                         @if ($Rec->position == $i)
                             <div class="main__vacancies-thing">
-                                <img src="{{ asset(Storage::url($Rec->image)) }}" alt="{{ $Rec->title }}" class="main__vacancies-thing-pic">
+                                @if (!empty($Rec->image))
+                                    <img src="{{ asset(Storage::url($Rec->image)) }}" alt="{{ $Rec->title }}" class="main__vacancies-thing-pic">
+                                @else
+                                    <img src="{{ asset('images/default_ship.jpg') }}" alt="{{ $Rec->title }}" class="main__vacancies-thing-pic">
+                                @endif
                                 <div class="main__vacancies-thing-body">
                                     <h2>{{ $Rec->title }}</h2>
                                     <div>
@@ -205,8 +209,10 @@
                     </a>
 
                     <div class="main__employer-page-two-item-toper">
-                        @if (isset($Q->employer))
+                        @if (!empty($Q->employer->logo))
                             <img src="{{ asset(Storage::url($Q->employer->logo)) }}" alt="{{ $Q->employer->name }}">
+                        @else
+                            <img src="{{ asset('images/default_ship.jpg') }}" alt="{{ $Rec->title }}" class="main__vacancies-thing-pic">
                         @endif
                         <span>@if (!empty($Q->name)) {{ $Q->name }} @endif</span>
                     </div>
@@ -247,11 +253,16 @@
                             {!! $Q->contacts_telephones !!}
                         </div>
                     </div>
+
                     <div class="main__employer-page-two-item-tags">
-                        @if (isset($Q->jobs))
-                            @foreach ($Q->jobs as $key => $j)
-                                <span class="main__employer-page-two-item-tag">#{{ $j->name }}</span>
-                            @endforeach
+                        @if (!empty($Q->jobs_code[0]->position_ship))
+                            <span class="main__employer-page-two-item-tag"> #{{ $Q->jobs_code[0]->position_ship }}</span>
+                        @else
+                            @if (isset($Q->jobs))
+                                @foreach ($Q->jobs as $key => $j)
+                                    <span class="main__employer-page-two-item-tag"> #{{ $j->name }}</span>
+                                @endforeach
+                            @endif
                         @endif
                     </div>
                     <div class="main__employer-page-two-item-buttons">

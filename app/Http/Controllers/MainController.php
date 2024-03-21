@@ -6,6 +6,7 @@ use App\Classes\Tools;
 use App\Mail\MailRegistration;
 use App\Mail\MailRepair;
 use App\Models\Ad_employer;
+use App\Models\Ad_jobs;
 use App\Models\Category;
 use App\Models\Education;
 use App\Models\Employer;
@@ -16,6 +17,7 @@ use App\Models\reclame;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
@@ -34,9 +36,8 @@ class MainController extends Controller
             ->get();
 
         $employers = employers_main::query()->with('employer')->orderBy('id')->limit(8)->get();
-
-
-        return view('index', compact('news', 'categories', 'employers'));
+        $vacancy = Ad_jobs::query()->with('job_title')->orderBy('position_ship')->get();
+        return view('index', compact('news', 'categories', 'employers', 'vacancy'));
     }
 
     public function search_vacancies(Request $request) {
@@ -65,10 +66,13 @@ class MainController extends Controller
 
         $categories = $categories->OrderByDesc('created_at')->GroupBy('categories.id')->get();
 
+
+        $ad_jobs = Ad_jobs::query()->OrderBy('position_ship')->get();
+
         if ($request->ajax()) {
-            return view('ajax.vacancies', compact('categories'));
+            return view('ajax.new_sky', compact('categories', 'ad_jobs'));
         } else {
-            return view('vacancies', compact('Job_title', 'categories'));
+            return view('new_sky', compact('Job_title', 'categories', 'ad_jobs'));
         }
     }
 

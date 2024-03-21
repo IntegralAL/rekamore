@@ -47,6 +47,7 @@ class EmployerController extends Controller
                               where('id', '=', $vacancy)->get();
 
         $title = $Query[0]->name;
+
         if ($request->ajax()) {
             return view('ajax.vacance-item', compact('Query'));
         } else {
@@ -130,6 +131,7 @@ class EmployerController extends Controller
         $jobs['job_title_id'] = $params['job_title_id'];
         $jobs['description'] = $params['description'];
         $jobs['region'] = $params['city'];
+        $jobs['position_ship'] = $params['position_ship'];
         unset($params['min_salary']);
         unset($params['max_salary']);
         unset($params['flot']);
@@ -141,17 +143,34 @@ class EmployerController extends Controller
         $id = Ad_employer::create($params)->id;
         $jobs['ad_employer_id'] = $id;
         Ad_jobs::create($jobs);
-
-        return redirect()->route('employer.cabinet_vacancie');
+        return redirect()->route('employer.vacancy_list');
     }
 
     // Список вакансий
     public function vacancy_list(Request $request) {
         $id = Auth()->user()->id;
         $Employer = Employer::query()->where('user_id', $id)->first();
-        $vacancy_list = Ad_employer::query()->where('employer_id', $Employer->id)->OrderByDESC('updated_at')->get();
+        $vacancy_list = Ad_employer::query()->where('employer_id', $Employer->id);
 
-        return view('employers.list_vacancy', compact('vacancy_list', 'Employer'));
+        if ($request->get('sort')) {
+            $sort = $request->get('sort');
+            switch ($sort) {
+                case 'name_up': $vacancy_list = $vacancy_list->orderBy('name')->orderBy('id'); break;
+                case 'name_down': $vacancy_list = $vacancy_list->orderByDesc('name')->orderby('id'); break;
+                case 'created_at_up': $vacancy_list = $vacancy_list->OrderBy('created_at')->orderBy('id'); break;
+                case 'created_at_down': $vacancy_list = $vacancy_list->orderByDesc('created_at')->orderBy('id'); break;
+                case 'default': $vacancy_list = $vacancy_list->orderBy('id')->orderby('updated_at'); break;
+                default: $vacancy_list = $vacancy_list->orderBy('id')->orderby('updated_at'); break;
+            }
+        }
+        $vacancy_list = $vacancy_list->get();
+
+        //ajax
+        if ($request->ajax()) {
+            return view('employers.ajax.list_vacancy', compact('vacancy_list', 'Employer'));
+        } else {
+            return view('employers.list_vacancy', compact('vacancy_list', 'Employer'));
+        }
     }
 
     // Карточка вакансии
