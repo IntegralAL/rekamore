@@ -61,10 +61,10 @@ class RusDate
     }
     // Избранные вакансии
     public static function selected_vacancy($item) {
-        if (empty($_COOKIE['favorite_vac']))
+        if (empty($_COOKIE['favorit_vacancy']))
             return "";
         else {
-            $Str = json_decode($_COOKIE['favorite_vac'], true);
+            $Str = json_decode($_COOKIE['favorit_vacancy'], true);
             //$Arr =  explode(",", $Str);
             if (in_array($item, $Str))
                 return " active ";
@@ -135,11 +135,11 @@ class RusDate
 
     // Вывод избранных вакансий
     public static function count_vacancy_fav() {
-        if (empty($_COOKIE['favorite_vac']))
+        if (empty($_COOKIE['favorit_vacancy']))
             return 0;
         else {
 
-            $Arr = json_decode($_COOKIE['favorite_vac'], true);
+            $Arr = json_decode($_COOKIE['favorit_vacancy'], true);
 
 
             return count($Arr);
@@ -148,8 +148,8 @@ class RusDate
 
     // Удаление избранных вакансий
     public static function clear_vacancy() {
-        if (!empty($_COOKIE['favorite_vac']))
-            unset($_COOKIE['favorite_vac']);
+        if (!empty($_COOKIE['favorit_vacancy']))
+            unset($_COOKIE['favorit_vacancy']);
     }
 
 }

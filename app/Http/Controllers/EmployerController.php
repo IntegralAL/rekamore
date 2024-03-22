@@ -38,7 +38,6 @@ class EmployerController extends Controller
 {
     public function vacancie($vacancy, Request $request) {
         $title = 'Заголовок вакансии';
-
         $Query = Ad_employer::with('jobs')->
                               with('cat')->
                               with('employer')->
@@ -46,12 +45,15 @@ class EmployerController extends Controller
                               select('ad_employers.*')->
                               where('id', '=', $vacancy)->get();
 
+        if (isset(Auth()->user()->id))
+            $uid = Auth()->user()->id;
+        else
+            $uid = 0;
         $title = $Query[0]->name;
-
         if ($request->ajax()) {
-            return view('ajax.vacance-item', compact('Query'));
+            return view('ajax.vacance-item', compact('Query','uid'));
         } else {
-            return view('vacance-item', compact('title', 'Query'));
+            return view('vacance-item', compact('title', 'Query', 'uid'));
         }
     }
 

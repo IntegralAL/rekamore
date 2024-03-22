@@ -497,15 +497,15 @@ class WorkerController extends Controller
 
     // Борьба против колорадских жуков, хотя жуков победил все таки 45.
     public function colorado(Request $request) {
-        if (isset($_COOKIE['favorite_vac'])) {
+        if (isset($_COOKIE['favorit_vacancy'])) {
             $items = RusDate::count_vacancy_fav();
-            $it = $_COOKIE['favorite_vac'];
+            $it = $_COOKIE['favorit_vacancy'];
             $it = str_replace('"', "", $it);
             $it = str_replace('[', "", $it);
             $it = str_replace(']', "", $it);
             $Arr = explode(",", $it);
         } else {
-            $Arr = Array();
+            $Arr = Array('$0');
         }
 
         $Query = Ad_employer::Query();

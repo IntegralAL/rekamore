@@ -1,9 +1,15 @@
+
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery-cookie/1.4.1/jquery.cookie.min.js"></script>
 <script>
+    console.log('js выполняется...');
     console.log(read_array());
     $(document).ready(function() {
         $(document).on('click', '.js_vacancy_favorites', function () {
             var _this = $(this);
             var id_worker = _this.attr('data-val');
+
+            console.log('Test test test test test...');
+            console.log('id_worker='+id_worker);
 
             if (_this.hasClass('active')) {
                 add_in_array(id_worker);
@@ -12,7 +18,7 @@
                 delete_in_array(id_worker);
                 console.log('Удалено из избранных id='+id_worker)
             }
-            var str = $.cookie('favorite_vacancy');
+            var str = $.cookie('favorit_vacancy');
             console.log("Вывод куков "+str);
 
         });
@@ -36,7 +42,8 @@
         //var str = JSON.stringify(arr);//конвертируем в строку
         //$.cookie('arr',str);//записываем массив в куки
         //$.cookie('favorite_vac', JSON.stringify(arr));
-        SetCookie("favorite_vacancy", JSON.stringify(arr), time()+60*60*24*1, '/');
+        console.log(arr);
+        $.cookie("favorit_vacancy", JSON.stringify(arr), { expires: 360, path: '/' });
 
     }
 
@@ -51,15 +58,16 @@
         //var str = JSON.stringify(arr);//конвертируем в строку
         //$.cookie('arr',str);//записываем массив в куки
         //$.cookie('favorite_vac', JSON.stringify(unique));
-        SetCookie("favorite_vacancy", JSON.stringify(unique), time()+60*60*24*1, '/');
+        $.cookie("favorit_vacancy", JSON.stringify(unique), { expires: 360, path: '/' });
 
     }
 
     function read_array(){
+        // у-тв-арь
         var dataArr=$.cookie('favorite_vacancy');//считываем данные из куков
 
         //если массив  не был обнаружен, иницилизируем его
-        if(dataArr===null){
+        if(dataArr===undefined) {
             dataArr = init_array(); //возвращаем инициализированный пустой маасив
         }
         //возвращаем полученный массив
@@ -72,7 +80,8 @@
         //var str = JSON.stringify(new Array());//конвертируем в строку
         var str = JSON.stringify(new Array());
         //$.cookie('favorite_vac',str);//записываем массив в куки
-        SetCookie("favorite_vacancy", str, time()+60*60*24*1, '/');
+        $.cookie("favorit_vacancy", str, { expires: 360, path: '/' });
         return str;
     }
+
 </script>

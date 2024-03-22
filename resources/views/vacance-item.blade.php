@@ -1,7 +1,28 @@
+@php
+    use App\Classes\StatusUser;
+@endphp
+
 @extends('layout.frontend', ['title' => $title])
 
 @section('scripts')
     @include('js.favorite-vacancy')
+    <script>
+        $(document).on('click', '.js_send_it_button', function() {
+            var this_ = $(this);
+            var code_user_id = this_.attr('data-uid');
+            var code_to_user_id = this_.attr('data-tuid');
+            var code_vacancy = this_.attr('data-vacancy');
+            var user_id = $('#_user_id');
+            var to_user_id = $('#_to_user_id');
+            var vacancy = $('#_vacancy');
+
+            console.log('Клик на кнопки...');
+
+            user_id.val(code_user_id);
+            to_user_id.val(code_to_user_id);
+            vacancy.val(code_vacancy);
+        });
+    </script>
 @endsection
 
 @section('content')
@@ -115,7 +136,18 @@
                 </div>
                 <br>
                 <div class="main__employer-page-two-item-buttons">
-                    <button type="button" class="button main__employer-page-two-item-button">Откликнуться</button>
+                    @guest
+                        <button type="button" data-fancybox data-src="#question" data-options='{"touch":false,"autoFocus":false}'
+                                class="button main__employer-page-two-item-button">Откликнуться</button>
+                    @else
+                        @if (App\Classes\StatusUser::Status()==1)
+                            <button type="button" data-fancybox data-src="#send" data-vacancy="{{ $Q->id }}" data-uid="{{ $uid }}" data-tuid="{{ $Q->employer->user_id }}"  data-options='{"touch":false,"autoFocus":false}'
+                                    class="button main__employer-page-two-item-button js_send_it_button">Откликнуться</button>
+                        @else
+                            <button type="button" data-fancybox data-src="#send2" data-vacancy="{{ $Q->id }}" data-uid="{{ $uid }}" data-tuid="{{ $Q->employer->user_id }}"  data-options='{"touch":false,"autoFocus":false}'
+                                    class="button main__employer-page-two-item-button js_send_it_button">Откликнуться</button>
+                        @endif
+                    @endguest
                 </div>
                 <div class="main__employer-page-two-item-bottom">
                     <div class="main__employer-page-two-item-bottom-date">{{ date('d.m.Y H:i:s', strtotime($Q->created_at)) }}</div>

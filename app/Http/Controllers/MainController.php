@@ -118,23 +118,26 @@ class MainController extends Controller
                              with('cat')->
                              with('employer')->
                              whereHas('jobs_code', function ($query) use ($request) {
-                               if ($request->ajax()) {
                                    if (null !== ($request->get('job')) && ($request->get('job') !== 0)) {
                                        $query->where('job_title_id', $request->get('job'));
                                    }
-                               }
                             })
                             ->select('ad_employers.*');
 
 
-
-       if ($categories->id > 0) {
+       if (isset($categories->id) && ($categories->id > 0)) {
            $Query = $Query->where('category_id', '=', $categories->id);
            $Name_categori = Category::query()->where('id', '=', $categories->id)->get();
+       } else {
+           $Name_categori = '';
        }
+
+
 
         if ($request->get('sort')) {
             $sort = $request->get('sort');
+
+
             switch ($sort) {
                 case 'name_up': $Query = $Query->orderBy('name')->orderBy('id'); break;
                 case 'name_down': $Query = $Query->orderByDesc('name')->orderby('id'); break;

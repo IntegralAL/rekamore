@@ -1,7 +1,7 @@
 @extends('layout.frontend', ['title' => 'Избранные - РекаМоре'])
 
 @section('scripts')
-
+    @include('js.favorite-vacancy')
 @endsection
 
 @section('content')
@@ -54,7 +54,7 @@
                                 <div id="main_ockar" name="main_ockar" class="cabinet__vacs-body" style="width:100%;">
                                     @foreach ($Query as $Q)
                                         <div class="main__vacancies-item main__employer-page-two-item">
-                                            <a href="" class="back main__employer-page-two-item-back">
+                                            <a href="{{ route('list-vacancies') }}" class="back main__employer-page-two-item-back">
                                                 <svg>
                                                     <use xlink:href="{{ asset('images/sprite.svg#back') }}"></use>
                                                 </svg>
@@ -63,9 +63,11 @@
                                                 </span>
                                             </a>
                                             <div class="main__employer-page-two-item-toper">
-                                                @if (isset($Q->employer))
-                                                    <img src="{{ asset(Storage::url($Q->employer->logo)) }}" alt="{{ $Q->employer->name }}">
-                                                @endif
+                                                    @if (!empty($Q->employer->logo))
+                                                        <img src="{{ asset(Storage::url($Q->employer->logo)) }}" alt="{{ $Q->employer->name }}">
+                                                    @else
+                                                        <img src="{{ asset('images/default_ship.jpg') }}" alt="{{ $Q->employer->name }}" class="main__vacancies-thing-pic">
+                                                    @endif
                                                 <span>@if (!empty($Q->name)) {{ $Q->name }} @endif</span>
                                             </div>
                                             <div class="main__employer-page-two-item-text">
@@ -117,7 +119,7 @@
                                             </div>
                                             <div class="main__employer-page-two-item-bottom">
                                                 <div class="main__employer-page-two-item-bottom-date">{{ $Q->created_at }}</div>
-                                                <button type="button" class="like main__employer-page-two-item-bottom-like js-toggle">
+                                                <button type="button" class="like main__employer-page-two-item-bottom-like js-toggle js_vacancy_favorites <?=App\Classes\Cookies_vacancy::selected_vacancy($Q->id);?>">
                                                     <svg>
                                                         <use xlink:href="{{ asset('images/sprite.svg#heart') }}"></use>
                                                     </svg>
