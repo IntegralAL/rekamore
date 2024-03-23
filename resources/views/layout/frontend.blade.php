@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#377D87">
     <script src="{{ asset('js/jquery.js') }}"></script>
-    <script type="text/javascript" src="{{ asset('js/jquery.cookie.js') }}"></script>
+    <!--<script type="text/javascript" src=" asset('js/jquery.cookie.js') }}"></script>-->
     <link rel="stylesheet" href="{{ asset('css/style_21march.css') }}">
     <link rel="stylesheet" href="{{ asset('css/star-rating.min.css') }}">
     <style>
@@ -215,6 +215,7 @@
                         <span></span>
                         <a href="{{ route('page', ['pages' => "Polzovatelskoe-soglashenie"]) }}">Пользовательское соглашение</a>
                     </nav>
+                    <div> @if (isset($_COOKIE['favorite_vacancy'])) Куки вакансий: {{ print_r($_COOKIE['favorite_vacancy']) }} @endif</div>
                     <a href="{{ route('index') }}" class="nls" target="_blank">
                         <svg>
                             <use xlink:href="{{ asset('images/sprite.svg#nls') }}"></use>
@@ -235,7 +236,7 @@
     @include('modals.send_worker_new')
 
     <!-- Работодатель отправляет сообщение соискателю -->
-    @include('modals.send_employer_new')
+    @include('modals.send_employer')
 
     <!-- Сообщение-предупреждение о том, что сообщения только можно отправить авторизованным пользователям -->
     @include('modals.send_message_noaut')

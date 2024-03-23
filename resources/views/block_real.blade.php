@@ -7,7 +7,7 @@
        @if ($k == 0)
            <div class="vacancies__list-label">{{ $title }}</div>
        @endif
-        <a href="{{ route('list-vacancies', ['categories' => $cat->id_title]) }}" class="vacancies__item">
+        <a href="{{ route('list-vacancies', ['job' => $cat->id_title]) }}" class="vacancies__item">
             <span style="border-color:{{$colors[$i]}}">
                 <b>{{ $cat->name }}</b>
                 <i>Вакансий: <span>{{ $cat->cnt }}</span></i>

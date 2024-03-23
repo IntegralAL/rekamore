@@ -401,7 +401,7 @@ Route::get('vacancies', [MainController::class, 'vacancies'])->name('vacancies')
 Route::get('search-vacancies', [MainController::class, 'search_vacancies'])->name('search_vacancies');
 
 //Вакансии категория детальная
-Route::get('list-vacancies/{categories}', [MainController::class, 'list_vacancies'])->name('list-vacancies');
+Route::get('list-vacancies/{categories?}', [MainController::class, 'list_vacancies'])->name('list-vacancies');
 
 //Детальная страница вакансии - работодателя
 Route::get('vacancie/{vacancy}', [FrontEmployersController::class, 'vacancie'])->name('vacancie');

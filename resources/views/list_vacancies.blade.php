@@ -22,7 +22,7 @@
                     console.log('Выбор сделан!');
 
                     main_oskar.html(data);
-                    history.pushState({}, '', "{{ route('list-vacancies', ['categories' => $categories->id]) }}?sort="+val+"@if (isset($_GET['page']))&page={{ $_GET['page'] }}@endif");
+                    history.pushState({}, '', "{{ route('list-vacancies', ['categories' => $categories->id]) }}?job="+val+"@if (isset($_GET['sort']))&sort={{ $_GET['sort'] }}@endif"+"@if (isset($_GET['page']))&page={{ $_GET['page'] }}@endif");
                 },
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -38,7 +38,7 @@
             } else {
                 $.ajax({
                     type: "GET",
-                    url: "{{ route('list-vacancies', ['categories' => $categories->id]) }}",
+                    url: "{{ route('list-vacancies', ['categories' => $categories->id]) }}?@if (isset($_GET['sort']))&sort={{ $_GET['sort'] }}@endif",
                     data: "job=" + val +"&title=1",
                     success: function (data) {
 
@@ -87,7 +87,7 @@
                     console.log('Выбор сортировки');
                     console.log(data);
                     $('#main_ockar').html(data);
-                    history.pushState({}, '', "{{ route('list-vacancies', ['categories' => $categories->id]) }}?sort="+val_+"@if (isset($_GET['page']))&page={{ $_GET['page'] }}@endif");
+                    history.pushState({}, '', "{{ route('list-vacancies', ['categories' => $categories->id]) }}?sort="+val_+"@if (isset($_GET['job']))&job={{ $_GET['job'] }}@endif"+"@if (isset($_GET['page']))&page={{ $_GET['page'] }}@endif");
                 },
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -125,7 +125,7 @@
 @section('content')
     <section class="thing">
         <div class="container">
-            <form class="thing__body" action="{{ route('list-vacancies', ['categories' => $Name_categori[0]->id]) }}" method="POST">
+            <form class="thing__body" action="{{ route('list-vacancies', ['categories' => (!empty($Name_categori)) ? $Name_categori[0]->id : '0']) }}" method="POST">
                 <ul class="breadcrumbs thing__breadcrumbs">
                     <li><a href="{{ route('index') }}">Главная</a></li>
                     <li><a href="{{ route('vacancies') }}">Вакансии</a></li>
@@ -197,14 +197,14 @@
                             </div>
                         @endif
                     @endforeach
-                <div class="main__vacancies-item main__employer-page-two-item">
+                <div class="main__vacancies-item main__employer-page-two-item" data-id="{{ $Q->id }}">
 
                     <a href="{{ route('list-vacancies', ['categories' => $categories->id]) }}" class="back main__employer-page-two-item-back">
                         <svg>
                             <use xlink:href="{{ asset('images/sprite.svg#back') }}"></use>
                         </svg>
                         <span>
-                                Вернуться к списку вакансий
+                                Вернуться к списку вакансий 123
                         </span>
                     </a>
 
@@ -294,6 +294,7 @@
                     <div style="margin-top: 20px">
                         {{ $Query->appends($_GET)->links('paginate') }}
                     </div><!-- конец -->
+
                 </div>
             </div>
         </div>
