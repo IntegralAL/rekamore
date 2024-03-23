@@ -88,33 +88,16 @@ let scripts = function () {
             new StarRating(item);
         });
     }
-
-    // cookies
-    const cookieItems = document.querySelectorAll(".js-ck");
-    if (cookieItems.length) {
-        console.log('Work with cokomi');
-        cookieItems.forEach(item => {
-            let id = item.dataset.id;
-            let like = item.querySelector(".like");
-            let checkLike = function () {
-                if (like.classList.contains("active")) {
-                    Cookies.set(id, id);
-                } else {
-                    Cookies.remove(id);
-                }
-            }
-            like.addEventListener("click", () => {
-                checkLike();
-            });
-            if (Cookies.get(id) == id) {
-                like.classList.add("active");
-            }
-        });
-    }
-    console.log(Cookies.get());
-
-
 };
+
+document.addEventListener("DOMContentLoaded", () => {
+    scripts();
+    swipers();
+});
+
+$(window).resize(function () {
+    swipers();
+});
 
 let swipers = function () {
 
@@ -163,13 +146,33 @@ let swipers = function () {
         });
     }
 
+    // cookies
+    const cookieItems = document.querySelectorAll(".js-ck");
+    if (cookieItems.length) {
+        cookieItems.forEach(item => {
+            const id = item.dataset.id;
+            const like = item.querySelector(".like");
+            const checkLike = function () {
+                if (like.classList.contains("active")) {
+                    Cookies.set('favor_vacan-'+id, id);
+                } else {
+                    Cookies.remove(id);
+                }
+            }
+
+            like.addEventListener("click", () => {
+                checkLike();
+            });
+
+            if (Cookies.get('favor_vacan-'+id) == id) {
+                like.classList.add("active");
+            }
+        });
+    }
+    console.log(Cookies.get());
+
 };
 
-document.addEventListener("DOMContentLoaded", () => {
-    scripts();
-    swipers();
-});
 
-$(window).resize(function () {
-    swipers();
-});
+
+

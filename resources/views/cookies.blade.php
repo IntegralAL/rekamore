@@ -1137,7 +1137,7 @@
 <script src="{{ asset('js/swiper.js') }}"></script>
 <script src="{{ asset('js/star-rating.min.js') }}"></script>
 <script src="{{ asset('js/js.cookie.min.js') }}"></script>
-<script src="{{ asset('js/script45.js') }}"></script>
+<script src="{{ asset('js/script.js') }}"></script>
 </body>
 
 </html>
