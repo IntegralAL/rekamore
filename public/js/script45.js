@@ -113,6 +113,7 @@ let scripts = function () {
     }
     console.log(Cookies.get());
 
+
 };
 
 let swipers = function () {
