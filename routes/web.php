@@ -451,7 +451,14 @@ Route::get('clear_cookie', function() {
     return redirect()->route('index');
 })->name('clear_cookie');
 
-// Личный кабинет работника
+Route::get('cookies', function() {
+    return view('cookies');
+})->name('cookies');
+
+
+
+
+// Личный кабинет работник
 Route::group([
     'as' => 'worker.', // имя маршрута, например auth.index
     'prefix' => 'worker', // префикс маршрута, например auth/index
@@ -571,3 +578,5 @@ Route::group([
     // Отправил сообщение
     Route::post('сообщение/', [EmployerController::class, 'new_message'])->name('new_message');
 });
+
+

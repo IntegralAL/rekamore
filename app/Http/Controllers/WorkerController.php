@@ -400,11 +400,14 @@ class WorkerController extends Controller
     {
         $params = $request->all();
 
+
+        dd($params);
+
         $rules = [
             'surname' => ['required', 'string', 'max:255'],
             'name_man' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'password' => ['required', 'string', 'min:8'],
+            'password' => ['required', 'string', 'min:8']
         ];
 
         $messages = [
@@ -425,21 +428,29 @@ class WorkerController extends Controller
             return json_encode(Array("ERROR" => "Error: Не совпадают пароль и подтверждение пароля"));
         }
 
-        $validator = Validator::make($request->all(), $rules, $messages);
+        if (($request->has('politik')) && ($request->get('politik') == 1)) {
+            $validator = Validator::make($request->all(), $rules, $messages);
 
-        if ($validator->fails()) {
-            return json_encode(Array("ERROR" => "Error1: Регистрация оборвалась ошибкой! Не все обязательные поля заполнены. Либо вы уже были зарегистрированы в системе."));
-        } else {
-            $user = $this->create($params);
-            event(new Registered($user));
+            if ($validator->fails()) {
+                return json_encode(array("ERROR" => "Error1: Регистрация оборвалась ошибкой! Не все обязательные поля заполнены. Либо вы уже были зарегистрированы в системе."));
+            } else {
+                $user = $this->create($params);
+                event(new Registered($user));
 
-            Auth::guard()->login($user);
-        }
-        if ($user) {
-            return json_encode(Array("REDIRECT" => redirect()->route('worker.cabinet')->getTargetUrl()));;
+                Auth::guard()->login($user);
+            }
+
+            if ($user) {
+                return json_encode(Array("REDIRECT" => redirect()->route('worker.cabinet')->getTargetUrl()));;
+            } else {
+                return json_encode(Array("ERROR" => "Error2: Данные были утеряны!"));
+            }
+
         } else {
-            return json_encode(Array("ERROR" => "Error2: Данные были утеряны!"));
+            return json_encode(Array("ERROR" => "Error3: Вы не согласились с политикой  конфидициальности!"));
         }
+
+
     }
 
 
