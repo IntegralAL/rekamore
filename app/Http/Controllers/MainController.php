@@ -34,9 +34,35 @@ class MainController extends Controller
             ->OrderByDesc('created_at')
             ->GroupBy('categories.id')
             ->get();
+
+        $flot_paluba = DB::table('ad_jobs')->selectRaw('DISTINCT(job_titles.name), job_titles.id as id_title, count(`ad_jobs`.`id`) as cnt')->
+        join('job_titles', 'job_titles.id', '=', 'ad_jobs.job_title_id')->
+        where('position_ship', 'Палуба');
+
+
+
+        $flot_paluba = $flot_paluba->groupby('job_title_id')->get();
+        $flot_MO =  DB::table('ad_jobs')->selectRaw('DISTINCT(job_titles.name), job_titles.id as id_title, count(`ad_jobs`.`id`) as cnt')->
+        join('job_titles', 'job_titles.id', '=', 'ad_jobs.job_title_id')->
+        where('position_ship', '=', 'МО');
+
+        $flot_MO = $flot_MO->groupby('ad_jobs.id')->get();
+
+        $flot_radovie =  DB::table('ad_jobs')->selectRaw('DISTINCT(job_titles.name), job_titles.id as id_title, count(`ad_jobs`.`id`) as cnt')->
+        join('job_titles', 'job_titles.id', '=', 'ad_jobs.job_title_id')->
+        where('position_ship', '=', 'Рядовые');
+
+        $flot_radovie = $flot_radovie->groupby('ad_jobs.id')->get();
+
+        $flot_prochee =  DB::table('ad_jobs')->selectRaw('DISTINCT(job_titles.name), job_titles.id as id_title, count(`ad_jobs`.`id`) as cnt')->
+        join('job_titles', 'job_titles.id', '=', 'ad_jobs.job_title_id')->
+        where('position_ship', '=', 'Прочее');
+        $flot_prochee = $flot_prochee->groupby('ad_jobs.id')->get();
         $employers = employers_main::query()->with('employer')->orderBy('id')->limit(8)->get();
         $vacancy = Ad_jobs::query()->with('job_title')->orderBy('position_ship')->get();
-        return view('index', compact('news', 'categories', 'employers', 'vacancy'));
+        return view('index', compact('news', 'categories', 'employers', 'vacancy',
+            'flot_paluba', 'flot_MO', 'flot_radovie', 'flot_prochee'
+        ));
     }
 
     public function search_vacancies(Request $request) {

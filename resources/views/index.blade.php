@@ -70,28 +70,56 @@
         </div>
     </div>
 </section>
-<section class="vacancies">
+<!--<section class="vacancies">
     <div class="container">
         <div class="title"><h4>Новые вакансии</h4></div>
         <div class="vacancies__body">
             <a class="vacancies__more button button_light js-parent-toggle" href="{{ route('vacancies') }}">Все должности</a>
             <div class="vacancies__list">
-                @if ($categories->count())
-                @foreach ($categories as $cat)
-                <a href="{{ route('list-vacancies', ['categories' => $cat->id]) }}" class="vacancies__item">
+                _if ($categories->count())
+                _foreach ($categories as $cat)
+                <a href=" route('list-vacancies', ['categories' => $cat->id]) }}" class="vacancies__item">
                     <span style="border-color:#F4C4C2">
-                        <b>{{ $cat->name }}</b>
-                        <i>Вакансий: <span>{{ $cat->cnt }}</span></i>
+                        <b> $cat->name }}</b>
+                        <i>Вакансий: <span> $cat->cnt }}</span></i>
                     </span>
                 </a>
-                @endforeach
-                @else
+                _endforeach
+                _else
                     Тут пока нет никаких вакансий
-                @endif
+                _endif
             </div>
         </div>
     </div>
-</section>
+</section>-->
+
+<main class="main">
+    <div class="container">
+        <div class="main__vacancies">
+            <h2 class="main__vacancies-title">Категории вакансий</h2>
+            <div class="vacancies__body">
+                <!--<button class="vacancies__more button button_more button_light js-toggle js-parent-toggle">
+                    <span>Показать ещё</span>
+                    <span>Скрыть</span>
+                </button>-->
+                <div class="vacancies__list" id="block_ajax" name="block_ajax">
+                    <div class="vacancies__list-col">
+                        @include('block_real', ['flot' => $flot_paluba, 'title' => 'Палуба'])
+                    </div>
+                    <div class="vacancies__list-col">
+                        @include('block_real', ['flot' => $flot_MO, 'title' => 'МО'])
+                    </div>
+                    <div class="vacancies__list-col">
+                        @include('block_real', ['flot' => $flot_radovie, 'title' => 'Рядовые'])
+                    </div>
+                    <div class="vacancies__list-col">
+                        @include('block_real', ['flot' => $flot_prochee, 'title' => 'Прочее'])
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
 
 <section class="employer">
     <div class="container">

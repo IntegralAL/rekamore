@@ -105,7 +105,7 @@
 
             <div class="modal__reg-item">
                 <label class="checkbox">
-                    <input type="checkbox" name="politik_worker" id="politik_worker" class="checkbox__input" required>
+                    <input type="checkbox" name="politik" id="politik" value="1" class="checkbox__input">
                     <span class="checkbox__icon">
                                 <svg>
                                     <use xlink:href="{{ asset('images/sprite.svg#v') }}"></use>
@@ -198,7 +198,7 @@
 
             <div class="modal__reg-item">
                 <label class="checkbox">
-                    <input type="checkbox" name="politik_employer" id="politik_employer" class="checkbox__input" required>
+                    <input type="checkbox" name="politik_employer" id="politik_employer" value="1" class="checkbox__input" required>
                     <span class="checkbox__icon">
                                 <svg>
                                     <use xlink:href="{{ asset('images/sprite.svg#v') }}"></use>
