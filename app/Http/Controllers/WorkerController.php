@@ -546,6 +546,7 @@ class WorkerController extends Controller
 
         $Query = $Query->OrderBy('updated_at')->paginate(3);
 
+		
         return view('workers.favorite', compact('Query',
                                                     'Query_count',
                                                                 'Job_title'));
