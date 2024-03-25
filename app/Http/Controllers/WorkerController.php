@@ -126,6 +126,12 @@ class WorkerController extends Controller
     // анкета соискателя
     public function resume_profile(Worker $worker)
     {
+        if (isset(Auth()->user()->id)) {
+            $idiot = Auth()->user()->id;
+        } else {
+            $idiot = 0;
+        }
+
         $status_work = $this->status_work;
         $Query = Worker::query()->with('users')->with('job_titles')
             ->with('place_worker')->with('sertificate')->with('prev_company')
@@ -154,7 +160,7 @@ class WorkerController extends Controller
             ->where('user_id', '=', $worker->id)
             ->get();
 
-        return view('worker', compact('Query', 'status_work'));
+        return view('worker', compact('Query', 'status_work', 'idiot'));
     }
 
     // скачать анкету соискателя

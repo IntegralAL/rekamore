@@ -113,8 +113,8 @@
                                                 @endif
                                             </div>
                                             <div class="main__employer-page-two-item-buttons">
-                                                <button type="button"
-                                                        class="button main__employer-page-two-item-button">Откликнуться</button>
+                                                <!--<button type="button"
+                                                        class="button main__employer-page-two-item-button">Откликнуться</button>-->
                                                 <a href="{{ route('vacancie', ['vacancy' => $Q->id]) }}" class="button button_light main__employer-page-two-item-button">Подробнее</a>
                                             </div>
                                             <div class="main__employer-page-two-item-bottom">
