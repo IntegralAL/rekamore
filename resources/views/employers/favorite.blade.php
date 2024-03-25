@@ -46,6 +46,7 @@
             });
         });
     </script>
+    @include('js.favorite-vacancy-45')
 @endsection
 
 @section('content')
@@ -82,7 +83,7 @@
                                         </span>
                                 </form>
                             </div>
-                            <div class="cabinet__filters-item">
+                            <!--<div class="cabinet__filters-item">
                                 <div class="select">
                                     <select class="js-select2" id="sort_ajax" name="sort_ajax">
                                         <option value="default">Сортировка (по умолчанию)</option>
@@ -92,7 +93,7 @@
                                         <option value="created_at (desc)">По дате (убывание)</option>
                                     </select>
                                 </div>
-                            </div>
+                            </div>-->
                         </div>
                         <div class="cvs">
                             <!--<button type="button" class="cvs__button js-toggle js-parent-toggle button button_light button_more">
@@ -103,7 +104,7 @@
                             @foreach ($Workers as $it)
                                 <div class="cvs__body">
                                     <div class="cvs__item">
-                                        <button type="button" class="like cvs__item-like js-toggle active">
+                                        <button type="button" data-val="{{ $it->id }}" class="like cvs__item-like js_vac_favorite js-toggle {{ \App\Classes\LikesClass::get_status_worker($it) }}">
                                             <svg>
                                                 <use xlink:href="{{ asset('images/sprite.svg#heart') }}"></use>
                                             </svg>

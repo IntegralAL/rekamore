@@ -108,6 +108,17 @@
                 }
             });
         });
+
+        $(document).on('click', '#old_year', function() {
+            var this_ = $(this);
+            var val = this_.val();
+
+            if (val < 0)
+                $('#old_year').val(0);
+
+            console.log('Возраст не может выполнить такую операцию');
+        });
+
     </script>
 @endsection
 

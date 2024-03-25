@@ -120,7 +120,7 @@
             }
         });
     </script>
-    @include('js.favorite-vacancy')
+    @include('js.favorite-vacancy-45')
 @endsection
 @section('content')
     <section class="thing">
@@ -282,7 +282,7 @@
                     </div>
                     <div class="main__employer-page-two-item-bottom">
                         <div class="main__employer-page-two-item-bottom-date">{{ date('d.m.Y H:i:s', strtotime($Q->created_at)) }}</div>
-                        <button type="button" data-val="{{ $Q->id }}"  class="like main__employer-page-two-item-bottom-like js-toggle js_vacancy_favorites <?=App\Classes\Cookies_vacancy::selected_vacancy($Q->id);?>">
+                        <button type="button" id="like{{ $Q->id }}" data-val="{{ $Q->id }}"   class="like main__employer-page-two-item-bottom-like js-toggle js_vac_favorite {{ \App\Classes\LikesClass::get_status_vacancy($Q) }}">
                             <svg>
                                 <use xlink:href="{{ asset('images/sprite.svg#heart') }}"></use>
                             </svg>

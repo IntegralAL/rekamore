@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Classes\RusDate;
 use App\Classes\Tools;
 use App\Mail\MailRegistration;
 use App\Mail\MailRepair;
@@ -12,6 +13,8 @@ use App\Models\Education;
 use App\Models\Employer;
 use App\Models\employers_main;
 use App\Models\Job_title;
+use App\Models\Like_vacancy;
+use App\Models\Like_worker;
 use App\Models\News;
 use App\Models\reclame;
 use App\Models\User;
@@ -75,6 +78,49 @@ class MainController extends Controller
         }
     }
 
+    // Лайк вакансии
+    public function like_vacancy(Request $request) {
+        $IP_address = RusDate::ip_addr_client();
+
+            if ($request->has('code_record')) {
+                if ($request->has('delete')) {
+                    $atomic_era = Like_vacancy::select('id')->
+                                    where('code_record', '=', $request->
+                                    get('code_record'))->first();
+
+                    DB::table('like_vacancy')->where('code_record', $request->get('code_record'))->delete();
+
+                } else {
+                    $params = $request->all();
+                    $params['ip_address'] = $IP_address;
+                    Like_vacancy::create($params);
+                }
+            }
+    }
+
+    // Лайк соискателю.
+    public function like_worker(Request $request) {
+        $IP_address = RusDate::ip_addr_client();
+
+        if ($request->has('code_record')) {
+            if ($request->has('delete')) {
+                $atomic_era = Like_worker::select('id')->
+                where('code_record', '=', $request->
+                get('code_record'))->first();
+
+                DB::table('like_worker')->where('code_record', $request->get('code_record'))->delete();
+
+                return "Вот и результат удаления!";
+
+            } else {
+                $params = $request->all();
+                $params['ip_address'] = $IP_address;
+                Like_worker::create($params);
+            }
+        }
+    }
+
+
     public function vacancies(Request $request) {
         //должности
         $Job_title = Job_title::query()->orderBy('name')->get();
@@ -124,6 +170,7 @@ class MainController extends Controller
         }
         $flot_prochee = $flot_prochee->groupby('ad_jobs.id')->get();
 
+
         if ($request->ajax()) {
             return view('ajax.new_sky', compact('categories', 'flot_paluba', 'flot_MO', 'flot_radovie', 'flot_prochee'));
         } else {
@@ -157,9 +204,7 @@ class MainController extends Controller
            $Name_categori = '';
        }
 
-
-
-        if ($request->get('sort')) {
+       if ($request->get('sort')) {
             $sort = $request->get('sort');
 
 
@@ -171,7 +216,7 @@ class MainController extends Controller
                 case 'default': $Query = $Query->orderBy('id')->orderby('updated_at'); break;
                 default: $Query = $Query->orderBy('id')->orderby('updated_at'); break;
             }
-        }
+       }
 
        $Job_title = Job_title::query()->OrderBy('name')->get();
 

@@ -11,6 +11,8 @@ use App\Models\Dop_info;
 use App\Models\Employer;
 use App\Models\infobloks;
 use App\Models\Job_title;
+use App\Models\Like_vacancy;
+use App\Models\Like_worker;
 use App\Models\Message;
 use App\Models\place_works;
 use App\Models\reclame;
@@ -114,6 +116,11 @@ class WorkerController extends Controller
         } else {
             return view('resume', compact('resumes', 'status_work', 'res_count', 'idiot'));
         }
+    }
+
+    //Лайк резюме
+    public function like_controller() {
+
     }
 
     // анкета соискателя
@@ -387,7 +394,7 @@ class WorkerController extends Controller
         if (Auth::attempt($credentials)) {
             Auth::logout();
             $it = User_Model::find($user_id);
-            //$it->delete();
+            $it->delete();
             return redirect()->route('index')->with('success', 'Вы успешно удалили свой аккаунт');
         } else {
             return redirect()->route('worker.delete_profile')
@@ -506,23 +513,22 @@ class WorkerController extends Controller
         }
     }
 
-    // Борьба против колорадских жуков, хотя жуков победил все таки 45.
+    // Вакансии избранные
     public function colorado(Request $request) {
-        if (isset($_COOKIE['favorit_vacancy'])) {
-            $items = RusDate::count_vacancy_fav();
-            $it = $_COOKIE['favorit_vacancy'];
-            $it = str_replace('"', "", $it);
-            $it = str_replace('[', "", $it);
-            $it = str_replace(']', "", $it);
-            $Arr = explode(",", $it);
+        $IP_address = RusDate::ip_addr_client();
+        $Arr = Like_vacancy::Query()->select('code_record')->where('ip_address', '=', $IP_address)->get();
+
+        if ($Arr->count()) {
+            $A = Array();
+            foreach ($Arr as $it) {
+                $A[] = $it->code_record;
+            }
+
+            $Query = Ad_employer::query()->whereIn('id', $A);
         } else {
-            $Arr = Array('$0');
+            $Query = Ad_employer::query();
         }
 
-        $Query = Ad_employer::Query();
-        if (count($Arr) > 0) {
-            $Query = $Query->whereIn('id', $Arr);
-        }
         $Query = $Query->with('jobs')->
         with('cat')->
         with('employer')->
