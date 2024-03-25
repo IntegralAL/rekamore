@@ -19,6 +19,8 @@ use App\Models\Employer;
 use App\Models\employers_main;
 use App\Models\Flot;
 use App\Models\Job_title;
+use App\Models\Like_vacancy;
+use App\Models\Like_worker;
 use App\Models\Message;
 use App\Models\Worker;
 use Carbon\Carbon;
@@ -448,19 +450,19 @@ class EmployerController extends Controller
 
     //Избранные люди
     public function favorites(Request $request) {
-        if (isset($_COOKIE['favorite_worker'])) {
-            $items = RusDate::count_item_fav();
-            $it = $_COOKIE['favorite_worker'];
-            $it = str_replace('"', "", $it);
-            $it = str_replace('[', "", $it);
-            $it = str_replace(']', "", $it);
-            $Arr = explode(",", $it);
-        } else {
-            $Arr = Array();
-        }
+        $IP_address = RusDate::ip_addr_client();
+        $Arr = Like_worker::Query()->select('code_record')->where('ip_address', '=', $IP_address)->get();
 
-        $Workers = Worker::query();
-        $Workers = $Workers->whereIn('id', $Arr);
+        if ($Arr->count()) {
+            $A = Array();
+            foreach ($Arr as $it) {
+                $A[] = $it->code_record;
+            }
+
+            $Workers = Worker::query()->whereIn('id', $A);
+        } else {
+            $Workers = Worker::query();
+        }
 
         if (($request->has('search')) && (!empty($request->get('search')))) {
             $search = $request->get('search');
@@ -584,7 +586,7 @@ class EmployerController extends Controller
         if (Auth::attempt($credentials)) {
             Auth::logout();
             $it = User_Model::find($user_id);
-            //$it->delete();
+            $it->delete();
             return redirect()->route('index')->with('success', 'Вы успешно удалили свой аккаунт');
         } else {
             return redirect()->route('employer.delete_people')

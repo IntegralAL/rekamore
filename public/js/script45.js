@@ -147,7 +147,7 @@ let swipers = function () {
     }
 
     // cookies
-    const cookieItems = document.querySelectorAll(".js-ck");
+    /*const cookieItems = document.querySelectorAll(".js-ck");
     if (cookieItems.length) {
         cookieItems.forEach(item => {
             const id = item.dataset.id;
@@ -171,6 +171,8 @@ let swipers = function () {
     }
     console.log(Cookies.get());
 
+
+   */
 };
 
 

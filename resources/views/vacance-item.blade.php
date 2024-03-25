@@ -23,6 +23,7 @@
             vacancy.val(code_vacancy);
         });
     </script>
+    @include('js.favorite-vacancy-45')
 @endsection
 
 @section('content')
@@ -151,7 +152,7 @@
                 </div>
                 <div class="main__employer-page-two-item-bottom">
                     <div class="main__employer-page-two-item-bottom-date">{{ date('d.m.Y H:i:s', strtotime($Q->created_at)) }}</div>
-                    <button type="button" data-val="{{ $Q->id }}" class="like main__employer-page-two-item-bottom-like js_vacancy_favorites js-toggle <?=\App\Classes\RusDate::selected_vacancy($Q->id);?>">
+                    <button type="button" data-val="{{ $Q->id }}" class="like main__employer-page-two-item-bottom-like js_vac_favorite js-toggle {{ \App\Classes\LikesClass::get_status_vacancy($Q)  }}">
                         <svg>
                             <use xlink:href="{{ asset('images/sprite.svg#heart') }}"></use>
                         </svg>

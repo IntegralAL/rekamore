@@ -403,6 +403,9 @@ Route::get('search-vacancies', [MainController::class, 'search_vacancies'])->nam
 //Вакансии категория детальная
 Route::get('list-vacancies/{categories?}', [MainController::class, 'list_vacancies'])->name('list-vacancies');
 
+// Лайк вакансии
+Route::get('like-vacancy', [MainController::class, 'like_vacancy'])->name('like-vacancy');
+
 //Детальная страница вакансии - работодателя
 Route::get('vacancie/{vacancy}', [FrontEmployersController::class, 'vacancie'])->name('vacancie');
 
@@ -424,6 +427,8 @@ Route::get('contacts', [MainController::class, 'contacts'])->name('contacts');
 
 //База резюме
 Route::get('bd-resume', [WorkerController::class, 'bd_resume'])->name('bd_resume');
+
+Route::get('like-resume', [MainController::class, 'like_worker'])->name('like_resume');
 
 //Анкета соискателя
 Route::get('resume-profile/{worker}', [WorkerController::class, 'resume_profile'])->name('resume_profile');

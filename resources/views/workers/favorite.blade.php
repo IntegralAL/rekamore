@@ -1,7 +1,7 @@
 @extends('layout.frontend', ['title' => 'Избранные - РекаМоре'])
 
 @section('scripts')
-    @include('js.favorite-vacancy')
+    @include('js.favorite-vacancy-45')
 @endsection
 
 @section('content')
@@ -37,7 +37,7 @@
                                     </span>
                                 </form>
                             </div>
-                            <div class="cabinet__filters-item">
+                            <!--<div class="cabinet__filters-item">
                                 <div class="select">
                                     <select class="js-select2" id="sort_ajax" name="sort_ajax">
                                         <option value="default">Сортировка (по умолчанию)</option>
@@ -47,7 +47,7 @@
                                         <option value="created_at (desc)">По дате (убывание)</option>
                                     </select>
                                 </div>
-                            </div>
+                            </div>-->
                         </div>
                         @if ($Query->count())
                             <div class="cabinet__vacs">
@@ -119,7 +119,7 @@
                                             </div>
                                             <div class="main__employer-page-two-item-bottom">
                                                 <div class="main__employer-page-two-item-bottom-date">{{ $Q->created_at }}</div>
-                                                <button type="button" class="like main__employer-page-two-item-bottom-like js-toggle js_vacancy_favorites <?=App\Classes\Cookies_vacancy::selected_vacancy($Q->id);?>">
+                                                <button type="button" data-val="{{ $Q->id }}" class="like main__employer-page-two-item-bottom-like js-toggle js_vac_favorite {{ \App\Classes\LikesClass::get_status_vacancy($Q) }}?>">
                                                     <svg>
                                                         <use xlink:href="{{ asset('images/sprite.svg#heart') }}"></use>
                                                     </svg>
