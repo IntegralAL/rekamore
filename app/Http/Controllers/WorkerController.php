@@ -526,7 +526,7 @@ class WorkerController extends Controller
 
             $Query = Ad_employer::query()->whereIn('id', $A);
         } else {
-            $Query = Ad_employer::query();
+            $Query = Ad_employer::query()->where('id', '=', '0');
         }
 
         $Query = $Query->with('jobs')->

@@ -461,7 +461,7 @@ class EmployerController extends Controller
 
             $Workers = Worker::query()->whereIn('id', $A);
         } else {
-            $Workers = Worker::query();
+            $Workers = Worker::query()->where('id', '=', '0');
         }
 
         if (($request->has('search')) && (!empty($request->get('search')))) {
