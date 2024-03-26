@@ -28,6 +28,7 @@
             });
         });
     </script>
+    @include('js.favorite-worker')
 @endsection
 
 @section('content')
@@ -217,7 +218,7 @@
                 <div class="main__resume-profile-about">
                     <h2 class="main__resume-profile-about-title">О себе</h2>
                     <p class="main__resume-profile-about-text">{{ $Query[0]->text }}</p>
-                    <div class="button main__resume-profile-about-button" data-fancybox data-src="#send" data-options='{"touch":false,"autoFocus":false}'>Написать сообщение</div>
+                    <!--<div class="button main__resume-profile-about-button js_it_button" data-fancybox data-src="#send2" data-vacancy="0" data-uid="{{ $idiot}}" data-tuid="{{ $Query[0]->id }}"  data-options='{"touch":false,"autoFocus":false}'>Написать сообщение</div>-->
                 </div>
                 <div class="main__resume-profile-info">
                     <h2 class="main__resume-profile-info-title">Данные о прошлых компаниях</h2>

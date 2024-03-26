@@ -181,18 +181,9 @@
         <div class="thing__profile">
             <img src="{{ asset(Storage::url($Query[0]['photo'])) }}" alt="" class="thing__profile-photo">
             <div class="thing__profile-body">
-<<<<<<< HEAD
-                <h1 class="thing__title">Назаров Платон Фёдорович</h1>
-                <div style="clear:both;"></div>
-                <p class="thing__text">Сложно сказать, почему ключевые особенности структуры проекта рассмотрены
-                    исключительно в разрезе маркетинговых и финансовых предпосылок.</p>
-                <p class="thing__text">Сложно сказать, почему ключевые особенности структуры проекта рассмотрены
-                исключительно в разрезе маркетинговых и финансовых предпосылок.</p>
-=======
                 <h1 class="thing__title">{{ $Query[0]['users']['surname']." ".$Query[0]['users']['name_man']." ".$Query[0]['users']['surname2'] }}</h1>
                 <div style="clear:both;"></div>
                 <p class="thing__text">{{ $Query[0]['text'] }}</p>
->>>>>>> 7571b20fd5c13ed6f79784db64504d6f9f64f2de
             </div>
         </div>
     </div>

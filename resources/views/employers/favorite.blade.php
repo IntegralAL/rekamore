@@ -161,7 +161,7 @@
                                             </div>
                                         </div>
                                         <div class="cvs__item-button">
-                                            <a href="" class="button">Написать соискателю</a>
+                                            <a href="{{ route('resume_profile', ['worker' => $it->id]) }}" class="button">Написать соискателю</a>
                                         </div>
                                     </div>
                                     </div>
