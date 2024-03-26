@@ -25,6 +25,20 @@
         </select>
     </label><br>
 
+    <label class="block text-sm">
+        <span class="text-gray-700 dark:text-gray-400">Сортировка</span>
+        @php
+            $sort_num = 100;
+        @endphp
+        <select name="sort" class="block w-full mt-1 text-sm dark:text-gray-300 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray"
+                title="Сортировка">
+            @for($i = 1; $i <= 10; $i++)
+                <option value="{{ $sort_num }}" @if (isset($job_title)) @if ($sort_num == $job_title->sort) selected @else  @endif @endif>{{ $sort_num }}</option>
+                @php $sort_num = $sort_num + 10;  @endphp
+            @endfor
+        </select>
+    </label><br>
+
     <div class="flex flex-col flex-wrap mb-4 space-y-4 md:flex-row md:items-end md:space-x-4">
         <div>
             <button type="submit" class="px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple">

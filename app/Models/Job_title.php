@@ -13,6 +13,7 @@ class Job_title extends Model
         'name',
         'is_remove',
         'parent_id',
+        'sort'
        ];
     /*
        * Связь модели Вакансии (Ad_employer) с моделью Должности (Job_title)

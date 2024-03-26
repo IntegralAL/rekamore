@@ -16,6 +16,7 @@ use App\Models\Job_title;
 use App\Models\Like_vacancy;
 use App\Models\Like_worker;
 use App\Models\News;
+use App\Models\Positions;
 use App\Models\reclame;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -38,34 +39,21 @@ class MainController extends Controller
             ->GroupBy('categories.id')
             ->get();
 
-        $flot_paluba = DB::table('ad_jobs')->selectRaw('DISTINCT(job_titles.name), job_titles.id as id_title, count(`ad_jobs`.`id`) as cnt')->
-        join('job_titles', 'job_titles.id', '=', 'ad_jobs.job_title_id')->
-        where('position_ship', 'Палуба');
+        $Position = Positions::query()->get();
 
+        $BigFlot = Array();
+        foreach ($Position as $position) {
+            $BigFlot[] = DB::table('ad_jobs')->selectRaw('name, job_titles.id as id_title, count(`ad_jobs`.`id`) as cnt, ad_jobs.position_ship')->
+            orderBy('job_titles.sort')->
+            join('job_titles', 'job_titles.id', '=', 'ad_jobs.job_title_id')->
+            where('position_ship', "$position->name")->
+            groupby('job_title_id','position_ship')->
+            get();
+        }
 
-
-        $flot_paluba = $flot_paluba->groupby('job_title_id')->get();
-        $flot_MO =  DB::table('ad_jobs')->selectRaw('DISTINCT(job_titles.name), job_titles.id as id_title, count(`ad_jobs`.`id`) as cnt')->
-        join('job_titles', 'job_titles.id', '=', 'ad_jobs.job_title_id')->
-        where('position_ship', '=', 'МО');
-
-        $flot_MO = $flot_MO->groupby('ad_jobs.id')->get();
-
-        $flot_radovie =  DB::table('ad_jobs')->selectRaw('DISTINCT(job_titles.name), job_titles.id as id_title, count(`ad_jobs`.`id`) as cnt')->
-        join('job_titles', 'job_titles.id', '=', 'ad_jobs.job_title_id')->
-        where('position_ship', '=', 'Рядовые');
-
-        $flot_radovie = $flot_radovie->groupby('ad_jobs.id')->get();
-
-        $flot_prochee =  DB::table('ad_jobs')->selectRaw('DISTINCT(job_titles.name), job_titles.id as id_title, count(`ad_jobs`.`id`) as cnt')->
-        join('job_titles', 'job_titles.id', '=', 'ad_jobs.job_title_id')->
-        where('position_ship', '=', 'Прочее');
-        $flot_prochee = $flot_prochee->groupby('ad_jobs.id')->get();
         $employers = employers_main::query()->with('employer')->orderBy('id')->limit(8)->get();
         $vacancy = Ad_jobs::query()->with('job_title')->orderBy('position_ship')->get();
-        return view('index', compact('news', 'categories', 'employers', 'vacancy',
-            'flot_paluba', 'flot_MO', 'flot_radovie', 'flot_prochee'
-        ));
+        return view('index', compact('news', 'categories', 'employers', 'vacancy', 'BigFlot', 'Position'));
     }
 
     public function search_vacancies(Request $request) {
@@ -137,45 +125,25 @@ class MainController extends Controller
 
         $categories = $categories->OrderByDesc('created_at')->GroupBy('categories.id')->get();
 
+        $Position = Positions::query()->get();
 
-        $flot_paluba = DB::table('ad_jobs')->selectRaw('DISTINCT(job_titles.name), job_titles.id as id_title, count(`ad_jobs`.`id`) as cnt')->
-                                        join('job_titles', 'job_titles.id', '=', 'ad_jobs.job_title_id')->
-                                        where('position_ship', 'Палуба');
-        if (!empty($request->get('job'))) {
-            $flot_paluba = $flot_paluba->where('job_title_id', '=', $request->get('job'));
+        $BigFlot = Array();
+        foreach ($Position as $position) {
+            $War_flot = DB::table('ad_jobs')->selectRaw('name, job_titles.id as id_title, count(`ad_jobs`.`id`) as cnt, ad_jobs.position_ship')->
+            orderBy('job_titles.sort')->
+            join('job_titles', 'job_titles.id', '=', 'ad_jobs.job_title_id')->
+            where('position_ship', "$position->name");
+            if (($request->has('job')) && ($request->get('job') > 0)) {
+                $War_flot = $War_flot->where('job_title_id', $request->get('job'));
+            }
+            $War_flot = $War_flot->groupby('job_title_id','position_ship')->get();
+            $BigFlot[] = $War_flot;
         }
-        $flot_paluba = $flot_paluba->groupby('job_title_id')->get();
-
-        $flot_MO =  DB::table('ad_jobs')->selectRaw('DISTINCT(job_titles.name), job_titles.id as id_title, count(`ad_jobs`.`id`) as cnt')->
-                                        join('job_titles', 'job_titles.id', '=', 'ad_jobs.job_title_id')->
-                                        where('position_ship', '=', 'МО');
-        if (!empty($request->get('job'))) {
-            $flot_MO = $flot_MO->where('job_title_id', '=', $request->get('job'));
-        }
-        $flot_MO = $flot_MO->groupby('ad_jobs.id')->get();
-
-        $flot_radovie =  DB::table('ad_jobs')->selectRaw('DISTINCT(job_titles.name), job_titles.id as id_title, count(`ad_jobs`.`id`) as cnt')->
-                                            join('job_titles', 'job_titles.id', '=', 'ad_jobs.job_title_id')->
-                                            where('position_ship', '=', 'Рядовые');
-        if (!empty($request->get('job'))) {
-            $flot_radovie = $flot_radovie->where('job_title_id', '=', $request->get('job'));
-        }
-        $flot_radovie = $flot_radovie->groupby('ad_jobs.id')->get();
-
-        $flot_prochee =  DB::table('ad_jobs')->selectRaw('DISTINCT(job_titles.name), job_titles.id as id_title, count(`ad_jobs`.`id`) as cnt')->
-                                            join('job_titles', 'job_titles.id', '=', 'ad_jobs.job_title_id')->
-                                            where('position_ship', '=', 'Прочее');
-        if (!empty($request->get('job'))) {
-            $flot_prochee = $flot_prochee->where('job_title_id', '=', $request->get('job'));
-        }
-        $flot_prochee = $flot_prochee->groupby('ad_jobs.id')->get();
-
 
         if ($request->ajax()) {
-            return view('ajax.new_sky', compact('categories', 'flot_paluba', 'flot_MO', 'flot_radovie', 'flot_prochee'));
+            return view('ajax.new_sky', compact('categories', 'BigFlot', 'Position'));
         } else {
-            return view('new_sky', compact('Job_title', 'categories',
-                                                    'flot_paluba', 'flot_MO', 'flot_radovie', 'flot_prochee'));
+            return view('new_sky', compact('Job_title', 'categories', 'BigFlot', 'Position'));
         }
     }
 
@@ -416,7 +384,7 @@ class MainController extends Controller
 
     //Детальная новость
     public function detail_new(News $new) {
-        // Выборка
+        // Наборка
         $Query = News::query()->where('id', $new->id)->get();
         $title = $Query[0]->title;
         $All_Query = News::query()->paginate(8);
