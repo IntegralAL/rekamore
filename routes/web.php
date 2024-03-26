@@ -289,6 +289,13 @@ Route::group([
     // кабинет - список админов
     Route::get('group-admin', [AdminController::class, 'index'])->name('group-admin');
 
+    // справочник Позиции
+    Route::get('positions', [AdminController::class, 'position'])->name('position');
+    Route::get('positions/add', [AdminController::class, 'position_add'])->name('add-position');
+    Route::post('positions/add', [AdminController::class, 'position_add_save'])->name('add-save-position');
+    Route::get('positions/edit/{position}', [AdminController::class, 'position_edit'])->name('edit-position');
+    Route::post('position/edit/{position}', [AdminController::class, 'position_update'])->name('update-position');
+    Route::get('position/delete/{position}', [AdminController::class, 'position_delete'])->name('delete-position');
 
     /////редактор////// кабинет - редактор сайта////////////////////////
     Route::get('editor-site', function() {

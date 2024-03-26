@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Admin;
 use App\Classes\Tools;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CompanyRequest;
+use App\Http\Requests\RequestPosition;
 use App\Models\Company;
 use App\Models\Employer;
+use App\Models\Positions;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -346,5 +348,34 @@ class AdminController extends Controller
         return redirect()->route('admin.config');
     }
 
+   public function position() {
+        $Positions = Positions::query()->get();
+        return view('admin.positions.position', compact('Positions'));
+    }
 
+    public function position_add() {
+        return view('admin.positions.add');
+    }
+
+    public function position_add_save(RequestPosition $request) {
+       $all = $request->all();
+       $position = Positions::create($all);
+       return redirect()->route('admin.position');
+    }
+
+    public function position_edit(Positions $position) {
+        return view('admin.positions.edit', compact('position'));
+    }
+
+    public function position_update(Positions $position, RequestPosition $request) {
+        $all = $request->all();
+        unset($all['_token']);
+        $status = $position->update($all);
+        return redirect()->route('admin.position');
+    }
+
+    public function position_delete(Positions $position) {
+        $position->delete();
+        return redirect()->route('admin.position');
+    }
 }

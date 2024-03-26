@@ -8910,3 +8910,21 @@ main + .news {
   display: -ms-flexbox;
   display: flex;
 }
+
+.select2-selection--multiple .select2-selection__rendered {
+  display: -webkit-box !important;
+  display: -ms-flexbox !important;
+  display: flex !important;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 10px !important;
+  padding-bottom: 10px !important;
+}
+
+.select2-selection--multiple .select2-selection__rendered .select2-selection__choice {
+  margin: 0;
+}
