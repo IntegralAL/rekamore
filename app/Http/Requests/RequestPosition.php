@@ -17,7 +17,7 @@ class RequestPosition extends FormRequest
             'name' => [
                 'required',
                 'string',
-                'min:3',
+                'min:1',
                 'max:255',
             ],
             'sort' => [

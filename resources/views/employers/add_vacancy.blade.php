@@ -99,11 +99,9 @@
                                 <div class="form-group__item">
                                     <div class="select">
                                         <select class="js-select2" name="position_ship" id="position_ship">
-                                             <option> Выберите позицию из списка</option>
-                                             <option value="Палуба">Палуба</option>
-                                             <option value="МО">МО</option>
-                                             <option value="Рядовые">Рядовые</option>
-                                             <option value="Прочие">Прочие</option>
+                                            @foreach ($Positions as $it)
+                                                <option value="{{ $it->name }}">{{ $it->name }}</option>
+                                            @endforeach
                                         </select>
                                         @error('postion_ship')
                                         <span class="text-xs text-red-600 dark:text-red-400">

@@ -22,6 +22,7 @@ use App\Models\Job_title;
 use App\Models\Like_vacancy;
 use App\Models\Like_worker;
 use App\Models\Message;
+use App\Models\Positions;
 use App\Models\Worker;
 use Carbon\Carbon;
 use Illuminate\Auth\Events\Registered;
@@ -115,12 +116,13 @@ class EmployerController extends Controller
         $id = Auth()->user()->id;
         $jobs = Job_title::query()->OrderBy('name')->get();
         $categories = Category::query()->get();
+        $Positions = Positions::query()->get();
         $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
         WhereHas('users',
             function (Builder $query) use ($id) {$query->Where('id', $id);
             })->get();
 
-        return view('employers.add_vacancy', compact('Employer', 'jobs' , 'categories'));
+        return view('employers.add_vacancy', compact('Employer', 'jobs' , 'categories', 'Positions'));
     }
 
     // Сохранение вакансии
