@@ -41,13 +41,37 @@ class MainController extends Controller
 
         $Position = Positions::query()->get();
 
-        $BigFlot = Array();
+        /*$BigFlot = Array();
         foreach ($Position as $position) {
             $BigFlot[] = DB::table('ad_jobs')->selectRaw('name, job_titles.id as id_title, count(`ad_jobs`.`id`) as cnt, ad_jobs.position_ship')->
             orderBy('job_titles.sort')->
             join('job_titles', 'job_titles.id', '=', 'ad_jobs.job_title_id')->
             where('position_ship', "$position->name")->
             groupby('job_title_id','position_ship')->
+            get();
+        }
+
+        $BigFlot = Array();
+
+        foreach ($Position as $position) {
+
+            $BigFlot[] = Ad_jobs::query()->with(['job_title' => function($query) {
+                $query->OrderBy('sort');
+            }])->whereHas('job_title', function ($query) use ($position) {
+                    $query->where('position_id', $position->id);
+                })->
+                distinct('job_title_id')->
+                get();
+        }*/
+
+        $BigFlot = Array();
+        foreach ($Position as $position) {
+            $BigFlot[] = DB::table('ad_jobs')->
+            selectRaw('name, count(`ad_jobs`.`id`) as cnt, job_title_id, job_titles.name')->
+            orderByDesc('job_titles.sort')->
+            join('job_titles', 'job_titles.id', '=', 'ad_jobs.job_title_id')->
+            where('job_titles.position_id', $position->id)->
+            groupby('job_title_id')->
             get();
         }
 
@@ -127,7 +151,7 @@ class MainController extends Controller
 
         $Position = Positions::query()->get();
 
-        $BigFlot = Array();
+        /*$BigFlot = Array();
         foreach ($Position as $position) {
             $War_flot = DB::table('ad_jobs')->selectRaw('name, job_titles.id as id_title, count(`ad_jobs`.`id`) as cnt, ad_jobs.position_ship')->
             orderBy('job_titles.sort')->
@@ -138,6 +162,20 @@ class MainController extends Controller
             }
             $War_flot = $War_flot->groupby('job_title_id','position_ship')->get();
             $BigFlot[] = $War_flot;
+        }*/
+
+        $BigFlot = Array();
+        foreach ($Position as $position) {
+            $WarFlot = DB::table('ad_jobs')->
+            selectRaw('name, count(`ad_jobs`.`id`) as cnt, job_title_id, job_titles.name')->
+            orderByDesc('job_titles.sort')->
+            join('job_titles', 'job_titles.id', '=', 'ad_jobs.job_title_id')->
+            where('job_titles.position_id', $position->id);
+            if (($request->has('job')) && ($request->get('job') > 0)) {
+                $WarFlot = $WarFlot->where('job_title_id', $request->get('job'));
+            }
+            $WarFlot = $WarFlot->groupby('job_title_id')->get();
+            $BigFlot[] = $WarFlot;
         }
 
         if ($request->ajax()) {

@@ -1,4 +1,4 @@
-@extends('layout.admin', ['title' => 'Админка - Работники'])
+@extends('layout.admin', ['title' => 'Админка - Позиции'])
 @section('script')
     <script>
         $(document).ready(function() {

@@ -93,7 +93,7 @@
     <div class="container">
         <div class="main__employers">
             <div class="filters">
-                <div class="filters__label">Показано @if ($count_emps < 4) 1 - {{ $count_emps }} @else  1 – 4 @endif из {{ $count_emps }} результатов поиска</div>
+                <div class="filters__label">Показано {{ $emps->firstItem() }} – {{ $emps->lastItem() }} из {{ $count_emps }} результатов поиска</div>
                 <div class="filters__body">
                     <div class="select filters__select">
                         <select class="js-select2" id="sort_ajax" name="sort_ajax">
@@ -151,9 +151,11 @@
                 </div>
 
                 {{ $emps->appends($_GET)->links('paginate') }}
+
                 @else
                     <H2>Нет данных</H2>
                 @endif
+
             </div>
             <div class="main__employers-body" data-body="2" id="block_2" name="block_2">
                 @if ($emps->count())

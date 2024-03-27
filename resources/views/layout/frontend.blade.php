@@ -277,7 +277,7 @@
 <script src="{{ asset('js/jquery.fancybox.js') }}"></script>
 <script src="{{ asset('js/jquery.select2.js') }}"></script>
 <script src="{{ asset('js/swiper.js') }}"></script>
-<script src="{{ asset('js/script145.js') }}"></script>
+<script src="{{ asset('js/script-vc.js') }}"></script>
 <script src="{{ asset('js/star-rating.min.js') }}"></script>
 <script>
     var getUrlParameter = function getUrlParameter(sParam) {

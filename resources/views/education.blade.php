@@ -74,7 +74,7 @@
     <main class="main">
         <div class="container">
             <div class="filters">
-                <div class="filters__label">Показано 1 – @if($count_edu < 6) {{ $count_edu }}@else 6 @endif из {{ $count_edu }} результатов поиска</div>
+                <div class="filters__label">Показано {{ $educations->firstItem() }} – {{ $educations->lastItem() }} из {{ $count_edu }} результатов поиска</div>
                 <div class="filters__body">
                     <div class="select filters__select">
                         <select class="js-select2" id="sort_ajax" name="sort_ajax">
@@ -87,7 +87,6 @@
                     </div>
                 </div>
             </div>
-
 
             <div class="main__ads" id="block" name="block">
                 @if ($educations->count())

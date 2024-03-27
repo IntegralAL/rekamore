@@ -97,12 +97,10 @@
             <form class="thing__body" action="{{ route('news') }}" method="GET">
                 <ul class="breadcrumbs thing__breadcrumbs">
                     <li><a href="{{ route('index') }}">Главная</a></li>
-                    <li><a href="{{ route('vacancies') }}">Вакансии</a></li>
-                    <li><b>{{ isset($Name_categori[0]) ? $Name_categori[0]->name : 'Все категории' }}</b></li>
+                    <li><b>Новости</b></li>
                 </ul>
-                <h1 class="thing__title">Вакансии</h1>
-                <p class="thing__text">С другой стороны, социально-экономическое развитие не оставляет шанса для
-                    существующих финансовых и административных условий.</p>
+                <h1 class="thing__title">Новости</h1>
+                <p class="thing__text">Информационные блоки и новости о компании и событиях в мире</p>
                 <div class="search thing__search">
                     <input type="search" id="search" name="search" class="input" placeholder="Введите наименование статьи" value="@if (!empty($_GET['search'])) {{ $_GET['search'] }} @endif">
                     <button type="submit" class="button">Найти</button>
@@ -115,11 +113,11 @@
             </form>
         </div>
     </section>
-    <main class="main">
+    <main class="main rus">
             <div class="container">
                 <div class="main__employers">
                     <div class="filters">
-                        <div class="filters__label" id="col-vo" name="col-vo">Показано @if ($Query_count < 3) {{$Query_count}} @else 6 @endif из @isset($Query_count) {{ $Query_count }} @else 0 @endisset результатов поиска</div>
+                        <div class="filters__label" id="col-vo" name="col-vo">Показано {{ $Query->firstItem() }} – {{ $Query->lastItem() }} из @isset($Query_count) {{ $Query_count }} @else 0 @endisset результатов поиска</div>
                         <div class="filters__body">
                             <div class="select filters__select">
                                 <select class="js-select2" id="sort_ajax" name="sort_ajax">
@@ -155,7 +153,7 @@
                         {{ $Query->appends($_GET)->links('paginate') }}
                         @else
                             <div class="news__items">
-
+                                Нет никакой информации
                             </div>
                         @endif
                     </div>
@@ -164,4 +162,5 @@
             </div>
         </main>
         </div>
+
 @endsection

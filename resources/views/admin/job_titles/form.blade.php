@@ -26,6 +26,21 @@
     </label><br>
 
     <label class="block text-sm">
+        <span class="text-gray-700 dark:text-gray-400">Папка</span>
+
+        @php
+            $position_id = old('position_id') ?? $job_title->position_id ?? 0;
+        @endphp
+        <select name="position_id" class="block w-full mt-1 text-sm dark:text-gray-300 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray"
+                title="Родитель">
+            <option value="">Без родителя</option>
+            @foreach ($position as $it)
+                <option value="{{ $it->id }}" @if ($it->id == $position_id) selected @endif>{{ $it->name }}</option>
+            @endforeach
+        </select>
+    </label><br>
+
+    <label class="block text-sm">
         <span class="text-gray-700 dark:text-gray-400">Сортировка</span>
         @php
             $sort_num = 100;

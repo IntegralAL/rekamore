@@ -114,9 +114,15 @@ class EmployerController extends Controller
     // Форма добавления вакансий
     public function cabinet_vacancie() {
         $id = Auth()->user()->id;
-        $jobs = Job_title::query()->OrderBy('name')->get();
+
         $categories = Category::query()->get();
         $Positions = Positions::query()->get();
+        if ($Positions->count()) {
+            $jobs = Job_title::query()->OrderBy('name')->where('position_id', $Positions[0]->id)->get();
+        } else {
+            $jobs = Job_title::query()->OrderBy('name')->where('position_id', 0)->get();
+        }
+
         $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
         WhereHas('users',
             function (Builder $query) use ($id) {$query->Where('id', $id);
@@ -137,7 +143,7 @@ class EmployerController extends Controller
         $jobs['job_title_id'] = $params['job_title_id'];
         $jobs['description'] = $params['description'];
         $jobs['region'] = $params['city'];
-        $jobs['position_ship'] = $params['position_ship'];
+        //$titles['position_id'] = $params['position_id'];
         unset($params['min_salary']);
         unset($params['max_salary']);
         unset($params['flot']);
@@ -148,7 +154,8 @@ class EmployerController extends Controller
 
         $id = Ad_employer::create($params)->id;
         $jobs['ad_employer_id'] = $id;
-        Ad_jobs::create($jobs);
+        $ad_jobs = Ad_jobs::create($jobs);
+
         return redirect()->route('employer.vacancy_list');
     }
 
@@ -169,7 +176,8 @@ class EmployerController extends Controller
                 default: $vacancy_list = $vacancy_list->orderBy('id')->orderby('updated_at'); break;
             }
         }
-        $vacancy_list = $vacancy_list->get();
+        $vacancy_list = $vacancy_list->paginate(4);
+
 
         //ajax
         if ($request->ajax()) {
@@ -182,19 +190,36 @@ class EmployerController extends Controller
     // Карточка вакансии
     public function vacancy_edit(Ad_employer $ad_employer) {
         $id = Auth()->user()->id;
-        $jobs = Job_title::query()->OrderBy('name')->get();
+
+        $Positions = Positions::query()->get();
+        if ($Positions->count()) {
+            $jobs = Job_title::query()->OrderBy('name')->where('position_id', $Positions[0]->id)->get();
+        } else {
+            $jobs = Job_title::query()->OrderBy('name')->where('position_id', 0)->get();
+        }
+
         $categories = Category::query()->get();
         $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
                                     where('user_id', $id)->first();
 
-        return view('employers.edit_vacancy', compact('ad_employer', 'categories','Employer', 'jobs'));
+        return view('employers.edit_vacancy', compact('ad_employer', 'Positions', 'categories','Employer', 'jobs'));
     }
 
     // Сохранение-редактирование записи
     public function vacancy_save_me(VacancyRequestEdit $request, Ad_employer $ad_employer) {
-        $all = $request->all();
+        $params = $request->all();
 
-        $ad_employer->update($all);
+        //$jobs['flot'] = $params['flot'];
+        $jobs['job_title_id'] = $params['job_title_id'];
+        //$titles['position_id'] = $params['position_id'];
+        unset($params['job_title_id']);
+
+        $ad_employer->update($params);
+
+        $job_ = Ad_jobs::query()->where('job_title_id', $jobs['job_title_id'])->
+                                where('ad_employer_id', $ad_employer->id)->first();
+        $data = Ad_jobs::find($job_->id);
+        $ad_jobs = $data->update($jobs);
 
         return redirect()->route('employer.vacancy_list');
     }
@@ -680,7 +705,13 @@ class EmployerController extends Controller
     // Восстановление пароля
     public function repair_password(Request $request) {
         $params = $request->get('email');
+    }
 
+    // Избранные люди на корабль
+    public function selected_people(Request $request) {
+        $id = $request->get('id');
+        $favorite_people = Job_title::query()->where('position_id', $id)->get();
 
+        return view('favorite_people', compact('favorite_people'));
     }
 }

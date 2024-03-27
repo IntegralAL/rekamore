@@ -5,14 +5,15 @@
 @if ($flot->count())
     @foreach ($flot as $key => $cat)
        @if ($k == 0)
-           <div class="vacancies__list-label">{{ $cat->position_ship }}</div>
+           <div class="vacancies__list-label">{{ $position->name }}</div>
        @endif
-        <a href="{{ route('list-vacancies', ['job' => $cat->id_title]) }}" class="vacancies__item">
-            <span style="border-color:{{$colors[$i]}}">
-                <b>{{ $cat->name }}</b>
-                <i>Вакансий: <span>{{ $cat->cnt }}</span></i>
-            </span>
-        </a>
+
+           <a href="{{ route('list-vacancies', ['job' => $cat->job_title_id]) }}" class="vacancies__item">
+                <span style="border-color:{{$colors[$i]}}">
+                    <b>{{ $cat->name }}</b>
+                    <i>Вакансий: <span>{{ $cat->cnt }}</span></i>
+                </span>
+            </a>
 
         @php
             $i++;

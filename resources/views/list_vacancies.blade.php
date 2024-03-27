@@ -161,7 +161,7 @@
                     <h2 class="main__vacancies-title" id="title_head" name="title_head">Все категории</h2>
                 @endif
                 <div class="filters main__vacancies-filters">
-                    <div class="filters__label" id="col-vo" name="col-vo">Показано @if ($Query_count < 3) {{$Query_count}} @else 3 @endif из @isset($Query_count) {{ $Query_count }} @else 0 @endisset результатов поиска</div>
+                    <div class="filters__label" id="col-vo" name="col-vo">Показано {{ $Query->firstItem() }} – {{ $Query->lastItem() }} из @isset($Query_count) {{ $Query_count }} @else 0 @endisset результатов поиска</div>
                     <div class="filters__body">
                         <div class="select filters__select">
                             <select class="js-select2" id="sort_ajax" name="sort_ajax">

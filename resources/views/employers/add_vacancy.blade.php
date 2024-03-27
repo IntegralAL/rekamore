@@ -1,6 +1,34 @@
 @extends('layout.frontend', ['title' => 'Добавление вакансии РекаМоре'])
 
 @section('scripts')
+    <script>
+        console.log('Приближаемся к системе, нас рой тут...');
+        $(document).on('change', '#position_id', function() {
+            var this_ = $(this);
+            var val_ = this_.val();
+            var ajax_ = $('#job_title_id');
+
+            console.log('Создания списка людей, которые поднимутся на корабль...');
+
+            $.ajax({
+                type: "GET",
+                url: "{{ route('employer.selected_people') }}",
+                data: "id="+val_,
+                success: function (data) {
+                    console.log('Ответка пришла');
+                    console.log('Список избранных людей создан');
+                    ajax_.html(data);
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                error: function (data) {
+                    console.log('Обрыв связи');
+                    console.log('Error: ' + data);
+                }
+            });
+        });
+    </script>
 @endsection
 @section('content')
     <section class="cabinet">
@@ -44,6 +72,25 @@
                                     @enderror
                                 </div>
                             </div>
+
+                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                                <label class="form-group__label">Позиция на корабле</label>
+                                <div class="form-group__item">
+                                    <div class="select">
+                                        <select class="js-select2" name="position_id" id="position_id">
+                                            @foreach ($Positions as $it)
+                                                <option value="{{ $it->id }}">{{ $it->name }}</option>
+                                            @endforeach
+                                        </select>
+                                        @error('postion_id')
+                                        <span class="text-xs text-red-600 dark:text-red-400">
+                                              {{ $message }}
+                                        </span>
+                                        @enderror
+                                    </div>
+                                </div>
+                            </div>
+
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Должность соискателя</label>
                                 <div class="form-group__item">
@@ -86,24 +133,6 @@
                                             @endif
                                         </select>
                                         @error('category_id')
-                                        <span class="text-xs text-red-600 dark:text-red-400">
-                                              {{ $message }}
-                                        </span>
-                                        @enderror
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
-                                <label class="form-group__label">Позиция на корабле</label>
-                                <div class="form-group__item">
-                                    <div class="select">
-                                        <select class="js-select2" name="position_ship" id="position_ship">
-                                            @foreach ($Positions as $it)
-                                                <option value="{{ $it->name }}">{{ $it->name }}</option>
-                                            @endforeach
-                                        </select>
-                                        @error('postion_ship')
                                         <span class="text-xs text-red-600 dark:text-red-400">
                                               {{ $message }}
                                         </span>
