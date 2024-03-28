@@ -39,7 +39,7 @@ class MainController extends Controller
             ->GroupBy('categories.id')
             ->get();
 
-        $Position = Category::query()->get();
+        $Position = Category::query()->where('is_remove', '=', '0')->get();
 
         /*$BigFlot = Array();
         foreach ($Position as $position) {
@@ -149,7 +149,8 @@ class MainController extends Controller
 
         $categories = $categories->OrderByDesc('created_at')->GroupBy('categories.id')->get();
 
-        $Position = Category::query()->get();
+        $Position = Category::query()->where('is_remove', '=', '0')->get();
+
 
         /*$BigFlot = Array();
         foreach ($Position as $position) {

@@ -232,9 +232,9 @@ Route::group([
 
     // кабинет - категории
     //Route::get('categories', [AdminController::class, 'index'])->name('categories');
-    /*
-     * CRUD-операции над Справочником Категории
-     */
+
+    // СRUD-операции над Справочником Категории
+
     Route::resource('categories', CategoryController::class, ['except' => ['show']]);
 
     // CRUD-операции над справочником Категории для работодателей
