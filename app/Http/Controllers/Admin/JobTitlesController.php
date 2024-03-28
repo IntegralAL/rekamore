@@ -18,7 +18,7 @@ class JobTitlesController extends Controller
      */
     public function index()
     {
-        $Jobs = Job_title::query()->orderBy('name')->active()->paginate(15);
+        $Jobs = Job_title::query()->orderBy('name')->paginate(15);
         return view('admin.job_titles.index', compact('Jobs'));
     }
 
