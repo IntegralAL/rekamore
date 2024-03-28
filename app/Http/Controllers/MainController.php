@@ -74,8 +74,6 @@ class MainController extends Controller
             groupby('job_title_id')->
             get();
         }
-        dd($BigFlot);
-
 
         $employers = employers_main::query()->with('employer')->orderBy('id')->limit(8)->get();
         $vacancy = Ad_jobs::query()->with('job_title')->orderBy('position_ship')->get();
