@@ -149,8 +149,11 @@
                                             @endforeach
                                             </tbody>
                                         </table>
-                                    </div>
+                                    </div><br>
+                                    {{ $vacancy_list->appends($_GET)->links('paginate') }}
                                 </div>
+
+
                                 @else
 
                                     <div class="notify">

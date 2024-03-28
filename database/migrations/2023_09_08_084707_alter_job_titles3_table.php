@@ -15,6 +15,7 @@ return new class extends Migration
     {
         Schema::table('job_titles', function (Blueprint $table) {
             $table->integer('sort')->default(100);
+            $table->integer('position_id')->nullable(false);
         });
     }
 
@@ -27,6 +28,7 @@ return new class extends Migration
     {
         Schema::table('job_titles', function (Blueprint $table) {
             $table->dropColumn('sort');
+            $table->dropColumn('position_id');
         });
     }
 };

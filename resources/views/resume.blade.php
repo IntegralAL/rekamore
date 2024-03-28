@@ -235,7 +235,7 @@
             <div class="main__resume-base">
                 <h2>Резюме работников</h2>
                 <div class="filters">
-                    <div class="filters__label">Показано @if ($res_count > 0) 1 @else 0 @endif – @if($res_count < 5) {{ $res_count }} @else 5 @endif из {{ $res_count }} результатов поиска</div>
+                    <div class="filters__label">Показано {{ $resumes->firstItem() }} – {{ $resumes->lastItem() }} из {{ $res_count }} результатов поиска</div>
                     <div class="filters__body">
                         <div class="select filters__select">
                             <select class="js-select2" id="sort_ajax" name="sort_ajax">

@@ -103,7 +103,7 @@ class WorkerController extends Controller
         }
 
         $res_count = $resumes->count();
-        $resumes = $resumes->paginate(6);
+        $resumes = $resumes->paginate(4);
         if ($request->ajax()) {
             // Условия обставлены
             if ($request->has('block') && ($request->get('block') == 1)) {
@@ -412,9 +412,7 @@ class WorkerController extends Controller
     public function register_worker(Request $request)
     {
         $params = $request->all();
-
-
-        dd($params);
+        $params['is_worker'] = 1;
 
         $rules = [
             'surname' => ['required', 'string', 'max:255'],
@@ -441,6 +439,30 @@ class WorkerController extends Controller
             return json_encode(Array("ERROR" => "Error: Не совпадают пароль и подтверждение пароля"));
         }
 
+        $haystack = $request->get('password');
+
+        $specsumbol   = Array('!','~', '#', '$', '%', '^', '&', '*', '(', ')', '-', '=', ';', ':', '<', '>', '?');
+        $alpha = Array('Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'Z',
+                        'X', 'C', 'V', 'B', 'N', 'M');
+        $spec_bool = false;
+        $alpha_bool = false;
+
+        foreach ($specsumbol as $it) {
+            if (strpos($haystack, $it) !== false) {
+                $spec_bool = true;
+            }
+        }
+
+        foreach ($alpha as $it) {
+            if (strpos($haystack, $it) !== false) {
+                $alpha_bool = true;
+            }
+        }
+
+        if ((!$spec_bool) || (!$alpha_bool)) {
+            return json_encode(Array("ERROR" => "Error: Нет спецсимволов в пароле, латинские буквы заглавные, а также один из символов: !~#$%^&*()-=;,:<>?"));
+        }
+
         if (($request->has('politik')) && ($request->get('politik') == 1)) {
             $validator = Validator::make($request->all(), $rules, $messages);
 
@@ -449,10 +471,8 @@ class WorkerController extends Controller
             } else {
                 $user = $this->create($params);
                 event(new Registered($user));
-
                 Auth::guard()->login($user);
             }
-
             if ($user) {
                 return json_encode(Array("REDIRECT" => redirect()->route('worker.cabinet')->getTargetUrl()));;
             } else {
@@ -462,10 +482,7 @@ class WorkerController extends Controller
         } else {
             return json_encode(Array("ERROR" => "Error3: Вы не согласились с политикой  конфидициальности!"));
         }
-
-
     }
-
 
     // Звездная оценка и ответ
     public function stars_answer(Request $request) {
@@ -605,6 +622,7 @@ class WorkerController extends Controller
     public function up(Worker $worker) {
         $worker->updated_at = Carbon::now();
         $worker->save();
+        // 0
         return redirect()->route('worker.cabinet')->with('success', 'Ваша анкета была поднята выше остальных');
     }
 

@@ -41,7 +41,7 @@
         var field_login = $('#email_worker');
         var field_pwd = $('#password_worker');
         var field_confirm_pwd = $('#password_confirmation_worker');
-        var field_politik_worker = $('#politik_worker');
+        var field_politik_worker = $('#politik');
         var field_telephone_worker = $('#telephone_worker');
         var field_job_titles_worker = $('#job_titles_worker');
         var field_surname_worker = $('#surname_worker');
@@ -58,6 +58,14 @@
         var name_man = field_name_man.val();
         var surname2 = field_surname2_worker.val();
 
+
+        if (field_politik_worker.attr('checked')) {
+            console.log('politik=1');
+            politik = 1;
+        } else {
+            politik = 0;
+            console.log('politik=0');
+        }
 
         console.log('login: '+login+' password: '+pwd);
 
@@ -118,7 +126,13 @@
 
         console.log('login: '+login+' password: '+pwd);
 
-
+        if (field_politik_employer.attr('checked')) {
+            console.log('politik=1');
+            politik = 1;
+        } else {
+            politik = 0;
+            console.log('politik=0');
+        }
         $.ajax({
             type: "GET",
             url: "{{ route('register_employer') }}",
@@ -138,7 +152,6 @@
                     $('#messages_error_reg').html(d['ERROR']);
                 }
                 console.log(d['REDIRECT']);
-
             },
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')

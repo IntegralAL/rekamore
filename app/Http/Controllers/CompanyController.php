@@ -30,6 +30,7 @@ class CompanyController extends Controller
 
         $emps = $emps->paginate(4);
 
+
         if ($request->ajax()) {
             if ($request->get('block') == '1')
                 return view('ajax.companies', compact('emps', 'count_emps'));

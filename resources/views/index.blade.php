@@ -103,10 +103,8 @@
                     <span>Скрыть</span>
                 </button>-->
                 <div class="vacancies__list" id="block_ajax" name="block_ajax">
-
                     @foreach ($BigFlot as $key => $flot)
                         <div class="vacancies__list-col">
-
                             @include('block_real', ['flot' => $flot, 'position' => $Position[$key]])
                         </div>
                     @endforeach
