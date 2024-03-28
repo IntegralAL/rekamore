@@ -60,12 +60,12 @@
                     </div>
 
                     <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
-                        <label class="form-group__label">Позиция на корабле</label>
+                        <label class="form-group__label">Категория должности</label>
                         <div class="form-group__item">
                             <div class="select">
                                 <select class="js-select2" name="position_id" id="position_id">
                                     @foreach ($Positions as $it)
-                                        <option value="{{ $it->id }}">{{ $it->name }}</option>
+                                        <option value="{{ $it->id }}" @if (isset($ad_job->job_title)) @if($ad_job->job_title->position_id == $it->id) selected @endif @endif>{{ $it->name }}</option>
                                     @endforeach
                                 </select>
                                 @error('postion_id')
@@ -82,16 +82,13 @@
                         <div class="form-group__item">
                             <div class="select">
                                 <select class="js-select2" name="job_title_id" id="job_title_id">
-                                    @php $i = 1 @endphp
-                                    @if ($jobs->count())
-                                        @foreach($jobs as $j)
-                                            @if ($i == 1) <option selected> Выберите должность из списка</option>
-                                            @else
-                                                <option value="{{ $j->id }}">{{ $j->name }}</option>
-                                            @endif
-                                            @php $i++ @endphp
+                                    @php $i = 1;
+                                    @endphp
+                                    <option value="0"> Выберите должность из списка</option>
+                                        @foreach($jobs123 as $j)
+                                                <option value="{{ $j->id }}" @if ($job_title_id == $j->id) selected @endif>{{ $j->name }}</option>
+                                                @php $i++ @endphp
                                         @endforeach
-                                    @endif
                                 </select>
                                 @error('job_title_id')
                                 <span class="text-xs text-red-600 dark:text-red-400">

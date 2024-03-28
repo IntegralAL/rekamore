@@ -43,7 +43,7 @@ class Ad_jobsController extends Controller
     public function add_job_in_vac(Request $request, Ad_employer $ad_employer) {
         $id = Auth()->user()->id;
 
-        $Positions = Positions::query()->get();
+        $Positions = Category::query()->get();
         if ($Positions->count()) {
             $jobs = Job_title::query()->OrderBy('name')->where('position_id', $Positions[0]->id)->get();
         } else {
@@ -65,22 +65,25 @@ class Ad_jobsController extends Controller
         return redirect()->route('employer.vacancy_list');
     }
 
-    public function edit_job_in_vac(Ad_jobs $ad_job, Ad_employer $ad_employer) {
+    public function edit_job_in_vac(Ad_jobs $ad_job, Ad_employer $ad_employer, Request $request) {
         $id = Auth()->user()->id;
+        if ($request->has('job_title_id'))
+            $job_title_id= $request->get('job_title_id');
+        else
+            $job_title_id = '';
 
-        $Positions = Positions::query()->get();
+        $Positions = Category::query()->get();
         if ($Positions->count()) {
-            $jobs = Job_title::query()->OrderBy('name')->where('position_id', $Positions[0]->id)->get();
+            $jobs123 = Job_title::query()->OrderBy('name')->where('position_id', $ad_job->job_title->position_id )->get();
         } else {
-            $jobs = Job_title::query()->OrderBy('name')->where('position_id', 0)->get();
+            $jobs123 = Job_title::query()->OrderBy('name')->where('position_id', 0)->get();
         }
-        $categories = Category::query()->get();
+
         $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
         where('user_id', $id)->first();
-
         return view('employers.edit_ad_jobs', compact('ad_job',
-                                                        'Positions', 'categories',
-                                                                  'Employer','jobs', 'ad_employer'));
+                                                        'Positions',
+                                                                  'Employer','jobs123', 'ad_employer', 'job_title_id'));
     }
 
     public function edit_job_in_vac_save(Request $request, Ad_jobs $ad_job) {

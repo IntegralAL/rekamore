@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\JobTitlesRequest;
+use App\Models\Category;
 use App\Models\Job_title;
 use App\Models\Positions;
 use Illuminate\Http\Request;
@@ -33,9 +34,9 @@ class JobTitlesController extends Controller
                      orderBy('name')->
                      active()->
                      get();*/
-        $position = Positions::query()->get();
+        $category = Category::query()->get();
 
-        return view('admin.job_titles.add', compact('position'));
+        return view('admin.job_titles.add', compact('category'));
     }
 
     /**
@@ -69,8 +70,8 @@ class JobTitlesController extends Controller
      */
     public function edit(Job_title $job_title)
     {
-        $position = Positions::query()->get();
-        return view('admin.job_titles.edit', compact('job_title', 'position'));
+        $category = Category::query()->get();
+        return view('admin.job_titles.edit', compact('job_title', 'category'));
     }
 
     /**
