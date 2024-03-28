@@ -99,13 +99,13 @@
                                                 <td>{{ $it->name }}</td>
                                                 <td>{{ date('d.m.Y H:i:s', strtotime($it->created_at)) }} <br>/ {{ date('d.m.Y H:i:s', strtotime($it->updated_at)) }}</td>
                                                 <td> <a href="{{ route('employer.add_job_in_vac', ['ad_employer' => $it->id]) }}" class="button">Добавить</a>
-                                                    @if ($it->jobs->count())
 
+                                                    @if ($it->jobs->count())
                                                         @foreach ($it->jobs as $key => $it_um)
-                                                            <p><a href="{{ route('employer.edit_job_in_vac', ['ad_job' => $it_um->id, 'ad_employer' => $it->id]) }}" style="text-decoration: underline">{{$it_um->name}}</a>
-                                                                @if (isset($it->jobs_code[$key]))
-                                                                <a href="{{ route('employer.delete_job_in_vac', ['ad_job' => $it->jobs_code[$key]->id]) }}" style="text-decoration: underline">(Del)</a>
-                                                                @endif
+                                                            <p>@if (isset($it->jobs_code[$key]))
+                                                               <a href="{{ route('employer.edit_job_in_vac', ['ad_job' => $it->jobs_code[$key]->id, 'ad_employer' => $it->id, 'job_title_id' => $it_um->id]) }}" style="text-decoration: underline">{{$it_um->name}}</a>
+                                                               <a href="{{ route('employer.delete_job_in_vac', ['ad_job' => $it->jobs_code[$key]->id]) }}" style="text-decoration: underline">(Del)</a>
+                                                               @endif
                                                             </p>
                                                         @endforeach
                                                     @else

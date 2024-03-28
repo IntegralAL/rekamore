@@ -571,9 +571,9 @@
                                     @endif
                                 @endif
                             @endforeach
-                            <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.position') ? 'dark:text-gray-100' : null }}">
-                                <a class="w-full" href="{{ route('admin.position') }}">Позиция</a>
-                            </li>
+                            <!--<li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.position') ? 'dark:text-gray-100' : null }}">
+                                <a class="w-full" href=" route('admin.position') }}">Позиция</a>
+                            </li>-->
                         </ul>
                     </template>
                 </li>
@@ -1234,9 +1234,9 @@
                                 @if ($cont->url_page == "admin/position")
                                     @if ((($cont->is_admin == 1) && ($admin == 1)) ||
                                          (($cont->is_manager == 1) && ($is_manager == 1)))
-                                        <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.position') ? 'dark:text-gray-100' : null }}">
-                                            <a class="w-full" href="{{ route('admin.position') }}">Позиция</a>
-                                        </li>
+                                        <!--<li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.position') ? 'dark:text-gray-100' : null }}">
+                                            <a class="w-full" href=" route('admin.position') }}">Позиция</a>
+                                        </li>-->
                                     @endif
                                 @endif
 

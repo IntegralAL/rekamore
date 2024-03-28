@@ -22,7 +22,8 @@ class Ad_jobs extends Model
         'sytki',
         'start',
         'description',
-        'position_ship'
+        'position_ship',
+        'power'
     ];
 
     public function job_title() {
@@ -31,5 +32,9 @@ class Ad_jobs extends Model
 
     public function positions() {
         return $this->belongsToMany(Positions::class, 'job_titles');
+    }
+
+    public function categoria() {
+        return $this->belongsToMany(Category::class, 'job_titles', 'id', 'position_id');
     }
 }
