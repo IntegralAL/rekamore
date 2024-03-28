@@ -134,28 +134,8 @@ class EmployerController extends Controller
     // Сохранение вакансии
     public function cabinet_vacancy_save1(VacancyRequestEdit $request) {
         $params = $request->all();
-        $jobs['min_salary'] = $params['min_salary'];
-        $jobs['max_salary'] = $params['max_salary'];
-        $jobs['flot'] = $params['flot'];
-        $jobs['power'] = $params['power'];
-        $jobs['sytki'] = $params['sytki'];
-        $jobs['start'] = $params['start'];
-        $jobs['job_title_id'] = $params['job_title_id'];
-        $jobs['description'] = $params['description'];
-        $jobs['region'] = $params['city'];
-        //$titles['position_id'] = $params['position_id'];
-        unset($params['min_salary']);
-        unset($params['max_salary']);
-        unset($params['flot']);
-        unset($params['sytki']);
-        unset($params['start']);
-        unset($params['job_title_id']);
-        unset($params['description']);
 
-        $id = Ad_employer::create($params)->id;
-        $jobs['ad_employer_id'] = $id;
-        $ad_jobs = Ad_jobs::create($jobs);
-
+        $ad_jobs = Ad_employer::create($params);
         return redirect()->route('employer.vacancy_list');
     }
 
@@ -163,7 +143,8 @@ class EmployerController extends Controller
     public function vacancy_list(Request $request) {
         $id = Auth()->user()->id;
         $Employer = Employer::query()->where('user_id', $id)->first();
-        $vacancy_list = Ad_employer::query()->where('employer_id', $Employer->id);
+        $vacancy_list = Ad_employer::query()->with('jobs')->with('jobs_code')->where('employer_id', $Employer->id);
+
 
         if ($request->get('sort')) {
             $sort = $request->get('sort');
@@ -177,7 +158,6 @@ class EmployerController extends Controller
             }
         }
         $vacancy_list = $vacancy_list->paginate(4);
-
 
         //ajax
         if ($request->ajax()) {
@@ -197,7 +177,6 @@ class EmployerController extends Controller
         } else {
             $jobs = Job_title::query()->OrderBy('name')->where('position_id', 0)->get();
         }
-
         $categories = Category::query()->get();
         $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
                                     where('user_id', $id)->first();
@@ -210,16 +189,16 @@ class EmployerController extends Controller
         $params = $request->all();
 
         //$jobs['flot'] = $params['flot'];
-        $jobs['job_title_id'] = $params['job_title_id'];
+        //$jobs['job_title_id'] = $params['job_title_id'];
         //$titles['position_id'] = $params['position_id'];
-        unset($params['job_title_id']);
+        //unset($params['job_title_id']);
 
         $ad_employer->update($params);
 
-        $job_ = Ad_jobs::query()->where('job_title_id', $jobs['job_title_id'])->
-                                where('ad_employer_id', $ad_employer->id)->first();
-        $data = Ad_jobs::find($job_->id);
-        $ad_jobs = $data->update($jobs);
+        //$job_ = Ad_jobs::query()->where('job_title_id', $jobs['job_title_id'])->
+        //                      where('ad_employer_id', $ad_employer->id)->first();
+        //$data = Ad_jobs::find($job_->id);
+        //$ad_jobs = $data->update($jobs);
 
         return redirect()->route('employer.vacancy_list');
     }
