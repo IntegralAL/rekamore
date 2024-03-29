@@ -5,9 +5,11 @@ namespace App\Http\Controllers\Admin;
 use App\Classes\Tools;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CompanyRequest;
+use App\Http\Requests\RequestAdminNews;
 use App\Http\Requests\RequestPosition;
 use App\Models\Company;
 use App\Models\Employer;
+use App\Models\News;
 use App\Models\Positions;
 use App\Models\User;
 use Carbon\Carbon;
@@ -377,5 +379,51 @@ class AdminController extends Controller
     public function position_delete(Positions $position) {
         $position->delete();
         return redirect()->route('admin.position');
+    }
+
+    public function news_admin() {
+        $news = News::query()->paginate(10);
+        return view('admin.news.list', compact('news'));
+    }
+
+    public function new_admin_add() {
+        return view('admin.news.add');
+    }
+
+    public function new_admin_add_save(RequestAdminNews $request) {
+        $params = $request->all();
+        if ($request->has('image')) {
+            $params['image'] = $request->file('image')->store('news', 'public');
+        }
+
+        News::create($params);
+        return redirect()->route('admin.news_admin');
+    }
+
+    public function new_admin_edit(News $new) {
+        // Вернуть все
+        return view('admin.news.edit', compact('new'));
+    }
+
+    public function new_admin_update_save(RequestAdminNews $request, News $new) {
+        $params = $request->all();
+        if ($request->has('image')) {
+            if (!empty($request->get('image'))) {
+                $params['image'] = $request->file('image')->store('news', 'public');
+            } else {
+              if (!empty($new->image))
+                $params['image'] = $new->image;
+              else
+                 unset($params['image']);
+            }
+        }
+        $new->update($params);
+        return redirect()->route('admin.news_admin');
+    }
+
+    public function new_admin_delete(News $new)
+    {
+        $new->delete();
+        return redirect()->route('admin.news_admin');
     }
 }

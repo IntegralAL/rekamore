@@ -625,17 +625,29 @@ class WorkerController extends Controller
         return redirect()->route('worker.cabinet')->with('success', 'Ваша анкета была поднята выше остальных');
     }
 
+    // Форма сертификате
+    public function new_sertificate(Worker $worker) {
+        return view('workers.sertificate_add', compact('worker'));
+    }
+
     // Добавление сертификата
     public function add_serificate(Request $request) {
         $params = $request->all();
-        $params['date_begin'] = date('d.m.Y', strtotime($params['date_begin']));
-        $params['end_begin'] = date('d.m.Y', strtotime($params['end_begin']));
+
         $Sertificate = new sertification();
         $Sertificate->create($params);
         $Docs = sertification::query()->where('worker_id', $request->get('worker_id'))->get();
-        return view('ajax.documents', compact('Docs'));
+        return redirect()->route('worker.cabinet');
+        //return view('ajax.documents', compact('Docs'));
     }
 
+    public function delete_diplom(Request $request, Worker $worker) {
+        $infoblok_id = $request->get('infoblok_id');
+        $id = Dop_info::query()->where('worker_id', $worker->id)->where('infoblok_id', $infoblok_id)->delete();
+
+        //$Infoblocks = infobloks::query()->get();
+        return redirect()->route('worker.cabinet')->getTargetUrl(); //view('workers.ajax.diploms_dop', compact('worker', 'Infoblocks'));
+    }
 
     // Удалить сертификат
     public function delete_sertificate(sertification $doc) {

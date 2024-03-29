@@ -75,6 +75,15 @@ class EmployerController extends Controller
         return view('employers.cabinet45', compact('Employer'));
     }
 
+    public function slider_flot() {
+        $id = Auth()->user()->id;
+        $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
+        WhereHas('users',
+            function (Builder $query) use ($id) {$query->Where('id', $id);
+            })->get();
+        return view('employers.fly-flot', compact('Employer'));
+    }
+
     public function cabinet_save(Employer $Employer, Request $request) {
         $params = $request->all();
         $params['user_id'] = Auth()->user()->id;
@@ -101,14 +110,14 @@ class EmployerController extends Controller
         }
         Flot::create($params);
         $data_flots = Flot::query()->where('employer_id', $request->get('employer_if'))->get();
-        return redirect()->route('employer.cabinet')->with('success', 'Новый корабль был добавлен');
+        return redirect()->route('employer.slider_flot')->with('success', 'Новый корабль был добавлен');
     }
 
     public function delete_flot(Flot $Flot) {
         $data_flots = Flot::query()->where('employer_id', $Flot->employer_id)->get();
 
         if (isset($Flot->id)) $Flot->delete();
-        return redirect()->route('employer.cabinet')->with('success', 'Корабль был удален');
+        return redirect()->route('employer.slider_flot')->with('success', 'Корабль был удален');
     }
 
     // Форма добавления вакансий

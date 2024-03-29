@@ -105,11 +105,19 @@
                     </i>
                     <span>Настройки уведомлений</span>
                 </a>
-                <a href="{{ route('employer.password_reset') }}" class="cabinet__menu-item green @if ($item==12) active @endif">
+                <a href="{{ route('employer.slider_flot') }}" class="cabinet__menu-item @if ($item==12) active @endif">
+                    <i>
+                        <svg>
+                            <use xlink:href="{{ asset('images/sprite.svg#cabinet-11') }}"></use>
+                        </svg>
+                    </i>
+                    <span>Мой флот</span>
+                </a>
+                <a href="{{ route('employer.password_reset') }}" class="cabinet__menu-item green @if ($item==13) active @endif">
                     <i></i>
                     <span>Сменить пароль</span>
                 </a>
-                <a href="{{ route('employer.delete_people') }}" class="cabinet__menu-item red @if ($item==13) active @endif">
+                <a href="{{ route('employer.delete_people') }}" class="cabinet__menu-item red @if ($item==14) active @endif">
                     <i></i>
                     <span>Удалить профиль</span>
                 </a>

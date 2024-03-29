@@ -188,6 +188,14 @@ Route::group([
     // кабинет настройки сайта сохранение формы
     Route::post('config', [AdminController::class, 'store_config'])->name('store_config');
 
+    // кабинет - новости
+    Route::get('news-list', [AdminController::class, 'news_admin'])->name('news_admin');
+    Route::get('news/add', [AdminController::class, 'new_admin_add'])->name('new_admin_add');
+    Route::post('news/add', [AdminController::class, 'new_admin_add_save'])->name('new_admin_save_add');
+    Route::get('news/edit/{new}', [AdminController::class, 'new_admin_edit'])->name('new_admin_edit');
+    Route::post('news/edit/{new}', [AdminController::class, 'new_admin_update_save'])->name('new_admin_update');
+    Route::get('news/delete/{new}', [AdminController::class, 'new_admin_delete'])->name('new_admin_delete');
+
     // кабинет - пользователи
     Route::get('users', [UsersController::class, 'index'])->name('users');
 
@@ -505,12 +513,14 @@ Route::group([
     Route::get('кабинет/up/{worker}', [WorkerController::class, 'up'])->name('up');
 
     // Добавление сертификата
+    Route::get('кабинет/new_sertificate/{worker}', [WorkerController::class, 'new_sertificate'])->name('new_sertificate');
     Route::get('кабинет/add_sertificate', [WorkerController::class, 'add_serificate'])->name('add_serificate');
     Route::get('кабинет/delete_sertificate/{doc}', [WorkerController::class, 'delete_sertificate'])->name('delete_sertificate');
 
     // Добавление документа-диплома
     Route::get('кабинет/add_diplom/{worker}', [WorkerController::class, 'add_diplom'])->name('add_diplom');
     Route::post('кабинет/add_diplom', [WorkerController::class, 'add_diplom_save'])->name('dop_info_save');
+    Route::get('кабинет/delete_diplom/{worker}', [WorkerController::class, 'delete_diplom'])->name('delete_diplom');
 
     // Добавление стандартного диплома
     Route::get('кабинет/add_document/{worker}', [WorkerController::class, 'add_document'])->name('add_document');
@@ -534,6 +544,7 @@ Route::group([
    Route::post('cabinet/{Employer}', [EmployerController::class, 'cabinet_save'])->name('cabinet_save');
    Route::post('flot_add_ajax', [EmployerController::class, 'save_add_flot'])->name('save_add_flot');
    Route::get('flot_delete_ajax/{Flot}', [EmployerController::class, 'delete_flot'])->name('delete_flot');
+   Route::get('cabinet/flot', [EmployerController::class, 'slider_flot'])->name('slider_flot');
 
    // 2 страница - Добавление вакансий
    Route::get('cabinet/vacancie', [EmployerController::class, 'cabinet_vacancie'])->name('cabinet_vacancie');
