@@ -322,7 +322,8 @@ class MainController extends Controller
 
 
         if ($validator->fails()) {
-            return redirect()->route('index')->with('Error', "Email или пароль невалидный");
+            return json_encode(Array("ERROR" => "Email или пароль невалидный!"));
+            //redirect()->route('index')->with('Error', "Email или пароль невалидный");
         } else {
             $credentials = $request->only('email', 'password');
 
