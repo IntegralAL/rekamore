@@ -184,8 +184,8 @@
                                 @endif
                             </div>
                         @endforeach
-                </div>
-                {{ $emps->appends($_GET)->links('paginate') }}
+                </div>hgfhgfhgfghf
+                {{ $emps->appends($_GET)->onEachSide(0)->links('paginate') }}
                 @else
                     <H2>Нет данных</H2>
                 @endif
