@@ -1,3 +1,4 @@
+
 @if ($resumes->count())
     @foreach ($resumes as $res)
         <div class="main__resume-base-body-item">
@@ -42,9 +43,20 @@
                     </div>
                 </div>
             </div>
+            <div class="main__employer-page-two-item-tags">
+                @if ($res->job_titles->count())
+                    @if (isset($res->job_titles))
+                        @foreach ($res->job_titles as $key => $j)
+                            <span class="main__employer-page-two-item-tag">#{{ $j->name }}</span>
+                        @endforeach
+                    @endif
+                @endif
+            </div>
             <a href="{{ route('resume_profile', ['worker' => $res->id]) }}" class="button button_light main__resume-base-body-item-link">Перейти в резюме</a>
         </div>
     @endforeach
 
     {{ $resumes->appends($_GET)->links('paginate') }}
+@else
+    <p>По данному запросу ничего не найдено</p>
 @endif

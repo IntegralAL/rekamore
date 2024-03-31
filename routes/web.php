@@ -452,6 +452,9 @@ Route::get('resume-profile/{worker}', [WorkerController::class, 'resume_profile'
 
 //Скачать резюме
 Route::get('resume-download/{worker}', [WorkerController::class, 'resume_download'])->name('resume_download');
+Route::get('resume-download/all', [WorkerController::class, 'resume_download_all'])->name('resume_download_all2');
+Route::get('resume-download', [WorkerController::class, 'resume_download_all'])->name('resume_download_all');
+
 
 //Вход в кабинет
 Route::get('login', [MainController::class, 'input_login'])->name('login');

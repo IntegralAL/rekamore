@@ -99,10 +99,10 @@
                                 </div>
                             </div>
 
-                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group" style="display:none">
                                 <label class="form-group__label">Зарплата среднестатистическая для вакансии</label>
                                 <div class="form-group__item">
-                                    <input type="text" class="input" name="salary" id="salary" value="{{ old('salary') ?? '' }}" placeholder="Среднестатистическая зарплата">
+                                    <input type="text" class="input" name="salary" id="salary" value="0" placeholder="Среднестатистическая зарплата">
                                     @error('salary')
                                     <span class="text-xs text-red-600 dark:text-red-400">
                                           {{ $message }}
@@ -111,7 +111,7 @@
                                 </div>
                             </div>
 
-                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group" style="display:none">
                                 <label class="form-group__label">Город посадки</label>
                                 <div class="form-group__item">
                                     <input type="text" class="input" name="city" id="city" value="{{ old('city') ?? $Employer[0]->city ?? '' }}" placeholder="Севастополь">

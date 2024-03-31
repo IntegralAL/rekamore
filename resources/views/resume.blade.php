@@ -190,6 +190,51 @@
             }
         });
     </script>
+
+    <script>
+        console.log('Test system');
+        $(document).on('change', '.jobs', function() {
+            var val = $(this).val();
+
+            console.log('Click filter вакансии...');
+            $.ajax({
+                type: "GET",
+                url: "{{ route('bd_resume') }}",
+                data: "job="+val+'&block=1',
+                success: function (data) {
+                    console.log('Выбор должности');
+                    console.log(data);
+                    $('#block1').html(data);
+                    history.pushState({}, '', "{{ route('bd_resume') }}?job="+val+"@if (isset($_GET['sort']))&sort={{ $_GET['sort'] }}@endif"+"@if (isset($_GET['page']))&page={{ $_GET['page'] }}@endif");
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                error: function (data) {
+                    data = JSON.stringify(data);
+                    console.log('Error: ' + data);
+                }
+            });
+
+            $.ajax({
+                type: "GET",
+                url: "{{ route('bd_resume') }}",
+                data: "job="+val+'&block=2',
+                success: function (data) {
+                    console.log('Выбор должности');
+                    console.log(data);
+                    $('#block2').html(data);
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                error: function (data) {
+                    data = JSON.stringify(data);
+                    console.log('Error: ' + data);
+                }
+            });
+        });
+    </script>
     @include('js.favorite-worker')
 @endsection
 
@@ -205,7 +250,7 @@
                 <h1 class="thing__title">База резюме</h1>
                 <p class="thing__text">С другой стороны, социально-экономическое развитие не оставляет шанса для
                     существующих финансовых и административных условий.</p>
-                <div class="search thing__search">
+                <!--<div class="search thing__search">
                     <input type="search" class="input" name="search" id="search" placeholder="Введите наименование должности" required>
                     <button type="submit" class="button">Найти</button>
                     <span>
@@ -213,12 +258,29 @@
                                 <use xlink:href="{{ asset('images/sprite.svg#search') }}"></use>
                             </svg>
                     </span>
+                </div>-->
+
+                <div class="select select_search thing__select">
+                    <div class="select__icon">
+                        <svg>
+                            <use xlink:href="{{ asset('images/sprite.svg#search') }}"></use>
+                        </svg>
+                    </div>
+                    <select class="js-select2 jobs" name="search" id="search">
+                        <option value="0">Выберите должность</option>
+                        @if($Job_title->count())
+                            @foreach($Job_title as $JT)
+                                <option value="{{ $JT->id }}" @if (isset($_GET['job'])) @if($_GET['job'] == $JT->id) selected @endif @endif>{{ $JT->name }}</option>
+                            @endforeach
+                        @endif
+                    </select>
                 </div>
-                <label class="checkbox thing__checkbox">
+
+                <!--<label class="checkbox thing__checkbox">
                     <input type="checkbox" class="checkbox__input" name="experience" id="experience">
                     <span class="checkbox__icon">
                             <svg>
-                                <use xlink:href="{{ asset('images/sprite.svg#v') }}"></use>
+                                <use xlink:href=" asset('images/sprite.svg#v') }}"></use>
                             </svg>
                         </span>
                     <span class="checkbox__text">
@@ -226,7 +288,7 @@
                                 Опыт работы
                             </span>
                         </span>
-                </label>
+                </label>-->
             </form>
         </div>
     </section>
@@ -304,11 +366,22 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="main__employer-page-two-item-tags">
+                                @if ($res->job_titles->count())
+                                    @if (isset($res->job_titles))
+                                        @foreach ($res->job_titles as $key => $j)
+                                            <span class="main__employer-page-two-item-tag">#{{ $j->name }}</span>
+                                        @endforeach
+                                    @endif
+                                @endif
+                            </div>
                             <a href="{{ route('resume_profile', ['worker' => $res->id]) }}" class="button button_light main__resume-base-body-item-link">Перейти в резюме</a>
                         </div>
                         @endforeach
 
                         {{ $resumes->appends($_GET)->links('paginate') }}
+                        @else
+                            <p>По данному запросу ничего не найдено</p>
                         @endif
                     </div>
                 </div>

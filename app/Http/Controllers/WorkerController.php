@@ -75,12 +75,23 @@ class WorkerController extends Controller
             $idiot = 0;
         }
 
+
+
         $status_work = $this->status_work;
         $resumes = Worker::query()->with('users')->with('job_titles');
         $resumes = $resumes->whereHas('users', function (Builder $query) {
             $query->Where('is_worker', '=', '1')
                 ->Where('is_bd', '=', '0');
         });
+
+        //dd($request->get('job'));
+        if (($request->has('job')) && ($request->get('job') > 0)) {
+            $resumes = $resumes->whereHas('job_titles', function(Builder $query) use ($request) {
+                $query->Where('job_titles.id', $request->get('job'));
+            });
+        }
+
+        $Job_title = Job_title::query()->get();
 
         if ($request->get('sort')) {
             $sort = $request->get('sort');
@@ -103,6 +114,8 @@ class WorkerController extends Controller
         }
 
         $res_count = $resumes->count();
+        //$resumes = $resumes->get();
+
         $resumes = $resumes->paginate(4);
         if ($request->ajax()) {
             // Условия обставлены
@@ -114,7 +127,7 @@ class WorkerController extends Controller
                 return view('ajax.resume_2', compact('resumes', 'status_work', 'res_count', 'idiot'));
             }
         } else {
-            return view('resume', compact('resumes', 'status_work', 'res_count', 'idiot'));
+            return view('resume', compact('resumes', 'status_work', 'res_count', 'idiot', 'Job_title'));
         }
     }
 
@@ -176,6 +189,21 @@ class WorkerController extends Controller
         view()->share('Query',$Query);
 
         $pdf = PDF::loadView('layout.pdf', $Query); //->setPaper('a4', 'landscape');
+
+        return $pdf->stream();
+    }
+
+    public function resume_download_all() {
+        $status_work = $this->status_work;
+        $Query = Worker::query()->with('users')->with('job_titles')
+            ->with('place_worker')->with('sertificate')->with('prev_company')
+            ->with('infobloks');
+        //$Query = $Query->where('id', '=', $worker->id);
+        $Query = $Query->get()->toArray();
+
+        view()->share('Query',$Query);
+
+        $pdf = PDF::loadView('layout.pdf-list-people', $Query); //->setPaper('a4', 'landscape');
 
         return $pdf->stream();
     }
@@ -464,11 +492,12 @@ class WorkerController extends Controller
         }
 
         if (($request->has('politik')) && ($request->get('politik') == 1)) {
-            $validator = Validator::make($request->all(), $rules, $messages);
+            $validator = Validator::make($params, $rules, $messages);
 
             if ($validator->fails()) {
                 return json_encode(array("ERROR" => "Error1: Регистрация оборвалась ошибкой! Не все обязательные поля заполнены. Либо вы уже были зарегистрированы в системе."));
             } else {
+
                 $user = $this->create($params);
                 event(new Registered($user));
                 Auth::guard()->login($user);
@@ -522,7 +551,8 @@ class WorkerController extends Controller
                             'telephone' => $data['telephone'],
                             'password' => Hash::make($data['password']),
                             'pubpassword' => base64_encode($data['password']),
-                            'email_verified_at' => Carbon::now()
+                            'email_verified_at' => Carbon::now(),
+                            'is_worker' => $data['is_worker'],
                         ]);
         if ($Code_user->id > 0) {
             $Worker = new Worker();

@@ -4,7 +4,7 @@
     <script src="https://cdn.ckeditor.com/ckeditor5/23.0.0/classic/ckeditor.js"></script>
     <script>
         ClassicEditor
-            .create( document.querySelector( '#txtarea' ) )
+            .create( document.querySelector( '#text' ) )
             .catch( error => {
                 console.error( error );
             } );

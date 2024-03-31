@@ -337,8 +337,8 @@ class EmployerController extends Controller
         $params = $request->all();
 
         $rules = [
-            'surname' => ['required', 'string', 'max:255'],
-            'name_man' => ['required', 'string', 'max:255'],
+            //'surname' => ['required', 'string', 'max:255'],
+            //'name_man' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'name_company' => ['required', 'string', 'max:255'],
             'password' => ['required', 'string', 'min:8'],
@@ -363,7 +363,15 @@ class EmployerController extends Controller
             return json_encode(Array("ERROR" => "Error: Не совпадают пароль и подтверждение пароля"));
         }
 
-        $validator = Validator::make($request->all(), $rules, $messages);
+        if (empty($request->get('surname'))) {
+            $params['surname'] = 'Неизвестно';
+        }
+
+        if (empty($request->get('name_man'))) {
+            $params['name_man'] = 'Неизвестно';
+        }
+
+        $validator = Validator::make($params, $rules, $messages);
 
         if ($validator->fails()) {
             return json_encode(Array("ERROR" => "Error1: Регистрация оборвалась ошибкой! Не все обязательные поля заполнены. Либо вы уже были зарегистрированы в системе."));
@@ -508,10 +516,14 @@ class EmployerController extends Controller
         //   ->whereColumn('locations.document_id', 'documents.id')
         //);
 
+
         $users = User_Model::query()->with('workers');
-        if (isset($request->find)) {
-            $find_key = $request->find;
+
+        if ($request->has('search')) {
+            $find_key = $request->get('search');
             $users = $users->where('name', 'LIKE', "%$find_key%")
+                ->orWhere('surname', 'LIKE', "%$find_key%")
+                ->orWhere('name_man', 'LIKE', "%$find_key%")
                 ->orWhere('email', 'LIKE', "%$find_key%")
                 ->orWhere('telephone', 'LIKE', "%$find_key%");
         }
@@ -520,6 +532,7 @@ class EmployerController extends Controller
         $users = $users->Baseuser()->
                         orderBy(Worker::select('position_work')->whereColumn('Workers.user_id', 'users.id'))->
                         paginate(5);
+
 
         return view('employers.bd', compact('users'));
     }
