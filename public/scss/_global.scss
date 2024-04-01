@@ -12,6 +12,9 @@
   @media (min-width: $tablet) {
     gap: 60px;
   }
+  &.pdf {
+    gap: 0;
+  }
 }
 
 .container {
@@ -238,6 +241,17 @@ h1 {
         @media (min-width: $tablet) {
           line-height: 48px !important;
           padding: 0 46px 0 20px !important;
+        }
+      }
+      &--multiple &__rendered {
+        display: flex !important;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+        .select2-selection__choice {
+          margin: 0;
         }
       }
       &__arrow {
@@ -607,6 +621,7 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
   line-height: 1;
   color: $black;
   font-size: 12px;
@@ -776,6 +791,11 @@ h1 {
       height: 20px;
     }
   }
+}
+
+.like.active {
+  background: $red;
+  border-color: $red;
 }
 
 .checkbox {
@@ -1278,6 +1298,22 @@ h1 {
       width: 30px !important;
       height: 30px !important;
       background-size: 30px 30px !important;
+    }
+  }
+}
+
+.more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  &_mt {
+    margin-top: 20px;
+  }
+  .button {
+    min-width: 100px;
+    padding: 0;
+    @media (min-width: $tablet) {
+      min-width: 180px;
     }
   }
 }

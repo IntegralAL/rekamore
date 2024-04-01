@@ -37,6 +37,22 @@
 		@media (min-width: $desktop) {
 			grid-template-columns: repeat(4, 1fr);
 		}
+		&-label {
+			font-weight: 700;
+			font-size: 22px;
+		}
+		&-col {
+			display: flex;
+			flex-direction: column;
+			gap: 15px;
+			margin-top: 15px;
+			@media (min-width: $tablet) {
+				margin-top: 0;
+			}
+			&:first-child {
+				margin-top: 0;
+			}
+		}
 	}
 	&__item {
 		display: none;
@@ -52,15 +68,7 @@
 		&:nth-of-type(5),
 		&:nth-of-type(6),
 		&:nth-of-type(7),
-		&:nth-of-type(8),
-		&:nth-of-type(9),
-		&:nth-of-type(10),
-		&:nth-of-type(11),
-		&:nth-of-type(12),
-		&:nth-of-type(13),
-		&:nth-of-type(14),
-		&:nth-of-type(15),
-		&:nth-of-type(16) {
+		&:nth-of-type(8) {
 			display: flex;
 		}
 		> span {
@@ -105,7 +113,7 @@
 			}
 		}
 	}
-	&__body.active > &__list > &__item {
+	&__body.active &__list &__item {
 		display: flex;
 	}
 }

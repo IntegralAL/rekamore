@@ -21,7 +21,8 @@
 			padding: 0;
 			border: none;
 			background: none;
-			a, b {
+			a,
+			b {
 				display: flex;
 				justify-content: center;
 				align-items: center;
@@ -257,7 +258,7 @@
 				span {
 					width: 1px;
 					height: 20px;
-					background: #6b6c6d;
+					background: $black;
 				}
 			}
 		}

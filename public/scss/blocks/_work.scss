@@ -1,6 +1,6 @@
 .work {
 	background: $gradient;
-	color: #6b6c6d;
+	color: $black;
 	padding-top: 70px;
 	padding-bottom: 10px;
 	position: relative;
@@ -83,7 +83,7 @@
 				content: "";
 				width: 4px;
 				height: 4px;
-				background: #6b6c6d;
+				background: $black;
 				border-radius: 999px;
 				position: absolute;
 				top: 5px;

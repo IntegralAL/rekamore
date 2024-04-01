@@ -439,6 +439,10 @@
 				span {
 					color: $black;
 				}
+				i {
+					font-style: normal;
+					color: $green;
+				}
 				.del {
 					position: absolute;
 					z-index: 1;
@@ -539,7 +543,6 @@
 							}
 							span {
 								@media (min-width: $tablet) {
-
 								}
 							}
 							a:hover {
@@ -866,14 +869,31 @@
 		td {
 			border: 1px solid #cecece;
 			padding: 4px 8px;
+			vertical-align: top;
 			@media (min-width: $tablet) {
 				padding: 8px 16px;
 			}
 			b {
 				font-weight: 700;
 			}
-			a:hover {
-				color: $green;
+		}
+		&_three {
+			table-layout: auto;
+			td {
+				width: 25% !important;
+				&:last-child {
+					width: 50% !important;
+				}
+			}
+		}
+		b {
+			display: block;
+		}
+		a {
+			color: $green;
+			text-decoration: underline;
+			&:hover {
+				color: $black;
 			}
 		}
 	}
@@ -1031,11 +1051,6 @@
 			color: $black;
 			width: 100%;
 		}
-		.vacancies__list {
-			@media (min-width: $laptop) {
-				grid-template-columns: repeat(2, 1fr);
-			}
-		}
 		&-filters {
 			width: 100%;
 		}
@@ -1055,57 +1070,50 @@
 		}
 		&-thing {
 			width: 100%;
-			position: relative;
-			padding: 10px 0;
+			background: $gradient;
+			padding: 20px 10px;
 			padding-bottom: 30px;
 			display: flex;
 			flex-direction: column;
 			gap: 24px;
+			border-radius: 12px;
+			box-shadow: $shadow;
 			@media (min-width: $laptop) {
-				display: grid;
-				grid-template-columns: repeat(2, 1fr);
-				padding: 30px 0;
-			}
-			@media (min-width: $desktop) {
-				padding: 50px 0;
-				display: flex;
+				padding: 30px 20px;
 				flex-direction: row;
 				align-items: flex-start;
 				gap: 0;
 			}
-			&:before {
-				content: "";
-				position: absolute;
-				z-index: 1;
-				top: 0;
-				left: 50%;
-				width: 20000px;
-				height: 100%;
-				margin-left: -10000px;
-				background: $gradient;
+			@media (min-width: $desktop) {
+				padding: 50px 20px;
 			}
 			&-pic {
 				position: relative;
 				z-index: 2;
 				width: 100%;
-				height: 280px;
+				aspect-ratio: 42/34;
 				object-fit: cover;
 				border-radius: 8px;
+				max-height: 340px;
+				@media (min-width: $laptop) {
+					width: 380px;
+				}
 				@media (min-width: $desktop) {
 					width: 420px;
 				}
 			}
 			&-body {
-				position: relative;
-				z-index: 2;
 				display: flex;
 				flex-direction: column;
 				align-items: flex-start;
 				gap: 16px;
 				color: $black;
+				@media (min-width: $laptop) {
+					width: calc(100% - 380px);
+					padding-left: 20px;
+				}
 				@media (min-width: $desktop) {
 					width: calc(100% - 420px);
-					padding-left: 30px;
 					gap: 20px;
 				}
 				> * {
@@ -1113,6 +1121,30 @@
 				}
 				.button {
 					width: auto;
+					@media (min-width: $tablet) {
+						min-width: 200px;
+					}
+				}
+			}
+			&-scroll {
+				display: flex;
+				flex-direction: column;
+				align-items: flex-start;
+				gap: 16px;
+				overflow: hidden;
+				overflow-y: auto;
+				max-height: 180px;
+				padding-right: 10px;
+				@media (min-width: $tablet) {
+					max-height: 210px;
+					padding-right: 20px;
+				}
+				@media (min-width: $laptop) {
+					max-height: 175px;
+				}
+				@media (min-width: $desktop) {
+					max-height: 200px;
+					gap: 20px;
 				}
 			}
 		}

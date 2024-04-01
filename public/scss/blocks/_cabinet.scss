@@ -1188,7 +1188,8 @@
 				width: calc(50% - 10px);
 				max-width: 410px;
 			}
-			.button, .select {
+			.button,
+			.select {
 				width: 100%;
 				@media (min-width: $desktop) {
 					width: auto;
@@ -1390,7 +1391,7 @@
 			overflow: hidden;
 			height: 8px;
 			border-radius: 999px;
-			background: #CECECE;
+			background: #cecece;
 			span {
 				position: absolute;
 				top: 0;
@@ -1514,7 +1515,8 @@
 			grid-template-columns: 1fr 1fr;
 			gap: 20px;
 		}
-		.button, .file {
+		.button,
+		.file {
 			padding: 0;
 			width: 100%;
 			max-width: 140px;
@@ -1551,7 +1553,6 @@
 			&:nth-of-type(2) {
 				display: flex;
 			}
-			
 		}
 		&.active &-item {
 			display: flex;

@@ -16,8 +16,8 @@ $transition: 0.3s;
 $shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.2);
 $gradient: linear-gradient(95deg, #f2f5fc 59.82%, #ebf2fc 99.99%);
 
-$black: #3a3b3c;
-$white: #ffffff;
+$black: #000;
+$white: #fff;
 $green: #377d87;
 $light: #acc0e6;
 $silver: #9c9d9d;
@@ -48,16 +48,16 @@ $rotate180: rotate(180deg);
 }
 
 ::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
   border-radius: 999px;
-  background-color: #f3f3f3;
+  background-color: $white;
 }
 ::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  background-color: $light;
+  background-color: $green;
 }
 
 ::-webkit-input-placeholder {
@@ -122,7 +122,7 @@ button {
   cursor: pointer;
 }
 
-[type=tel] {
+[type="tel"] {
   letter-spacing: 1px;
 }
 
@@ -143,6 +143,15 @@ svg {
     display: block;
     clear: both;
   }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
 }
 
 @import "global";
