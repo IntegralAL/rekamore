@@ -292,7 +292,7 @@
                         @php $i++ @endphp
                 @endforeach
                     <div style="margin-top: 20px">
-                        {{ $Query->appends($_GET)->links('paginate') }}
+                        {{ $Query->onEachSide(0)->appends($_GET)->links('paginate') }}
                     </div><!-- конец -->
 
                 </div>

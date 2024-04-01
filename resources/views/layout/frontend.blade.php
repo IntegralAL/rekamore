@@ -18,7 +18,7 @@
     </style>
 </head>
 
-<body id="body">
+<body id="body" onload="createCaptcha()">
 <a href="#body" class="to-top js-scroll-to">
     <svg>
         <use xlink:href="{{ asset('images/sprite.svg#arrow-top') }}"></use>
@@ -294,10 +294,8 @@
         }
     };
 </script>
-@yield('scripts')
-
 @include('js.modals')
-@include('js.cookies')
-
+@include('js.captha')
+@yield('scripts')
 </body>
 </html>

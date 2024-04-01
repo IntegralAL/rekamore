@@ -193,16 +193,20 @@ class MainController extends Controller
        else
            $uid = 0;
 
+       if ($request->get('job') == 0)
+           $job_search = '';
+       else
+           $job_search = $request->get('job');
+
        $Query = Ad_employer::with('jobs')->
                              with('cat')->
                              with('employer')->
-                             whereHas('jobs_code', function ($query) use ($request) {
-                                   if (null !== ($request->get('job')) && ($request->get('job') !== 0)) {
-                                       $query->where('job_title_id', $request->get('job'));
-                                   }
-                            })
-                            ->select('ad_employers.*');
 
+                             whereHas('jobs_code', function ($query) use ($job_search) {
+                                   if (!empty($job_search)) {
+                                       $query->where('job_title_id', $job_search);
+                                   }
+                            })->select('ad_employers.*');
 
        if (isset($categories->id) && ($categories->id > 0)) {
            $Query = $Query->where('category_id', '=', $categories->id);
@@ -213,8 +217,6 @@ class MainController extends Controller
 
        if ($request->get('sort')) {
             $sort = $request->get('sort');
-
-
             switch ($sort) {
                 case 'name_up': $Query = $Query->orderBy('name')->orderBy('id'); break;
                 case 'name_down': $Query = $Query->orderByDesc('name')->orderby('id'); break;
@@ -232,8 +234,6 @@ class MainController extends Controller
        $Query = $Query->OrderBy('updated_at')->paginate(3);
 
        $Reclama = reclame::query()->get();
-
-
 
        if ($request->ajax()) {
            if ($request->has('title')) {
@@ -323,7 +323,8 @@ class MainController extends Controller
 
 
         if ($validator->fails()) {
-            return redirect()->route('index')->with('Error', "Email или пароль невалидный");
+            return json_encode(Array("ERROR" => "Email или пароль невалидный!"));
+            //redirect()->route('index')->with('Error', "Email или пароль невалидный");
         } else {
             $credentials = $request->only('email', 'password');
 

@@ -1,3 +1,12 @@
+<style>
+    #captcha {
+        background-color: #d0d0d0;
+    }
+
+    #captcha2 {
+        background-color: #d0d0d0;
+    }
+</style>
 <div id="reg" class="modal">
     <div class="modal__body">
         <div class="modal__title left">Регистрация</div>
@@ -11,7 +20,8 @@
             <button type="button" class="modal__tabs-item button button_light active" data-tab="1">Кандидат</button>
             <button type="button" class="modal__tabs-item button button_light" data-tab="2">Работодатель</button>
         </div>
-        <form class="modal__reg showed" data-body="1">
+        <div class="modal__reg showed" data-body="1" id="form1" name="form1" onsubmit="-validateCaptcha()">
+            <input type="hidden" name="is_worker" id="is_worker" value="1"/>
             <div class="modal__reg-item form-group">
                 <label class="form-group__label">Электронная почта</label>
                 <div class="form-group__item">
@@ -102,6 +112,8 @@
             <!--<div class="modal__reg-item">
                 <img src="images/catpcha.jpg" alt="" class="captcha">
             </div>-->
+            <div id="captcha1" style="width:190px" class="modal__reg-item form-group">321</div>
+            <input type="text" placeholder="Captcha" class="input registr-form__input" id="cpatchaTextBox1" style="width: 100%"/>
 
             <div class="modal__reg-item">
                 <label class="checkbox">
@@ -119,9 +131,9 @@
                 </label>
             </div>
             <button type="submit" id="button_reg_worker" name="button_reg_worker" class="button">Зарегистрироваться</button>
-        </form>
+        </div>
 
-        <form class="modal__reg" data-body="2">
+        <div class="modal__reg" data-body="2" id="form2" name="name2" onsubmit="_validateCaptcha2()">
             <div class="modal__reg-item form-group">
                 <label class="form-group__label">Электронная почта</label>
                 <div class="form-group__item">
@@ -196,6 +208,9 @@
                 <img src="images/catpcha.jpg" alt="" class="captcha">
             </div>-->
 
+            <div id="captcha2" style="width:190px" class="modal__reg-item form-group">123</div>
+            <input type="text" placeholder="Captcha" class="input registr-form__input" id="cpatchaTextBox2" style="width: 100%"/>
+
             <div class="modal__reg-item">
                 <label class="checkbox">
                     <input type="checkbox" name="politik_employer" id="politik_employer" value="1" class="checkbox__input" required>
@@ -212,7 +227,7 @@
                 </label>
             </div>
             <button type="submit" id="button_reg_employer" name="button_reg_employer" class="button">Зарегистрироваться</button>
-        </form>
+        </div>
         <div class="modal__text">
             <span>Вспомнили пароль?</span>
             &nbsp;

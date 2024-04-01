@@ -3,7 +3,7 @@
 @section('scripts')
     <script>
         console.log('Test system');
-        $(document).on('click', '#button_new_doc', function() {
+        $(document).on('click', '#button_new_doc123', function() {
             var this_ = $(this);
             var val_ = this_.attr('data-val');
             var new_diplom = $('#new_diplom');
@@ -117,6 +117,37 @@
                 $('#old_year').val(0);
 
             console.log('Возраст не может выполнить такую операцию');
+        });
+
+        $(document).on('change', '.sertificates_js', function() {
+             var this_ = $(this);
+             var infoblock_id = this_.attr('data-info');
+             var val = this_.val();
+             var block = $('#block_sertificate');
+
+             console.log('infoblok='+infoblock_id);
+             console.log('val='+val);
+             if (val==0) {
+                 $.ajax({
+                     type: "GET",
+                     url: "{{ route('worker.delete_diplom', ['worker' => $Worker[0]->id]) }}",
+                     data: "&infoblok_id=" + infoblock_id,
+                     success: function (data) {
+                         location.url = data;
+                         console.log('Удаление левых документов');
+                         console.log(data);
+                         window.location.href = data;
+                         //block.html(data);
+                     },
+                     headers: {
+                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                     },
+                     error: function (data) {
+                         data = JSON.stringify(data);
+                         console.log('Error: ' + data);
+                     }
+                 });
+             }
         });
 
     </script>
@@ -329,6 +360,21 @@
                         </div>
                     </div>
 
+                    <div class="cabinet__body-item">
+                        <h4 class="cabinet__h4">О себе</h4>
+                        <textarea class="textarea" name="text" id="text" placeholder="Не указано">{{ $Worker[0]->text }}</textarea>
+                        <div class="cabinet__buttons">
+                            <button type="submit" class="button">Сохранить</button>
+                            <label class="file">
+                                    <span class="file__input">
+                                        <input type="file" name="file" id="file">
+                                        <span class="button button_light">@if (empty($Worker[0]->file)) Прикрепить резюме @else Обновить резюме @endif</span>
+                                    </span>
+                            </label>
+                        </div>
+                    </div>
+
+
                     <div id="sertificate" name="sertificate">
                         @if ((isset($Worker[0]->sertificate)) && ($Worker[0]->sertificate->count() > 0))
                             @php $i = 0; @endphp
@@ -346,7 +392,13 @@
                                         </div>
                                     </div>
                                     <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
-                                        <label class="form-group__label">Название сертификата</label>
+                                        <label class="form-group__label">Учебное заведение</label>
+                                        <div class="form-group__item">
+                                            <input type="text" class="input" value="{{ $it->education }}" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                                        <label class="form-group__label">Период обучения</label>
                                         <div class="form-group__item">
                                             <input type="text" class="input" value="{{ $it->date_begin }} - {{ $it->end_begin }}" disabled>
                                         </div>
@@ -370,43 +422,17 @@
                     </div>
 
                     <div class="cabinet__body-item">
-                        <h4 class="cabinet__h4">Добавить сертификат</h4>
-                        <div class="cabinet__inputs">
-                             <input type="hidden" name="new_id" id="new_id" class="input" value="{{ $Worker[0]->id }}">
-                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
-                                <label class="form-group__label">Название сертификата</label>
-                                <div class="form-group__item">
-                                    <input type="text" name="new_diplom" id="new_diplom" class="input" value="Диплом о дополнительном образовании">
-                                </div>
-                            </div>
-                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
-                                <label class="form-group__label">Дата поступления</label>
-                                <div class="form-group__item">
-                                    <input type="text" name="new_data_begin" id="new_data_begin" class="input" value="01.09.23">
-                                </div>
-                            </div>
-                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
-                                <label class="form-group__label">Дата окончания</label>
-                                <div class="form-group__item">
-                                    <input type="text" name="new_data_end" id="new_data_end" class="input" value="04.11.26">
-                                </div>
-                            </div>
-                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
-                                <label class="form-group__label">Дата окончания</label>
-                                <div class="form-group__item">
-                                    <input type="text" name="education" id="education" class="input" value="Учебное заведение">
-                                </div>
-                            </div>
-                            <div class="button button_light" data-val="{{ $Worker[0]->id }}" id="button_new_doc" name="button_new_doc">
+
+                        <a class="button button_light" href="{{ route('worker.new_sertificate',['worker' => $Worker[0]->id]) }}" id="button_new_doc" name="button_new_doc">
                                 Добавить сертификат
-                            </div>
-                        </div>
+                        </a>
+
                     </div>
 
                     <div class="cabinet__body-item" name="ajax_dop_diplomi" id="ajax_dop_diplomi">
                         <h4 class="cabinet__h4">Дополнительная информация</h4>
-                        <div class="cabinet__inputs" >
-                             @if (isset($Worker[0]->infobloks))
+                        <div class="cabinet__inputs" id="block_sertificate">
+                            @if (isset($Worker[0]->infobloks))
                                  @if ($Worker[0]->infobloks->count())
                                     @php $i = 1; @endphp
                                     @foreach ($Worker[0]->infobloks as $info)
@@ -414,7 +440,7 @@
                                         <label class="form-group__label">{{ $info->name }}</label>
                                         <div class="form-group__item">
                                             <div class="select">
-                                                <select class="js-select2 sertificates_js">
+                                                <select data-info="{{ $info->id }}" class="js-select2 sertificates_js">
                                                     <option value="0">Нет</option>
                                                     <option value="1" selected>Да</option>
                                                 </select>
@@ -426,24 +452,24 @@
                                   @endif
                              @endif
 
-                           <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                           <!--<div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Образцы дипломов и документов</label>
                                 <div class="form-group__item">
                                     <div class="select">
                                         <select class="js-select2" id="documents" name="documents">
-                                        @if ($Infoblocks->count())
-                                            @foreach ($Infoblocks as $it)
-                                                <option value="{{ $it->id }}">{{ $it->name }}</option>
-                                             @endforeach
-                                        @endif
+                                        _if ($Infoblocks->count())
+                                            _foreach ($Infoblocks as $it)
+                                                <option value="_$it->id }}">_$it->name }}</option>
+                                             _endforeach
+                                        _endif
                                         </select>
                                     </div>
                                 </div>
-                            </div>
-                            <a href="{{ route('worker.add_diplom', ['worker' => $Worker[0]->id]) }}" name="btn_new_diplom" data-val="{{ $Worker[0]->id }}" id="btn_new_diplom" class="button button_light">
-                                Добавить документ
-                            </a>
+                            </div>-->
                         </div>
+                        <a href="{{ route('worker.add_diplom', ['worker' => $Worker[0]->id]) }}" name="btn_new_diplom" data-val="{{ $Worker[0]->id }}" id="btn_new_diplom" class="button button_light">
+                            Добавить документ
+                        </a>
                     </div>
                     <div class="cabinet__body-item">
                         <div class="cabinet__works">
@@ -529,91 +555,10 @@
                             @php $i++ @endphp
                             @endforeach
                         @endif
-
-                        <!--<div class="cabinet__works-item">
-                                <div class="cabinet__works-spoiler">
-                                    <div class="cabinet__works-spoiler-left">
-                                        <div class="cabinet__works-spoiler-text">Новая работа</div>
-                                    </div>
-                                    <button type="button" class="cabinet__works-spoiler-right js-parent-toggle">
-                                        <svg>
-                                            <use xlink:href="{{ asset('images/sprite.svg#arrow-bold') }}"></use>
-                                        </svg>
-                                    </button>
-                                </div>
-                                <div class="cabinet__works-body">
-                                    <div class="cabinet__inputs">
-                                        <div class="cabinet__inputs-item form-group">
-                                            <label class="form-group__label">Должность</label>
-                                            <div class="form-group__item">
-                                                <input type="text" name="new_job_title" id="new_job_title" class="input" value="Не указано">
-                                            </div>
-                                        </div>
-                                        <div class="cabinet__inputs-item form-group">
-                                            <label class="form-group__label">Опыт работы в танкерном флоте</label>
-                                            <div class="form-group__item">
-                                                <select class="js-select2" name="new_job_title" id="new_job_title">
-                                                    <option value="0">Нет</option>
-                                                    <option value="1">Да</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                        <div class="cabinet__inputs-item form-group">
-                                            <label class="form-group__label">Название теплохода</label>
-                                            <div class="form-group__item">
-                                                <input type="text" name="new_teplohod" id="new_teplohod" class="input" value="Не указано">
-                                            </div>
-                                        </div>
-                                        <div class="cabinet__inputs-item form-group">
-                                            <label class="form-group__label">Тип (GWT)</label>
-                                            <div class="form-group__item">
-                                                <input type="text" name="new_GWT" id="new_GWT" class="input" value="Не указано">
-                                            </div>
-                                        </div>
-                                        <div class="cabinet__inputs-item form-group">
-                                            <label class="form-group__label">ГД (кВТ)</label>
-                                            <div class="form-group__item">
-                                                <input type="text" name="new_KBT" id="new_KBT" class="input" value="Не указано">
-                                            </div>
-                                        </div>
-                                        <div class="cabinet__inputs-item form-group">
-                                            <label class="form-group__label">Начало контракта</label>
-                                            <div class="form-group__item">
-                                                <input type="text" name="new_Begin_work" id="new_Begin_work" class="input" value="Не указано">
-                                            </div>
-                                        </div>
-                                        <div class="cabinet__inputs-item form-group">
-                                            <label class="form-group__label">Окончание контракта</label>
-                                            <div class="form-group__item">
-                                                <input type="text" name="new_End_work" id="new_End_work" class="input" value="Не указано">
-                                            </div>
-                                        </div>
-                                        <div class="cabinet__inputs-item form-group">
-                                            <label class="form-group__label">Название компании</label>
-                                            <div class="form-group__item">
-                                                <input type="text" name="new_name_company" id="new_name_company" class="input" value="Не указано">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>-->
-                            <a href="{{ route('worker.add_document', ['worker' => $Worker[0]->id]) }}" id="new_work" name="new_work" class="button button_light cabinet__works-add">Новое место работы</a>
                         </div>
-                    </div>
-
-                    <div class="cabinet__body-item">
-                        <h4 class="cabinet__h4">О себе</h4>
-                        <textarea class="textarea" name="text" id="text" placeholder="Не указано">{{ $Worker[0]->text }}</textarea>
-                        <div class="cabinet__buttons">
-                            <button type="submit" class="button">Сохранить</button>
-                            <label class="file">
-                                    <span class="file__input">
-                                        <input type="file" name="file" id="file">
-                                        <span class="button button_light">@if (empty($Worker[0]->file)) Прикрепить резюме @else {{ $Worker[0]->file }}@endif</span>
-                                    </span>
-                            </label>
                         </div>
-                    </div>
+                        <a href="{{ route('worker.add_document', ['worker' => $Worker[0]->id]) }}" id="new_work" name="new_work" class="button button_light cabinet__works-add">Новое место работы</a>
+
                 </form>
             </div>
         </div>

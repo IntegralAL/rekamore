@@ -75,6 +75,15 @@ class EmployerController extends Controller
         return view('employers.cabinet45', compact('Employer'));
     }
 
+    public function slider_flot() {
+        $id = Auth()->user()->id;
+        $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
+        WhereHas('users',
+            function (Builder $query) use ($id) {$query->Where('id', $id);
+            })->get();
+        return view('employers.fly-flot', compact('Employer'));
+    }
+
     public function cabinet_save(Employer $Employer, Request $request) {
         $params = $request->all();
         $params['user_id'] = Auth()->user()->id;
@@ -101,14 +110,14 @@ class EmployerController extends Controller
         }
         Flot::create($params);
         $data_flots = Flot::query()->where('employer_id', $request->get('employer_if'))->get();
-        return redirect()->route('employer.cabinet')->with('success', 'Новый корабль был добавлен');
+        return redirect()->route('employer.slider_flot')->with('success', 'Новый корабль был добавлен');
     }
 
     public function delete_flot(Flot $Flot) {
         $data_flots = Flot::query()->where('employer_id', $Flot->employer_id)->get();
 
         if (isset($Flot->id)) $Flot->delete();
-        return redirect()->route('employer.cabinet')->with('success', 'Корабль был удален');
+        return redirect()->route('employer.slider_flot')->with('success', 'Корабль был удален');
     }
 
     // Форма добавления вакансий
@@ -329,8 +338,8 @@ class EmployerController extends Controller
         $params = $request->all();
 
         $rules = [
-            'surname' => ['required', 'string', 'max:255'],
-            'name_man' => ['required', 'string', 'max:255'],
+            //'surname' => ['required', 'string', 'max:255'],
+            //'name_man' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'name_company' => ['required', 'string', 'max:255'],
             'password' => ['required', 'string', 'min:8'],
@@ -355,7 +364,15 @@ class EmployerController extends Controller
             return json_encode(Array("ERROR" => "Error: Не совпадают пароль и подтверждение пароля"));
         }
 
-        $validator = Validator::make($request->all(), $rules, $messages);
+        if (empty($request->get('surname'))) {
+            $params['surname'] = 'Неизвестно';
+        }
+
+        if (empty($request->get('name_man'))) {
+            $params['name_man'] = 'Неизвестно';
+        }
+
+        $validator = Validator::make($params, $rules, $messages);
 
         if ($validator->fails()) {
             return json_encode(Array("ERROR" => "Error1: Регистрация оборвалась ошибкой! Не все обязательные поля заполнены. Либо вы уже были зарегистрированы в системе."));
@@ -500,10 +517,14 @@ class EmployerController extends Controller
         //   ->whereColumn('locations.document_id', 'documents.id')
         //);
 
+
         $users = User_Model::query()->with('workers');
-        if (isset($request->find)) {
-            $find_key = $request->find;
+
+        if ($request->has('search')) {
+            $find_key = $request->get('search');
             $users = $users->where('name', 'LIKE', "%$find_key%")
+                ->orWhere('surname', 'LIKE', "%$find_key%")
+                ->orWhere('name_man', 'LIKE', "%$find_key%")
                 ->orWhere('email', 'LIKE', "%$find_key%")
                 ->orWhere('telephone', 'LIKE', "%$find_key%");
         }
@@ -512,6 +533,7 @@ class EmployerController extends Controller
         $users = $users->Baseuser()->
                         orderBy(Worker::select('position_work')->whereColumn('Workers.user_id', 'users.id'))->
                         paginate(5);
+
 
         return view('employers.bd', compact('users'));
     }

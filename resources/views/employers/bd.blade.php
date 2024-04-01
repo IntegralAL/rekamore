@@ -52,7 +52,7 @@
                         <div class="cabinet__filters">
                             <div class="cabinet__filters-item">
                                 <form class="search" action="{{ route('employer.bd') }}">
-                                    <input type="search" name="search" id="search" class="input" placeholder="Поиск&hellip;" required>
+                                    <input type="search" name="search" id="search" class="input" placeholder="Поиск&hellip;" value="@if (isset($_GET['search'])) {{ $_GET['search'] }} @endif">
                                     <button type="submit" class="button">Найти</button>
                                     <span>
                                             <svg>
@@ -63,7 +63,7 @@
                             </div>
 
                             <div class="cabinet__filters-item">
-                                <a href="" class="button">
+                                <a href="{{ route('resume_download_all') }}" class="button">
                                     <svg>
                                         <use xlink:href="{{ asset('images/sprite.svg#share') }}"></use>
                                     </svg>
@@ -72,6 +72,35 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="cabinet__body-item">
+                        <div class="cabinet__table-header">
+                            <div><!--_if (isset($it->workers[0]->job_titles[0]->name)) _ $it->workers[0]->job_titles[0]->name }}_else Не указано _endif-->
+                                Позиции работников
+                            </div>
+                            <span>
+                                    Всего вакансий найдено:
+                                    <b>{{ $users->count() }}</b>
+                            </span>
+                        </div>
+                        <div class="table table_spoiler">
+                            <!--<button type="button" class="table__button js-toggle js-parent-toggle button button_light button_more">
+                                <span>Показать ещё</span>
+                                <span>Свернуть</span>
+                            </button>-->
+
+                            <div class="table__scroll">
+                                <div class="table__body table__body_min-width">
+                                    <table>
+                                        <thead>
+                                        <tr>
+                                            <th>ФИО соискателя</th>
+                                            <th>Номер телефона</th>
+                                            <th>Электронная<br>почта</th>
+                                            <th>Наличие<br>анкеты</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
                     @php
                          $categories = 0;
 
@@ -87,83 +116,61 @@
                                 @endif
 
                                 @if ($i == 0)
-                                    <div class="cabinet__body-item">
-                                        <div class="cabinet__table-header">
-                                            <div>@if (isset($it->workers[0]->job_titles[0]->name)) {{ $it->workers[0]->job_titles[0]->name }}@else Не указано @endif </div>
-                                            <span>
-                                                    Всего вакансий найдено:
-                                                    <b>{{ $it->workers[0]->count() }}</b>
-                                            </span>
-                                        </div>
-                                        <div class="table table_spoiler">
-                                            <button type="button" class="table__button js-toggle js-parent-toggle button button_light button_more">
-                                                <span>Показать ещё</span>
-                                                <span>Свернуть</span>
-                                            </button>
 
-                                        <div class="table__scroll">
-                                            <div class="table__body table__body_min-width">
-                                                <table>
-                                                    <thead>
-                                                    <tr>
-                                                        <th>ФИО соискателя</th>
-                                                        <th>Номер телефона</th>
-                                                        <th>Электронная<br>почта</th>
-                                                        <th>Наличие<br>анкеты</th>
-                                                        <th>Комментарии</th>
-                                                    </tr>
-                                                    </thead>
-                                                    <tbody>
                                 @endif
-                                                    <tr>
-                                                        <td>{{ $it->surname." ".$it->name_man }}<br>{{ $it->surname2 }}</td>
+                                    <tr>
+                                        <td>{{ $it->surname." ".$it->name_man }}<br>{{ $it->surname2 }}</td>
 
-                                                        <td>
+                                        <td>
 
-                                                            @if (!empty($it->workers[0]->telephone))
-                                                            <a href="tel:{{ $it->workers[0]->telephone }}">
-                                                                {{ $it->workers[0]->telephone }}
-                                                            </a>
-                                                            @else
-                                                                -
-                                                            @endif
+                                            @if (!empty($it->workers[0]->telephone))
+                                            <a href="tel:{{ $it->workers[0]->telephone }}">
+                                                {{ $it->workers[0]->telephone }}
+                                            </a>
+                                            @else
+                                                -
+                                            @endif
 
-                                                            @if (!empty($it->workers[0]->telephone2))
-                                                            <br><a href="tel:{{ $it->workers[0]->telephone2 }}">
-                                                                {{ $it->workers[0]->telephone2 }}
-                                                            </a>
-                                                            @endif
-                                                        </td>
+                                            @if (!empty($it->workers[0]->telephone2))
+                                            <br><a href="tel:{{ $it->workers[0]->telephone2 }}">
+                                                {{ $it->workers[0]->telephone2 }}
+                                            </a>
+                                            @endif
+                                        </td>
 
-                                                        <td>
-                                                            @if (!empty($it->workers[0]->email))
-                                                                <a href="emailto:{{ $it->workers[0]->email }}">{{ $it->workers[0]->email }}</a>
-                                                            @else
-                                                                -
-                                                            @endif
-                                                        </td>
+                                        <td>
+                                            @if (!empty($it->workers[0]->email))
+                                                <a href="emailto:{{ $it->workers[0]->email }}">{{ $it->workers[0]->email }}</a>
+                                            @else
+                                                -
+                                            @endif
+                                        </td>
 
-                                                        <td>
-                                                            <a href="" class="table__link">
-                                                                <svg>
-                                                                    <use xlink:href="{{ asset('images/sprite.svg#share') }}"></use>
-                                                                </svg>
-                                                                Скачать
-                                                            </a>
-                                                        </td>
-                                                        <td>0</td>
-                                                    </tr>
+                                        <td>
+                                            @if (isset($it->workers[0]->id))
+                                            <a href="{{ route('resume_download', ['worker' => $it->workers[0]->id]) }}" class="table__link">
+                                                <svg>
+                                                    <use xlink:href="{{ asset('images/sprite.svg#share') }}"></use>
+                                                </svg>
+                                                Скачать
+                                            </a>
+                                            @endif
+                                        </td>
+                                    </tr>
                                 @php $i++ @endphp
 
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                        </div>
-                                        </div>
-                                    </div>
+
                           @endif
                         @endforeach
                     @endif
+                         </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+          {{ $users->onEachSide(0)->appends($_GET)->links('paginate')  }}
+        </div>
                 </div>
             </div>
         </div>

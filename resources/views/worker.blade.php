@@ -79,7 +79,13 @@
                                 </tr>
                                 <tr>
                                     <td>Должность:</td>
-                                    <td><b>@if (isset($Query[0]->job_titles[0]->name)) {{ $Query[0]->job_titles[0]->name }} @else Не указано @endif</b></td>
+                                    <td>
+                                        @if ($Query[0]->job_titles->count())
+                                            @foreach ($Query[0]->job_titles as $it)
+                                                <b>{{ $it->name }}</b>
+                                            @endforeach
+                                        @endif
+                                    </td>
                                 </tr>
                                 <tr>
                                     <td>Телефон:</td>
