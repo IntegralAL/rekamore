@@ -67,7 +67,7 @@
             </div>
         </div>
     </header>
-    <div>Обновление проекта-тест</div>
+
     @yield('content')
 </div> <!-- END TOP WRAPPER -->
 
