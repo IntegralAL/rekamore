@@ -65,7 +65,7 @@
         overflow: hidden;
     }
     &-is-open &-bg {
-        background: #080B0B;
+        background: #080b0b;
         opacity: 0.6;
         z-index: 9999;
     }
@@ -154,7 +154,7 @@
             margin-top: 20px;
         }
         span {
-            color: #9C9D9D;
+            color: #9c9d9d;
         }
         a {
             font-weight: 700;
@@ -276,7 +276,6 @@
             margin-top: 20px;
         }
         &-item {
-
             &.active {
                 background: $green;
                 color: $white;

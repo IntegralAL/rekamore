@@ -9,7 +9,7 @@
     <script src="{{ asset('js/jquery.js') }}"></script>
     <!--<script type="text/javascript" src=" asset('js/jquery.cookie.js') }}"></script>-->
     <link rel="stylesheet" href="{{ asset('css/star-rating.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/style45.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <style>
         .err_red {
             border: red 2px solid;
