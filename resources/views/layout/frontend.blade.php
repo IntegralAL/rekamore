@@ -68,7 +68,7 @@
             </div>
         </div>
     </header>
-    
+
     @yield('content')
 </div> <!-- END TOP WRAPPER -->
 

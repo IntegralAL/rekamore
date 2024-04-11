@@ -6,7 +6,7 @@
     <title>Резюме соискателя</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#377D87">
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <!-- <link rel="stylesheet" href="{{ asset('css/style.css') }}"> -->
     <style>
         body {
             font-family:'DejaVu Sans',sans-serif;
