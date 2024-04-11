@@ -204,11 +204,15 @@
                     @foreach ($news as $new)
                     <div class="swiper-slide">
                         <div class="news__item">
-                            <img src="{{ asset(Storage::url($new->image)) }}" alt="" class="news__item-pic">
+                            @if (empty($new->image))
+                                <img src="{{ asset('/images/default_ship.jpg') }}" alt="" class="news__item-pic">
+                            @else
+                                <img src="{{ asset(Storage::url($new->image)) }}" alt="" class="news__item-pic">
+                            @endif
                             <div class="news__item-body">
                                 <time datetime="{{ date('d.m.Y H:i:s', strtotime($new->created_at)) }}" class="news__item-date">{{ date('d.m.Y H:i:s', strtotime($new->created_at)) }}</time>
                                 <span class="news__item-title">{{ $new->title }}</span>
-                                <span class="news__item-text">{{ mb_strimwidth($new->text, 0, 100) }}</span>
+                                <span class="news__item-text">{!! mb_strimwidth($new->text, 0, 100) !!}</span>
                                 <a href="{{ route('detail_new', ['new' => $new->id]) }}" class="news__item-more button button_light">Читать далее</a>
                             </div>
                         </div>

@@ -127,16 +127,17 @@
 
              console.log('infoblok='+infoblock_id);
              console.log('val='+val);
-             if (val==0) {
+
                  $.ajax({
                      type: "GET",
-                     url: "{{ route('worker.delete_diplom', ['worker' => $Worker[0]->id]) }}",
-                     data: "&infoblok_id=" + infoblock_id,
+                     url: "{{ route('worker.delete_add_diplom', ['worker' => $Worker[0]->id]) }}",
+                     data: "&infoblok_id=" + infoblock_id+"&val="+val,
                      success: function (data) {
                          location.url = data;
-                         console.log('Удаление левых документов');
-                         console.log(data);
-                         window.location.href = data;
+                         console.log('Удаление левых документов + добавление реальных документов');
+
+                         console.log('Info 100% +'+ data);
+                         //window.location.href = data;
                          //block.html(data);
                      },
                      headers: {
@@ -147,7 +148,7 @@
                          console.log('Error: ' + data);
                      }
                  });
-             }
+
         });
 
     </script>
@@ -386,21 +387,21 @@
                                 <h4 class="cabinet__h4">Сертификат {{ $i+1 }}</h4>
                                 <div class="cabinet__inputs">
                                     <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
-                                        <label class="form-group__label">Название сертификата</label>
+                                        <label class="form-group__label">Название сертификата:</label>
                                         <div class="form-group__item">
                                             <input type="text" class="input" value="{{ $it->name }}" disabled>
                                         </div>
                                     </div>
-                                    <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                                    <!--<div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                         <label class="form-group__label">Учебное заведение</label>
                                         <div class="form-group__item">
-                                            <input type="text" class="input" value="{{ $it->education }}" disabled>
+                                            <input type="text" class="input" value=" $it->education }}" disabled>
                                         </div>
-                                    </div>
+                                    </div>-->
                                     <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
-                                        <label class="form-group__label">Период обучения</label>
+                                        <label class="form-group__label">Действителен до:</label>
                                         <div class="form-group__item">
-                                            <input type="text" class="input" value="{{ $it->date_begin }} - {{ $it->end_begin }}" disabled>
+                                            <input type="text" class="input" value="{{ $it->end_begin }}" disabled>
                                         </div>
                                     </div>
                                     <a href="{{ route('worker.delete_sertificate', ['doc' => $it->id]) }}" class="button button_light">
@@ -409,6 +410,7 @@
                                         </svg>
                                         Удалить
                                     </a>
+                                    <a href="{{ route('worker.edit_sertificate', ['worker' => $Worker[0]->id, 'doc' => $it->id ]) }}" class="button">Редактирование</a>
                                 </div>
                             </div>
                             @php $i++ @endphp
@@ -422,35 +424,59 @@
                     </div>
 
                     <div class="cabinet__body-item">
-
                         <a class="button button_light" href="{{ route('worker.new_sertificate',['worker' => $Worker[0]->id]) }}" id="button_new_doc" name="button_new_doc">
                                 Добавить сертификат
                         </a>
-
                     </div>
 
                     <div class="cabinet__body-item" name="ajax_dop_diplomi" id="ajax_dop_diplomi">
                         <h4 class="cabinet__h4">Дополнительная информация</h4>
                         <div class="cabinet__inputs" id="block_sertificate">
-                            @if (isset($Worker[0]->infobloks))
-                                 @if ($Worker[0]->infobloks->count())
-                                    @php $i = 1; @endphp
-                                    @foreach ($Worker[0]->infobloks as $info)
+                            @if ($Infobloks->count())
+                                @foreach ($Infobloks as $doc)
                                     <div class="cabinet__inputs-item form-group">
-                                        <label class="form-group__label">{{ $info->name }}</label>
+                                        <label class="form-group__label">{{ $doc->name }}</label>
                                         <div class="form-group__item">
                                             <div class="select">
-                                                <select data-info="{{ $info->id }}" class="js-select2 sertificates_js">
+                                                @php $Selected = false; @endphp
+                                                @if ($Worker[0]->infobloks->count())
+                                                    @foreach ($Worker[0]->infobloks as $info)
+                                                        @if ($info->id == $doc->id)
+                                                            @php $Selected = true; @endphp
+                                                        @endif
+                                                    @endforeach
+                                                @endif
+                                                <select data-info="{{ $doc->id }}" class="js-select2 sertificates_js">
+                                                    <option value="0">Нет</option>
+                                                    <option value="1" @if ($Selected) selected @endif>Да</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+                            @endif
+
+                            <!--_if (isset($Worker[0]->infobloks))
+                                _php dd($Worker[0]->infobloks) _endphp
+                                _if ($Worker[0]->infobloks->count())
+                                    _php $i = 1; _endphp
+                                    _foreach ($Worker[0]->infobloks as $info)
+                                    <div class="cabinet__inputs-item form-group">
+                                        <label class="form-group__label"> $info->name }}</label>
+                                        <div class="form-group__item">
+                                            <div class="select">
+                                                <select data-info=" $info->id }}" class="js-select2 sertificates_js">
                                                     <option value="0">Нет</option>
                                                     <option value="1" selected>Да</option>
                                                 </select>
                                             </div>
                                         </div>
                                     </div>
-                                    @php $i++; @endphp
-                                    @endforeach
-                                  @endif
-                             @endif
+                                    _php $i++; _endphp
+                                    _endforeach
+                                  _endif
+                            _endif
+                            -->
 
                            <!--<div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Образцы дипломов и документов</label>
@@ -467,9 +493,9 @@
                                 </div>
                             </div>-->
                         </div>
-                        <a href="{{ route('worker.add_diplom', ['worker' => $Worker[0]->id]) }}" name="btn_new_diplom" data-val="{{ $Worker[0]->id }}" id="btn_new_diplom" class="button button_light">
+                        <!--<a href=" route('worker.add_diplom', ['worker' => $Worker[0]->id]) }}" name="btn_new_diplom" data-val="{{ $Worker[0]->id }}" id="btn_new_diplom" class="button button_light">
                             Добавить документ
-                        </a>
+                        </a>-->
                     </div>
                     <div class="cabinet__body-item">
                         <div class="cabinet__works">
@@ -507,28 +533,46 @@
                                                 <input type="text" class="input" value="{{ $company->job_title }}">
                                             </div>
                                         </div>
-                                        <div class="cabinet__inputs-item form-group">
+                                        <!--<div class="cabinet__inputs-item form-group">
                                             <label class="form-group__label">Опыт работы в танкерном флоте</label>
                                             <div class="form-group__item">
                                                 <input type="text" class="input" value="@if ($company->tanker) Есть @else Нет @endif">
                                             </div>
-                                        </div>
+                                        </div>-->
                                         <div class="cabinet__inputs-item form-group">
-                                            <label class="form-group__label">Название теплохода</label>
+                                            <label class="form-group__label">Название т/х</label>
                                             <div class="form-group__item">
                                                 <input type="text" class="input" value="{{ $company->teplohod }}">
                                             </div>
                                         </div>
                                         <div class="cabinet__inputs-item form-group">
-                                            <label class="form-group__label">Тип (GWT)</label>
+                                            <label class="form-group__label">Тип суда (GWT)</label>
                                             <div class="form-group__item">
                                                 <input type="text" class="input" value="{{ $company->GWT }}">
                                             </div>
                                         </div>
                                         <div class="cabinet__inputs-item form-group">
-                                            <label class="form-group__label">ГД (кВТ)</label>
+                                            <label class="form-group__label">Марка ГД</label>
+                                            <div class="form-group__item">
+                                                <input type="text" class="input" value="{{ $company->Marka_GD }}">
+                                            </div>
+                                        </div>
+                                        <div class="cabinet__inputs-item form-group">
+                                            <label class="form-group__label">Мощность ГД (кВТ)</label>
                                             <div class="form-group__item">
                                                 <input type="text" class="input" value="{{ $company->KBT }}">
+                                            </div>
+                                        </div>
+                                        <div class="cabinet__inputs-item form-group">
+                                            <label class="form-group__label">Водоизмещение (GRT)</label>
+                                            <div class="form-group__item">
+                                                <input type="text" class="input" value="{{ $company->GRT }}">
+                                            </div>
+                                        </div>
+                                        <div class="cabinet__inputs-item form-group">
+                                            <label class="form-group__label">Название компании</label>
+                                            <div class="form-group__item">
+                                                <input type="text" class="input" value="{{ $company->name_company }}">
                                             </div>
                                         </div>
                                         <div class="cabinet__inputs-item form-group">
@@ -543,12 +587,7 @@
                                                 <input type="text" class="input" value="{{ $company->end_work }}">
                                             </div>
                                         </div>
-                                        <div class="cabinet__inputs-item form-group">
-                                            <label class="form-group__label">Название компании</label>
-                                            <div class="form-group__item">
-                                                <input type="text" class="input" value="{{ $company->name_company }}">
-                                            </div>
-                                        </div>
+
                                     </div>
                                 </div>
                             </div>
@@ -556,8 +595,68 @@
                             @endforeach
                         @endif
                         </div>
+
                         </div>
-                        <a href="{{ route('worker.add_document', ['worker' => $Worker[0]->id]) }}" id="new_work" name="new_work" class="button button_light cabinet__works-add">Новое место работы</a>
+
+                        <a href="{{ route('worker.add_document', ['worker' => $Worker[0]->id]) }}" id="new_work" name="new_work" class="button button_light cabinet__works-add" style="width:100%; max-width:none;">Новое место работы</a>
+
+                        <div id="prev_worker" name="prev_worker">
+                        @if ((isset($Worker[0]->prev_company)) && ($Worker[0]->prev_company->count() > 0))
+                            @php $i = 0; @endphp
+                            @foreach($Worker[0]->prev_company as $it)
+                                <div style="margin-bottom: 20px" class="cabinet__body-item">
+                                    @if ($i == 0)
+                                        <h3 class="cabinet__subtitle">Контакты предыдущих компаний</h3>
+                                    @endif
+                                    <h4 class="cabinet__h4">Компания {{ $i+1 }}</h4>
+                                    <div class="cabinet__inputs">
+                                        <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                                            <label class="form-group__label">Название компании</label>
+                                            <div class="form-group__item">
+                                                <input type="text" class="input" value="{{ $it->name_company }}" disabled>
+                                            </div>
+                                        </div>
+                                        <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                                            <label class="form-group__label">Директор</label>
+                                            <div class="form-group__item">
+                                                <input type="text" class="input" value="{{ $it->direct }}" disabled>
+                                            </div>
+                                        </div>
+                                        <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                                            <label class="form-group__label">Телефон</label>
+                                            <div class="form-group__item">
+                                                <input type="text" class="input" value="{{ $it->telephone }}" disabled>
+                                            </div>
+                                        </div>
+                                        <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                                            <label class="form-group__label">Телефон2</label>
+                                            <div class="form-group__item">
+                                                <input type="text" class="input" value="{{ $it->telephone2 }}" disabled>
+                                            </div>
+                                        </div>
+                                        <a href="{{ route('worker.delete_prev_company', ['doc' => $it->id]) }}" class="button button_light">
+                                            <svg>
+                                                <use xlink:href="{{ asset('images/sprite.svg#del') }}"></use>
+                                            </svg>
+                                            Удалить
+                                        </a>
+                                    </div>
+                                </div>
+                                @php $i++ @endphp
+                            @endforeach
+                        @else
+                            <div style="margin-bottom: 20px" class="cabinet__body-item">
+                                <h3 class="cabinet__subtitle">Предыдущие компании</h3>
+                                Нет предыдущих компаний
+                            </div>
+                        @endif
+                    </div>
+
+                    <div class="cabinet__body-item">
+                        <a class="button button_light" href="{{ route('worker.new_prev_company',['worker' => $Worker[0]->id]) }}" id="button_new_doc" name="button_new_doc">
+                            Добавить официльную контактную информацию
+                        </a>
+                    </div>
 
                 </form>
             </div>

@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Classes\RusDate;
 use App\Http\Requests\DocumentsRequest;
+use App\Http\Requests\PrevCompanyRequest;
+use App\Http\Requests\SertificationRequest;
 use App\Models\Ad_employer;
 use App\Models\ad_response;
 use App\Models\Category;
@@ -15,6 +17,7 @@ use App\Models\Like_vacancy;
 use App\Models\Like_worker;
 use App\Models\Message;
 use App\Models\place_works;
+use App\Models\PrevCompany;
 use App\Models\reclame;
 use App\Models\ResponseWork;
 use App\Models\sertification;
@@ -74,8 +77,6 @@ class WorkerController extends Controller
         } else {
             $idiot = 0;
         }
-
-
 
         $status_work = $this->status_work;
         $resumes = Worker::query()->with('users')->with('job_titles');
@@ -168,11 +169,9 @@ class WorkerController extends Controller
             $crt->user_id = $worker->user_id;
             $crt->save();
         }
-
         $stat = Static_worker::query()->where('year_month', '=', $get_date)
             ->where('user_id', '=', $worker->id)
             ->get();
-
         return view('worker', compact('Query', 'status_work', 'idiot'));
     }
 
@@ -211,9 +210,13 @@ class WorkerController extends Controller
     // Кабинет работника
     public function cabinet(Request $request)
     {
+        // дата год и месяц
         $get_date = date('Y.m');
 
         $id = Auth()->user()->id;
+
+        $Infobloks = infobloks::query()->get();
+
         $Worker = Worker::query()->with('users')->with('sertificate')->with('prev_company')->
         with('infobloks')->with('place_worker')->
         WhereHas('users',
@@ -227,34 +230,55 @@ class WorkerController extends Controller
             ->where('user_id', '=', $Worker[0]->id)
             ->get();
 
+        // 10%
+
         $persent = 10;
-        if ((!empty($Worker[0]->status_work)) && (!empty($Worker[0]->telephone)) &&
+        $persent1 = 0;
+        $persent2 = 0;
+        $persent3 = 0;
+        $persent4 = 0;
+        $persent5 = 0;
+
+        if ((!empty($Worker[0]->telephone)) &&
             (!empty($Worker[0]->email)) && (!empty($Worker[0]->experience)) &&
             (!empty($Worker[0]->city)) && (!empty($Worker[0]->old_year))) {
+            // 40%
             $persent = $persent + 40;
+            $persent1 = 40;
         }
 
+        //dd($Worker[0]->status_work, $Worker[0]->telephone, $Worker[0]->email, $Worker[0]->experience, $Worker[0]->city, $Worker[0]->old_year);
+
         if ($Worker[0]->sertificate->count() > 0) {
+            // 15%
             $persent = $persent + 15;
+            $persent2 = 15;
         }
 
         if ($Worker[0]->infobloks->count() > 0) {
+            // 20%
             $persent = $persent + 20;
+            $persent3 = 20;
         }
 
         if ($Worker[0]->prev_company->count() > 0) {
+            // 10%
             $persent = $persent + 10;
+            $persent4 = 10;
         }
 
         if (!empty($Worker[0]->photo)) {
             // 5%
             $persent = $persent + 5;
+            $persent5 = 5;
         }
+
+        //dd($persent1, $persent2, $persent3, $persent4, $persent5);
 
         if ($request->has('print')) {
            dd($Worker);
         } else {
-            return view('workers.cabinet', compact('Worker', 'persent', 'Job_titles', 'Infoblocks', 'stat'));
+            return view('workers.cabinet', compact('Worker', 'Infobloks', 'persent', 'Job_titles', 'Infoblocks', 'stat'));
         }
     }
 
@@ -661,7 +685,7 @@ class WorkerController extends Controller
     }
 
     // Добавление сертификата
-    public function add_serificate(Request $request) {
+    public function add_serificate(SertificationRequest $request) {
         $params = $request->all();
 
         $Sertificate = new sertification();
@@ -671,20 +695,46 @@ class WorkerController extends Controller
         //return view('ajax.documents', compact('Docs'));
     }
 
-    public function delete_diplom(Request $request, Worker $worker) {
-        $infoblok_id = $request->get('infoblok_id');
-        $id = Dop_info::query()->where('worker_id', $worker->id)->where('infoblok_id', $infoblok_id)->delete();
-
-        //$Infoblocks = infobloks::query()->get();
-        return redirect()->route('worker.cabinet')->getTargetUrl(); //view('workers.ajax.diploms_dop', compact('worker', 'Infoblocks'));
-    }
-
     // Удалить сертификат
     public function delete_sertificate(sertification $doc) {
         $doc->delete();
 
         return redirect()->route('worker.cabinet');
     }
+
+    // Редактирование сертификата
+    public function edit_sertificate(Worker $worker, sertification $doc) {
+        return view('workers.sertificate_edit', compact('doc', 'worker'));
+    }
+
+    // Редактирование обновление сертификата
+    public function update_serificate(SertificationRequest $request, sertification $doc) {
+        $all = $request->all();
+        $doc->worker_id = $all['worker_id'];
+        $doc->name = $all['name'];
+        $doc->end_begin = $all['end_begin'];
+        $doc->save();
+
+        return redirect()->route('worker.cabinet')->with('success', 'Вы успешно отредактировали запись!');
+    }
+
+    public function delete_add_diplom(Request $request, Worker $worker) {
+        $infoblok_id = $request->get('infoblok_id');
+
+        if (Dop_info::query()->where('worker_id', $worker->id)->where('infoblok_id', $infoblok_id)->count() > 0)
+            $id = Dop_info::query()->where('worker_id', $worker->id)->where('infoblok_id', $infoblok_id)->delete();
+        else {
+            $params['infoblok_id'] = $infoblok_id;
+            $params['worker_id'] = $worker->id;
+            $id = Dop_info::create($params);
+            //$id = $worker->infobloks()->sync([$infoblok_id]);
+        }
+
+        //$Infoblocks = infobloks::query()->get();
+        return $id; //redirect()->route('worker.cabinet')->getTargetUrl(); //view('workers.ajax.diploms_dop', compact('worker', 'Infoblocks'));
+    }
+
+
 
     // Добавление диплома
     public function add_diplom_ajax(Request $request) {
@@ -769,5 +819,24 @@ class WorkerController extends Controller
         return redirect()->route('worker.messages', ['type_message' => 'output']);
     }
 
+    // Информация о предыдущих компаниях
+    public function new_prev_company(Worker $worker) {
+        return view('workers.prev_company_form', compact('worker'));
+    }
+
+    // Добавление контакта компании
+    public function add_prev_company(PrevCompanyRequest $request) {
+        // Возвращение параметров
+        $all = $request->all();
+        $PrevCompany = PrevCompany::create($all);
+
+        return redirect()->route('worker.cabinet')->with('success', 'Вы успешно отредактировали запись');
+    }
+
+    // Удаление контакта предыдущей компании
+    public function delete_prev_company(PrevCompany $doc) {
+        $doc->delete();
+        return redirect()->route('worker.cabinet')->with('success', 'Вы успешно удалили запись!');
+    }
 }
 

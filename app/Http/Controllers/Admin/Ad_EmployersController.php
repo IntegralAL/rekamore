@@ -80,7 +80,7 @@ class Ad_EmployersController extends Controller
 
     public function create()
     {
-        $job_titles = Job_title::query()->active()->get();
+        $job_titles = Job_title::query()->active()->Notbdif()->get();
         $categories = Category::query()->get();
         return view('admin.ad_employers.add', compact('job_titles', 'categories'));
     }
@@ -140,7 +140,7 @@ class Ad_EmployersController extends Controller
     public function edit(Ad_employer $ad_employer)
     {
         $sel = Array();
-        $job_titles = Job_title::active()->get();
+        $job_titles = Job_title::active()->Notbdif()->get();
         $categories = Category::query()->get();
         foreach ($ad_employer->jobs as $j) {
             $sel[] = $j->id;

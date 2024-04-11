@@ -45,9 +45,9 @@ class Ad_jobsController extends Controller
 
         $Positions = Category::query()->active()->get();
         if ($Positions->count()) {
-            $jobs = Job_title::query()->OrderBy('name')->where('position_id', $Positions[0]->id)->get();
+            $jobs = Job_title::query()->OrderBy('name')->Notbdif()->where('position_id', $Positions[0]->id)->get();
         } else {
-            $jobs = Job_title::query()->OrderBy('name')->where('position_id', 0)->get();
+            $jobs = Job_title::query()->OrderBy('name')->Notbdif()->where('position_id', 0)->get();
         }
         $categories = Category::query()->get();
         $Employer = Employer::query()->with('users')->with('ads')->with('flots')->

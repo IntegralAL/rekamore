@@ -58,19 +58,19 @@
                                 <input type="text" name="name" id="name" class="input" value="Диплом о дополнительном образовании">
                             </div>
                         </div>
-                        <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                        <div style="display:none" class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                             <label class="form-group__label">Дата поступления</label>
                             <div class="form-group__item">
-                                <input type="text" name="date_begin" id="date_begin" class="input" value="01.09.23">
+                                <input type="text" name="date_begin" id="date_begin" class="input" value="Дата начала">
                             </div>
                         </div>
                         <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
-                            <label class="form-group__label">Дата окончания</label>
+                            <label class="form-group__label">Действия сертификата до</label>
                             <div class="form-group__item">
                                 <input type="text" name="end_begin" id="end_begin" class="input" value="04.11.26">
                             </div>
                         </div>
-                        <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                        <div style="display:none" class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                             <label class="form-group__label">Название учебного заведения</label>
                             <div class="form-group__item">
                                 <input type="text" name="education" id="education" class="input" value="Учебное заведение">

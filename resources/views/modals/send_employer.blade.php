@@ -7,7 +7,6 @@
 
         console.log(send_name_val);
         this_final_name.html(send_name_val);
-
     });
 </script>
 <div id="send2" class="modal">
@@ -18,11 +17,11 @@
             @csrf
             <div class="modal__form-item" style="display:none">
                 Отправитель сообщения:
-                <input type="text" id="_user_id" name="_user_id" class="input" placeholder="user_id" value="">
+                <input type="hidden" id="_user_id" name="_user_id" class="input" placeholder="user_id" value="">
                 Получатель сообщения:
-                <input type="text" id="_to_user_id" name="_to_user_id" class="input" placeholder="to_user_id" value="">
+                <input type="hidden" id="_to_user_id" name="_to_user_id" class="input" placeholder="to_user_id" value="">
                 Вакансия:
-                <input type="text" id="_vacancy" name="_vacancy" class="input" placeholder="vacancy" value="">
+                <input type="hidden" id="_vacancy" name="_vacancy" class="input" placeholder="vacancy" value="">
             </div>
             <div class="modal__form-item">
                 <input id="i1" type="text" name="title" class="input" placeholder="Тема" required>

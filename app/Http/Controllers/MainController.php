@@ -31,7 +31,7 @@ class MainController extends Controller
 {
     // Главная страница публичной части
     public function index() {
-        $news = News::query()->orderBy('id')->limit(6)->get();
+        $news = News::query()->orderByDesc('id')->limit(6)->get();
 
         $categories = Category::query()->selectRaw('count(ad_employers.id) as cnt, categories.*')
             ->join('ad_employers', 'ad_employers.category_id', '=', 'categories.id')

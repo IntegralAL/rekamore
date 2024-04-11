@@ -28,6 +28,27 @@
             });
         });
     </script>
+
+    <script>
+        $(document).on('click', '.js_it_button', function() {
+            var this_ = $(this);
+            var code_user_id = this_.attr('data-uid');
+            var code_to_user_id = this_.attr('data-tuid');
+            var code_vacancy = this_.attr('data-vacancy');
+            var user_id = $('#_user_id');
+            var to_user_id = $('#_to_user_id');
+            var vacancy = $('#_vacancy');
+
+            console.log('code_to_user_id='+code_to_user_id);
+            console.log('code_user_id='+code_user_id);
+            console.log('code_vacancy='+code_vacancy);
+            console.log('Клик на кнопке...');
+
+            user_id.val(code_user_id);
+            to_user_id.val(code_to_user_id);
+            vacancy.val(code_vacancy);
+        });
+    </script>
     @include('js.favorite-worker')
 @endsection
 
@@ -221,10 +242,11 @@
                         </div>
                     </div>
                 </div>
+
                 <div class="main__resume-profile-about">
                     <h2 class="main__resume-profile-about-title">О себе</h2>
                     <p class="main__resume-profile-about-text">{{ $Query[0]->text }}</p>
-                    <!--<div class="button main__resume-profile-about-button js_it_button" data-fancybox data-src="#send2" data-vacancy="0" data-uid="{{ $idiot}}" data-tuid="{{ $Query[0]->id }}"  data-options='{"touch":false,"autoFocus":false}'>Написать сообщение</div>-->
+                    <div class="button main__resume-profile-about-button js_it_button" data-fancybox data-src="#send2" data-vacancy="0" data-uid="{{ $idiot }}" data-tuid="{{ $Query[0]->users->id }}"  data-options='{"touch":false,"autoFocus":false}'>Написать сообщение</div>
                 </div>
                 <div class="main__resume-profile-info">
                     <h2 class="main__resume-profile-info-title">Данные о прошлых компаниях</h2>

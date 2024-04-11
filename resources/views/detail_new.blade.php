@@ -56,7 +56,12 @@
                     <li><a href="{{ route('news') }}">Новости и статьи</a></li>
                     <li><b>{{ $title }}</b></li>
                 </ul>
-                <img src="{{ asset(Storage::url($Query[0]->image)) }}" alt="{{ $title }}" class="thing__pic thing__pic_two">
+
+                @if (empty($Query[0]->image))
+                    <img src="{{ asset('/images/default_ship.jpg') }}" alt="{{ $title }}" class="thing__pic thing__pic_two">
+                @else
+                    <img src="{{ asset(Storage::url($Query[0]->image)) }}" alt="{{ $title }}" class="thing__pic thing__pic_two">
+                @endif
                 <time class="thing__date">{{ date('d.m.Y H:i:s', strtotime($Query[0]->created_at)) }}</time>
                 <h1 class="thing__title">{{ $title }}</h1>
                 <p class="thing__text">{{ mb_strimwidth($Query[0]->text, 0, 100, "...") }}</p>
