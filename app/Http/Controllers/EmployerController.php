@@ -363,14 +363,40 @@ class EmployerController extends Controller
             return json_encode(Array("ERROR" => "Error: Не совпадают пароль и подтверждение пароля"));
         }
 
+        if (strlen($request->get('password')) < 8) {
+            return json_encode(Array("ERROR" => "Error: Недостаточная длина пароля! Увеличьте себе длину пароля!"));
+        }
+
+        $specsumbol   = Array('!','~', '#', '$', '%', '^', '&', '*', '(', ')', '-', '=', ';', ':', '<', '>', '?');
+        $alpha = Array('Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'Z',
+            'X', 'C', 'V', 'B', 'N', 'M');
+        $spec_bool = false;
+        $alpha_bool = false;
+
+        $haystack = $request->get('password');
+
+        foreach ($specsumbol as $it) {
+            if (strpos($haystack, $it) !== false) {
+                $spec_bool = true;
+            }
+        }
+
+        foreach ($alpha as $it) {
+            if (strpos($haystack, $it) !== false) {
+                $alpha_bool = true;
+            }
+        }
+
+        if ((!$spec_bool) || (!$alpha_bool)) {
+            return json_encode(Array("ERROR" => "Error: Нет спецсимволов в пароле, латинские буквы заглавные, а также один из символов: !~#$%^&*()-=;,:<>?"));
+        }
+
         if (empty($request->get('surname'))) {
             $params['surname'] = 'Неизвестно';
         }
-
         if (empty($request->get('name_man'))) {
             $params['name_man'] = 'Неизвестно';
         }
-
         $validator = Validator::make($params, $rules, $messages);
 
         if ($validator->fails()) {
@@ -378,9 +404,9 @@ class EmployerController extends Controller
         } else {
             $user = $this->create($params);
             event(new Registered($user));
-
             Auth::guard()->login($user);
         }
+
         if ($user) {
             return json_encode(Array("REDIRECT" => redirect()->route('employer.cabinet')->getTargetUrl()));;
         } else {
