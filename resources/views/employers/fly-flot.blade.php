@@ -40,7 +40,7 @@
                                 <input type="file" name="image" id="image">
                                 @error('image')
                                 <span class="text-xs text-red-600">
-                                          {{ $message }}
+                                   {{ $message }}
                                 </span>
                                 @enderror
                                 <input type="hidden" name="employer_id" id="employer_id" value="{{ $Employer[0]->id }}"/>
@@ -52,7 +52,7 @@
                                             <use xlink:href="{{ asset('images/sprite.svg#plus') }}"></use>
                                         </svg>
                                         Загрузить фото
-                                    </span>
+                                </span>
                             </label>
 
                             <div class="cabinet__add-body">
@@ -67,10 +67,10 @@
                                         @enderror
                                     </div>
                                 </div>
-                                <div class="form-group">
+                                <div class="form-group" style="display:none">
                                     <label class="form-group__label">Описание</label>
                                     <div class="form-group__item">
-                                        <input type="text" name="text" id="flot_text" class="input" placeholder="Это судно находится..." required>
+                                        <input type="text" name="text" id="flot_text" class="input" placeholder="Это судно находится..." value="True info">
                                         @error('text')
                                         <span class="text-xs text-red-600">
                                             {{ $message }}
@@ -78,10 +78,10 @@
                                         @enderror
                                     </div>
                                 </div>
-                                <div class="form-group">
+                                <div class="form-group" style="display:none">
                                     <label class="form-group__label">Регион</label>
                                     <div class="form-group__item">
-                                        <input type="text" name="region" id="region" class="input" placeholder="Мурманск" required>
+                                        <input type="text" name="region" id="region" class="input" placeholder="Мурманск" value="True Region">
                                         @error('region')
                                         <span class="text-xs text-red-600">
                                           {{ $message }}
@@ -89,10 +89,10 @@
                                         @enderror
                                     </div>
                                 </div>
-                                <div class="form-group">
+                                <div class="form-group" style="display:none">
                                     <label class="form-group__label">Мощность</label>
                                     <div class="form-group__item">
-                                        <input type="text" name="power" id="flot_power" class="input" placeholder="Dw 40000 9000Kw" required>
+                                        <input type="text" name="power" id="flot_power" class="input" placeholder="Dw 40000 9000Kw" value="Power">
                                         @error('power')
                                         <span class="text-xs text-red-600">
                                             {{ $message }}
@@ -122,10 +122,10 @@
                                         @enderror
                                     </div>
                                 </div>
-                                <div class="form-group">
+                                <div class="form-group" style="display:none">
                                     <label class="form-group__label">IMO</label>
                                     <div class="form-group__item">
-                                        <input type="text" name="IMO" id="flot_IMO" class="input" placeholder="8814275">
+                                        <input type="text" name="IMO" id="flot_IMO" class="input" placeholder="8814275" value="YMO">
                                         @error('IMO')
                                         <span class="text-xs text-red-600">
                                             {{ $message }}
@@ -154,11 +154,11 @@
                                                 <img src="{{ asset('images/default_ship.jpg') }}" alt="{{ $it->name }}"/>
                                             @endif
                                             <b>{{ $it->name }}</b>
-                                            <span>{{ $it->region }}</span>
+                                            <!--<span> $it->region }}</span>-->
                                             <span><i>DWT</i>{{ $it->DWT }}</span>
                                             <span><i>Мощность ГД</i>{{ $it->POWER_GD }}</span>
-                                            <span><i>IMO</i>{{ $it->IMO }}</span>
-                                            <span>{{ $it->power }}</span>
+                                            <!--<span><i>IMO</i> $it->IMO }}</span>
+                                            <span> $it->power }}</span>-->
                                         </div>
                                     @endforeach
                                 @endif

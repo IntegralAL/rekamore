@@ -14,7 +14,8 @@ class Job_title extends Model
         'is_remove',
         'parent_id',
         'sort',
-        'position_id'
+        'position_id',
+        'is_bd'
        ];
     /*
        * Связь модели Вакансии (Ad_employer) с моделью Должности (Job_title)
@@ -33,5 +34,17 @@ class Job_title extends Model
 
     public function scopeActive($query) {
         return $query->where('is_remove', '=', '0');
+    }
+
+    public function scopeBdif($query) {
+        return $query->where(function($q) {
+            $q->where('is_bd', '1')->orwhere('is_bd', '2');
+        });
+    }
+
+    public function scopeNotbdif($query) {
+        return $query->where(function($q) {
+            $q->where('is_bd', '0')->orwhere('is_bd', '2');
+        });
     }
 }

@@ -88,6 +88,16 @@
 
 <script>
     $(document).ready(function() {
+        $('#Reloadcapcha1').on('click', function() {
+            console.log('click button reload captha');
+            createCaptcha()
+        });
+
+        $('#Reloadcapcha2').on('click', function() {
+            console.log('click button reload captha 2');
+            createCaptcha2()
+        });
+
         let form1 = document.getElementById('form1');
         form1.addEventListener('submit', function (event) {
             if (document.getElementById("cpatchaTextBox").value == code) {

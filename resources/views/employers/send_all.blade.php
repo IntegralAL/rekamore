@@ -25,6 +25,7 @@
                     <div class="cabinet__body-item">
                         <div class="cabinet__descr">
                             <h2 class="title cabinet__title">Рассылка сообщений</h2>
+                            @include('messages_error')
                             <p class="cabinet__text"><b>Контактные данные</b></p>
                             <p class="cabinet__text">Все поля обязательны для заполнения *</p>
                         </div>

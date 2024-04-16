@@ -41,56 +41,74 @@
                                 <div class="cabinet__inputs-item form-group">
                                     <label class="form-group__label">Должность</label>
                                     <div class="form-group__item">
-                                        <input type="text" name="job_title" id="job_title" class="input" value="Не указано">
+                                        <input type="text" name="job_title" id="job_title" class="input" value="{{ old('job_title') ?? $doc->job_title ?? '' }}">
                                     </div>
                                 </div>
-                                <div class="cabinet__inputs-item form-group">
+                            <!--<div class="cabinet__inputs-item form-group">
                                     <label class="form-group__label">Опыт работы в танкерном флоте</label>
                                     <div class="form-group__item">
                                         <select class="js-select2" name="tanker" id="tanker">
-                                            <option value="0">Нет</option>
-                                            <option value="1">Да</option>
+                                            <option value="0" if ($doc->tanker == 0) seleted endif>Нет</option>
+                                            <option value="1" if ($doc->tanker == 1) seleted endif>Да</option>
                                         </select>
                                     </div>
-                                </div>
+                                </div>-->
                                 <div class="cabinet__inputs-item form-group">
-                                    <label class="form-group__label">Название теплохода</label>
+                                    <label class="form-group__label">Название т/х</label>
                                     <div class="form-group__item">
-                                        <input type="text" name="teplohod" id="teplohod" class="input" value="Не указано">
+                                        <input type="text" name="teplohod" id="teplohod" class="input" value="{{ old('teplohod') ?? $doc->teplohod ?? '' }}">
                                     </div>
                                 </div>
                                 <div class="cabinet__inputs-item form-group">
-                                    <label class="form-group__label">Тип (GWT)</label>
+                                    <label class="form-group__label">Тип судна (GWT)</label>
                                     <div class="form-group__item">
-                                        <input type="text" name="GWT" id="GWT" class="input" value="Не указано">
+                                        <input type="text" name="GWT" id="GWT" class="input" value="{{ old('GWT') ?? $doc->GWT ?? '' }}">
                                     </div>
                                 </div>
+
                                 <div class="cabinet__inputs-item form-group">
-                                    <label class="form-group__label">ГД (кВТ)</label>
+                                    <label class="form-group__label">Марка ГД</label>
                                     <div class="form-group__item">
-                                        <input type="text" name="KBT" id="KBT" class="input" value="Не указано">
+                                        <input type="text" name="Marka_GD" id="Marka_GD" class="input" value="{{ old('Marka_GD') ?? $doc->Marka_GD ?? '' }}">
                                     </div>
                                 </div>
+
                                 <div class="cabinet__inputs-item form-group">
-                                    <label class="form-group__label">Начало контракта</label>
+                                    <label class="form-group__label">Мощность ГД (кВТ)</label>
                                     <div class="form-group__item">
-                                        <input type="text" name="Begin_work" id="Begin_work" class="input" value="Не указано">
+                                        <input type="text" name="KBT" id="KBT" class="input" value="{{ old('KBT') ?? $doc->KBT ?? '' }}">
                                     </div>
                                 </div>
+
                                 <div class="cabinet__inputs-item form-group">
-                                    <label class="form-group__label">Окончание контракта</label>
+                                    <label class="form-group__label">Водоизмещение (GRT)</label>
                                     <div class="form-group__item">
-                                        <input type="text" name="End_work" id="End_work" class="input" value="Не указано">
+                                        <input type="text" name="GRT" id="GRT" class="input" value="{{ old('GRT') ?? $doc->GRT ?? '' }}">
                                     </div>
                                 </div>
+
                                 <div class="cabinet__inputs-item form-group">
                                     <label class="form-group__label">Название компании</label>
                                     <div class="form-group__item">
-                                        <input type="text" name="name_company" id="name_company" class="input" value="Не указано">
+                                        <input type="text" name="name_company" id="name_company" class="input" value="{{ old('name_company') ?? $doc->name_company ?? '' }}">
                                     </div>
                                 </div>
+
+                                <div class="cabinet__inputs-item form-group">
+                                    <label class="form-group__label">Начало контракта</label>
+                                    <div class="form-group__item">
+                                        <input type="text" name="Begin_work" id="Begin_work" class="input" value="{{ old('begin_work') ?? $doc->begin_work ?? '' }}">
+                                    </div>
+                                </div>
+
+                                <div class="cabinet__inputs-item form-group">
+                                    <label class="form-group__label">Окончание контракта</label>
+                                    <div class="form-group__item">
+                                        <input type="text" name="End_work" id="End_work" class="input" value="{{ old('end_work') ?? $doc->end_work ?? '' }}">
+                                    </div>
+                                </div>
+
                                 <button type="submit" class="button">Сохранить</button>
-                                <a href="{{ route('worker.cabinet') }}" class="button">Назад</a>
                             </div>
                         </div>
                     </div>

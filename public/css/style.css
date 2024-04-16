@@ -4131,6 +4131,7 @@ h1 {
     width: 200px;
   }
 }
+
 .main__spoiler {
   overflow: hidden;
   border-radius: 8px;
@@ -4142,6 +4143,7 @@ h1 {
       -ms-flex-direction: column;
           flex-direction: column;
 }
+
 .main__spoiler-toper {
   background: #377d87;
   height: 30px;
@@ -4161,6 +4163,7 @@ h1 {
   border: none;
   position: relative;
 }
+
 @media (min-width: 768px) {
   .main__spoiler-toper {
     font-size: 18px;
@@ -4168,6 +4171,7 @@ h1 {
     padding: 0 60px;
   }
 }
+
 .main__spoiler-toper:before, .main__spoiler-toper:after {
   content: "";
   background: #fff;
@@ -4183,6 +4187,7 @@ h1 {
       -ms-transform: translate(0, -50%);
           transform: translate(0, -50%);
 }
+
 @media (min-width: 768px) {
   .main__spoiler-toper:before, .main__spoiler-toper:after {
     width: 20px;
@@ -4190,16 +4195,19 @@ h1 {
     right: 20px;
   }
 }
+
 .main__spoiler-toper:after {
   -webkit-transform: rotate(90deg);
       -ms-transform: rotate(90deg);
           transform: rotate(90deg);
 }
+
 .main__spoiler-toper.active:after {
   -webkit-transform: rotate(0deg);
       -ms-transform: rotate(0deg);
           transform: rotate(0deg);
 }
+
 .main__spoiler-body {
   opacity: 0;
   height: 0;
@@ -4207,21 +4215,25 @@ h1 {
   border-radius: 0 0 8px 8px;
   background: #fff;
 }
+
 .main__spoiler-body table {
   width: calc(100% + 2px);
   margin-left: -1px;
   margin-bottom: -1px;
 }
+
 @media (min-width: 992px) {
   .main__spoiler-body table td {
     width: 40%;
   }
 }
+
 @media (min-width: 992px) {
   .main__spoiler-body table td + td {
     width: 60%;
   }
 }
+
 .active + .main__spoiler-body {
   -webkit-transition: 0.3s;
   transition: 0.3s;
@@ -4230,6 +4242,7 @@ h1 {
   border: 1px solid #cecece;
   border-top: none;
 }
+
 .main__table {
   border-collapse: collapse;
   table-layout: fixed;
@@ -4237,43 +4250,54 @@ h1 {
   width: 100%;
   background: #fff;
 }
+
 @media (min-width: 768px) {
   .main__table {
     font-size: 16px;
   }
 }
+
 .main__table td {
   border: 1px solid #cecece;
   padding: 4px 8px;
   vertical-align: top;
 }
+
 @media (min-width: 768px) {
   .main__table td {
     padding: 8px 16px;
   }
 }
+
 .main__table td b {
   font-weight: 700;
 }
+
 .main__table_three {
   table-layout: auto;
 }
+
 .main__table_three td {
   width: 25% !important;
 }
+
 .main__table_three td:last-child {
   width: 50% !important;
 }
+
 .main__table b {
   display: block;
 }
+
 .main__table a {
   color: #377d87;
   text-decoration: underline;
 }
+
 .main__table a:hover {
   color: #000;
 }
+
 .main__resume-profile-about {
   padding-top: 20px;
   padding-bottom: 30px;
@@ -4291,11 +4315,13 @@ h1 {
           align-items: flex-start;
   gap: 10px;
 }
+
 @media (min-width: 992px) {
   .main__resume-profile-about {
     padding: 50px 0;
   }
 }
+
 .main__resume-profile-about:before {
   content: "";
   position: absolute;

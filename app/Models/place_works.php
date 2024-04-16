@@ -18,6 +18,8 @@ class place_works extends Model
         'Begin_work',
         'End_work',
         'name_company',
-        'worker_id'
+        'worker_id',
+        'GRT',
+        'Marka_GD'
     ];
 }

@@ -640,7 +640,6 @@ class EmployerController extends Controller
         }
     }
 
-
     // FAQ - Вопросы/ответы для работодателей и соискателей
     public function faq() {
         return view('employers.faq');
@@ -672,17 +671,10 @@ class EmployerController extends Controller
     }
 
     //////////////////////////////////////////////////////////////////
-    //
-    //
     // Отправил сообщение
-    //
-    //
-    //
-    //
     //////////////////////////////////////////////////////////////////
     public function new_message(Request $request) {
         $params = $request->all();
-
         $id = $params['_user_id'];
         $message = new Message();
         $message->user_id = $params['_user_id'];
@@ -712,8 +704,7 @@ class EmployerController extends Controller
     // Избранные люди на корабль
     public function selected_people(Request $request) {
         $id = $request->get('id');
-        $favorite_people = Job_title::query()->where('position_id', $id)->get();
-
+        $favorite_people = Job_title::query()->Notbdif()->where('position_id', $id)->get();
         return view('favorite_people', compact('favorite_people'));
     }
 }

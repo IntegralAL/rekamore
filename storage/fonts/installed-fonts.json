@@ -1,10 +1,10 @@
 {
     "circe": {
-        "normal": "\/var\/www\/rekamore\/data\/www\/rekamore.nologostudio.ru\/storage\/fonts\/circe_normal_58348ffe223a7c91eff34bc0972e2463",
-        "200": "\/var\/www\/rekamore\/data\/www\/rekamore.nologostudio.ru\/storage\/fonts\/circe_200_b9033143f3bf1cdedca2a9b6738d6f94",
-        "100": "\/var\/www\/rekamore\/data\/www\/rekamore.nologostudio.ru\/storage\/fonts\/circe_100_a53a5d10304a3ecf46026a06e08dc374",
-        "300": "\/var\/www\/rekamore\/data\/www\/rekamore.nologostudio.ru\/storage\/fonts\/circe_300_480215c9ef15b8c2d21c9a49cb547a08",
-        "bold": "\/var\/www\/rekamore\/data\/www\/rekamore.nologostudio.ru\/storage\/fonts\/circe_bold_4df645f2caa1da3b8ca7516669db80f5",
-        "800": "circe_800_c33589e3aa61520fab7c67087176a473"
+        "normal": "D:\\OSPanel_5_4_3\\domains\\localhost\\rekamore.ru\\storage\\fonts\/circe_normal_bd6f5745659c41a86bea7d7c094718f8",
+        "200": "D:\\OSPanel_5_4_3\\domains\\localhost\\rekamore.ru\\storage\\fonts\/circe_200_02796b5d022a20ddc5af24cfbb01881f",
+        "100": "D:\\OSPanel_5_4_3\\domains\\localhost\\rekamore.ru\\storage\\fonts\/circe_100_ad54d8f858c7fff6c453941e612ccb1d",
+        "300": "D:\\OSPanel_5_4_3\\domains\\localhost\\rekamore.ru\\storage\\fonts\/circe_300_c0cbd94e0ba12c6b37a583a3f9eabff0",
+        "bold": "D:\\OSPanel_5_4_3\\domains\\localhost\\rekamore.ru\\storage\\fonts\/circe_bold_ef255aaf5741e0bccec5724aa924bcb0",
+        "800": "circe_800_6207351b1a007ea7e403862f47ef675d"
     }
 }
