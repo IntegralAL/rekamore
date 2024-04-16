@@ -98,16 +98,13 @@
         <div class="main__vacancies">
             <h2 class="main__vacancies-title">Категории вакансий</h2>
             <div class="vacancies__body">
-                <!--<button class="vacancies__more button button_more button_light js-toggle js-parent-toggle">
-                    <span>Показать ещё</span>
-                    <span>Скрыть</span>
-                </button>-->
                 <div class="vacancies__list" id="block_ajax" name="block_ajax">
-                    @foreach ($BigFlot as $key => $flot)
+                    @foreach($Main_Job as $key => $it_main)
                         <div class="vacancies__list-col">
-                            @include('block_real', ['flot' => $flot, 'position' => $Position[$key]])
+                            @include('block_real_new', ['it_main' => $it_main, 'category' => $key])
                         </div>
                     @endforeach
+                    <!--_include('block_real', ['flot' => $flot, 'position' => $Position[$flot->position_id]])-->
                 </div>
             </div>
         </div>

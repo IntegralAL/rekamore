@@ -144,7 +144,7 @@
                         <option value="0" selected>Выберите должность</option>
                         @if ($Job_title->count())
                             @foreach($Job_title as $JT)
-                                <option value="{{ $JT->id }}">{{ $JT->name }}</option>
+                                <option value="{{ $JT->id }}" @if(isset($_GET['job']) && ($_GET['job'] == $JT->id)) selected @endif>{{ $JT->name }}</option>
                             @endforeach
                         @endif
                     </select>

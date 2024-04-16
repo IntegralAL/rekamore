@@ -46,7 +46,7 @@
         <span class="text-gray-700 dark:text-gray-400">Заголовой новости</span>
         <input name="title" id="title"
                class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"
-               placeholder="Заголовой новости" value="{{ old('title') ?? ((isset($new->title)) ? $new->title : '') }}"
+               placeholder="Заголовой новости" value="{{ old('title') ?? '' }}"
         />
         @error('title')
         <span class="text-xs text-red-600 dark:text-red-400">
@@ -59,7 +59,7 @@
         <span class="text-gray-700 dark:text-gray-400">Код в URL-строке</span>
         <input name="slug" id="slug"
                class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"
-               placeholder="Код в URL-строке" value="{{ old('slug') ?? (isset($new->slug)) ? $new->slug : '' }}"
+               placeholder="Код в URL-строке" value="{{ old('slug') ?? '' }}"
         />
         @error('slug')
         <span class="text-xs text-red-600 dark:text-red-400">
@@ -71,7 +71,7 @@
     <label class="block text-sm">
         <span class="text-gray-700 dark:text-gray-400">Текст</span>
         <textarea class="block w-full mt-1 text-sm dark:text-gray-300 dark:border-gray-600 dark:bg-gray-700 form-textarea focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray  ckeditor" name="text" id="text" placeholder="Текст (html)" required
-                  rows="10">{{ old('text') ?? $new->text ?? '' }}</textarea>
+                  rows="10">{{ old('text') ?? '' }}</textarea>
         @error('text')
         <span class="text-xs text-red-600 dark:text-red-400">
                   {{ $message }}
@@ -92,9 +92,6 @@
                   {{ $message }}
             </span>
         @enderror
-        @isset($new->image)
-            <img src="{{asset(Storage::url($new->image))}}" width="100px"/>
-        @endisset
 
     </label><br>
 

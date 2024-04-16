@@ -344,8 +344,7 @@ class WorkerController extends Controller
             }
 
             $id_wor = $worker->update($params);
-
-            $use = User_Model::find($id_wor);
+            $use = User::find($worker->user_id);
             $use->surname = $request->get('surname');
             $use->name_man = $request->get('name_man');
             $use->surname2 = $request->get('surname2');
@@ -488,7 +487,8 @@ class WorkerController extends Controller
             ]
         ];
 
-        if (empty($request->get('email'))) {
+        $email =  $request->get('email');
+        if (!preg_match("/^[a-zA-Z0-9_\-.]+@[a-zA-Z0-9\-]+\.[a-zA-Z0-9\-.]+$/", $email)) {
             return json_encode(Array("ERROR" => "Error: Отсутствует емайл или некорректный емайл"));
         }
 

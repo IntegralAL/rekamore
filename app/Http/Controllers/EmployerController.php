@@ -127,9 +127,9 @@ class EmployerController extends Controller
         $categories = Category::query()->active()->get();
         $Positions = Category::query()->active()->get();
         if ($Positions->count()) {
-            $jobs = Job_title::query()->OrderBy('name')->where('position_id', $Positions[0]->id)->get();
+            $jobs = Job_title::query()->OrderBy('name')->Notbdif()->where('position_id', $Positions[0]->id)->get();
         } else {
-            $jobs = Job_title::query()->OrderBy('name')->where('position_id', 0)->get();
+            $jobs = Job_title::query()->OrderBy('name')->Notbdif()->where('position_id', 0)->get();
         }
 
         $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
@@ -142,9 +142,20 @@ class EmployerController extends Controller
 
     // Сохранение вакансии
     public function cabinet_vacancy_save1(VacancyRequestEdit $request) {
-        $params = $request->all();
+        $params_emp = $request->all();
+        $params_job["job_title_id"] = $params_emp['job_title_id'];
+        $params_job["min_salary"] = $params_emp['min_salary'];
+        $params_job["max_salary"] = $params_emp['max_salary'];
+        $params_job["region"] = $params_emp['region'];
+        $params_job["power"] = $params_emp['power'];
+        $params_job["sytki"] = $params_emp['sytki'];
+        $params_job["start"] = $params_emp['start'];
+        $params_job["flot"] = $params_emp['flot'];
+        $params_job["description"] = $params_emp['description'];
 
-        $ad_jobs = Ad_employer::create($params);
+        $ad_jobs = Ad_employer::create($params_emp);
+        $params_job['ad_employer_id'] = $ad_jobs->id;
+        Ad_jobs::create($params_job);
         return redirect()->route('employer.vacancy_list');
     }
 
@@ -152,8 +163,9 @@ class EmployerController extends Controller
     public function vacancy_list(Request $request) {
         $id = Auth()->user()->id;
         $Employer = Employer::query()->where('user_id', $id)->first();
-        $vacancy_list = Ad_employer::query()->with('jobs')->with('jobs_code')->where('employer_id', $Employer->id);
-
+        $vacancy_list = Ad_employer::query()->with('jobs')->
+                        with('jobs_code')->
+                        where('employer_id', $Employer->id);
 
         if ($request->get('sort')) {
             $sort = $request->get('sort');
@@ -358,6 +370,11 @@ class EmployerController extends Controller
                 'file' => 'Файл «:attribute» должен быть не больше :max Кбайт'
             ]
         ];
+
+        $email =  $request->get('email');
+        if (!preg_match("/^[a-zA-Z0-9_\-.]+@[a-zA-Z0-9\-]+\.[a-zA-Z0-9\-.]+$/", $email)) {
+            return json_encode(Array("ERROR" => "Error: Отсутствует емайл или некорректный емайл"));
+        }
 
         if ($request->get('password') !== $request->get('confirmed')){
             return json_encode(Array("ERROR" => "Error: Не совпадают пароль и подтверждение пароля"));

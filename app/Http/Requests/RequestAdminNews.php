@@ -44,9 +44,10 @@ class RequestAdminNews extends FormRequest
                 'min:3',
                 'max:255',
             ],
-                    'text' => [
+            'text' => [
                 'required',
-                'min:255',
+                'min:50',
+                'max:99999999'
             ],
         ];
         return $Array1;
