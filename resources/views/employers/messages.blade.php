@@ -76,7 +76,7 @@
                                     <a href="{{ route('employer.messages', ['type_message' => 'output']) }}" class="button button_light @if ($type_message == 'output') active @endif">Исходящие ({{ $count_output }})</a>
                                 </div>
                             </div>
-                            <div class="cabinet__filters-item">
+                            <!--<div class="cabinet__filters-item">
                                 <div class="select">
                                     <select class="js-select2" id="sort_ajax" name="sort_ajax">
                                         <option value="default">Сортировка (по умолчанию)</option>
@@ -86,7 +86,7 @@
                                         <option value="created_at (desc)">По дате (убывание)</option>
                                     </select>
                                 </div>
-                            </div>
+                            </div>-->
                         </div>
                         <div class="messages">
                             <!--<button type="button" class="messages__button js-toggle js-parent-toggle button button_light button_more">
@@ -161,7 +161,7 @@
                                                               Удаленный пользователь
                                                            @endif
                                                     </div>
-                                                    <div><span>Вакансия:</span>@if (isset($it->vacancies[0])) {{ $it->vacancies[0]->name." (".($it->vacancies[0]->id).")" }} @else Удалена @endif</div>
+                                                    <div><span>Вакансия: {{ $it->ad_employer_id }}</span>@if (isset($it->vacancies[0])) {{ $it->vacancies[0]->name." (".($it->vacancies[0]->id).")" }} @else Удалена @endif</div>
                                                     <div><span>Текст:</span>{{ $it->text }}</div>
                                                 </div>
                                             </div>

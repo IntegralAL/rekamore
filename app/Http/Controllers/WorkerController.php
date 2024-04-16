@@ -224,7 +224,7 @@ class WorkerController extends Controller
             function (Builder $query) use ($id) {$query->Where('id', $id);
             })->get();
 
-        $Job_titles = Job_title::query()->OrderBy('name')->get();
+        $Job_titles = Job_title::query()->where('is_remove', '=', '0')->OrderBy('name')->get();
         $Infoblocks = infobloks::query()->OrderBy('name')->get();
 
         $stat = Static_worker::query()->where('year_month', '=', $get_date)

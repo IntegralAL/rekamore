@@ -14,7 +14,9 @@ class Message extends Model
         'to_user_id',
         'text',
         'file',
-        'flag_new'
+        'flag_new',
+        'ad_employer_id',
+        'job_title_id'
     ];
 
 

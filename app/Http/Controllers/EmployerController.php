@@ -127,9 +127,9 @@ class EmployerController extends Controller
         $categories = Category::query()->active()->get();
         $Positions = Category::query()->active()->get();
         if ($Positions->count()) {
-            $jobs = Job_title::query()->OrderBy('name')->Notbdif()->where('position_id', $Positions[0]->id)->get();
+            $jobs = Job_title::query()->OrderBy('name')->where('is_remove', '=', '0')->Notbdif()->where('position_id', $Positions[0]->id)->get();
         } else {
-            $jobs = Job_title::query()->OrderBy('name')->Notbdif()->where('position_id', 0)->get();
+            $jobs = Job_title::query()->OrderBy('name')->where('is_remove', '=', '0')->Notbdif()->where('position_id', 0)->get();
         }
 
         $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
@@ -192,17 +192,17 @@ class EmployerController extends Controller
     public function vacancy_edit(Ad_employer $ad_employer) {
         $id = Auth()->user()->id;
 
-        $Positions = Category::query()->active()->get();
+        $Positions = Category::query()->where('is_remove', '=', '0')->get();
         if ($Positions->count()) {
             $jobs = Job_title::query()->OrderBy('name')->where('position_id', $Positions[0]->id)->get();
         } else {
             $jobs = Job_title::query()->OrderBy('name')->where('position_id', 0)->get();
         }
-        $categories = Category::query()->get();
+
         $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
                                     where('user_id', $id)->first();
 
-        return view('employers.edit_vacancy', compact('ad_employer', 'Positions', 'categories','Employer', 'jobs'));
+        return view('employers.edit_vacancy', compact('ad_employer', 'Positions','Employer', 'jobs'));
     }
 
     // Сохранение-редактирование записи
@@ -324,8 +324,8 @@ class EmployerController extends Controller
             $query->where('user_id', $user2->id)->where('to_user_id', $user1->id);
         })->OrderBy('created_at')->get();
 
-        $id_vac = null;
-        foreach ($Messages as $it) {
+        $id_vac = $Messages[$Messages->count() - 1]->ad_employer_id;
+        /*foreach ($Messages as $it) {
             if (isset($it->response)) {
                 foreach ($it->response as $r) {
                     if (isset($r->ad_employer_id)) {
@@ -336,11 +336,11 @@ class EmployerController extends Controller
             }
             if (!is_null($id_vac)) break;
         }
+        */
 
         $ad_employer = null;
         if (!is_null($id_vac)) $ad_employer = Ad_employer::query()->where('id', $id_vac)->first();
         $sender = $user1;
-
         return view('employers.dialog', compact('companion', 'sender', 'Messages', 'ad_employer'));
     }
 
@@ -726,15 +726,16 @@ class EmployerController extends Controller
         if ($request->has('_file')) {
             $message->file = $request->file('_file')->store("worker/$id", 'public');
         }
+        $message->ad_employer_id = $params['_vacancy'];
         $message->flag_new = 1;
         $id_message = $message->save();
 
-        $data['message_id'] = $id_message;
-        $data['ad_employer_id'] = $params['_vacancy'];
-        $data['job_title_id'] = 0;
+        //$data['message_id'] = $id_message;
+        //$data['ad_employer_id'] = $params['_vacancy'];
+        //$data['job_title_id'] = 0;
 
         $data['flag'] = 1;
-        $ad_responce = ad_response::create($data);
+        //$ad_responce = ad_response::create($data);
         return redirect()->route('employer.messages', ['type_message' => 'output']);
     }
 
@@ -746,7 +747,7 @@ class EmployerController extends Controller
     // Избранные люди на корабль
     public function selected_people(Request $request) {
         $id = $request->get('id');
-        $favorite_people = Job_title::query()->Notbdif()->where('position_id', $id)->get();
+        $favorite_people = Job_title::query()->Notbdif()->where('is_remove', '=', '0')->where('position_id', $id)->get();
         return view('favorite_people', compact('favorite_people'));
     }
 }

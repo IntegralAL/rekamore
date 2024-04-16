@@ -146,7 +146,7 @@ class MainController extends Controller
 
     public function vacancies(Request $request) {
         //должности
-        $Job_title = Job_title::query()->orderBy('name')->get();
+        $Job_title = Job_title::query()->where('is_remove', '=', '0')->orderBy('name')->get();
 
         $categories = Category::query()->selectRaw('count(ad_employers.id) as cnt, categories.*')
                     ->selectRaw('min(ad_employers.salary) as min_salary, max(ad_employers.salary) as max_salary')

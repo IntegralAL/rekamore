@@ -23,6 +23,26 @@
             vacancy.val(code_vacancy);
         });
     </script>
+    <script>
+        $(document).on('click', '.js_send_for_emp', function() {
+            var this_ = $(this);
+            var code_user_id = this_.attr('data-uid');
+            var code_to_user_id = this_.attr('data-tuid');
+            var code_vacancy = this_.attr('data-vacancy');
+            var user_id = $('#send_user_id');
+            var to_user_id = $('#send_to_user_id');
+            var vacancy = $('#send_vacancy');
+
+            console.log('code_to_user_id='+code_to_user_id);
+            console.log('code_user_id='+code_user_id);
+            console.log('code_vacancy='+code_vacancy);
+            console.log('Клик на кнопке...');
+
+            user_id.val(code_user_id);
+            to_user_id.val(code_to_user_id);
+            vacancy.val(code_vacancy);
+        });
+    </script>
     @include('js.favorite-vacancy-45')
 @endsection
 
@@ -143,7 +163,7 @@
                     @else
                         @if (App\Classes\StatusUser::Status()==1)
                             <button type="button" data-fancybox data-src="#send" data-vacancy="{{ $Q->id }}" data-uid="{{ $uid }}" data-tuid="{{ $Q->employer->user_id }}"  data-options='{"touch":false,"autoFocus":false}'
-                                    class="button main__employer-page-two-item-button js_send_it_button">Откликнуться</button>
+                                    class="button main__employer-page-two-item-button js_send_for_emp">Откликнуться</button>
                         @else
                             <button type="button" data-fancybox data-src="#send2" data-vacancy="{{ $Q->id }}" data-uid="{{ $uid }}" data-tuid="{{ $Q->employer->user_id }}"  data-options='{"touch":false,"autoFocus":false}'
                                     class="button main__employer-page-two-item-button js_send_it_button">Откликнуться</button>
