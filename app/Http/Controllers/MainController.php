@@ -40,7 +40,7 @@ class MainController extends Controller
             ->get();
 
         $Position = Category::query()->where('is_remove', '=', '0')->get();
-
+        $job_titles = Job_title::query()->where('is_remove', '=', 0)->get();
         /*$BigFlot = Array();
         foreach ($Position as $position) {
             $BigFlot[] = DB::table('ad_jobs')->selectRaw('name, job_titles.id as id_title, count(`ad_jobs`.`id`) as cnt, ad_jobs.position_ship')->
@@ -50,11 +50,8 @@ class MainController extends Controller
             groupby('job_title_id','position_ship')->
             get();
         }
-
         $BigFlot = Array();
-
         foreach ($Position as $position) {
-
             $BigFlot[] = Ad_jobs::query()->with(['job_title' => function($query) {
                 $query->OrderBy('sort');
             }])->whereHas('job_title', function ($query) use ($position) {
@@ -63,21 +60,35 @@ class MainController extends Controller
                 distinct('job_title_id')->
                 get();
         }*/
-
-        $BigFlot = Array();
+        /*$BigFlot = Array();
         foreach ($Position as $position) {
-            $BigFlot[] = DB::table('ad_jobs')->
-            selectRaw('name, count(`ad_jobs`.`id`) as cnt, job_title_id, job_titles.name')->
+            $BigFlot[$position->id] = DB::table('ad_jobs')->
+            selectRaw('name, count(`ad_jobs`.`id`) as cnt, job_title_id, job_titles.name, job_titles.position_id')->
             orderByDesc('job_titles.sort')->
             join('job_titles', 'job_titles.id', '=', 'ad_jobs.job_title_id')->
             where('job_titles.position_id', $position->id)->
             groupby('job_title_id')->
             get();
+        }*/
+        $Data = DB::table('job_titles')->
+            selectRaw('job_titles.name as jn, count(`ad_jobs`.`job_title_id`) as cnt, job_titles.id as id_job, categories.name as catname, categories.id as id_cat')->
+            leftJoin('ad_jobs', 'ad_jobs.job_title_id', '=', 'job_titles.id')->
+            join('categories', 'categories.id', '=', 'job_titles.position_id')->
+            groupBy('job_titles.id')->orderByDesc('job_titles.position_id')->
+            orderByDesc('job_titles.sort')->get()->toArray();
+
+        $Main_Job = array();
+        $name_cat = '';
+        foreach ($Data as $it) {
+            $it_arr = (array)$it;
+            if ($name_cat != $it_arr['catname'])
+                $name_cat = $it_arr['catname'];
+            $Main_Job[$name_cat][] = $it_arr;
         }
 
         $employers = employers_main::query()->with('employer')->orderBy('id')->limit(8)->get();
         $vacancy = Ad_jobs::query()->with('job_title')->orderBy('position_ship')->get();
-        return view('index', compact('news', 'categories', 'employers', 'vacancy', 'BigFlot', 'Position'));
+        return view('index', compact('news', 'job_titles', 'categories', 'employers', 'vacancy', 'Main_Job'));
     }
 
     public function search_vacancies(Request $request) {
@@ -132,7 +143,6 @@ class MainController extends Controller
         }
     }
 
-
     public function vacancies(Request $request) {
         //должности
         $Job_title = Job_title::query()->orderBy('name')->get();
@@ -149,7 +159,7 @@ class MainController extends Controller
 
         $categories = $categories->OrderByDesc('created_at')->GroupBy('categories.id')->get();
 
-        $Position = Category::query()->where('is_remove', '=', '0')->get();
+        //$Position = Category::query()->where('is_remove', '=', '0')->get();
 
 
         /*$BigFlot = Array();
@@ -164,7 +174,7 @@ class MainController extends Controller
             $War_flot = $War_flot->groupby('job_title_id','position_ship')->get();
             $BigFlot[] = $War_flot;
         }*/
-
+        /*
         $BigFlot = Array();
         foreach ($Position as $position) {
             $WarFlot = DB::table('ad_jobs')->
@@ -178,11 +188,31 @@ class MainController extends Controller
             $WarFlot = $WarFlot->groupby('job_title_id')->get();
             $BigFlot[] = $WarFlot;
         }
+        */
+
+        $Data = DB::table('job_titles')->
+        selectRaw('job_titles.name as jn, count(`ad_jobs`.`job_title_id`) as cnt, job_titles.id as id_job, categories.name as catname, categories.id as id_cat');
+        if (($request->has('job')) && ($request->get('job') > 0)) {
+            $Data = $Data->where('job_title_id', $request->get('job'));
+        }
+        $Data = $Data->leftJoin('ad_jobs', 'ad_jobs.job_title_id', '=', 'job_titles.id')->
+        join('categories', 'categories.id', '=', 'job_titles.position_id')->
+        groupBy('job_titles.id')->orderByDesc('job_titles.position_id')->
+        orderByDesc('job_titles.sort')->get()->toArray();
+
+        $Main_Job = array();
+        $name_cat = '';
+        foreach ($Data as $it) {
+            $it_arr = (array)$it;
+            if ($name_cat != $it_arr['catname'])
+                $name_cat = $it_arr['catname'];
+            $Main_Job[$name_cat][] = $it_arr;
+        }
 
         if ($request->ajax()) {
-            return view('ajax.new_sky', compact('categories', 'BigFlot', 'Position'));
+            return view('ajax.new_sky', compact('categories', 'Main_Job'));
         } else {
-            return view('new_sky', compact('Job_title', 'categories', 'BigFlot', 'Position'));
+            return view('new_sky', compact('Job_title', 'categories', 'Main_Job'));
         }
     }
 

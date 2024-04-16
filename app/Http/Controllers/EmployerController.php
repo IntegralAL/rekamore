@@ -129,9 +129,9 @@ class EmployerController extends Controller
         $Positions = Category::query()->active()->get();
 
         if ($Positions->count()) {
-            $jobs = Job_title::query()->OrderBy('name')->where('position_id', $Positions[0]->id)->get();
+            $jobs = Job_title::query()->OrderBy('name')->Notbdif()->where('position_id', $Positions[0]->id)->get();
         } else {
-            $jobs = Job_title::query()->OrderBy('name')->where('position_id', 0)->get();
+            $jobs = Job_title::query()->OrderBy('name')->Notbdif()->where('position_id', 0)->get();
         }
 
         $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
@@ -144,8 +144,20 @@ class EmployerController extends Controller
 
     // Сохранение вакансии
     public function cabinet_vacancy_save1(VacancyRequestEdit $request) {
-        $params = $request->all();
-        $ad_jobs = Ad_employer::create($params);
+        $params_emp = $request->all();
+        $params_job["job_title_id"] = $params_emp['job_title_id'];
+        $params_job["min_salary"] = $params_emp['min_salary'];
+        $params_job["max_salary"] = $params_emp['max_salary'];
+        $params_job["region"] = $params_emp['region'];
+        $params_job["power"] = $params_emp['power'];
+        $params_job["sytki"] = $params_emp['sytki'];
+        $params_job["start"] = $params_emp['start'];
+        $params_job["flot"] = $params_emp['flot'];
+        $params_job["description"] = $params_emp['description'];
+
+        $ad_jobs = Ad_employer::create($params_emp);
+        $params_job['ad_employer_id'] = $ad_jobs->id;
+        Ad_jobs::create($params_job);
         return redirect()->route('employer.vacancy_list');
     }
 
@@ -153,8 +165,9 @@ class EmployerController extends Controller
     public function vacancy_list(Request $request) {
         $id = Auth()->user()->id;
         $Employer = Employer::query()->where('user_id', $id)->first();
-        $vacancy_list = Ad_employer::query()->with('jobs')->with('jobs_code')->where('employer_id', $Employer->id);
-
+        $vacancy_list = Ad_employer::query()->with('jobs')->
+                        with('jobs_code')->
+                        where('employer_id', $Employer->id);
 
         if ($request->get('sort')) {
             $sort = $request->get('sort');
@@ -360,18 +373,49 @@ class EmployerController extends Controller
             ]
         ];
 
+        $email =  $request->get('email');
+        if (!preg_match("/^[a-zA-Z0-9_\-.]+@[a-zA-Z0-9\-]+\.[a-zA-Z0-9\-.]+$/", $email)) {
+            return json_encode(Array("ERROR" => "Error: Отсутствует емайл или некорректный емайл"));
+        }
+
         if ($request->get('password') !== $request->get('confirmed')){
             return json_encode(Array("ERROR" => "Error: Не совпадают пароль и подтверждение пароля"));
+        }
+
+        if (strlen($request->get('password')) < 8) {
+            return json_encode(Array("ERROR" => "Error: Недостаточная длина пароля! Увеличьте себе длину пароля!"));
+        }
+
+        $specsumbol   = Array('!','~', '#', '$', '%', '^', '&', '*', '(', ')', '-', '=', ';', ':', '<', '>', '?');
+        $alpha = Array('Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'Z',
+            'X', 'C', 'V', 'B', 'N', 'M');
+        $spec_bool = false;
+        $alpha_bool = false;
+
+        $haystack = $request->get('password');
+
+        foreach ($specsumbol as $it) {
+            if (strpos($haystack, $it) !== false) {
+                $spec_bool = true;
+            }
+        }
+
+        foreach ($alpha as $it) {
+            if (strpos($haystack, $it) !== false) {
+                $alpha_bool = true;
+            }
+        }
+
+        if ((!$spec_bool) || (!$alpha_bool)) {
+            return json_encode(Array("ERROR" => "Error: Нет спецсимволов в пароле, латинские буквы заглавные, а также один из символов: !~#$%^&*()-=;,:<>?"));
         }
 
         if (empty($request->get('surname'))) {
             $params['surname'] = 'Неизвестно';
         }
-
         if (empty($request->get('name_man'))) {
             $params['name_man'] = 'Неизвестно';
         }
-
         $validator = Validator::make($params, $rules, $messages);
 
         if ($validator->fails()) {
@@ -379,9 +423,9 @@ class EmployerController extends Controller
         } else {
             $user = $this->create($params);
             event(new Registered($user));
-
             Auth::guard()->login($user);
         }
+
         if ($user) {
             return json_encode(Array("REDIRECT" => redirect()->route('employer.cabinet')->getTargetUrl()));;
         } else {

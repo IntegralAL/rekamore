@@ -69,11 +69,16 @@
                         <span>Скрыть</span>
                     </button>-->
                     <div class="vacancies__list" id="block_ajax" name="block_ajax">
-                        @foreach ($BigFlot as $key => $flot)
+                        @foreach($Main_Job as $key => $it_main)
                             <div class="vacancies__list-col">
-                                @include('block_real', ['flot' => $flot, 'position' => $Position[$key]])
+                                @include('block_real_new', ['it_main' => $it_main, 'category' => $key])
                             </div>
                         @endforeach
+                        <!--_foreach (BigFlot as $key => $flot)
+                            <div class="vacancies__list-col">
+                                _include('block_real', ['flot' => $flot, 'position' => $Position[$key]])
+                            </div>
+                        _endforeach-->
                     </div>
                 </div>
             </div>

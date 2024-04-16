@@ -1,15 +1,13 @@
 @if ($vacancy_list->count())
-    <!--<button type="button" class="table__button js-toggle js-parent-toggle button button_light button_more">
-                                    <span>Показать ещё</span>
-                                    <span>Свернуть</span>
-                                </button>-->
     <div class="table__scroll">
         <div class="table__body table__body_min-width">
             <table>
                 <thead>
                 <tr>
+                    <th>№</th>
                     <th>Название</th>
                     <th>Дата добавления<br>/&nbsp;обновления</th>
+                    <th>Должности</th>
                     <th>Статус</th>
                     <th>Действия</th>
                 </tr>
@@ -17,8 +15,23 @@
                 <tbody>
                 @foreach($vacancy_list as $it)
                     <tr>
+                        <td>{{ $it->id }}</td>
                         <td>{{ $it->name }}</td>
-                        <td>{{ date('d.m.Y H:i:s', strtotime($it->created_at)) }} / {{ date('d.m.Y H:i:s', strtotime($it->updated_at)) }}</td>
+                        <td>{{ date('d.m.Y H:i:s', strtotime($it->created_at)) }} <br>/ {{ date('d.m.Y H:i:s', strtotime($it->updated_at)) }}</td>
+                        <td> <a href="{{ route('employer.add_job_in_vac', ['ad_employer' => $it->id]) }}" class="button">Добавить</a>
+
+                            @if ($it->jobs->count())
+                                @foreach ($it->jobs as $key => $it_um)
+                                    <p>@if (isset($it->jobs_code[$key]))
+                                            <a href="{{ route('employer.edit_job_in_vac', ['ad_job' => $it->jobs_code[$key]->id, 'ad_employer' => $it->id, 'job_title_id' => $it_um->id]) }}" style="text-decoration: underline">{{$it_um->name}}</a>
+                                            <a href="{{ route('employer.delete_job_in_vac', ['ad_job' => $it->jobs_code[$key]->id]) }}" style="text-decoration: underline">(Del)</a>
+                                        @endif
+                                    </p>
+                                @endforeach
+                            @else
+                                Нет связанных <br> с вакансией должностей
+                            @endif
+                        </td>
                         <td>
                             @if ($it->active_is)
                                 <span class="table__status green"><i></i>Опубликовано</span>
@@ -57,7 +70,13 @@
                                                             </a>
                                                     @endif
 
-                             </span>
+                                                    <!--<button type="button" class="table__controls-item">
+                                                            <svg>
+                                                                <use xlink:href=" asset('images/sprite.svg#tg') }}"></use>
+                                                            </svg>
+                                                        </button>
+                                                        -->
+                                                    </span>
                         </td>
                     </tr>
                 @endforeach

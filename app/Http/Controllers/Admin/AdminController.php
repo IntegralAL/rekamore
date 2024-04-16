@@ -407,16 +407,14 @@ class AdminController extends Controller
 
     public function new_admin_update_save(RequestAdminNews $request, News $new) {
         $params = $request->all();
+
         if ($request->has('image')) {
-            if (!empty($request->get('image'))) {
                 $params['image'] = $request->file('image')->store('news', 'public');
-            } else {
+        } else {
               if (!empty($new->image))
                 $params['image'] = $new->image;
-              else
-                 unset($params['image']);
-            }
         }
+
         $new->update($params);
         return redirect()->route('admin.news_admin');
     }

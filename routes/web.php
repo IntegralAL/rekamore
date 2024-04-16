@@ -626,4 +626,5 @@ Route::group([
     Route::post('сообщение/', [EmployerController::class, 'new_message'])->name('new_message');
 });
 
+Route::get('TestWorker', [WorkerController::class, 'TestWorker'])->name('TestWorker');
 
