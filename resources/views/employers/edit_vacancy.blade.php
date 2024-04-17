@@ -170,8 +170,8 @@
                                         <div class="select">
                                             <select class="js-select2" name="category_id" id="category_id">
                                                 @php $i = 1 @endphp
-                                                @if ($categories->count())
-                                                    @foreach($categories as $j)
+                                                @if ($Positions->count())
+                                                    @foreach($Positions as $j)
                                                         @if ($i == 1) <option> Выберите категорию из списка</option>
                                                         @else
                                                             <option value="{{ $j->id }}" @if ($ad_employer->category_id == $j->id) selected @endif>{{ $j->name }}</option>

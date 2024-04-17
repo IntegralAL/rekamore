@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Classes\RusDate;
 use App\Classes\Tools;
+use App\Http\Requests\BaseUser_min_Request;
+use App\Http\Requests\BaseUserRequest;
 use App\Http\Requests\FlotRequest;
 use App\Http\Requests\MessagesRequiest;
 use App\Http\Requests\VacancyRequestEdit;
@@ -64,6 +66,22 @@ class EmployerController extends Controller
         Auth::logout();
         return redirect()->route('index')
             ->with('success', 'Вы вышли из личного кабинета');
+    }
+
+    public function employer_info() {
+        // код юзера
+        $user_info = Auth()->user();
+        // вьюшка для вывода данных
+        return view('employers.info', compact('user_info'));
+    }
+
+    public function employer_info_save(User_Model $user, BaseUser_min_Request $request) {
+        // Все данные через реквест
+        $all = $request->all();
+        unset($all['_token']);
+        // обновление
+        $user->update($all);
+        return redirect()->route('employer.employer_info');
     }
 
     public function cabinet() {
@@ -129,9 +147,9 @@ class EmployerController extends Controller
         $Positions = Category::query()->active()->get();
 
         if ($Positions->count()) {
-            $jobs = Job_title::query()->OrderBy('name')->Notbdif()->where('position_id', $Positions[0]->id)->get();
+            $jobs = Job_title::query()->OrderBy('name')->where('is_remove', '=', '0')->Notbdif()->where('position_id', $Positions[0]->id)->get();
         } else {
-            $jobs = Job_title::query()->OrderBy('name')->Notbdif()->where('position_id', 0)->get();
+            $jobs = Job_title::query()->OrderBy('name')->where('is_remove', '=', '0')->Notbdif()->where('position_id', 0)->get();
         }
 
         $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
@@ -194,18 +212,18 @@ class EmployerController extends Controller
     public function vacancy_edit(Ad_employer $ad_employer) {
         $id = Auth()->user()->id;
 
-        $Positions = Category::query()->active()->get();
+        $Positions = Category::query()->where('is_remove', '=', '0')->get();
         if ($Positions->count()) {
             $jobs = Job_title::query()->OrderBy('name')->where('position_id', $Positions[0]->id)->get();
         } else {
             $jobs = Job_title::query()->OrderBy('name')->where('position_id', 0)->get();
         }
 
-        $categories = Category::query()->get();
+
         $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
                                     where('user_id', $id)->first();
 
-        return view('employers.edit_vacancy', compact('ad_employer', 'Positions', 'categories','Employer', 'jobs'));
+        return view('employers.edit_vacancy', compact('ad_employer', 'Positions','Employer', 'jobs'));
     }
 
     // Сохранение-редактирование записи
@@ -302,48 +320,49 @@ class EmployerController extends Controller
         $count_output = $messages_output->count();
 
         if ($type_message == 'input') {
-            $messages = $messages_input->paginate(15);
+            $messages = $messages_input->paginate(5);
         }
 
         if ($type_message == 'output') {
-            $messages = $messages_output->paginate(15);
+            $messages = $messages_output->paginate(5);
         }
+
+        //dd($user_id, $messages[2]->vacancies);
+        //jobs);
 
         return view('employers.messages', compact('messages', 'count_input', 'count_output', 'type_message', 'user_id'));
     }
 
     // Диалог между пользователями
-    public function dialog(User_Model $user1, User_Model $user2) {
+    public function dialog(Request $request, User_Model $user1, User_Model $user2) {
+        // Получение параметров.
+        if ($request->has('ad_employer')){
+            $ad_employer = $request->get('ad_employer');
+        } else {
+            $ad_employer = 0;
+        }
+
         if (isset($user2->id)) {
             $companion = User_Model::query()->with('workers')->
                                         with('employers')->
                                         where('id', $user2->id)->first();
         }
 
-        $Messages = Message::query()->with('response')->where(function($query) use ($user1, $user2) {
+        $Messages = Message::query()->
+            where('ad_employer_id', '=', $ad_employer)->
+            where(function($query) use ($user1, $user2) {
             $query->where('user_id', $user1->id)->where('to_user_id', $user2->id);
         })->orWhere(function($query) use ($user1, $user2) {
             $query->where('user_id', $user2->id)->where('to_user_id', $user1->id);
-        })->OrderBy('created_at')->get();
+        })->where('ad_employer_id', '=', $ad_employer)->OrderBy('created_at')->get();
 
-        $id_vac = null;
-        foreach ($Messages as $it) {
-            if (isset($it->response)) {
-                foreach ($it->response as $r) {
-                    if (isset($r->ad_employer_id)) {
-                        $id_vac = $r->ad_employer_id;
-                        break;
-                    }
-                }
-            }
-            if (!is_null($id_vac)) break;
-        }
+        $id_vac = $Messages[$Messages->count() - 1]->ad_employer_id;
 
-        $ad_employer = null;
-        if (!is_null($id_vac)) $ad_employer = Ad_employer::query()->where('id', $id_vac)->first();
+        //$ad_employer = null;
+        //if (!is_null($id_vac)) $ad_employer = Ad_employer::query()->where('id', $id_vac)->first();
         $sender = $user1;
 
-        return view('employers.dialog', compact('companion', 'sender', 'Messages', 'ad_employer'));
+        return view('employers.dialog', compact('companion', 'sender', 'ad_employer', 'Messages'));
     }
 
     // Регистрация работодателя
@@ -728,15 +747,16 @@ class EmployerController extends Controller
         if ($request->has('_file')) {
             $message->file = $request->file('_file')->store("worker/$id", 'public');
         }
+        $message->ad_employer_id = $params['_vacancy'];
         $message->flag_new = 1;
         $id_message = $message->save();
 
-        $data['message_id'] = $id_message;
-        $data['ad_employer_id'] = $params['_vacancy'];
-        $data['job_title_id'] = 0;
+        //$data['message_id'] = $id_message;
+        //$data['ad_employer_id'] = $params['_vacancy'];
+        //$data['job_title_id'] = 0;
 
         $data['flag'] = 1;
-        $ad_responce = ad_response::create($data);
+        //$ad_responce = ad_response::create($data);
         return redirect()->route('employer.messages', ['type_message' => 'output']);
     }
 
@@ -748,7 +768,7 @@ class EmployerController extends Controller
     // Избранные люди на корабль
     public function selected_people(Request $request) {
         $id = $request->get('id');
-        $favorite_people = Job_title::query()->Notbdif()->where('position_id', $id)->get();
+        $favorite_people = Job_title::query()->Notbdif()->where('is_remove', '=', '0')->where('position_id', $id)->get();
         return view('favorite_people', compact('favorite_people'));
     }
 }

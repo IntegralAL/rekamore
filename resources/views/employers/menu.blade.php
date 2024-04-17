@@ -17,6 +17,14 @@
         </button>
         <div class="cabinet__menu-body">
             <div class="cabinet__menu-items">
+                <a href="{{ route('employer.employer_info') }}" class="cabinet__menu-item @if ($item==0) active @endif">
+                    <i>
+                        <svg>
+                            <use xlink:href="{{ asset('images/sprite.svg#cabinet-1') }}"></use>
+                        </svg>
+                    </i>
+                    <span>Личные данные</span>
+                </a>
                 <a href="{{ route('employer.cabinet') }}" class="cabinet__menu-item @if ($item==1) active @endif">
                     <i>
                         <svg>

@@ -14,7 +14,9 @@ class Message extends Model
         'to_user_id',
         'text',
         'file',
-        'flag_new'
+        'flag_new',
+        'ad_employer_id',
+        'job_title_id'
     ];
 
 
@@ -32,15 +34,8 @@ class Message extends Model
         return $this->belongsTo(User::class, 'to_user_id');
     }
 
-    /*
-    * Связь модели Сообщения (Message) с моделью Отклик на Вакансию (Ad_response)
-    */
-    public function response() {
-        return $this->hasMany(ad_response::class);
-    }
-
     // Связь модели Сообщения (Message) с моделью Вакансии (Ad_employer)
     public function vacancies() {
-        return $this->belongsToMany(Ad_employer::class, 'ad_responses');
+        return $this->belongsTo(Ad_employer::class, 'ad_employer_id', 'id');
     }
 }

@@ -141,6 +141,43 @@
                                     @enderror
                                 </div>
                             </div>
+
+                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                                <label class="form-group__label">Ссылка на сайт</label>
+                                <div class="form-group__item">
+                                    <input type="url" name="site" class="input" value="{{ old('site') ?? $Employer[0]->site ?? '' }}" placeholder="https://rekamore.su" required>
+                                    @error('site')
+                                    <span class="text-xs text-red-600">
+                                          {{ $message }}
+                                    </span>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                                <label class="form-group__label">Ссылка на сайт</label>
+                                <div class="form-group__item">
+                                    <input type="url" name="site" class="input" value="{{ old('site') ?? $Employer[0]->site ?? '' }}" placeholder="https://rekamore.su" required>
+                                    @error('site')
+                                    <span class="text-xs text-red-600">
+                                          {{ $message }}
+                                    </span>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                                <label class="form-group__label">Ссылка на сайт</label>
+                                <div class="form-group__item">
+                                    <input type="url" name="site" class="input" value="{{ old('site') ?? $Employer[0]->site ?? '' }}" placeholder="https://rekamore.su" required>
+                                    @error('site')
+                                    <span class="text-xs text-red-600">
+                                          {{ $message }}
+                                    </span>
+                                    @enderror
+                                </div>
+                            </div>
+                            
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">О компании</label>
                                 <div class="form-group__item">

@@ -224,7 +224,7 @@ class WorkerController extends Controller
             function (Builder $query) use ($id) {$query->Where('id', $id);
             })->get();
 
-        $Job_titles = Job_title::query()->OrderBy('name')->get();
+        $Job_titles = Job_title::query()->where('is_remove', '=', '0')->OrderBy('name')->get();
         $Infoblocks = infobloks::query()->OrderBy('name')->get();
 
         $stat = Static_worker::query()->where('year_month', '=', $get_date)
@@ -373,12 +373,13 @@ class WorkerController extends Controller
         $count_output = $messages_output->count();
 
         if ($type_message == 'input') {
-            $messages = $messages_input->paginate(15);
+            $messages = $messages_input->paginate(5);
         }
 
         if ($type_message == 'output') {
-            $messages = $messages_output->paginate(15);
+            $messages = $messages_output->paginate(5);
         }
+
         // Вернуть все 100%
         return view('workers.messages', compact('messages', 'count_input', 'count_output', 'type_message', 'user_id'));
     }

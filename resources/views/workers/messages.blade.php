@@ -32,7 +32,7 @@
                                     <a href="{{ route('worker.messages', ['type_message' => 'output']) }}" class="button button_light @if ($type_message == 'output') active @endif">Исходящие ({{ $count_output }})</a>
                                 </div>
                             </div>
-                            <div class="cabinet__filters-item">
+                            <!--<div class="cabinet__filters-item">
                                 <div class="select">
                                     <select class="js-select2" id="sort_ajax" name="sort_ajax">
                                         <option value="default">Сортировка (по умолчанию)</option>
@@ -42,7 +42,7 @@
                                         <option value="created_at (desc)">По дате (убывание)</option>
                                     </select>
                                 </div>
-                            </div>
+                            </div>-->
                         </div>
 
                         @if ($messages->count())
@@ -119,10 +119,15 @@
                                     <div class="messages__item-date">{{ $it->created_at }}</div>
                                 </div>
                             @endforeach
+
+                            <div style="margin-top: 20px">
+                                {{ $messages->onEachSide(0)->appends($_GET)->links('paginate') }}
+                            </div><!-- конец -->
+
                         @else
                             <div class="notify">
                                 <svg>
-                                    <use xlink:href="images/sprite.svg#i"></use>
+                                    <use xlink:href="{{ asset('images/sprite.svg#i') }}"></use>
                                 </svg>
                                 <span>Сообщений не найдено</span>
                             </div>
