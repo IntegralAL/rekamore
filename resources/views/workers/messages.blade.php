@@ -119,10 +119,15 @@
                                     <div class="messages__item-date">{{ $it->created_at }}</div>
                                 </div>
                             @endforeach
+
+                            <div style="margin-top: 20px">
+                                {{ $messages->onEachSide(0)->appends($_GET)->links('paginate') }}
+                            </div><!-- конец -->
+
                         @else
                             <div class="notify">
                                 <svg>
-                                    <use xlink:href="images/sprite.svg#i"></use>
+                                    <use xlink:href="{{ asset('images/sprite.svg#i') }}"></use>
                                 </svg>
                                 <span>Сообщений не найдено</span>
                             </div>

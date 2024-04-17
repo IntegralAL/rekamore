@@ -139,9 +139,9 @@
                                                     <div>
                                                         От: @if (isset($it->user_from))
                                                                 @if ($it->user_from->id !== $user_id)
-                                                                    <a href="{{ route('employer.dialog', ['user1' => $user_id, 'user2' => $it->user_from->id]) }}" style="text-decoration: underline">
+                                                                    <!--<a href=" route('employer.dialog', ['user1' => $user_id, 'user2' => $it->user_from->id]) }}" style="text-decoration: underline">-->
                                                                         {{ $it->user_from->surname." ".$it->user_from->name_man." ".$it->user_from->surname2." (".$it->user_from->id.")" }}
-                                                                    </a>
+                                                                    <!--</a>-->
                                                                 @else
                                                                     {{ $it->user_from->surname." ".$it->user_from->name_man." ".$it->user_from->surname2." (".$it->user_from->id.")" }}
                                                                 @endif
@@ -151,9 +151,9 @@
                                                         <br>
                                                         К: @if (isset($it->user_to))
                                                                 @if ($it->user_to->id !== $user_id)
-                                                                    <a href="{{ route('employer.dialog', ['user1' => $user_id, 'user2' => $it->user_to->id]) }}" style="text-decoration: underline">
+                                                                    <!--<a href=" route('employer.dialog', ['user1' => $user_id, 'user2' => $it->user_to->id]) }}" style="text-decoration: underline">-->
                                                                         {{ $it->user_to->surname." ".$it->user_to->name_man." ".$it->user_to->surname2." (".$it->user_to->id.")" }}
-                                                                    </a>
+                                                                    <!--</a>-->
                                                                 @else
                                                                     {{ $it->user_to->surname." ".$it->user_to->name_man." ".$it->user_to->surname2." (".$it->user_to->id.")" }}
                                                                 @endif
@@ -161,13 +161,58 @@
                                                               Удаленный пользователь
                                                            @endif
                                                     </div>
-                                                    <div><span>Вакансия: {{ $it->ad_employer_id }}</span>@if (isset($it->vacancies[0])) {{ $it->vacancies[0]->name." (".($it->vacancies[0]->id).")" }} @else Удалена @endif</div>
+                                                    <div>
+                                                        <span>Вакансия: </span>
+                                                        @if (isset($it->user_from))
+                                                            @if ($it->user_from->id !== $user_id)
+                                                                @if (isset($it->vacancies))
+                                                                    <a href="{{ route('employer.dialog', ['user1' => $user_id, 'user2' => $it->user_from->id, 'ad_employer' => $it->vacancies->id, 'ad_name' => $it->vacancies->name ]) }}" style="text-decoration: underline">
+                                                                        {{ $it->vacancies->name." (".($it->vacancies->id).")" }}
+                                                                    </a>
+                                                                @else
+                                                                    <a href="{{ route('employer.dialog', ['user1' => $user_id, 'user2' => $it->user_from->id, 'ad_employer' => 0, 'ad_name' => 'Не указана вакансия' ]) }}" style="text-decoration: underline">
+                                                                        Вакансия не указана
+                                                                    </a>
+                                                                @endif
+                                                            @else
+
+                                                            @endif
+                                                        @endif
+
+                                                        @if (isset($it->user_to))
+                                                            @if ($it->user_to->id !== $user_id)
+                                                                @if (isset($it->vacancies))
+                                                                    <a href="{{ route('employer.dialog', ['user1' => $user_id, 'user2' => $it->user_to->id, 'ad_employer' => $it->vacancies->id, 'ad_name' => $it->vacancies->name ]) }}" style="text-decoration: underline">
+                                                                        {{ $it->vacancies->name." (".($it->vacancies->id).")" }}
+                                                                    </a>
+                                                                @else
+                                                                    <a href="{{ route('employer.dialog', ['user1' => $user_id, 'user2' => $it->user_to->id, 'ad_employer' => 0, 'ad_name' => 'Не указана вакансия' ]) }}" style="text-decoration: underline">
+                                                                        Вакансия не указана
+                                                                    </a>
+                                                                @endif
+                                                            @else
+
+                                                            @endif
+                                                        @endif
+
+                                                    </div>
                                                     <div><span>Текст:</span>{{ $it->text }}</div>
                                                 </div>
                                             </div>
+
                                             <div class="messages__item-date">{{ $it->created_at }}</div>
                                         </div>
                                     @endforeach
+                                    <div style="margin-top: 20px">
+                                        {{ $messages->onEachSide(0)->appends($_GET)->links('paginate') }}
+                                    </div><!-- конец -->
+                                @else
+                                    <div class="notify">
+                                        <svg>
+                                            <use xlink:href="{{ asset('images/sprite.svg#i') }}"></use>
+                                        </svg>
+                                        <span>Сообщений не найдено</span>
+                                    </div>
                                 @endif
                             </div>
                         </div>

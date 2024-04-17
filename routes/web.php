@@ -480,9 +480,6 @@ Route::get('cookies', function() {
     return view('cookies');
 })->name('cookies');
 
-
-
-
 // Личный кабинет работник
 Route::group([
     'as' => 'worker.', // имя маршрута, например auth.index
@@ -549,6 +546,10 @@ Route::group([
     'prefix' => 'employer', // префикс маршрута, например auth/index
     'middleware' => ['auth'], !['is_worker'],
 ], function() {
+   // 0 страница - Личные данные работодателя
+   Route::get('cabinet/employer_info', [EmployerController::class, 'employer_info'])->name('employer_info');
+   Route::post('cabinet/employer_info/{user}', [EmployerController::class, 'employer_info_save'])->name('employer_info_save');
+
    // 1 страница  - Профиль
    Route::get('cabinet', [EmployerController::class, 'cabinet'])->name('cabinet');
    Route::post('cabinet/{Employer}', [EmployerController::class, 'cabinet_save'])->name('cabinet_save');
@@ -560,9 +561,7 @@ Route::group([
    Route::get('cabinet/vacancie', [EmployerController::class, 'cabinet_vacancie'])->name('cabinet_vacancie');
    Route::post('vacancie', [EmployerController::class, 'cabinet_vacancy_save1'])->name('vac_save');
 
-
    Route::get('selected_people', [EmployerController::class, 'selected_people'])->name('selected_people');
-
 
    // 3 страница - Мои вакансии
    Route::get('cabinet/vacancy_list', [EmployerController::class, 'vacancy_list'])->name('vacancy_list');

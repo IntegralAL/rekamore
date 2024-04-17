@@ -373,12 +373,13 @@ class WorkerController extends Controller
         $count_output = $messages_output->count();
 
         if ($type_message == 'input') {
-            $messages = $messages_input->paginate(15);
+            $messages = $messages_input->paginate(5);
         }
 
         if ($type_message == 'output') {
-            $messages = $messages_output->paginate(15);
+            $messages = $messages_output->paginate(5);
         }
+
         // Вернуть все 100%
         return view('workers.messages', compact('messages', 'count_input', 'count_output', 'type_message', 'user_id'));
     }

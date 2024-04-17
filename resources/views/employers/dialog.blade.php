@@ -57,9 +57,9 @@
             </ul>
             <div class="cabinet__wrapper">
                 <div class="cabinet__side">
-
+                    <div class="cabinet__side-toper">
                         @include('employers.emblema')
-
+                    </div>
                     @include('employers.menu', ['item' => 5])
                 </div>
                 <div class="cabinet__body">
@@ -87,7 +87,15 @@
                                         </div>
                                         <div class="messages__item-text">
                                             <div>{{ $companion->surname." ".$companion->name_man." ".$companion->surname2." (".$companion->id.")" }} </div>
-                                            <div><span>Вакансия:</span> @if (!is_null($ad_employer)) <a href="{{ route('vacancie', ['vacancy' => $ad_employer->id]) }}">{{ $ad_employer->name}}</a> @else Не указано @endif</div>
+                                            <div><span>Вакансия:</span>
+                                                @if ($ad_employer == 0)
+                                                    @if (isset($_GET['ad_name'])){{ $_GET['ad_name'] }}@else Не указано @endif
+                                                @else
+                                                    <a href="{{ route('vacancie', ['vacancy' => $ad_employer]) }}">
+                                                        @if (isset($_GET['ad_name'])){{ $_GET['ad_name'] }} ({{ $ad_employer }}) @else Не указано @endif
+                                                    </a>
+                                                @endif
+                                            </div>
                                         </div>
                                     </div>
                                     @if (isset($companion->worker->id))
