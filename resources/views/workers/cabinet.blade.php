@@ -613,25 +613,25 @@
                                         <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                             <label class="form-group__label">Название компании</label>
                                             <div class="form-group__item">
-                                                <input type="text" class="input" value="{{ $it->name_company }}" disabled>
+                                                <input type="text" class="input" value="{{ $it->name_company }}" >
                                             </div>
                                         </div>
                                         <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                             <label class="form-group__label">Директор</label>
                                             <div class="form-group__item">
-                                                <input type="text" class="input" value="{{ $it->direct }}" disabled>
+                                                <input type="text" class="input" value="{{ $it->direct }}" >
                                             </div>
                                         </div>
                                         <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                             <label class="form-group__label">Телефон</label>
                                             <div class="form-group__item">
-                                                <input type="text" class="input" value="{{ $it->telephone }}" disabled>
+                                                <input type="text" class="input" value="{{ $it->telephone }}" >
                                             </div>
                                         </div>
                                         <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                             <label class="form-group__label">Телефон2</label>
                                             <div class="form-group__item">
-                                                <input type="text" class="input" value="{{ $it->telephone2 }}" disabled>
+                                                <input type="text" class="input" value="{{ $it->telephone2 }}" >
                                             </div>
                                         </div>
                                         <a href="{{ route('worker.delete_prev_company', ['doc' => $it->id]) }}" class="button button_light">
