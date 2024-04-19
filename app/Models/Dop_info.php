@@ -14,6 +14,7 @@ class Dop_info extends Model
     public $fillable = [
         'worker_id',
         'infoblok_id',
-        'text'
+        'text',
+        'status'
     ];
 }

@@ -781,6 +781,7 @@ class WorkerController extends Controller
         else {
             $params['infoblok_id'] = $infoblok_id;
             $params['worker_id'] = $worker->id;
+            $params['status'] = $request->get('val');
             $id = Dop_info::create($params);
             //$id = $worker->infobloks()->sync([$infoblok_id]);
         }
@@ -884,6 +885,19 @@ class WorkerController extends Controller
         // Возвращение параметров
         $all = $request->all();
         $PrevCompany = PrevCompany::create($all);
+
+        return redirect()->route('worker.cabinet')->with('success', 'Вы успешно отредактировали запись');
+    }
+
+    // Редактирование контакта компании
+    public function edit_prev_company(PrevCompany $doc, Worker $worker) {
+        return view('workers.prev_company_edit_form', compact('doc', 'worker'));
+    }
+
+    //Сохранение редактирования контакта компании
+    public function update_prev_company(PrevCompany $doc, Request $request){
+        $all = $request->all();
+        $doc->update($all);
 
         return redirect()->route('worker.cabinet')->with('success', 'Вы успешно отредактировали запись');
     }
