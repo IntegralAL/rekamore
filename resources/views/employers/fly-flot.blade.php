@@ -122,10 +122,10 @@
                                         @enderror
                                     </div>
                                 </div>
-                                <div class="form-group" style="display:none">
+                                <div class="form-group" style="">
                                     <label class="form-group__label">IMO</label>
                                     <div class="form-group__item">
-                                        <input type="text" name="IMO" id="flot_IMO" class="input" placeholder="8814275" value="YMO">
+                                        <input type="text" name="IMO" id="flot_IMO" class="input" placeholder="8814275" value="">
                                         @error('IMO')
                                         <span class="text-xs text-red-600">
                                             {{ $message }}
@@ -157,8 +157,8 @@
                                             <!--<span> $it->region }}</span>-->
                                             <span><i>DWT</i>{{ $it->DWT }}</span>
                                             <span><i>Мощность ГД</i>{{ $it->POWER_GD }}</span>
-                                            <!--<span><i>IMO</i> $it->IMO }}</span>
-                                            <span> $it->power }}</span>-->
+                                            <span><i>IMO</i>{{ $it->IMO }}</span>
+                                            <!--<span> $it->power }}</span>-->
                                         </div>
                                     @endforeach
                                 @endif
