@@ -389,7 +389,7 @@
                                     <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                         <label class="form-group__label">Название сертификата:</label>
                                         <div class="form-group__item">
-                                            <input type="text" class="input" value="{{ $it->name }}" disabled>
+                                            <input type="text" class="input" value="{{ $it->name }}" >
                                         </div>
                                     </div>
                                     <!--<div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
@@ -401,7 +401,7 @@
                                     <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                         <label class="form-group__label">Действителен до:</label>
                                         <div class="form-group__item">
-                                            <input type="text" class="input" value="{{ $it->end_begin }}" disabled>
+                                            <input type="text" class="input" value="{{ $it->end_begin }}">
                                         </div>
                                     </div>
                                     <a href="{{ route('worker.delete_sertificate', ['doc' => $it->id]) }}" class="button button_light">
