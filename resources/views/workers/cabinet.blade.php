@@ -438,24 +438,24 @@
                                         <label class="form-group__label">{{ $doc->name }}</label>
                                         <div class="form-group__item">
                                             <div class="select">
-                                                @php $Selected = false; @endphp
+                                                @php $Selected = 0; @endphp
                                                 @if ($Worker[0]->infobloks->count())
-                                                    @foreach ($Worker[0]->infobloks as $info)
-                                                        @if ($info->id == $doc->id)
-                                                            @php $Selected = true; @endphp
+                                                    @foreach ($Worker[0]->dop_info as $info)
+                                                        @if ($info->infoblok_id == $doc->id)
+                                                            @php $Selected = $info->status; @endphp
                                                         @endif
                                                     @endforeach
                                                 @endif
                                                 <select data-info="{{ $doc->id }}" class="js-select2 sertificates_js">
-                                                    <option value="0">Нет</option>
-                                                    <option value="1" @if ($Selected) selected @endif>Да</option>
+                                                    <option value="0" @if ($Selected == 0) selected @endif>Не указано</option>
+                                                    <option value="1" @if ($Selected == 1) selected @endif>В наличии</option>
+                                                    <option value="2" @if ($Selected == 2) selected @endif>Отсутствует</option>
                                                 </select>
                                             </div>
                                         </div>
                                     </div>
                                 @endforeach
                             @endif
-
                             <!--_if (isset($Worker[0]->infobloks))
                                 _php dd($Worker[0]->infobloks) _endphp
                                 _if ($Worker[0]->infobloks->count())
@@ -640,6 +640,7 @@
                                             </svg>
                                             Удалить
                                         </a>
+                                        <a href="{{ route('worker.edit_prev_company', ['worker' => $Worker[0]->id, 'doc' => $it->id ]) }}" class="button">Редактирование</a>
                                     </div>
                                 </div>
                                 @php $i++ @endphp

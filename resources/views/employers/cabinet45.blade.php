@@ -146,8 +146,7 @@
                                 <label class="form-group__label">О компании</label>
                                 <div class="form-group__item">
 
-                                    <textarea name="text" id="txtarea" class="textarea " required>{{ old('text') ?? $Employer[0]->text ?? '' }}</textarea>
-
+                                   <textarea name="text" id="txtarea" class="textarea ckeditor" required>{{ old('text') ?? $Employer[0]->text ?? '' }}</textarea>
                                     @error('text')
                                     <span class="text-xs text-red-600">
                                           {{ $message }}

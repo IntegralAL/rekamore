@@ -86,7 +86,7 @@ class Worker extends Model
 
     //Связи Работника с дополнительными
     public function dop_info() {
-        return $this->hasMany(Dop_info::class, 'infoblok_id');
+        return $this->hasMany(Dop_info::class, 'worker_id');
     }
 
 }

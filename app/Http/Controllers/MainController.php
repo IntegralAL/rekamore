@@ -353,7 +353,11 @@ class MainController extends Controller
         ];
         $validator = Validator::make($request->all(), $rules, $messages);
         if ($validator->fails()) {
-            $user_id = $request->user()->id;
+            if (Auth::check())
+                $user_id = $request->user()->id;
+            else
+                $user_id = 0;
+
             if ($user_id > 0)
                 return json_encode(Array("ERROR" => "Email или пароль невалидный!"));
             else

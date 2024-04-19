@@ -3,6 +3,8 @@
 @section('scripts')
     <script>
         console.log('Test system');
+
+
         $(document).on('click', '.die_black', function() {
             var this_ = $(this);
             var ajax_ = $('#ajax_flot_div');
