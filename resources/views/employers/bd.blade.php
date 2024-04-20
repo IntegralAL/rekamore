@@ -80,7 +80,7 @@
                             </div>
                             <span>
                                     Всего вакансий найдено:
-                                    <b>{{ $users->count() }}</b>
+                                    <b>{{ $count_users->count() }}</b>
                             </span>
                         </div>
                         <div class="table table_spoiler">

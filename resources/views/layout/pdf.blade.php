@@ -179,13 +179,20 @@
 <section class="thing thing_pdf">
     <div class="container">
         <div class="thing__profile">
-            <img src="{{ asset(Storage::url($Query[0]['photo'])) }}" alt="" class="thing__profile-photo">
+            @if (!empty($Query[0]['photo']))
+                <img src="{{ asset(Storage::url($Query[0]['photo'])) }}" alt="" class="thing__profile-photo">
+            @else
+                <img src="{{ asset('images/default_man.jpg') }}" alt="" class="thing__profile-photo">
+            @endif
             <div class="thing__profile-body">
                 <h1 class="thing__title">{{ $Query[0]['users']['surname']." ".$Query[0]['users']['name_man']." ".$Query[0]['users']['surname2'] }}</h1>
                 <div style="clear:both;"></div>
                 <p class="thing__text">{{ $Query[0]['text'] }}</p>
             </div>
         </div>
+        @if (!empty($Query[0]['users']['file']))
+            <a href="{{ asset(Storage::url($Query[0]['users']['file'])) }}">Анкета-файл</a>
+        @endif
     </div>
 </section>
 <main class="main">

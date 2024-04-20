@@ -57,7 +57,7 @@
 
                             <div class="cabinet__add-body">
                                 <div class="form-group">
-                                    <label class="form-group__label">Название корабля</label>
+                                    <label class="form-group__label">Название</label>
                                     <div class="form-group__item">
                                         <input type="text" name="name" id="flot_name" class="input" placeholder="Корабль №000001" required>
                                         @error('name')
@@ -112,7 +112,7 @@
                                     </div>
                                 </div>
                                 <div class="form-group">
-                                    <label class="form-group__label">Мощность ГД</label>
+                                    <label class="form-group__label">Мощность ГД (кВт)</label>
                                     <div class="form-group__item">
                                         <input type="text" name="POWER_GD" id="flot_POWER_GD" class="input" placeholder="14000 кВт">
                                         @error('POWER_GD')
@@ -156,7 +156,7 @@
                                             <b>{{ $it->name }}</b>
                                             <!--<span> $it->region }}</span>-->
                                             <span><i>DWT</i>{{ $it->DWT }}</span>
-                                            <span><i>Мощность ГД</i>{{ $it->POWER_GD }}</span>
+                                            <span><i>Мощность ГД (кВт)</i>{{ $it->POWER_GD }}</span>
                                             <span><i>IMO</i>{{ $it->IMO }}</span>
                                             <!--<span> $it->power }}</span>-->
                                         </div>

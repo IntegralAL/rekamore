@@ -307,17 +307,17 @@
                                         <select class="js-select2" name="job_title_id[]" id="job_title_id[]" multiple="multiple">
                                             @if ($Job_titles->count())
                                                @foreach($Job_titles as $it)
+                                                    @php $selected = false; @endphp
                                                     @if (isset($Worker[0]->job_titles))
                                                         @if ($Worker[0]->job_titles->count())
                                                             @foreach($Worker[0]->job_titles as $select)
-                                                                <option value="{{ $it->id }}" @if ($it->id == $select->id) selected @endif>{{ $it->name }}</option>
+                                                                @if ($it->id == $select->id)
+                                                                    @php $selected = true; @endphp
+                                                                @endif
                                                             @endforeach
-                                                        @else
-                                                            <option value="{{ $it->id }}">{{ $it->name }} ({{ $it->id }})</option>
                                                         @endif
-                                                    @else
-                                                        <option value="{{ $it->id }}">{{ $it->name }} ({{ $it->id }})</option>
                                                     @endif
+                                                    <option value="{{ $it->id }}" @if ($selected) selected @endif>{{ $it->name }}</option>
                                                 @endforeach
                                             @endif
                                         </select>
@@ -389,7 +389,7 @@
                                     <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                         <label class="form-group__label">Название сертификата:</label>
                                         <div class="form-group__item">
-                                            <input type="text" class="input" value="{{ $it->name }}" >
+                                            <input type="text" class="input" value="{{ $it->name }}" disabled>
                                         </div>
                                     </div>
                                     <!--<div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
@@ -401,7 +401,7 @@
                                     <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                         <label class="form-group__label">Действителен до:</label>
                                         <div class="form-group__item">
-                                            <input type="text" class="input" value="{{ $it->end_begin }}">
+                                            <input type="text" class="input" value="{{ $it->end_begin }}" disabled>
                                         </div>
                                     </div>
                                     <a href="{{ route('worker.delete_sertificate', ['doc' => $it->id]) }}" class="button button_light">
@@ -530,7 +530,7 @@
                                         <div class="cabinet__inputs-item form-group">
                                             <label class="form-group__label">Должность</label>
                                             <div class="form-group__item">
-                                                <input type="text" class="input" value="{{ $company->job_title }}">
+                                                <input type="text" class="input" value="{{ $company->job_title }}" disabled>
                                             </div>
                                         </div>
                                         <!--<div class="cabinet__inputs-item form-group">
@@ -542,49 +542,49 @@
                                         <div class="cabinet__inputs-item form-group">
                                             <label class="form-group__label">Название т/х</label>
                                             <div class="form-group__item">
-                                                <input type="text" class="input" value="{{ $company->teplohod }}">
+                                                <input type="text" class="input" value="{{ $company->teplohod }}" disabled>
                                             </div>
                                         </div>
                                         <div class="cabinet__inputs-item form-group">
                                             <label class="form-group__label">Тип суда (GWT)</label>
                                             <div class="form-group__item">
-                                                <input type="text" class="input" value="{{ $company->GWT }}">
+                                                <input type="text" class="input" value="{{ $company->GWT }}" disabled>
                                             </div>
                                         </div>
                                         <div class="cabinet__inputs-item form-group">
                                             <label class="form-group__label">Марка ГД</label>
                                             <div class="form-group__item">
-                                                <input type="text" class="input" value="{{ $company->Marka_GD }}">
+                                                <input type="text" class="input" value="{{ $company->Marka_GD }}" disabled>
                                             </div>
                                         </div>
                                         <div class="cabinet__inputs-item form-group">
                                             <label class="form-group__label">Мощность ГД (кВТ)</label>
                                             <div class="form-group__item">
-                                                <input type="text" class="input" value="{{ $company->KBT }}">
+                                                <input type="text" class="input" value="{{ $company->KBT }}" disabled>
                                             </div>
                                         </div>
                                         <div class="cabinet__inputs-item form-group">
                                             <label class="form-group__label">Водоизмещение (GRT)</label>
                                             <div class="form-group__item">
-                                                <input type="text" class="input" value="{{ $company->GRT }}">
+                                                <input type="text" class="input" value="{{ $company->GRT }}" disabled>
                                             </div>
                                         </div>
                                         <div class="cabinet__inputs-item form-group">
                                             <label class="form-group__label">Название компании</label>
                                             <div class="form-group__item">
-                                                <input type="text" class="input" value="{{ $company->name_company }}">
+                                                <input type="text" class="input" value="{{ $company->name_company }}" disabled>
                                             </div>
                                         </div>
                                         <div class="cabinet__inputs-item form-group">
                                             <label class="form-group__label">Начало контракта</label>
                                             <div class="form-group__item">
-                                                <input type="text" class="input" value="{{ $company->begin_work }}">
+                                                <input type="text" class="input" value="{{ $company->begin_work }}" disabled>
                                             </div>
                                         </div>
                                         <div class="cabinet__inputs-item form-group">
                                             <label class="form-group__label">Окончание контракта</label>
                                             <div class="form-group__item">
-                                                <input type="text" class="input" value="{{ $company->end_work }}">
+                                                <input type="text" class="input" value="{{ $company->end_work }}" disabled>
                                             </div>
                                         </div>
 
@@ -613,25 +613,25 @@
                                         <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                             <label class="form-group__label">Название компании</label>
                                             <div class="form-group__item">
-                                                <input type="text" class="input" value="{{ $it->name_company }}" >
+                                                <input type="text" class="input" value="{{ $it->name_company }}" disabled>
                                             </div>
                                         </div>
                                         <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                             <label class="form-group__label">Директор</label>
                                             <div class="form-group__item">
-                                                <input type="text" class="input" value="{{ $it->direct }}" >
+                                                <input type="text" class="input" value="{{ $it->direct }}" disabled>
                                             </div>
                                         </div>
                                         <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                             <label class="form-group__label">Телефон</label>
                                             <div class="form-group__item">
-                                                <input type="text" class="input" value="{{ $it->telephone }}" >
+                                                <input type="text" class="input" value="{{ $it->telephone }}" disabled>
                                             </div>
                                         </div>
                                         <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                             <label class="form-group__label">Телефон2</label>
                                             <div class="form-group__item">
-                                                <input type="text" class="input" value="{{ $it->telephone2 }}" >
+                                                <input type="text" class="input" value="{{ $it->telephone2 }}" disabled>
                                             </div>
                                         </div>
                                         <a href="{{ route('worker.delete_prev_company', ['doc' => $it->id]) }}" class="button button_light">

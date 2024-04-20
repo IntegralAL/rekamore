@@ -6,7 +6,7 @@
     <title>Резюме соискателя</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#377D87">
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <!--<link rel="stylesheet" href=" asset('css/style.css') }}">-->
     <style>
         body {
             font-family:'DejaVu Sans',sans-serif;
@@ -181,15 +181,23 @@
 <section class="thing thing_pdf">
     <div class="container">
         <div class="thing__profile">
-            <img src="{{ asset(Storage::url($Q['photo'])) }}" alt="" class="thing__profile-photo">
+            @if (!empty($Q['photo']))
+                <img src="{{ asset(Storage::url($Q['photo'])) }}" alt="" class="thing__profile-photo">
+            @else
+                <img src="{{ asset('images/default_man.jpg') }}" alt="" class="thing__profile-photo">
+            @endif
             <div class="thing__profile-body">
                 <h1 class="thing__title">@if (isset($Q['users']['surname'])) {{ $Q['users']['surname']." ".$Q['users']['name_man']." ".$Q['users']['surname2'] }} @endif</h1>
                 <div style="clear:both;"></div>
                 <p class="thing__text">{{ $Q['text'] }}</p>
             </div>
         </div>
+        @if (!empty($Q['users']['file']))
+            <a href="{{ asset(Storage::url($Q['users']['file'])) }}">Анкета-файл</a>
+        @endif
     </div>
 </section>
+
 <main class="main">
     <div class="container">
 
