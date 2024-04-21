@@ -188,6 +188,7 @@ class WorkerController extends Controller
 
         view()->share('Query',$Query);
 
+
         $pdf = PDF::loadView('layout.pdf', $Query); //->setPaper('a4', 'landscape');
 
         return $pdf->stream();
@@ -197,7 +198,11 @@ class WorkerController extends Controller
         $status_work = $this->status_work;
         $Query = Worker::query()->with('users')->with('job_titles')
             ->with('place_worker')->with('sertificate')->with('prev_company')
-            ->with('infobloks');
+            ->with('infobloks')->
+            whereHas('users', function (Builder $query) {
+                $query->Where('is_worker', '=', '1')
+                    ->Where('is_bd', '=', '1');
+            });
         //$Query = $Query->where('id', '=', $worker->id);
         $Query = $Query->get()->toArray();
 
@@ -471,7 +476,7 @@ class WorkerController extends Controller
             'surname' => ['required', 'string', 'max:255'],
             'name_man' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:users'],
-            'password' => ['required', 'string', 'min:8']
+            'password' => ['required', 'string', 'min:6']
         ];
 
         $messages = [
@@ -497,7 +502,11 @@ class WorkerController extends Controller
             return json_encode(Array("ERROR" => "Error: Не совпадают пароль и подтверждение пароля"));
         }
 
-        $haystack = $request->get('password');
+        if (strlen($request->get('password')) < 6) {
+            return json_encode(Array("ERROR" => "Error: Недостаточная длина пароля! Увеличьте себе длину пароля!"));
+        }
+
+        /*$haystack = $request->get('password');
 
         $specsumbol   = Array('!','~', '#', '$', '%', '^', '&', '*', '(', ')', '-', '=', ';', ':', '<', '>', '?');
         $alpha = Array('Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'Z',
@@ -520,13 +529,9 @@ class WorkerController extends Controller
             }
         }
 
-        if (!$lenpwd_bool) {
-            return json_encode(Array("ERROR" => "Error: Недостаточная длина пароля! Увеличьте себе длину пароля!"));
-        }
-
         if ((!$spec_bool) || (!$alpha_bool)) {
             return json_encode(Array("ERROR" => "Error: Нет спецсимволов в пароле, латинские буквы заглавные, а также один из символов: !~#$%^&*()-=;,:<>?"));
-        }
+        }*/
 
         if (($request->has('politik')) && ($request->get('politik') == 1)) {
             $validator = Validator::make($params, $rules, $messages);

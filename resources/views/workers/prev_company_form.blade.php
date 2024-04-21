@@ -46,6 +46,8 @@
 
                 <div class="cabinet__body">
                     <div class="cabinet__body-item">
+                        @include('messages_error')
+
                         <h4 class="cabinet__h4">Добавление контакта предыдущей компании</h4>
                         <form id="submit_form" name="submit_form" action="{{ route('worker.add_prev_company') }}" class="cabinet__inputs" method="GET">
                             @csrf
