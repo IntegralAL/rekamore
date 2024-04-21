@@ -617,19 +617,19 @@
                                             </div>
                                         </div>
                                         <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
-                                            <label class="form-group__label">Директор</label>
+                                            <label class="form-group__label">ФИО сотрудника</label>
                                             <div class="form-group__item">
                                                 <input type="text" class="input" value="{{ $it->direct }}" >
                                             </div>
                                         </div>
                                         <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
-                                            <label class="form-group__label">Телефон</label>
+                                            <label class="form-group__label">Должность сотрудника</label>
                                             <div class="form-group__item">
                                                 <input type="text" class="input" value="{{ $it->telephone }}" >
                                             </div>
                                         </div>
                                         <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
-                                            <label class="form-group__label">Телефон2</label>
+                                            <label class="form-group__label">Телефон сотрудника</label>
                                             <div class="form-group__item">
                                                 <input type="text" class="input" value="{{ $it->telephone2 }}" >
                                             </div>

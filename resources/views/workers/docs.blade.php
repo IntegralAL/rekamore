@@ -60,7 +60,7 @@
                                     </div>
                                 </div>
                                 <div class="cabinet__inputs-item form-group">
-                                    <label class="form-group__label">Тип судна (GWT)</label>
+                                    <label class="form-group__label">Тип судна</label>
                                     <div class="form-group__item">
                                         <input type="text" name="GWT" id="GWT" class="input" value="{{ old('GWT') ?? $doc->GWT ?? '' }}">
                                     </div>
@@ -74,7 +74,7 @@
                                 </div>
 
                                 <div class="cabinet__inputs-item form-group">
-                                    <label class="form-group__label">Мощность ГД (кВТ)</label>
+                                    <label class="form-group__label">Мощность (кВт)</label>
                                     <div class="form-group__item">
                                         <input type="text" name="KBT" id="KBT" class="input" value="{{ old('KBT') ?? $doc->KBT ?? '' }}">
                                     </div>
