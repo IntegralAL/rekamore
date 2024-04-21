@@ -57,19 +57,19 @@
                                 </div>
                             </div>
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
-                                <label class="form-group__label">ФИО директора</label>
+                                <label class="form-group__label">ФИО сотрудника</label>
                                 <div class="form-group__item">
                                     <input type="text" name="direct" id="direct" class="input" value="{{ old('direct') ?? $doc->direct ?? '' }}">
                                 </div>
                             </div>
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
-                                <label class="form-group__label">Телефон</label>
+                                <label class="form-group__label">Должность сотрудника</label>
                                 <div class="form-group__item">
                                     <input type="text" name="telephone" id="telephone" class="input" value="{{ old('telephone') ?? $doc->telephone ?? '' }}">
                                 </div>
                             </div>
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
-                                <label class="form-group__label">Телефон 2</label>
+                                <label class="form-group__label">Телефон сотрудника</label>
                                 <div class="form-group__item">
                                     <input type="text" name="telephone2" id="telephone2" class="input" value="{{ old('telephone2') ?? $doc->telephone2 ?? '' }}">
                                 </div>
