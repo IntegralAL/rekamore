@@ -563,6 +563,8 @@ class EmployerController extends Controller
         }
 
         $Workers = $Workers->get();
+
+
         return view('employers.favorite', compact('Workers'));
     }
 

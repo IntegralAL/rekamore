@@ -108,10 +108,9 @@ class MainController extends Controller
 
             if ($request->has('code_record')) {
                 if ($request->has('delete')) {
+                    $code = $request->get('code_record');
                     $atomic_era = Like_vacancy::select('id')->
-                                    where('code_record', '=', $request->
-                                    get('code_record'))->first();
-
+                                    where('code_record', '=', $code)->toSql();
                     DB::table('like_vacancy')->where('code_record', $request->get('code_record'))->delete();
 
                 } else {
