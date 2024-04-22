@@ -340,6 +340,22 @@
                                 </ul>
                             </div>
                         @endforeach
+                    @else
+                        <div class="main__resume-profile-info-body-item">
+                            <h3 class="main__resume-profile-info-body-subtitle">Не указано</h3>
+                            <ul class="main__resume-profile-info-body-inner">
+                                <li>
+                                    <b>Руководитель</b>
+                                    <span>Нет сведений</span>
+                                </li>
+                                <li>
+                                    <b>Телефон того, кто может дать рекомендацию</b>
+                                    <span>
+                                         <a>Нет сведений</a>
+                                    </span>
+                                </li>
+                            </ul>
+                        </div>
                     @endif
                 </div>
             </div>
