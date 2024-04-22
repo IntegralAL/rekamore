@@ -46,7 +46,7 @@
             });
         });
     </script>
-    @include('js.favorite-vacancy-45')
+    @include('js.favorite-worker')
 @endsection
 
 @section('content')
@@ -104,7 +104,7 @@
                             @foreach ($Workers as $it)
                                 <div class="cvs__body">
                                     <div class="cvs__item">
-                                        <button type="button" data-val="{{ $it->id }}" class="like cvs__item-like js_vac_favorite js-toggle {{ \App\Classes\LikesClass::get_status_worker($it) }}">
+                                        <button type="button" id="elem_{{ $it->id }}" data-val="{{ $it->id }}" class="like cvs__item-like js_box_favorit js-toggle {{ \App\Classes\LikesClass::get_status_worker($it) }}">
                                             <svg>
                                                 <use xlink:href="{{ asset('images/sprite.svg#heart') }}"></use>
                                             </svg>
@@ -113,7 +113,11 @@
                                             <svg>
                                                 <use xlink:href="{{ asset('images/sprite.svg#pic') }}"></use>
                                             </svg>
-                                            <img src="{{ asset('images/default_man.jpg') }}" alt="">
+                                            @if (!empty($it->photo))
+                                                <img src="{{ asset(\Illuminate\Support\Facades\Storage::url($it->photo)) }}" alt="">
+                                            @else
+                                                <img src="{{ asset('images/default_man.jpg') }}" alt="">
+                                            @endif
                                         </div>
                                         <div class="cvs__item-text">
                                             <div>
