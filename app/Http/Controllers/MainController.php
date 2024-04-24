@@ -79,6 +79,7 @@ class MainController extends Controller
             groupBy('job_titles.id')->orderByDesc('job_titles.position_id')->
             orderByDesc('job_titles.sort')->get()->toArray();
 
+
         $Main_Job = array();
         $name_cat = '';
         foreach ($Data as $it) {
