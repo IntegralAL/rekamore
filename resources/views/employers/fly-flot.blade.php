@@ -133,7 +133,7 @@
                                         @enderror
                                     </div>
                                 </div>
-                                <button type="submit" class="button" id="ajax_flot" name="ajax_flot">Добавить флот</button>
+                                <button type="submit" class="button" id="ajax_flot_" name="ajax_flot_">Добавить флот</button>
                             </div>
 
                         </form>
@@ -143,11 +143,18 @@
                                 @if ($Employer[0]->flots->count())
                                     @foreach ($Employer[0]->flots as $it)
                                         <div class="cabinet__fleet-item main__employer-page-one-item">
+                                            <div style="margin-bottom: -10px">
                                             <a class="del die_black" href="{{ route('employer.delete_flot', ['Flot' => $it->id]) }}">
                                                 <svg>
                                                     <use xlink:href="{{ asset('images/sprite.svg#del') }}"></use>
                                                 </svg>
                                             </a>
+                                            <a href="{{ route('employer.edit_flot', ['Flot' => $it->id, 'Employer' => $Employer[0]->id]) }}" class="del die_black" style="margin-left: 40px">
+                                                <svg>
+                                                    <use xlink:href="{{ asset('images/sprite.svg#pencil') }}"></use>
+                                                </svg>
+                                            </a>
+                                            </div>
                                             @if (!empty($it->image))
                                                 <img src="{{ asset(Storage::url($it->image)) }}" alt="{{ $it->name }}">
                                             @else

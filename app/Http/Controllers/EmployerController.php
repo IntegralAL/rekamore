@@ -131,6 +131,26 @@ class EmployerController extends Controller
         return redirect()->route('employer.slider_flot')->with('success', 'Новый корабль был добавлен');
     }
 
+    public function edit_flot(Flot $Flot, Employer $Employer) {
+        return view('employers.edit-flot', compact('Flot', 'Employer'));
+    }
+
+    public function update_flot(FlotRequest $request, Flot $Flot) {
+        $params = $request->all();
+
+        if ($request->has('image')) {
+            if (!empty($flot->image)) {
+                Storage::delete($flot->image);
+            }
+            $params['image'] = $request->file('image')->store("flot", 'public');
+        } else {
+            if (!empty($flot->image)) $params['image'] = $flot->image;
+        }
+
+        $Flot->update($params);
+        return redirect()->route('employer.slider_flot')->with('success', 'Новый корабль был добавлен');
+    }
+
     public function delete_flot(Flot $Flot) {
         $data_flots = Flot::query()->where('employer_id', $Flot->employer_id)->get();
 

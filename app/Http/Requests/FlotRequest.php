@@ -26,10 +26,10 @@ class FlotRequest extends FormRequest
         return [
             'name' => 'required|min:3|max:255',
             'text' => 'required|min:5',
-            'image' => [
-                'mimes:jpeg,jpg,png',
-                'max:20000'
-            ],
+            //'image' => [
+            //    'mimes:jpeg,jpg,png',
+            //    'max:20000'
+            //],
             'region' => 'required|min:3|max:255',
             'power' => 'required|min:3|max:255'
         ];
