@@ -230,13 +230,7 @@ class EmployerController extends Controller
     // Карточка вакансии
     public function vacancy_edit(Ad_employer $ad_employer) {
         $id = Auth()->user()->id;
-
         $Positions = Category::query()->where('is_remove', '=', '0')->get();
-        //if ($Positions->count()) {
-        //    $jobs = Job_title::query()->OrderBy('name')->where('position_id', $Positions[0]->id)->get();
-        //} else {
-        //    $jobs = Job_title::query()->OrderBy('name')->where('position_id', 0)->get();
-        //}
         $jobs = Job_title::query()->OrderBy('name')->where('is_remove', 0)->get();
 
         $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
