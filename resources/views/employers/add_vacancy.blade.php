@@ -148,7 +148,7 @@
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Описание вакансии</label>
                                 <div class="form-group__item">
-                                    <textarea class="textarea" name="text" id="text">{{ $Employer[0]->text ?? '' }}</textarea>
+                                    <textarea class="textarea" name="text" id="text">{{ old('text') ?? '' }}</textarea>
                                     @error('text')
                                     <span class="text-xs text-red-600">
                                           {{ $message }}
