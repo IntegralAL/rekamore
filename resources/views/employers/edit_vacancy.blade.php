@@ -74,7 +74,7 @@
                                     </div>
                                 </div>
 
-                                <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                                <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group" style="display:none">
                                     <label class="form-group__label">Телефон</label>
                                     <div class="form-group__item">
                                         <input type="text" class="input" name="telephone" id="telephone" value="{{ old('telephone') ?? $ad_employer->telephone ?? '' }}" placeholder="Свой телефон">
@@ -86,7 +86,7 @@
                                     </div>
                                 </div>
 
-                                <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                                <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group" style="display:none">
                                     <label class="form-group__label">Емайл</label>
                                     <div class="form-group__item">
                                         <input type="text" class="input" name="email" id="email" value="{{ old('email') ?? $ad_employer->email ?? '' }}" placeholder="Своя почту">
@@ -98,7 +98,7 @@
                                     </div>
                                 </div>
 
-                                <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                                <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group" style="display:none">
                                     <label class="form-group__label">Зарплата среднестатистическая для вакансии</label>
                                     <div class="form-group__item">
                                         <input type="text" class="input" name="salary" id="salary" value="{{ old('salary') ?? $ad_employer->salary ??'' }}" placeholder="Среднестатистическая зарплата">
@@ -121,32 +121,30 @@
                                         @enderror
                                     </div>
                                 </div>
-
-                                <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                                <!--<div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group" style="">
                                     <label class="form-group__label">Категория (локация)</label>
                                     <div class="form-group__item">
                                         <div class="select">
                                             <select class="js-select2" name="category_id" id="category_id">
-                                                @php $i = 1 @endphp
-                                                @if ($Positions->count())
-                                                    @foreach($Positions as $j)
-                                                        @if ($i == 1) <option> Выберите категорию из списка</option>
-                                                        @else
-                                                            <option value="{{ $j->id }}" @if ($ad_employer->category_id == $j->id) selected @endif>{{ $j->name }}</option>
-                                                        @endif
-                                                        @php $i++ @endphp
-                                                    @endforeach
-                                                @endif
+                                                php $i = 1 endphp
+                                                if ($Positions->count())
+                                                    foreach($Positions as $j)
+                                                        if ($i == 1) <option> Выберите категорию из списка</option>
+                                                        else
+                                                            <option value=" $j->id }}" if ($ad_employer->category_id == $j->id) selected endif>$j->name }}</option>
+                                                        endif
+                                                        php $i++ endphp
+                                                    endforeach
+                                                endif
                                             </select>
-                                            @error('category_id')
+                                            error('category_id')
                                             <span class="text-xs text-red-600 dark:text-red-400">
-                                              {{ $message }}
+                                               $message }}
                                         </span>
-                                            @enderror
+                                            enderror
                                         </div>
                                     </div>
-                                </div>
-
+                                </div>-->
 
                                 <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                     <label class="form-group__label">Описание вакансии</label>
@@ -157,6 +155,25 @@
                                           {{ $message }}
                                     </span>
                                         @enderror
+                                    </div>
+                                </div>
+
+                                <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                                    <h4 class="form-group__label">Редактирование должностей</h4>
+                                    <div class="form-group__item">
+                                        <a href="{{ route('employer.add_job_in_vac', ['ad_employer' => $ad_employer->id]) }}" class="button">Добавить</a>
+
+                                        @if ($ad_employer->jobs->count())
+                                            @foreach ($ad_employer->jobs as $key => $it_um)
+                                                <p>@if (isset($ad_employer->jobs_code[$key]))
+                                                        <a href="{{ route('employer.edit_job_in_vac', ['ad_job' => $ad_employer->jobs_code[$key]->id, 'ad_employer' => $ad_employer->id, 'job_title_id' => $it_um->id]) }}" style="text-decoration: underline">{{$it_um->name}}</a>
+                                                        <a href="{{ route('employer.delete_job_in_vac', ['ad_job' => $ad_employer->jobs_code[$key]->id]) }}" style="text-decoration: underline">(Del)</a>
+                                                    @endif
+                                                </p>
+                                            @endforeach
+                                        @else
+                                            Нет связанных <br> с вакансией должностей
+                                        @endif
                                     </div>
                                 </div>
                             </div>

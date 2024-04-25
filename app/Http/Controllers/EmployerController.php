@@ -188,7 +188,7 @@ class EmployerController extends Controller
         //$params_job["sytki"] = $params_emp['sytki'];
         //$params_job["start"] = $params_emp['start'];
         //$params_job["flot"] = $params_emp['flot'];
-        $params_job["description"] = $params_emp['description'];
+        //$params_job["description"] = $params_emp['description'];
 
         $ad_jobs = Ad_employer::create($params_emp);
         //$params_job['ad_employer_id'] = $ad_jobs->id;
@@ -232,11 +232,12 @@ class EmployerController extends Controller
         $id = Auth()->user()->id;
 
         $Positions = Category::query()->where('is_remove', '=', '0')->get();
-        if ($Positions->count()) {
-            $jobs = Job_title::query()->OrderBy('name')->where('position_id', $Positions[0]->id)->get();
-        } else {
-            $jobs = Job_title::query()->OrderBy('name')->where('position_id', 0)->get();
-        }
+        //if ($Positions->count()) {
+        //    $jobs = Job_title::query()->OrderBy('name')->where('position_id', $Positions[0]->id)->get();
+        //} else {
+        //    $jobs = Job_title::query()->OrderBy('name')->where('position_id', 0)->get();
+        //}
+        $jobs = Job_title::query()->OrderBy('name')->where('is_remove', 0)->get();
 
         $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
                                     where('user_id', $id)->first();
