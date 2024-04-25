@@ -128,13 +128,11 @@
                                 <div class="form-group__item">
                                     <div class="select">
                                         <select class="js-select2" name="category_id" id="category_id">
+                                            <option selected> Выберите категорию из списка</option>
                                             @php $i = 1 @endphp
                                             @if ($categories->count())
                                                 @foreach($categories as $j)
-                                                    @if ($i == 1) <option selected> Выберите категорию из списка</option>
-                                                    @else
                                                         <option value="{{ $j->id }}">{{ $j->name }}</option>
-                                                    @endif
                                                     @php $i++ @endphp
                                                 @endforeach
                                             @endif

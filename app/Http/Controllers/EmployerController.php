@@ -164,10 +164,9 @@ class EmployerController extends Controller
 
         $categories = Category::query()->active()->get();
 
-        $Positions = Category::query()->active()->get();
 
-        if ($Positions->count()) {
-            $jobs = Job_title::query()->OrderBy('name')->where('is_remove', '=', '0')->Notbdif()->where('position_id', $Positions[0]->id)->get();
+        if ($categories->count()) {
+            $jobs = Job_title::query()->OrderBy('name')->where('is_remove', '=', '0')->Notbdif()->where('position_id', $categories[0]->id)->get();
         } else {
             $jobs = Job_title::query()->OrderBy('name')->where('is_remove', '=', '0')->Notbdif()->where('position_id', 0)->get();
         }
@@ -176,8 +175,7 @@ class EmployerController extends Controller
         WhereHas('users',
             function (Builder $query) use ($id) {$query->Where('id', $id);
             })->get();
-
-        return view('employers.add_vacancy', compact('Employer', 'jobs' , 'categories', 'Positions'));
+        return view('employers.add_vacancy', compact('Employer', 'jobs' , 'categories'));
     }
 
     // Сохранение вакансии
