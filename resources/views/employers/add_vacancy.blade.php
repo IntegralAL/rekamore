@@ -75,7 +75,7 @@
                                 </div>
                             </div>
 
-                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group" style="display:none">
                                 <label class="form-group__label">Телефон</label>
                                 <div class="form-group__item">
                                     <input type="text" class="input" name="telephone" id="telephone" value="{{ old('telephone') ?? $Employer[0]->telephone ?? '' }}" placeholder="Свой телефон">
@@ -87,7 +87,7 @@
                                 </div>
                             </div>
 
-                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group" style="display:none">
                                 <label class="form-group__label">Емайл</label>
                                 <div class="form-group__item">
                                     <input type="text" class="input" name="email" id="email" value="{{ old('email') ?? $Employer[0]->email ?? '' }}" placeholder="Своя почту">
@@ -310,17 +310,17 @@
                                 </div>
                             </div>-->
 
-                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                            <!--<div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Дополнительная информация</label>
                                 <div class="form-group__item">
-                                    <textarea class="textarea" name="description" id="description">{{ old('description') ?? '' }}</textarea>
-                                    @error('description')
+                                    <textarea class="textarea" name="description" id="description"> old('description') ?? '' }}</textarea>
+                                    error('description')
                                     <span class="text-xs text-red-600">
-                                          {{ $message }}
+                                           $message }}
                                     </span>
-                                    @enderror
+                                    enderror
                                 </div>
-                            </div>
+                            </div>-->
 
                         </div>
                         <button type="submit" class="button cabinet__submit">Опубликовать</button>
