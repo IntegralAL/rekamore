@@ -168,7 +168,7 @@ class EmployerController extends Controller
         //} else {
         //    $jobs = Job_title::query()->OrderBy('name')->where('is_remove', '=', '0')->Notbdif()->where('position_id', 0)->get();
         //}
-        $jobs = Job_title::query()->OrderBy('name')->where('is_remove', '=', '0')->Notbdif()->get();
+        $jobs = Job_title::query()->OrderBy('name')->where('is_remove', '=', '0')->where('is_bd', '=' , '0')->get();
         $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
         WhereHas('users',
             function (Builder $query) use ($id) {$query->Where('id', $id);
@@ -231,7 +231,8 @@ class EmployerController extends Controller
     public function vacancy_edit(Ad_employer $ad_employer) {
         $id = Auth()->user()->id;
         $Positions = Category::query()->where('is_remove', '=', '0')->get();
-        $jobs = Job_title::query()->OrderBy('name')->where('is_remove', 0)->get();
+        $jobs = Job_title::query()->OrderBy('name')->
+            where('is_remove', 0)->where('is_bd', '=' , '0')->get();
 
         $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
                                     where('user_id', $id)->first();

@@ -41,6 +41,7 @@ class MainController extends Controller
 
         $Position = Category::query()->where('is_remove', '=', '0')->get();
         $job_titles = Job_title::query()->where('is_remove', '=', 0)->get();
+
         /*$BigFlot = Array();
         foreach ($Position as $position) {
             $BigFlot[] = DB::table('ad_jobs')->selectRaw('name, job_titles.id as id_title, count(`ad_jobs`.`id`) as cnt, ad_jobs.position_ship')->
@@ -74,11 +75,11 @@ class MainController extends Controller
             selectRaw('job_titles.name as jn, count(`ad_jobs`.`job_title_id`) as cnt, job_titles.id as id_job, categories.name as catname, categories.id as id_cat')->
             where('categories.is_remove', '=', '0')->
             where('job_titles.is_remove', '=', '0')->
+            where('job_titles.is_bd', '=' , '0')->
             leftJoin('ad_jobs', 'ad_jobs.job_title_id', '=', 'job_titles.id')->
             join('categories', 'categories.id', '=', 'job_titles.position_id')->
             groupBy('job_titles.id')->orderByDesc('job_titles.position_id')->
             orderByDesc('job_titles.sort')->get()->toArray();
-
 
         $Main_Job = array();
         $name_cat = '';
@@ -193,6 +194,7 @@ class MainController extends Controller
         $Data = DB::table('job_titles')->
         selectRaw('job_titles.name as jn, count(`ad_jobs`.`job_title_id`) as cnt, job_titles.id as id_job, categories.name as catname, categories.id as id_cat')->
         where('categories.is_remove', '=', '0')->
+        where('job_titles.is_bd', '=' , '0')->
         where('job_titles.is_remove', '=', '0');
         if (($request->has('job')) && ($request->get('job') > 0)) {
             $Data = $Data->where('job_title_id', $request->get('job'));
