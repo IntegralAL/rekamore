@@ -163,13 +163,12 @@ class EmployerController extends Controller
         $id = Auth()->user()->id;
 
         $categories = Category::query()->active()->get();
-
-        if ($categories->count()) {
-            $jobs = Job_title::query()->OrderBy('name')->where('is_remove', '=', '0')->Notbdif()->where('position_id', $categories[0]->id)->get();
-        } else {
-            $jobs = Job_title::query()->OrderBy('name')->where('is_remove', '=', '0')->Notbdif()->where('position_id', 0)->get();
-        }
-
+        //if ($categories->count()) {
+        //    $jobs = Job_title::query()->OrderBy('name')->where('is_remove', '=', '0')->Notbdif()->where('position_id', $categories[0]->id)->get();
+        //} else {
+        //    $jobs = Job_title::query()->OrderBy('name')->where('is_remove', '=', '0')->Notbdif()->where('position_id', 0)->get();
+        //}
+        $jobs = Job_title::query()->OrderBy('name')->where('is_remove', '=', '0')->Notbdif()->get();
         $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
         WhereHas('users',
             function (Builder $query) use ($id) {$query->Where('id', $id);
@@ -180,19 +179,22 @@ class EmployerController extends Controller
     // Сохранение вакансии
     public function cabinet_vacancy_save1(VacancyRequestEdit $request) {
         $params_emp = $request->all();
+
         $params_job["job_title_id"] = $params_emp['job_title_id'];
-        $params_job["min_salary"] = $params_emp['min_salary'];
-        $params_job["max_salary"] = $params_emp['max_salary'];
-        $params_job["region"] = $params_emp['region'];
-        $params_job["power"] = $params_emp['power'];
-        $params_job["sytki"] = $params_emp['sytki'];
-        $params_job["start"] = $params_emp['start'];
-        $params_job["flot"] = $params_emp['flot'];
+        //$params_job["min_salary"] = $params_emp['min_salary'];
+        //$params_job["max_salary"] = $params_emp['max_salary'];
+        //$params_job["region"] = $params_emp['region'];
+        //$params_job["power"] = $params_emp['power'];
+        //$params_job["sytki"] = $params_emp['sytki'];
+        //$params_job["start"] = $params_emp['start'];
+        //$params_job["flot"] = $params_emp['flot'];
         $params_job["description"] = $params_emp['description'];
 
         $ad_jobs = Ad_employer::create($params_emp);
-        $params_job['ad_employer_id'] = $ad_jobs->id;
-        Ad_jobs::create($params_job);
+        //$params_job['ad_employer_id'] = $ad_jobs->id;
+        //Ad_jobs::create($params_job);
+        $ad_jobs->jobs()->sync($request->get('job_title_id'));
+
         return redirect()->route('employer.vacancy_list');
     }
 

@@ -278,9 +278,6 @@ class WorkerController extends Controller
             $persent = $persent + 5;
             $persent5 = 5;
         }
-
-        //dd($persent1, $persent2, $persent3, $persent4, $persent5);
-
         if ($request->has('print')) {
            dd($Worker);
         } else {

@@ -122,29 +122,28 @@
                                     @enderror
                                 </div>
                             </div>
-
-                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                            <!--<div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Категория (локация)</label>
                                 <div class="form-group__item">
                                     <div class="select">
                                         <select class="js-select2" name="category_id" id="category_id">
                                             <option selected> Выберите категорию из списка</option>
-                                            @php $i = 1 @endphp
-                                            @if ($categories->count())
-                                                @foreach($categories as $j)
-                                                        <option value="{{ $j->id }}">{{ $j->name }}</option>
-                                                    @php $i++ @endphp
-                                                @endforeach
-                                            @endif
+                                            _php $i = 1 _endphp
+                                            _if ($categories->count())
+                                                _foreach($categories as $j)
+                                                        <option value=" $j->id }}"> $j->name }}</option>
+                                                    _php $i++ _endphp
+                                                _endforeach
+                                            _endif
                                         </select>
-                                        @error('category_id')
+                                        _error('category_id')
                                         <span class="text-xs text-red-600 dark:text-red-400">
-                                              {{ $message }}
+                                               $message }}
                                         </span>
-                                        @enderror
+                                        _enderror
                                     </div>
                                 </div>
-                            </div>
+                            </div>-->
 
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Описание вакансии</label>
@@ -167,100 +166,126 @@
                                 </div>
                             </div>
 
-                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                            <!--<div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Должность соискателя</label>
                                 <div class="form-group__item">
                                     <div class="select">
                                         <select class="js-select2" name="job_title_id" id="job_title_id">
+                                            php $i = 1 endphp
+                                            if ($jobs->count())
+                                                foreach($jobs as $j)
+                                                    if ($i == 1) <option selected> Выберите должность из списка</option>
+                                                    else
+                                                        <option value=" $j->id }}"> $j->name }}</option>
+                                                    endif
+                                                    php $i++ endphp
+                                                endforeach
+                                            endif
+                                        </select>
+                                        error('job_title_id')
+                                        <span class="text-xs text-red-600 dark:text-red-400">
+                                               $message }}
+                                        </span>
+                                        enderror
+                                    </div>
+                                </div>
+                            </div>-->
+
+                            <div class="cabinet__inputs-item cabinet__inputs-item_max form-group">
+                                <label class="form-group__label">Добавление должностей</label>
+                                <div class="form-group__item">
+                                    <div class="select">
+                                        <select class="js-select2" name="job_title_id[]" id="job_title_id[]" multiple="multiple">
                                             @php $i = 1 @endphp
                                             @if ($jobs->count())
-                                                @foreach($jobs as $j)
-                                                    @if ($i == 1) <option selected> Выберите должность из списка</option>
-                                                    @else
-                                                        <option value="{{ $j->id }}">{{ $j->name }}</option>
+                                                @foreach($jobs as $it)
+                                                    @php $selected = false; @endphp
+                                                    @if (isset($Worker[0]->job_titles))
+                                                        @if ($Worker[0]->job_titles->count())
+                                                            @foreach($Worker[0]->job_titles as $select)
+                                                                @if ($it->id == $select->id)
+                                                                    @php $selected = true; @endphp
+                                                                @endif
+                                                            @endforeach
+                                                        @endif
                                                     @endif
-                                                    @php $i++ @endphp
+                                                    <option value="{{ $it->id }}" @if ($selected) selected @endif>{{ $it->name }}</option>
                                                 @endforeach
                                             @endif
                                         </select>
-                                        @error('job_title_id')
-                                        <span class="text-xs text-red-600 dark:text-red-400">
-                                              {{ $message }}
-                                        </span>
-                                        @enderror
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                            <!--<div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Минимальная зарплата</label>
                                 <div class="form-group__item">
-                                    <input type="text" class="input" name="min_salary" id="min_salary" value="{{ old('min_salary') ?? '' }}" placeholder="Минимальная зарплата">
-                                    @error('min_salary')
+                                    <input type="text" class="input" name="min_salary" id="min_salary" value=" old('min_salary') ?? '' }}" placeholder="Минимальная зарплата">
+                                    error('min_salary')
                                     <span class="text-xs text-red-600">
-                                          {{ $message }}
+                                           $message }}
                                     </span>
-                                    @enderror
+                                    enderror
                                 </div>
                             </div>
 
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Максимальная зарплата</label>
                                 <div class="form-group__item">
-                                    <input type="text" class="input" name="max_salary" id="max_salary" value="{{ old('max_salary') ?? '' }}" placeholder="Максимальная зарплата">
-                                    @error('salary')
+                                    <input type="text" class="input" name="max_salary" id="max_salary" value=" old('max_salary') ?? '' }}" placeholder="Максимальная зарплата">
+                                    error('salary')
                                     <span class="text-xs text-red-600 dark:text-red-400">
-                                          {{ $message }}
+                                           $message }}
                                     </span>
-                                    @enderror
+                                    enderror
                                 </div>
                             </div>
 
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Регион отплытия</label>
                                 <div class="form-group__item">
-                                    <input type="text" class="input" name="region" id="region" value="{{ old('region') ?? $Employer[0]->city ?? '' }}" placeholder="Севастополь">
-                                    @error('region')
+                                    <input type="text" class="input" name="region" id="region" value=" old('region') ?? $Employer[0]->city ?? '' }}" placeholder="Севастополь">
+                                    error('region')
                                     <span class="text-xs text-red-600">
-                                          {{ $message }}
+                                           $message }}
                                     </span>
-                                    @enderror
+                                    enderror
                                 </div>
                             </div>
 
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Мощность</label>
                                 <div class="form-group__item">
-                                    <input type="text" class="input" name="power" id="power" value="{{ old('power') ?? '' }}" placeholder="POWER-45">
-                                    @error('power')
+                                    <input type="text" class="input" name="power" id="power" value=" old('power') ?? '' }}" placeholder="POWER-45">
+                                    error('power')
                                     <span class="text-xs text-red-600">
-                                          {{ $message }}
+                                           $message }}
                                     </span>
-                                    @enderror
+                                    enderror
                                 </div>
                             </div>
 
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Суточные выплаты</label>
                                 <div class="form-group__item">
-                                    <input type="text" class="input" name="sytki" id="sytki" value="{{ old('sytki') ?? '' }}" placeholder="2000">
-                                    @error('power')
+                                    <input type="text" class="input" name="sytki" id="sytki" value=" old('sytki') ?? '' }}" placeholder="2000">
+                                    error('power')
                                     <span class="text-xs text-red-600">
-                                          {{ $message }}
+                                           $message }}
                                     </span>
-                                    @enderror
+                                    enderror
                                 </div>
                             </div>
 
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Начало отплытия</label>
                                 <div class="form-group__item">
-                                    <input type="text" class="input" name="start" id="start" value="{{ old('start') ?? '' }}" placeholder="20 сентября 2024">
-                                    @error('power')
+                                    <input type="text" class="input" name="start" id="start" value=" old('start') ?? '' }}" placeholder="20 сентября 2024">
+                                    error('power')
                                     <span class="text-xs text-red-600">
-                                          {{ $message }}
+                                           $message }}
                                     </span>
-                                    @enderror
+                                    enderror
                                 </div>
                             </div>
 
@@ -270,20 +295,20 @@
                                     <div class="select">
                                         <select class="js-select2" name="flot" id="flot">
                                             <option value="" selected> Не указан корабль</option>
-                                            @if ($Employer[0]->flots->count())
-                                                @foreach($Employer[0]->flots as $j)
-                                                    <option value="{{ $j->name }}">{{ $j->name }} ({{ $j->id }})</option>
-                                                @endforeach
-                                            @endif
+                                            if ($Employer[0]->flots->count())
+                                                foreach($Employer[0]->flots as $j)
+                                                    <option value=" $j->name }}"> $j->name }} ( $j->id }})</option>
+                                                endforeach
+                                            endif
                                         </select>
-                                        @error('flot')
+                                        error('flot')
                                         <span class="text-xs text-red-600">
-                                              {{ $message }}
+                                               $message }}
                                         </span>
-                                        @enderror
+                                        enderror
                                     </div>
                                 </div>
-                            </div>
+                            </div>-->
 
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Дополнительная информация</label>

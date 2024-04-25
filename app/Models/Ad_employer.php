@@ -68,4 +68,9 @@ class Ad_employer extends Model
     public function ad_job() {
         return $this->hasMany(Ad_jobs::class);
     }
+
+    // Связь Вакансии с должностями (0-0 - 1)
+    public function job_titles() {
+        return $this->belongsToMany(Job_title::class, 'title_workers');
+    }
 }
