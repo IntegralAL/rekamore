@@ -43,10 +43,10 @@
                         </td>
                         <td class="px-4 py-3 text-xs">
                             @switch ($job->is_bd)
-                                @case (0) База данных @break
-                                @case (1) База резюме @break
-                                @case (2) Везде @break
-                                @default Везде @break
+                                @case (0) Работодатель @break
+                                @case (1) Работник @break
+                                @case (2) База данных @break
+                                @default База данных @break
                             @endswitch
                         </td>
                         <td class="px-4 py-3 text-xs">
