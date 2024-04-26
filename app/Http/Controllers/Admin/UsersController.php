@@ -67,7 +67,7 @@ class UsersController extends Controller
     }
 
     public function add_bd() {
-        $list_job_titles = Job_title::query()->active()->bdif()->orderBy('name', 'asc')->get();
+        $list_job_titles = Job_title::query()->active()->where('is_bd', '=' , '2')->orderBy('name', 'asc')->get();
         return view('admin.users.add', compact('list_job_titles'));
     }
 
@@ -94,7 +94,7 @@ class UsersController extends Controller
     }
 
     public function edit_bd(User $user) {
-        $list_job_titles = Job_title::query()->active()->bdif()->orderBy('name', 'asc')->get();
+        $list_job_titles = Job_title::query()->active()->where('is_bd', '=' , '2')->orderBy('name', 'asc')->get();
         return view('admin.users.edit', compact('user', 'list_job_titles'));
     }
 
