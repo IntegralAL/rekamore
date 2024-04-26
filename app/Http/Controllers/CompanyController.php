@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 class CompanyController extends Controller
 {
     public function shipping_companies(Request $request) {
-        $emps = Employer::query()->with('ads');
+        $emps = Employer::query()->with('ads')->where('status_hidden', '=', '0');
         if (($request->has('search')) && (!empty($request->get('search')))) {
             $search = $request->get('search');
             $emps = $emps->where('name_company', 'LIKE', "%$search%");
