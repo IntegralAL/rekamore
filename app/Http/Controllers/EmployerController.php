@@ -165,7 +165,10 @@ class EmployerController extends Controller
         if (Auth()->user()->is_public) {
             $categories = Category::query()->active()->get();
 
-            $jobs = Job_title::query()->OrderBy('name')->where('is_remove', '=', '0')->where('is_bd', '=', '0')->get();
+            $jobs = Job_title::query()->orderByDesc('sort')->OrderBy('name')->
+                    where('is_remove', '=', '0')->
+                    where('is_bd', '=', '0')->
+                    get();
             $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
 
             WhereHas('users',
@@ -316,7 +319,7 @@ class EmployerController extends Controller
             if (!empty($search)) $answer = $answer->where('name', 'LIKE', "%$search%");
         }
 
-        $answer = $answer->with('response')->get();
+        $answer = $answer->with('response')->OrderByDESC('id')->get();
 
         return view('employers.list_answer', compact('answer', 'user_id', 'employer'));
     }

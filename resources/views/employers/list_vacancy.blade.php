@@ -87,7 +87,7 @@
                                                 <th>№</th>
                                                 <th>Название</th>
                                                 <th>Дата добавления<br>/&nbsp;обновления</th>
-                                                <th>Должности</th>
+                                                <th style="display:none">Должности</th>
                                                 <th>Статус</th>
                                                 <th>Действия</th>
                                             </tr>
@@ -98,7 +98,7 @@
                                                 <td>{{ $it->id }}</td>
                                                 <td>{{ $it->name }}</td>
                                                 <td>{{ date('d.m.Y H:i:s', strtotime($it->created_at)) }} <br>/ {{ date('d.m.Y H:i:s', strtotime($it->updated_at)) }}</td>
-                                                <td> <a href="{{ route('employer.add_job_in_vac', ['ad_employer' => $it->id]) }}" class="button">Добавить</a>
+                                                <td style="display:none"> <a href="{{ route('employer.add_job_in_vac', ['ad_employer' => $it->id]) }}" class="button">Добавить</a>
 
                                                     @if ($it->jobs->count())
                                                         @foreach ($it->jobs as $key => $it_um)

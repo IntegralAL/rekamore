@@ -170,8 +170,12 @@
                                                 </div>
                                             </div>
                                             @endforeach
+
+                                            <!-- $it->response->appends($_GET)->links('paginate') -->
                                         @endif
                                     @endforeach
+
+
                                 @else
                                         <div class="notify">
                                             <svg>

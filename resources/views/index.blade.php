@@ -23,6 +23,21 @@
             </div>
             <form class="search work__form" action="{{ route('search_vacancies') }}" method="GET">
                 <input type="search" id="search" name="search" class="input" placeholder="Желаемая должность" required>
+                <!--<div class="select select_search thing__select">
+                    <div class="select__icon">
+                        <svg>
+                            <use xlink:href=" asset('images/sprite.svg#search') }}"></use>
+                        </svg>
+                    </div>
+                    <select class="js-select2 jobs" id="search" name="search">
+                        <option value="0">Выберите должность</option>
+                        if ($Job_title->count())
+                            foreach($Job_title as $JT)
+                                <option value=" $JT->id }}" if ((isset($_GET['job'])) && ($_GET['job'] == $JT->id)) selected endif> $JT->name }}</option>
+                            endforeach
+                        endif
+                    </select>
+                </div>-->
                 <button type="submit" class="button button_light">Посмотреть вакансии</button>
                 <span>
                     <svg>

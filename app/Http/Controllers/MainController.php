@@ -39,8 +39,9 @@ class MainController extends Controller
             ->GroupBy('categories.id')
             ->get();
 
-        $Position = Category::query()->where('is_remove', '=', '0')->get();
-        $job_titles = Job_title::query()->where('is_remove', '=', 0)->get();
+        //$Position = Category::query()->where('is_remove', '=', '0')->get();
+        $Job_title = Job_title::query()->where('is_remove', '=', '0')->
+        where('is_bd', '=', '0')->orderBy('name')->get();
 
         /*$BigFlot = Array();
         foreach ($Position as $position) {
@@ -78,7 +79,7 @@ class MainController extends Controller
             where('job_titles.is_bd', '=' , '0')->
             leftJoin('ad_jobs', 'ad_jobs.job_title_id', '=', 'job_titles.id')->
             join('categories', 'categories.id', '=', 'job_titles.position_id')->
-            groupBy('job_titles.id')->orderByDesc('job_titles.position_id')->
+            groupBy('job_titles.id')->orderBy('categories.id')->orderByDesc('job_titles.position_id')->
             orderByDesc('job_titles.sort')->get()->toArray();
 
         $Main_Job = array();
@@ -91,7 +92,7 @@ class MainController extends Controller
 
         $employers = employers_main::query()->with('employer')->orderBy('id')->limit(8)->get();
         $vacancy = Ad_jobs::query()->with('job_title')->orderBy('position_ship')->get();
-        return view('index', compact('news', 'job_titles', 'categories', 'employers', 'vacancy', 'Main_Job'));
+        return view('index', compact('news', 'Job_title', 'categories', 'employers', 'vacancy', 'Main_Job'));
     }
 
     public function search_vacancies(Request $request) {
@@ -147,7 +148,8 @@ class MainController extends Controller
 
     public function vacancies(Request $request) {
         //должности
-        $Job_title = Job_title::query()->where('is_remove', '=', '0')->orderBy('name')->get();
+        $Job_title = Job_title::query()->where('is_remove', '=', '0')->
+                        where('is_bd', '=', '0')->orderBy('name')->get();
 
         $categories = Category::query()->selectRaw('count(ad_employers.id) as cnt, categories.*')
                     ->selectRaw('min(ad_employers.salary) as min_salary, max(ad_employers.salary) as max_salary')
@@ -201,7 +203,7 @@ class MainController extends Controller
         }
         $Data = $Data->leftJoin('ad_jobs', 'ad_jobs.job_title_id', '=', 'job_titles.id')->
         join('categories', 'categories.id', '=', 'job_titles.position_id')->
-        groupBy('job_titles.id')->orderByDesc('job_titles.position_id')->
+        groupBy('job_titles.id')->orderBy('categories.id')->orderByDesc('job_titles.position_id')->
         orderByDesc('job_titles.sort')->get()->toArray();
 
         $Main_Job = array();
@@ -261,7 +263,7 @@ class MainController extends Controller
             }
        }
 
-       $Job_title = Job_title::query()->OrderBy('name')->get();
+       $Job_title = Job_title::query()->where('is_bd', '=', '0')->OrderBy('name')->get();
 
        $Query_count = $Query->count();
 

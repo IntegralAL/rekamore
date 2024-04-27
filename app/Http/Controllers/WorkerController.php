@@ -244,7 +244,7 @@ class WorkerController extends Controller
 
         $Job_titles = Job_title::query()->where('is_remove', '=', '0')->
             where('is_bd', '=' , '1')->
-            OrderBy('name')->get();
+            OrderByDesc('sort')->OrderBy('name')->get();
         $Infoblocks = infobloks::query()->OrderBy('name')->get();
 
         $stat = Static_worker::query()->where('year_month', '=', $get_date)
@@ -878,6 +878,7 @@ class WorkerController extends Controller
         $message->to_user_id = $params['send_to_user_id'];
         $message->title = $params['send_title'];
         $message->text = $params['send_text'];
+        $message->ad_employer_id = $params['send_vacancy'];
         if ($request->has('send_file')) {
             $message->file = $request->file('send_file')->store("worker/$id", 'public');
         }
