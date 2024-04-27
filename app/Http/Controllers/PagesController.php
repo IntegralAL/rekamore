@@ -2,8 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\RequestSendAdmin;
+use App\Mail\MailAdminy;
+use App\Mail\MailRepair;
 use App\Models\pages;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Redis;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
@@ -14,6 +18,16 @@ class PagesController extends Controller
        $page = pages::query()->where('slug', $pages->slug)->first();
 
        return view('pages', compact('page'));
+    }
+
+    public function form_feedback(RequestSendAdmin $request){
+        $all = $request->all();
+
+        foreach ([$request->get('email')] as $recipient) {
+            Mail::to($recipient)->send(new MailAdminy($all));
+        }
+
+        return redirect()->back()->with('Сообщение было успешно отправлено и будет обработано');
     }
 
     public function redis() {

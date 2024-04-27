@@ -736,7 +736,12 @@ class EmployerController extends Controller
 
     // Рассылка сообщений
     public function send_all_messages() {
-        return view('employers.send_all');
+        $id = Auth()->user()->id;
+        $sending = Employer::query()->where('id', '=', "$id")->first();
+        if ($sending->sending_is)
+            return view('employers.send_all');
+        else
+            return view('employers.send_all_danger');
     }
 
     // Отправка сообщений для информации

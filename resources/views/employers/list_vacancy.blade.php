@@ -149,6 +149,11 @@
                                                                 </svg>
                                                             </a>
                                                         @endif
+                                                        <!--<a class="btn_telegram_share table__controls-item" href="https://telegram.me/share/url?url=ВАШ_URL&text={{ $it->name }}">
+                                                             <svg>
+                                                                    <use xlink:href=" asset('images/sprite.svg#arrow-radius') }}"></use>
+                                                                </svg>
+                                                        </a>-->
 
                                                         <!--<button type="button" class="table__controls-item">
                                                             <svg>

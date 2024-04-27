@@ -405,6 +405,9 @@ Route::get('excel/', [PagesController::class, 'excel'])->name('excel');
 // Страницы с произвольным контентом
 Route::get('pages/{pages:slug}', [PagesController::class, 'pages'])->name('page');
 
+// Форма обратной связи
+Route::post('form_feedback', [PagesController::class, 'form_feedback'])->name('form_feedback');
+
 // Публичные страницы соискателя
 Route::get('workers/profile/{worker}', [WorkerController::class, 'profile'])->name('worker_page');
 
