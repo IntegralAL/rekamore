@@ -149,7 +149,7 @@
                                 <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                     <label class="form-group__label">Описание вакансии</label>
                                     <div class="form-group__item">
-                                        <textarea class="textarea" name="text" id="text">{{ old('text') ?? $ad_employer->text ?? '' }}</textarea>
+                                        <textarea class="textarea ckeditor" name="text" id="text">{{ old('text') ?? $ad_employer->text ?? '' }}</textarea>
                                         @error('text')
                                         <span class="text-xs text-red-600">
                                           {{ $message }}
@@ -186,4 +186,13 @@
         </div>
     </section>
     </div>
+    <script src="//cdn.ckeditor.com/4.14.0/standard/ckeditor.js"></script>
+    <script>
+        CKEDITOR.replace('text');
+        //CKEDITOR.replace( 'text', {
+        //     filebrowserUploadUrl: "{{route('ckeditor.image-upload', ['_token' => csrf_token() ])}}",
+        //     filebrowserImageUploadUrl: "{{ route('ckeditor.image-upload', ['_token' => csrf_token() ])}}",
+        //     filebrowserUploadMethod: 'form'
+        // });
+    </script>
 @endsection

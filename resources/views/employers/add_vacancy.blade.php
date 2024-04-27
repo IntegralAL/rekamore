@@ -75,6 +75,32 @@
                                 </div>
                             </div>
 
+                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                                <label class="form-group__label">Добавление должностей</label>
+                                <div class="form-group__item">
+                                    <div class="select">
+                                        <select class="js-select2" name="job_title_id[]" id="job_title_id[]" multiple="multiple">
+                                            @php $i = 1 @endphp
+                                            @if ($jobs->count())
+                                                @foreach($jobs as $it)
+                                                    @php $selected = false; @endphp
+                                                    @if (isset($Worker[0]->job_titles))
+                                                        @if ($Worker[0]->job_titles->count())
+                                                            @foreach($Worker[0]->job_titles as $select)
+                                                                @if ($it->id == $select->id)
+                                                                    @php $selected = true; @endphp
+                                                                @endif
+                                                            @endforeach
+                                                        @endif
+                                                    @endif
+                                                    <option value="{{ $it->id }}" @if ($selected) selected @endif>{{ $it->name }}</option>
+                                                @endforeach
+                                            @endif
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group" style="display:none">
                                 <label class="form-group__label">Телефон</label>
                                 <div class="form-group__item">
@@ -148,7 +174,7 @@
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Описание вакансии</label>
                                 <div class="form-group__item">
-                                    <textarea class="textarea" name="text" id="text">{{ old('text') ?? '' }}</textarea>
+                                    <textarea class="textarea ckeditor" name="text" id="text">{{ old('text') ?? '' }}</textarea>
                                     @error('text')
                                     <span class="text-xs text-red-600">
                                           {{ $message }}
@@ -160,7 +186,7 @@
                     </div>
 
                     <div class="cabinet__body-item">
-                            <div class="cabinet__body-item">
+                           <!-- <div class="cabinet__body-item">
                                 <div class="cabinet__descr">
                                     <p class="cabinet__text"><b>Добавление должности</b></p>
                                 </div>
@@ -192,29 +218,7 @@
                             </div>-->
 
                             <div class="cabinet__inputs-item cabinet__inputs-item_max form-group">
-                                <label class="form-group__label">Добавление должностей</label>
-                                <div class="form-group__item">
-                                    <div class="select">
-                                        <select class="js-select2" name="job_title_id[]" id="job_title_id[]" multiple="multiple">
-                                            @php $i = 1 @endphp
-                                            @if ($jobs->count())
-                                                @foreach($jobs as $it)
-                                                    @php $selected = false; @endphp
-                                                    @if (isset($Worker[0]->job_titles))
-                                                        @if ($Worker[0]->job_titles->count())
-                                                            @foreach($Worker[0]->job_titles as $select)
-                                                                @if ($it->id == $select->id)
-                                                                    @php $selected = true; @endphp
-                                                                @endif
-                                                            @endforeach
-                                                        @endif
-                                                    @endif
-                                                    <option value="{{ $it->id }}" @if ($selected) selected @endif>{{ $it->name }}</option>
-                                                @endforeach
-                                            @endif
-                                        </select>
-                                    </div>
-                                </div>
+
                             </div>
 
                             <!--<div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
@@ -330,4 +334,14 @@
         </div>
     </section>
     </div>
+    <script src="//cdn.ckeditor.com/4.14.0/standard/ckeditor.js"></script>
+    <script>
+        CKEDITOR.replace('text');
+        //CKEDITOR.replace( 'text', {
+        //     filebrowserUploadUrl: "{{route('ckeditor.image-upload', ['_token' => csrf_token() ])}}",
+        //     filebrowserImageUploadUrl: "{{ route('ckeditor.image-upload', ['_token' => csrf_token() ])}}",
+        //     filebrowserUploadMethod: 'form'
+        // });
+    </script>
+
 @endsection

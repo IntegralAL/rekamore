@@ -166,4 +166,14 @@
     </section>
 </div>
     <!-- END TOP WRAPPER -->
+    <script src="//cdn.ckeditor.com/4.14.0/standard/ckeditor.js"></script>
+    <script>
+        CKEDITOR.replace('txtarea');
+        //CKEDITOR.replace( 'text', {
+        //     filebrowserUploadUrl: "{{route('ckeditor.image-upload', ['_token' => csrf_token() ])}}",
+        //     filebrowserImageUploadUrl: "{{ route('ckeditor.image-upload', ['_token' => csrf_token() ])}}",
+        //     filebrowserUploadMethod: 'form'
+        // });
+    </script>
+
 @endsection
