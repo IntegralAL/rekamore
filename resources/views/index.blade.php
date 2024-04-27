@@ -48,7 +48,11 @@
             @guest
             <a data-fancybox data-src="#question2" data-options='{"touch":false,"autoFocus":false}' class="button work__search">Я ищу сотрудника</a>
             @else
-            <a href="{{ route('bd_resume') }}" class="button work__search">Я ищу сотрудника</a>
+                @if (Auth()->user()->is_lookin)
+                <a href="{{ route('bd_resume') }}" class="button work__search">Я ищу сотрудника</a>
+                @else
+                <a data-fancybox data-src="#question3" data-options='{"touch":false,"autoFocus":false}' class="button work__search">Я ищу сотрудника</a>
+                @endif
             @endguest
             <div class="work__get">
                 <b>Скачать приложение</b>
