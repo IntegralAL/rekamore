@@ -33,6 +33,7 @@
                     </i>
                     <span>Профиль</span>
                 </a>
+                @if ((!Auth()->user()->is_worker) && (Auth()->user()->is_public))
                 <a href="{{ route('employer.cabinet_vacancie') }}" class="cabinet__menu-item @if ($item==2) active @endif">
                     <i>
                         <svg>
@@ -41,6 +42,16 @@
                     </i>
                     <span>Разместить вакансию</span>
                 </a>
+                @else
+                    <a href="{{ route('employer.cabinet_vacancie_danger') }}" class="cabinet__menu-item @if ($item==2) active @endif">
+                        <i>
+                            <svg>
+                                <use xlink:href="{{ asset('images/sprite.svg#cabinet-2') }}"></use>
+                            </svg>
+                        </i>
+                        <span>Разместить вакансию</span>
+                    </a>
+                @endif
                 <a href="{{ route('employer.vacancy_list') }}" class="cabinet__menu-item @if ($item==3) active @endif">
                     <i>
                         <svg>
@@ -81,6 +92,7 @@
                     </i>
                     <span>База данных</span>
                 </a>
+                @if ((!Auth()->user()->is_worker) && (Auth()->user()->is_lookin))
                 <a href="{{ route('bd_resume') }}" target="_blank" class="cabinet__menu-item @if ($item==8) active @endif">
                     <i>
                         <svg>
@@ -89,6 +101,16 @@
                     </i>
                     <span>База резюме</span>
                 </a>
+                @else
+                    <a href="{{ route('bd_resume_danger') }}" target="_blank" class="cabinet__menu-item @if ($item==8) active @endif">
+                        <i>
+                            <svg>
+                                <use xlink:href="{{ asset('images/sprite.svg#cabinet-8') }}"></use>
+                            </svg>
+                        </i>
+                        <span>База резюме</span>
+                    </a>
+                @endif
                 <a href="{{ route('employer.send_all_messages') }}" class="cabinet__menu-item @if ($item==9) active @endif">
                     <i>
                         <svg>

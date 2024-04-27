@@ -9,6 +9,8 @@
     <script src="{{ asset('js/jquery.js') }}"></script>
     <!--<script type="text/javascript" src=" asset('js/jquery.cookie.js') }}"></script>-->
 
+    <link rel="stylesheet" href="{{ asset('css/telegram.css') }}">
+
     <link rel="stylesheet" href="{{ asset('css/star-rating.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <style>

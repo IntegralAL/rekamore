@@ -73,63 +73,76 @@ class WorkerController extends Controller
     // лист база резюме
     public function bd_resume(Request $request)
     {
+        $look = false;
+        $idiot = 0;
         if (isset(Auth()->user()->id)) {
             $idiot = Auth()->user()->id;
-        } else {
-            $idiot = 0;
+            if ((!Auth()->user()->is_worker) && (Auth()->user()->is_lookin))
+                $look = true;
         }
 
-        $status_work = $this->status_work;
-        $resumes = Worker::query()->with('users')->with('job_titles');
-        $resumes = $resumes->whereHas('users', function (Builder $query) {
-            $query->Where('is_worker', '=', '1')
-                ->Where('is_bd', '=', '0');
-        });
-
-        //dd($request->get('job'));
-        if (($request->has('job')) && ($request->get('job') > 0)) {
-            $resumes = $resumes->whereHas('job_titles', function(Builder $query) use ($request) {
-                $query->Where('job_titles.id', $request->get('job'));
+        if ($look) {
+            $status_work = $this->status_work;
+            $resumes = Worker::query()->with('users')->with('job_titles');
+            $resumes = $resumes->whereHas('users', function (Builder $query) {
+                $query->Where('is_worker', '=', '1')
+                    ->Where('is_bd', '=', '0');
             });
-        }
 
-        $Job_title = Job_title::query()->get();
-
-        if ($request->get('sort')) {
-            $sort = $request->get('sort');
-            switch ($sort) {
-                case 'name_up':
-                    $resumes = $resumes->orderBy(User::select('surname')
-                        ->whereColumn('Workers.user_id', 'users.id')
-                    );
-                    break;
-                case 'name_down':
-                    $resumes = $resumes->orderByDesc(User::select('surname')
-                        ->whereColumn('Workers.user_id', 'users.id')
-                    );
-                    break;
-                case 'created_at_up': $resumes = $resumes->OrderBy('created_at')->orderBy('id'); break;
-                case 'created_at_down': $resumes = $resumes->orderByDesc('created_at')->orderBy('id'); break;
-                case 'default': $resumes = $resumes->orderBy('id')->orderby('updated_at'); break;
-                default: $resumes = $resumes->orderBy('id')->orderby('updated_at'); break;
-            }
-        }
-
-        $res_count = $resumes->count();
-        //$resumes = $resumes->get();
-
-        $resumes = $resumes->paginate(4);
-        if ($request->ajax()) {
-            // Условия обставлены
-            if ($request->has('block') && ($request->get('block') == 1)) {
-                return view('ajax.resume_1', compact('resumes', 'status_work', 'res_count', 'idiot'));
+            //dd($request->get('job'));
+            if (($request->has('job')) && ($request->get('job') > 0)) {
+                $resumes = $resumes->whereHas('job_titles', function (Builder $query) use ($request) {
+                    $query->Where('job_titles.id', $request->get('job'));
+                });
             }
 
-            if ($request->has('block') && ($request->get('block') == 2)) {
-                return view('ajax.resume_2', compact('resumes', 'status_work', 'res_count', 'idiot'));
+            $Job_title = Job_title::query()->get();
+
+            if ($request->get('sort')) {
+                $sort = $request->get('sort');
+                switch ($sort) {
+                    case 'name_up':
+                        $resumes = $resumes->orderBy(User::select('surname')
+                            ->whereColumn('Workers.user_id', 'users.id')
+                        );
+                        break;
+                    case 'name_down':
+                        $resumes = $resumes->orderByDesc(User::select('surname')
+                            ->whereColumn('Workers.user_id', 'users.id')
+                        );
+                        break;
+                    case 'created_at_up':
+                        $resumes = $resumes->OrderBy('created_at')->orderBy('id');
+                        break;
+                    case 'created_at_down':
+                        $resumes = $resumes->orderByDesc('created_at')->orderBy('id');
+                        break;
+                    case 'default':
+                        $resumes = $resumes->orderBy('id')->orderby('updated_at');
+                        break;
+                    default:
+                        $resumes = $resumes->orderBy('id')->orderby('updated_at');
+                        break;
+                }
+            }
+
+            $res_count = $resumes->count();
+            //$resumes = $resumes->get();
+            $resumes = $resumes->paginate(4);
+            if ($request->ajax()) {
+                // Условия обставлены
+                if ($request->has('block') && ($request->get('block') == 1)) {
+                    return view('ajax.resume_1', compact('resumes', 'status_work', 'res_count', 'idiot'));
+                }
+
+                if ($request->has('block') && ($request->get('block') == 2)) {
+                    return view('ajax.resume_2', compact('resumes', 'status_work', 'res_count', 'idiot'));
+                }
+            } else {
+                return view('resume', compact('resumes', 'status_work', 'res_count', 'idiot', 'Job_title'));
             }
         } else {
-            return view('resume', compact('resumes', 'status_work', 'res_count', 'idiot', 'Job_title'));
+            return redirect()->route('index')->withErrors(['errors' => ['Вы не можете просматривать базу резюме. Подробнее в меню: "Условия размещения"']]);
         }
     }
 

@@ -162,18 +162,26 @@ class EmployerController extends Controller
     public function cabinet_vacancie() {
         $id = Auth()->user()->id;
 
-        $categories = Category::query()->active()->get();
-        //if ($categories->count()) {
-        //    $jobs = Job_title::query()->OrderBy('name')->where('is_remove', '=', '0')->Notbdif()->where('position_id', $categories[0]->id)->get();
-        //} else {
-        //    $jobs = Job_title::query()->OrderBy('name')->where('is_remove', '=', '0')->Notbdif()->where('position_id', 0)->get();
-       //}
-        $jobs = Job_title::query()->OrderBy('name')->where('is_remove', '=', '0')->where('is_bd', '=' , '0')->get();
-        $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
-        WhereHas('users',
-            function (Builder $query) use ($id) {$query->Where('id', $id);
-            })->get();
-        return view('employers.add_vacancy', compact('Employer', 'jobs' , 'categories'));
+        if (Auth()->user()->is_public) {
+            $categories = Category::query()->active()->get();
+
+            $jobs = Job_title::query()->OrderBy('name')->where('is_remove', '=', '0')->where('is_bd', '=', '0')->get();
+            $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
+
+            WhereHas('users',
+                function (Builder $query) use ($id) {
+                    $query->Where('id', $id);
+                })->get();
+
+            return view('employers.add_vacancy', compact('Employer', 'jobs', 'categories'));
+        } else {
+            return redirect()->route('employer.cabinet_vacancie_danger');
+        }
+    }
+
+    // Форма предупреждения об оплате
+    public function cabinet_vacancie_danger() {
+        return view('employers.add_vacancy_danger');
     }
 
     // Сохранение вакансии
@@ -729,7 +737,12 @@ class EmployerController extends Controller
 
     // Рассылка сообщений
     public function send_all_messages() {
-        return view('employers.send_all');
+        $id = Auth()->user()->id;
+        $sending = Employer::query()->where('id', '=', "$id")->first();
+        if ($sending->sending_is)
+            return view('employers.send_all');
+        else
+            return view('employers.send_all_danger');
     }
 
     // Отправка сообщений для информации

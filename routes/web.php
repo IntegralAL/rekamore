@@ -405,6 +405,9 @@ Route::get('excel/', [PagesController::class, 'excel'])->name('excel');
 // Страницы с произвольным контентом
 Route::get('pages/{pages:slug}', [PagesController::class, 'pages'])->name('page');
 
+// Форма обратной связи
+Route::post('form_feedback', [PagesController::class, 'form_feedback'])->name('form_feedback');
+
 // Публичные страницы соискателя
 Route::get('workers/profile/{worker}', [WorkerController::class, 'profile'])->name('worker_page');
 
@@ -444,6 +447,9 @@ Route::get('contacts', [MainController::class, 'contacts'])->name('contacts');
 
 //База резюме
 Route::get('bd-resume', [WorkerController::class, 'bd_resume'])->name('bd_resume');
+Route::get('bd_resume_danger', function(){
+    return view('employers.bd_resume_danger');
+})->name('bd_resume_danger');
 
 Route::get('like-resume', [MainController::class, 'like_worker'])->name('like_resume');
 
@@ -564,7 +570,10 @@ Route::group([
    // 2 страница - Добавление вакансий
    Route::get('cabinet/vacancie', [EmployerController::class, 'cabinet_vacancie'])->name('cabinet_vacancie');
    Route::post('vacancie', [EmployerController::class, 'cabinet_vacancy_save1'])->name('vac_save');
-   Route::get('selected_people', [EmployerController::class, 'selected_people'])->name('selected_people');
+   //Route::get('selected_people', [EmployerController::class, 'selected_people'])->name('selected_people');
+
+   Route::get('cabinet/vacancie_danger', [EmployerController::class, 'cabinet_vacancie_danger'])->name('cabinet_vacancie_danger');
+
 
 
    Route::get('selected_people', [EmployerController::class, 'selected_people'])->name('selected_people');
