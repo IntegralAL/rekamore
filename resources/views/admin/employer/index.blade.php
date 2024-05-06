@@ -174,6 +174,9 @@
                         <td class="px-4 py-3 text-xs">
                         <div class="flex items-center text-sm">
                             <div>
+                                @if (isset($user->name_company))
+                                    <p class="font-semibold">{{$user->name_company}}</p>
+                                @endif
                                 <p class="font-semibold">{{$user->name}}</p>
                                 <p class="font-semibold">{{ empty($user->employers->email) ? $user->email : $user->employers->email }}</p>
                                 <p class="text-xs text-gray-600 dark:text-gray-400">
