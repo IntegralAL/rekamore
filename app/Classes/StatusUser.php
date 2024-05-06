@@ -4,6 +4,8 @@
 namespace App\Classes;
 
 
+use App\Models\Employer;
+
 class StatusUser
 {
      public static function Status() {

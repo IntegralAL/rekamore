@@ -246,7 +246,11 @@
                 <div class="main__resume-profile-about">
                     <h2 class="main__resume-profile-about-title">О себе</h2>
                     <p class="main__resume-profile-about-text">{{ $Query[0]->text }}</p>
-                    <div class="button main__resume-profile-about-button js_it_button" data-fancybox data-src="#send2" data-vacancy="0" data-uid="{{ $idiot }}" data-tuid="{{ $Query[0]->users->id }}"  data-options='{"touch":false,"autoFocus":false}'>Написать сообщение</div>
+                    @if (App\Classes\StatusUser::Status()==0)
+                        @if ((!Auth()->user()->is_worker) && (Auth()->user()->is_message))
+                            <div class="button main__resume-profile-about-button js_it_button" data-fancybox data-src="#send2" data-vacancy="0" data-uid="{{ $idiot }}" data-tuid="{{ $Query[0]->users->id }}"  data-options='{"touch":false,"autoFocus":false}'>Написать сообщение</div>
+                        @endif
+                    @endif
                 </div>
                 <div class="main__resume-profile-info">
                     <h2 class="main__resume-profile-info-title">Данные о прошлых компаниях</h2>
