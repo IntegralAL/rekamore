@@ -134,39 +134,196 @@
 <section class="employer">
     <div class="container">
         <div class="title"><h4>Работодатели</h4></div>
-        <div class="swiper js-employer-swiper">
+        <!--<div class="swiper js-employer-swiper">
             <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="employer__item">
+                                <a href="#">
+                                    <img src="images/logos/1.jpg" alt="">
+                                </a>
+                                <a href="#">
+                                    <img src="images/logos/5.jpg" alt="">
+                                </a>
+                                <a href="#">
+                                    <img src="images/logos/9.jpg" alt="">
+                                </a>
+                                <a href="#">
+                                    <img src="images/logos/13.jpg" alt="">
+                                </a>
+                                <a href="#">
+                                    <img src="images/logos/17.jpg" alt="">
+                                </a>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="employer__item">
+                                <a href="#">
+                                    <img src="images/logos/2.jpg" alt="">
+                                </a>
+                                <a href="#">
+                                    <img src="images/logos/6.jpg" alt="">
+                                </a>
+                                <a href="#">
+                                    <img src="images/logos/10.jpg" alt="">
+                                </a>
+                                <a href="#">
+                                    <img src="images/logos/14.jpg" alt="">
+                                </a>
+                                <a href="#">
+                                    <img src="images/logos/18.jpg" alt="">
+                                </a>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="employer__item">
+                                <a href="#">
+                                    <img src="images/logos/3.jpg" alt="">
+                                </a>
+                                <a href="#">
+                                    <img src="images/logos/7.jpg" alt="">
+                                </a>
+                                <a href="#">
+                                    <img src="images/logos/11.jpg" alt="">
+                                </a>
+                                <a href="#">
+                                    <img src="images/logos/15.jpg" alt="">
+                                </a>
+                                <a href="#">
+                                    <img src="images/logos/19.jpg" alt="">
+                                </a>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="employer__item">
+                                <a href="#">
+                                    <img src="images/logos/4.jpg" alt="">
+                                </a>
+                                <a href="#">
+                                    <img src="images/logos/8.jpg" alt="">
+                                </a>
+                                <a href="#">
+                                    <img src="images/logos/12.jpg" alt="">
+                                </a>
+                                <a href="#">
+                                    <img src="images/logos/16.jpg" alt="">
+                                </a>
+                                <a href="#">
+                                    <img src="images/logos/20.jpg" alt="">
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+        </div>-->
+        <!--<div class="employer__body">
+            <a href="#">
+                <img src="images/logos/1.jpg" alt="">
+            </a>
+            <a href="#">
+                <img src="images/logos/2.jpg" alt="">
+            </a>
+            <a href="#">
+                <img src="images/logos/3.jpg" alt="">
+            </a>
+            <a href="#">
+                <img src="images/logos/4.jpg" alt="">
+            </a>
+            <a href="#">
+                <img src="images/logos/5.jpg" alt="">
+            </a>
+            <a href="#">
+                <img src="images/logos/6.jpg" alt="">
+            </a>
+            <a href="#">
+                <img src="images/logos/7.jpg" alt="">
+            </a>
+            <a href="#">
+                <img src="images/logos/8.jpg" alt="">
+            </a>
+            <a href="#">
+                <img src="images/logos/9.jpg" alt="">
+            </a>
+            <a href="#">
+                <img src="images/logos/10.jpg" alt="">
+            </a>
+            <a href="#">
+                <img src="images/logos/11.jpg" alt="">
+            </a>
+            <a href="#">
+                <img src="images/logos/12.jpg" alt="">
+            </a>
+            <a href="#">
+                <img src="images/logos/13.jpg" alt="">
+            </a>
+            <a href="#">
+                <img src="images/logos/14.jpg" alt="">
+            </a>
+            <a href="#">
+                <img src="images/logos/15.jpg" alt="">
+            </a>
+            <a href="#">
+                <img src="images/logos/16.jpg" alt="">
+            </a>
+            <a href="#">
+                <img src="images/logos/17.jpg" alt="">
+            </a>
+            <a href="#">
+                <img src="images/logos/18.jpg" alt="">
+            </a>
+            <a href="#">
+                <img src="images/logos/19.jpg" alt="">
+            </a>
+            <a href="#">
+                <img src="images/logos/20.jpg" alt="">
+            </a>
+        </div>-->
 
-                @if ($employers->count())
-                    @php
+        <div class="employer__body">
+            @if ($employers->count())
+                @foreach($employers as $emp)
+                                @if (!empty($emp->employer->logo))
+                                    <a href="{{ route('ad-employer', ['ad_employer' => $emp->employer->id]) }}">
+                                        <img src="{{ asset(Storage::url($emp->employer->logo)) }}" alt="{{ $emp->employer->name_company }}">
+                                    </a>
+                                @else
+                                    <a href="{{ route('ad-employer', ['ad_employer' => $emp->employer->id]) }}">
+                                        <img src="{{ asset('images/logo_emp.png') }}" alt="{{ $emp->employer->name_company }}">
+                                    </a>
+                                @endif
+                @endforeach
+            @else
+                <h5>Тут нет никаких записей</h5>
+            @endif
+        </div>
+                <!--if ($employers->count())
+                    php
                         $rec = 0;
                         $count = $employers->count();
 
-                    @endphp
+                    endphp
 
-                    @foreach($employers as $emp)
-                        @php $rec++ @endphp
-                        @if (($rec==1) || ($rec==5) || ($rec==9) || ($rec==13) || ($rec==17))
+                    foreach($employers as $emp)
+                        php $rec++ endphp
+                        if (($rec==1) || ($rec==5) || ($rec==9) || ($rec==13) || ($rec==17))
                             <div class="swiper-slide">
                                 <div class="employer__item">
-                        @endif
-                            @if (!empty($emp->employer->logo))
-                            <a href="{{ route('ad-employer', ['ad_employer' => $emp->employer->id]) }}">
-                                <img src="{{ asset(Storage::url($emp->employer->logo)) }}" alt="{{ $emp->employer->name_company }}">
+                        endif
+                            if (!empty($emp->employer->logo))
+                            <a href=" route('ad-employer', ['ad_employer' => $emp->employer->id]) }}">
+                                <img src=" asset(Storage::url($emp->employer->logo)) }}" alt=" $emp->employer->name_company }}">
                             </a>
-                            @else
-                                <a href="{{ route('ad-employer', ['ad_employer' => $emp->employer->id]) }}">
-                                    <img src="{{ asset('images/logo_emp.png') }}" alt="{{ $emp->employer->name_company }}">
+                            else
+                                <a href=" route('ad-employer', ['ad_employer' => $emp->employer->id]) }}">
+                                    <img src=" asset('images/logo_emp.png') }}" alt=" $emp->employer->name_company }}">
                                 </a>
-                            @endif
-                        @if (($rec==4) || ($rec==8) || ($rec==12) || ($rec==16) || ($rec==20) || ($rec == $count))
+                            endif
+                        if (($rec==4) || ($rec==8) || ($rec==12) || ($rec==16) || ($rec==20) || ($rec == $count))
                                 </div>
                             </div>
-                        @endif
-                    @endforeach
-                @else
+                        endif
+                    endforeach
+                else
                     <h5>Тут нет никаких записей</h5>
-                @endif
+                endif-->
             </div>
             <div class="swiper-pagination"></div>
         </div>
