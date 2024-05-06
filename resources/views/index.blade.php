@@ -281,11 +281,11 @@
             @if ($employers->count())
                 @foreach($employers as $emp)
                                 @if (!empty($emp->employer->logo))
-                                    <a href="{{ route('ad-employer', ['ad_employer' => $emp->employer->id]) }}">
+                                    <a href="{{ route('info_company', ['company' => $emp->employer->id]) }}">
                                         <img src="{{ asset(Storage::url($emp->employer->logo)) }}" alt="{{ $emp->employer->name_company }}">
                                     </a>
                                 @else
-                                    <a href="{{ route('ad-employer', ['ad_employer' => $emp->employer->id]) }}">
+                                    <a href="{{ route('info_company', ['company' => $emp->employer->id]) }}">
                                         <img src="{{ asset('images/logo_emp.png') }}" alt="{{ $emp->employer->name_company }}">
                                     </a>
                                 @endif
