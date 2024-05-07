@@ -27,12 +27,20 @@ class DocumentsRequest extends FormRequest
             'job_title' => ['required', 'string', 'max:255'],
             'teplohod' => ['required', 'string', 'max:255'],
             'name_company' => ['required', 'string', 'max:255'],
+            'GWT' => ['required', 'string', 'max:255'],
+            'GRT' => ['required', 'string', 'max:255'],
         ];
     }
 
     public function messages() {
         return [
-            'required' => 'Укажите обязательное поле «:attribute»',
+            'job_title.required' => 'Укажите обязательное поле "Должность"',
+            'teplohod.required' => 'Укажите обязательное поле "Название т/х"',
+            'name_company.required' => 'Укажите обязательное поле "Название компании"',
+            'GWT.required' => 'Укажите обязательное поле "Тип судна"',
+            'GRT.required' => 'Укажите обязательное поле "Водоизмещение"',
+
+            //'required' => 'Укажите обязательное поле «:attribute»',
             'min' => [
                 'string' => 'Поле «:attribute» должно быть не меньше :min символов',
                 'integer' => 'Поле «:attribute» должно быть :min или больше',

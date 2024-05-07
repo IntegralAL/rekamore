@@ -53,13 +53,13 @@
                             @csrf
                             <input type="hidden" name="worker_id" id="worker_id" class="input" value="{{ $worker->id }}">
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
-                                <label class="form-group__label">Название компании</label>
+                                <label class="form-group__label">Название компании*</label>
                                 <div class="form-group__item">
                                     <input type="text" name="name_company" id="name_company" class="input" value="{{ old('name_company') ?? '' }}">
                                 </div>
                             </div>
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
-                                <label class="form-group__label">ФИО сотрудника</label>
+                                <label class="form-group__label">ФИО сотрудника*</label>
                                 <div class="form-group__item">
                                     <input type="text" name="direct" id="direct" class="input" value="{{ old('direct') ?? '' }}">
                                 </div>

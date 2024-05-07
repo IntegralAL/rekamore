@@ -96,7 +96,10 @@ class WorkerController extends Controller
                 });
             }
 
-            $Job_title = Job_title::query()->get();
+            $Job_title = Job_title::query()->
+                            where('is_remove', '=', '0')->
+                            where('is_bd', '=' , '1')->
+                            get();
 
             if ($request->get('sort')) {
                 $sort = $request->get('sort');
@@ -169,7 +172,7 @@ class WorkerController extends Controller
 
         $get_date = date('Y.m');
         $c = Static_worker::query()->where('year_month', '=', $get_date)
-            ->where('user_id', '=', $worker->id)
+            ->where('user_id', '=', $worker->user_id)
             ->get();
 
         if ($c->count() > 0) {
@@ -181,7 +184,7 @@ class WorkerController extends Controller
             $crt->lookin = 1;
             $crt->year_month = $get_date;
             $crt->user_id = $worker->user_id;
-            $crt->save();
+            $status = $crt->save();
         }
         $stat = Static_worker::query()->where('year_month', '=', $get_date)
             ->where('user_id', '=', $worker->id)
