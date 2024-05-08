@@ -18,7 +18,8 @@ class JobTitlesController extends Controller
      */
     public function index()
     {
-        $Jobs = Job_title::query()->where('is_remove', '=', '0')->orderBy('name')->paginate(15);
+        $Jobs = Job_title::query()->where('is_remove', '=', '0')->
+                            orderByDesc('sort')->orderBy('name')->paginate(15);
         return view('admin.job_titles.index', compact('Jobs'));
     }
 

@@ -44,11 +44,25 @@ class Ad_jobsController extends Controller
         $id = Auth()->user()->id;
 
         $Positions = Category::query()->active()->get();
-        if ($Positions->count()) {
-            $jobs = Job_title::query()->OrderBy('name')->Notbdif()->where('position_id', $Positions[0]->id)->get();
+        /*if ($Positions->count()) {
+            $jobs = Job_title::query()->orderByDesc('sort')->OrderBy('name')->
+                        where('is_remove', '=', '0')->
+                        where('is_bd', '=', '0')->
+                        where('position_id', $Positions[0]->id)->
+                        get();
         } else {
-            $jobs = Job_title::query()->OrderBy('name')->Notbdif()->where('position_id', 0)->get();
+            $jobs = Job_title::query()->orderByDesc('sort')->OrderBy('name')->
+                        where('is_remove', '=', '0')->
+                        where('is_bd', '=', '0')->
+                        where('position_id', 0)->
+                        get();
         }
+        */
+        $jobs = Job_title::query()->orderByDesc('sort')->OrderBy('name')->
+        where('is_remove', '=', '0')->
+        where('is_bd', '=', '0')->
+        get();
+
         $categories = Category::query()->get();
         $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
         where('user_id', $id)->first();
@@ -73,11 +87,25 @@ class Ad_jobsController extends Controller
             $job_title_id = '';
 
         $Positions = Category::query()->active()->get();
-        if ($Positions->count()) {
-            $jobs123 = Job_title::query()->OrderBy('name')->where('position_id', $ad_job->job_title->position_id )->get();
+        /*if ($Positions->count()) {
+            $jobs123 = Job_title::query()->
+                orderByDesc('sort')->OrderBy('name')->
+                where('is_remove', '=', '0')->
+                where('is_bd', '=', '0')->
+                where('position_id', $ad_job->job_title->position_id )->get();
         } else {
-            $jobs123 = Job_title::query()->OrderBy('name')->where('position_id', 0)->get();
-        }
+            $jobs123 = Job_title::query()->
+                orderByDesc('sort')->OrderBy('name')->
+                where('is_remove', '=', '0')->
+                where('is_bd', '=', '0')->
+                where('position_id', 0)->get();
+        }*/
+
+        $jobs123 = Job_title::query()->
+        orderByDesc('sort')->OrderBy('name')->
+        where('is_remove', '=', '0')->
+        where('is_bd', '=', '0')->
+        get();
 
         $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
         where('user_id', $id)->first();
