@@ -90,7 +90,11 @@ class MainController extends Controller
             $Main_Job[$name_cat][] = $it_arr;
         }
 
-        $employers = employers_main::query()->with('employer')->orderBy('id')->limit(8)->get();
+        $employers = employers_main::query()->with('employer')->
+            whereHas('employer', function ($query) {
+                    $query->where('status_hidden', '=', '0');
+            })->
+            orderBy('id')->limit(8)->get();
         $vacancy = Ad_jobs::query()->with('job_title')->orderBy('position_ship')->get();
         return view('index', compact('news', 'Job_title', 'categories', 'employers', 'vacancy', 'Main_Job'));
     }

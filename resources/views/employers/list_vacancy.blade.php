@@ -149,6 +149,13 @@
                                                                 </svg>
                                                             </a>
                                                         @endif
+                                                        @if ($Employer->social_is == 1)
+                                                        <a href="https://telegram.me/share/url?url={{ route('vacancie', ['vacancy' => $it->id]) }}&text={{ $it->text }}" class="table__controls-item">
+                                                                <svg>
+                                                                    <use xlink:href="{{ asset('images/sprite.svg#tg') }}"></use>
+                                                                </svg>
+                                                        </a>
+                                                        @endif
                                                         <!--<a class="btn_telegram_share table__controls-item" href="https://telegram.me/share/url?url=ВАШ_URL&text={{ $it->name }}">
                                                              <svg>
                                                                     <use xlink:href=" asset('images/sprite.svg#arrow-radius') }}"></use>
