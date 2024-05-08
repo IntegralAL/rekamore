@@ -97,7 +97,7 @@
                                             <tr>
                                                 <td>{{ $it->id }}</td>
                                                 <td>{{ $it->name }}</td>
-                                                <td>{{ date('d.m.Y H:i:s', strtotime($it->created_at)) }} <br>/ {{ date('d.m.Y H:i:s', strtotime($it->updated_at)) }}</td>
+                                                <td>{{ date('d.m.Y', strtotime($it->created_at)) }} <br>/ {{ date('d.m.Y', strtotime($it->updated_at)) }}</td>
                                                 <td style="display:none"> <a href="{{ route('employer.add_job_in_vac', ['ad_employer' => $it->id]) }}" class="button">Добавить</a>
 
                                                     @if ($it->jobs->count())
