@@ -27,13 +27,11 @@ class PrevCompanyRequest extends FormRequest
             'name_company' => [
                 'required',
                 'string',
-                'min:3',
                 'max:255',
             ],
             'direct' => [
                 'required',
                 'string',
-                'min:3',
                 'max:255'
             ],
         ];
@@ -41,7 +39,9 @@ class PrevCompanyRequest extends FormRequest
 
     public function messages() {
         return [
-            'required' => 'Поле :attribute обязательно для ввода',
+            //'required' => 'Поле :attribute обязательно для ввода',
+            'name_company.required' => 'Укажите обязательное поле "Название компании"',
+            'direct.required' => 'Укажите обязательное поле "ФИО сотрудника"',
             'unique' => 'Поле :attribute должно быть уникальным',
             'mimes' => 'Допускаются файлы только с расширением jpeg,jpg,png',
             'numeric' => 'Поле :attribute должно быть числом',

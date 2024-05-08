@@ -103,7 +103,8 @@
                         </div>
                     </div>
                 @endif
-                <h2 class="main__employer-page-title">Описание вакансии</h2>
+                <h2 class="main__employer-page-title">{{ $Query[0]->name }}</h2>
+                <h3 class="main__employer-page-title_">Описание вакансии</h3>
 
             </div>
 

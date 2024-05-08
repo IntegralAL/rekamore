@@ -39,7 +39,7 @@
                             <div class="cabinet__inputs">
                                 <input type="hidden" name="worker_id" id="worker_id" value="{{ $worker->id }}"/>
                                 <div class="cabinet__inputs-item form-group">
-                                    <label class="form-group__label">Должность</label>
+                                    <label class="form-group__label">Должность*</label>
                                     <div class="form-group__item">
                                         <input type="text" name="job_title" id="job_title" class="input" value="{{ old('job_title') ?? $doc->job_title ?? '' }}">
                                     </div>
@@ -54,13 +54,13 @@
                                     </div>
                                 </div>-->
                                 <div class="cabinet__inputs-item form-group">
-                                    <label class="form-group__label">Название т/х</label>
+                                    <label class="form-group__label">Название т/х*</label>
                                     <div class="form-group__item">
                                         <input type="text" name="teplohod" id="teplohod" class="input" value="{{ old('teplohod') ?? $doc->teplohod ?? '' }}">
                                     </div>
                                 </div>
                                 <div class="cabinet__inputs-item form-group">
-                                    <label class="form-group__label">Тип судна</label>
+                                    <label class="form-group__label">Тип судна*</label>
                                     <div class="form-group__item">
                                         <input type="text" name="GWT" id="GWT" class="input" value="{{ old('GWT') ?? $doc->GWT ?? '' }}">
                                     </div>
@@ -81,14 +81,14 @@
                                 </div>
 
                                 <div class="cabinet__inputs-item form-group">
-                                    <label class="form-group__label">Водоизмещение (GRT)</label>
+                                    <label class="form-group__label">Водоизмещение (GRT)*</label>
                                     <div class="form-group__item">
                                         <input type="text" name="GRT" id="GRT" class="input" value="{{ old('GRT') ?? $doc->GRT ?? '' }}">
                                     </div>
                                 </div>
 
                                 <div class="cabinet__inputs-item form-group">
-                                    <label class="form-group__label">Название компании</label>
+                                    <label class="form-group__label">Название компании*</label>
                                     <div class="form-group__item">
                                         <input type="text" name="name_company" id="name_company" class="input" value="{{ old('name_company') ?? $doc->name_company ?? '' }}">
                                     </div>

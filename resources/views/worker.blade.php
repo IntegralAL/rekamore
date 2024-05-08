@@ -73,7 +73,7 @@
                                 <use xlink:href="{{ asset('images/sprite.svg#download') }}"></use>
                             </svg>
                         </a>
-                        <button type="button" class="like js-toggle">
+                        <button type="button" class="like js-toggle js_box_favorit {{ \App\Classes\LikesClass::get_status_worker($Query[0]) }}" data-val="{{ $Query[0]->id }}" id="elem{{ $Query[0]->id }}">
                             <svg>
                                 <use xlink:href="{{ asset('images/sprite.svg#heart') }}"></use>
                             </svg>
@@ -103,7 +103,9 @@
                                     <td>
                                         @if ($Query[0]->job_titles->count())
                                             @foreach ($Query[0]->job_titles as $it)
+                                                @if ($it->is_remove == 0)
                                                 <b>{{ $it->name }}</b>
+                                                @endif
                                             @endforeach
                                         @endif
                                     </td>
@@ -114,7 +116,7 @@
                                 </tr>
                                 <tr>
                                     <td>E-mail:</td>
-                                    <td><b><a href="emailto:{{ $Query[0]->email }}">{{ $Query[0]->email }}</a></b></td>
+                                    <td><b><a href="mailto:{{ $Query[0]->email }}">{{ $Query[0]->email }}</a></b></td>
                                 </tr>
                                 <tr>
                                     <td>Возраст:</td>

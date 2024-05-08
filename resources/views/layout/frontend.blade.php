@@ -17,6 +17,11 @@
         .err_red {
             border: red 2px solid;
         }
+
+        .input[disabled] {
+            /* color: #9c9d9d; */
+             background: #FFFFFF;
+        }
     </style>
 </head>
 

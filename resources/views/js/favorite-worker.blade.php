@@ -7,6 +7,7 @@
             var id = _this.attr('id');
             var id_worker = _this.attr('data-val');
             console.log('active='+id);
+            console.log('is_worker='+id_worker);
 
             if ($( "#"+id ).hasClass( "active" )) {
                 console.log('Download 41... final');

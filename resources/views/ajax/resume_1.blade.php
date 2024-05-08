@@ -1,4 +1,5 @@
-
+@if ($resumes->count())
+    @foreach ($resumes as $res)
 <div class="main__resume-base-body-item">
     <div class="main__resume-base-body-item-buttons">
         <button type="button" data-id="{{ $res->id }}" id="elem{{ $res->id }}" class="like js-toggle js_box_favorit {{ \App\Classes\LikesClass::get_status_worker($res) }}" data-val="{{ $res->id }}">
