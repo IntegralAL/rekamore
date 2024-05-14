@@ -166,7 +166,7 @@ class WorkerController extends Controller
         $status_work = $this->status_work;
         $Query = Worker::query()->with('users')->with('job_titles')
             ->with('place_worker')->with('sertificate')->with('prev_company')
-            ->with('infobloks');
+            ->with('infobloks')->with('response');
         $Query = $Query->where('id', '=', $worker->id);
         $Query = $Query->get();
 
@@ -187,9 +187,10 @@ class WorkerController extends Controller
             $status = $crt->save();
         }
         $stat = Static_worker::query()->where('year_month', '=', $get_date)
-            ->where('user_id', '=', $worker->id)
+            ->where('user_id', '=', $worker->user_id)
             ->get();
-        return view('worker', compact('Query', 'status_work', 'idiot'));
+
+        return view('worker', compact('Query', 'status_work', 'idiot', 'stat'));
     }
 
     // скачать анкету соискателя
@@ -712,14 +713,16 @@ class WorkerController extends Controller
             where('id', $user2->id)->first();
         }
 
-        $Messages = Message::query()->with('response')->where(function($query) use ($user1, $user2) {
+        $Messages = Message::query()->
+        //with('response')->
+        where(function($query) use ($user1, $user2) {
             $query->where('user_id', $user1->id)->where('to_user_id', $user2->id);
         })->orWhere(function($query) use ($user1, $user2) {
             $query->where('user_id', $user2->id)->where('to_user_id', $user1->id);
         })->OrderBy('created_at')->get();
 
         $id_vac = null;
-        foreach ($Messages as $it) {
+        /*foreach ($Messages as $it) {
             if (isset($it->response)) {
                 foreach ($it->response as $r) {
                     if (isset($r->ad_employer_id)) {
@@ -729,7 +732,7 @@ class WorkerController extends Controller
                 }
             }
             if (!is_null($id_vac)) break;
-        }
+        }*/
 
         $ad_employer = null;
         if (!is_null($id_vac)) $ad_employer = Ad_employer::query()->where('id', $id_vac)->first();

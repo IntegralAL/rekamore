@@ -182,6 +182,8 @@
                                 <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
                                 <input type="hidden" id="user_id" name="user_id" value="{{ $sender->id }}"/>
                                 <input type="hidden" id="to_user_id" name="to_user_id" value="{{ $companion->id }}"/>
+                                <input type="hidden" id="ad_employer_id" name="ad_employer_id" value="{{ $ad_employer }}"/>
+                                <input type="hidden" id="ad_name" name="ad_name" value="@if (isset($_GET['ad_name'])){{ $_GET['ad_name'] }} @endif"/>
                                 <input id="text" name="text" type="text" class="input chatbox__bottom-text" placeholder="Ответить">
                                 <button type="submit" id="send_btn" name="send_btn" class="chatbox__bottom-send">
                                     <svg>

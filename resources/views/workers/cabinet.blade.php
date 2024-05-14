@@ -203,7 +203,7 @@
                                         <use xlink:href="{{ asset('images/sprite.svg#warning') }}"></use>
                                     </svg>
                                     <span>Отзывов:</span>
-                                    <b>@if (isset($stat[0]->message)) {{ $stat[0]->message }} @else 0 @endif</b>
+                                    <b>@if(isset($Worker[0]->response)) {{ $Worker[0]->response->count() }} @else 0 @endif</b>
                                 </div>
                             </div>
                             <div class="cabinet__stats-subtitle">Анкета заполнена на {{ $persent }}%</div>

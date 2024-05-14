@@ -112,7 +112,7 @@
                                                     Удаленный пользователь
                                                 @endif
                                             </div>
-                                            <div><span>Вакансия:</span>@if (isset($it->vacancies[0])) {{ $it->vacancies[0]->name." (".($it->vacancies[0]->id).")" }} @else Удалена @endif</div>
+                                            <div><span>Вакансия:</span>@if (isset($it->vacancies)) {{ $it->vacancies->name." (".($it->vacancies->id).")" }} @else Удалена @endif</div>
                                             <div><span>Текст:</span>{{ $it->text }}</div>
                                         </div>
                                     </div>
