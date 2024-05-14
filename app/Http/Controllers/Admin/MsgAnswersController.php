@@ -16,7 +16,7 @@ class MsgAnswersController extends Controller
     public function messages(Request $request) {
         $find_key = "";
         $find_cat = "";
-        $Msgs = Message::with('user_from')->with('user_to')->with('response');
+        $Msgs = Message::with('user_from')->with('user_to'); //->with('response');
 
         $Msgs = $this->filter($Msgs, $request, $find_key, $find_cat);
 
