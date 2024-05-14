@@ -98,8 +98,8 @@
                                             </div>
                                         </div>
                                     </div>
-                                    @if (isset($companion->worker->id))
-                                    <a href="{{ route('resume_profile', ['worker' => $companion->worker->id]) }}" class="button chatbox__toper-button">
+                                    @if (isset($companion->workers[0]->id))
+                                    <a href="{{ route('resume_profile', ['worker' => $companion->workers[0]->id]) }}" class="button chatbox__toper-button">
                                         <svg>
                                             <use xlink:href="{{ asset('images/sprite.svg#cabinet-1') }}"></use>
                                         </svg>
