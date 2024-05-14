@@ -235,6 +235,12 @@
                                                 <tr>
                                                     <td>Документ:</td>
                                                     <td><b>{{ $it->name }}</b></td>
+                                                    <td>
+                                                        @if ($it->model_dop_info[0]->status == 0) Не указано
+                                                        @elseif($it->model_dop_info[0]->status==1) В наличии
+                                                        @else Отсутствует
+                                                        @endif
+                                                    </td>
                                                 </tr>
                                         @endforeach
                                         </tbody>

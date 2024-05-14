@@ -18,4 +18,12 @@ class infobloks extends Model
     public function ScopeActive($query) {
         return $query->where('is_remove', '=', '0');
     }
+
+    /*
+    * Связь модели Инфоблоки (Infobloks) с моделью Доп.информация (dop_info)
+      один-ко-многим
+    */
+    public function model_dop_info() {
+        return $this->hasMany(dop_info::class, 'infoblok_id');
+    }
 }
