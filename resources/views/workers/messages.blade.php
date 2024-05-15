@@ -53,7 +53,7 @@
                                             <svg>
                                                 <use xlink:href="{{ asset('images/sprite.svg#pic') }}"></use>
                                             </svg>
-
+                                            <!-- Комментарий: обновление структуры вывода картинок, все корректное -->
                                             @if ($type_message == 'input')
                                                 @if ($it->user_from->is_worker)
                                                     @if (isset($it->user_from->workers[0]->photo))
@@ -70,6 +70,7 @@
                                                 @endif
                                             @endif
 
+                                            <!-- Обновление исходящих сообщений - фотографии компании и работника -->
                                             @if ($type_message == 'output')
                                                 @if ($it->user_from->is_worker)
                                                     @if (isset($it->user_from->workers[0]->photo))
