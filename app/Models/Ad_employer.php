@@ -59,7 +59,6 @@ class Ad_employer extends Model
         return $this->hasMany(Category::class, 'id');
     }
 
-
     public function scopeActive($query) {
         return $query->where('is_remove', '=', '0');
     }

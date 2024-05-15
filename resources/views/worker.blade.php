@@ -235,6 +235,12 @@
                                                 <tr>
                                                     <td>Документ:</td>
                                                     <td><b>{{ $it->name }}</b></td>
+                                                    <td>
+                                                        @if ($it->model_dop_info[0]->status == 0) Не указано
+                                                        @elseif($it->model_dop_info[0]->status==1) В наличии
+                                                        @else Отсутствует
+                                                        @endif
+                                                    </td>
                                                 </tr>
                                         @endforeach
                                         </tbody>
@@ -283,6 +289,35 @@
                         @else
                             <div class="main__resume-profile-info-body-item">
                                 <h3 class="main__resume-profile-info-body-subtitle">Нету данных о компании</h3>
+                            </div>
+                        @endif
+                    </div>
+                </div>
+
+                <div class="main__resume-profile-info">
+                    <h2 class="main__resume-profile-info-title">Количество просмотров страницы: ({{ $stat[0]->lookin }})</h2>
+                </div>
+
+                    <div class="main__resume-profile-info">
+                    <h2 class="main__resume-profile-info-title">Отзывы о работнике ({{ $Query[0]->response->count() }})</h2>
+                    <div class="main__resume-profile-info-body">
+                        @if ((isset($Query[0]->response)) && ($Query[0]->response->count()))
+                                <div class="main__resume-profile-info-body-item">
+                                    <ul class="main__resume-profile-info-body-inner">
+                                        @php $i = 1; @endphp
+                                        @foreach($Query[0]->response as $it)
+                                        <li>
+                                            <span><h3>Комментарий №{{$i}}</h3></span>
+                                            <span><b>Оценка человека: {{ $it->stars }}</b></span>
+                                            <span><b>Сообщение: </b>{{ $it->message }}</span>
+                                        </li>
+                                        @php $i++; @endphp
+                                        @endforeach
+                                    </ul>
+                                </div>
+                        @else
+                            <div class="main__resume-profile-info-body-item">
+                                <h3 class="main__resume-profile-info-body-subtitle">Нету комментариев</h3>
                             </div>
                         @endif
                     </div>

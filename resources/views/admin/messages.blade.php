@@ -18,7 +18,7 @@
                     <th class="px-4 py-3">№</th>
                     <th class="px-4 py-3">От юзера</th>
                     <th class="px-4 py-3">К юзеру</th>
-                    <th class="px-4 py-3">Отклик</th>
+                    <th class="px-4 py-3" style="display:none">Отклик</th>
                     <th class="px-4 py-3">Читать</th>
                     <th class="px-4 py-3">Дата</th>
                 </tr>
@@ -43,10 +43,10 @@
                             Пользователь удален
                         @endif
                         </td>
-                        <td class="px-4 py-3">
+                        <td class="px-4 py-3" style="display:none">
                             <div class="flex items-center text-sm">
                                 <div>
-                                @if ($msg->response->count())
+                                @if (true) //$msg->response->count())
                                     Да
                                 @else
                                     Нет

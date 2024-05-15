@@ -89,4 +89,8 @@ class Worker extends Model
         return $this->hasMany(Dop_info::class, 'worker_id');
     }
 
+    public function response() {
+        return $this->hasMany(ResponseWork::class);
+    }
+
 }

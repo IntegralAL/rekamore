@@ -349,7 +349,6 @@ class EmployerController extends Controller
                                     with('user_to')->where('user_id', $user_id)->
                                     OrderByDesc('created_at');
 
-
         $count_input = $messages_input->count();
         $count_output = $messages_output->count();
 
@@ -535,6 +534,8 @@ class EmployerController extends Controller
         $params = $request->all();
         $user1 = $params['user_id'];
         $user2 = $params['to_user_id'];
+        $id_vacancy = $params['ad_employer_id'];
+        $ad_name = $params['ad_name'];
 
         $rules = [
             'text' => 'required|min:1|max:150000',
@@ -564,7 +565,9 @@ class EmployerController extends Controller
                 $params['file'] = $request->file('file')->store("messages", 'public');
             }
             Message::create($params);
-            return redirect()->route('employer.dialog', ['user1' => $user1, 'user2' => $user2]);
+            //return redirect()->route('employer.dialog', ['user1' => $user1, 'user2' => $user2]);
+            return redirect()->route('employer.dialog',
+                ['user1' => $user1, 'user2' => $user2, 'ad_employer' => $id_vacancy, 'ad_name' => $ad_name]);
 
         }
     }

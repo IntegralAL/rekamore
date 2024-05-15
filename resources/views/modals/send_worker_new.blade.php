@@ -32,6 +32,9 @@
                 <input type="text" id="send_to_user_id" name="send_to_user_id" class="input" placeholder="to_user_id" value="">
                 Вакансия:
                 <input type="text" id="send_vacancy" name="send_vacancy" class="input" placeholder="vacancy" value="">
+                Должность:
+                <input type="text" id="send_job_title_id" name="send_job_title_id" class="input" placeholder="vacancy" value="0">
+
             </div>
             <div class="modal__form-item send_title_div error_">
                 <input id="send_title" name="send_title" type="text" class="input" placeholder="Тема" required>

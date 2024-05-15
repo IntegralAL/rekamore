@@ -94,7 +94,7 @@ class MainController extends Controller
             whereHas('employer', function ($query) {
                     $query->where('status_hidden', '=', '0');
             })->
-            orderBy('id')->limit(8)->get();
+            orderBy('sort')->get();
         $vacancy = Ad_jobs::query()->with('job_title')->orderBy('position_ship')->get();
         return view('index', compact('news', 'Job_title', 'categories', 'employers', 'vacancy', 'Main_Job'));
     }
