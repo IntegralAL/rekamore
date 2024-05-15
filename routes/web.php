@@ -518,6 +518,8 @@ Route::group([
     // Поднятие анкеты
     Route::get('кабинет/up/{worker}', [WorkerController::class, 'up'])->name('up');
 
+    Route::post('test123', [WorkerController::class, 'test123'])->name('test123');
+
     // Добавление сертификата
     Route::get('кабинет/new_sertificate/{worker}', [WorkerController::class, 'new_sertificate'])->name('new_sertificate');
     Route::get('кабинет/add_sertificate', [WorkerController::class, 'add_serificate'])->name('add_serificate');
