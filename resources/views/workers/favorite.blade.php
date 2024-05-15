@@ -136,7 +136,7 @@
                             <svg>
                                 <use xlink:href="{{ asset('images/sprite.svg#i') }}"></use>
                             </svg>
-                            <span>Нет избранных работодателей</span>
+                            <span>Нет избранных должностей</span>
                         </div>
                         @endif
                     </div>

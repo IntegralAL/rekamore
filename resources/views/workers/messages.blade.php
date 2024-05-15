@@ -97,10 +97,10 @@
                                             @endif
                                         </div>
                                         <div class="messages__item-text">
-                                            <div>
+                                            <div>@if (isset($it->vacancies)) @php $ad_name = $it->vacancies->name; @endphp @else @php $ad_name = 'Вакансия удалена'; @endphp @endif
                                                 От: @if (isset($it->user_from))
                                                     @if ($it->user_from->id !== $user_id)
-                                                        <a href="{{ route('worker.dialog', ['user1' => $user_id, 'user2' => $it->user_from->id]) }}" style="text-decoration: underline">
+                                                        <a href="{{ route('worker.dialog', ['user1' => $user_id, 'user2' => $it->user_from->id, 'ad_employer' => $it->ad_employer_id, 'ad_name' => $ad_name]) }}" style="text-decoration: underline">
                                                             {{ $it->user_from->surname." ".$it->user_from->name_man." ".$it->user_from->surname2." (".$it->user_from->id.")" }}
                                                         </a>
                                                     @else
@@ -112,7 +112,8 @@
                                                 <br>
                                                 К: @if (isset($it->user_to))
                                                     @if ($it->user_to->id !== $user_id)
-                                                        <a href="{{ route('worker.dialog', ['user1' => $user_id, 'user2' => $it->user_to->id]) }}" style="text-decoration: underline">
+
+                                                        <a href="{{ route('worker.dialog', ['user1' => $user_id, 'user2' => $it->user_to->id, 'ad_employer' => $it->ad_employer_id, 'ad_name' => $ad_name]) }}" style="text-decoration: underline">
                                                             {{ $it->user_to->surname." ".$it->user_to->name_man." ".$it->user_to->surname2." (".$it->user_to->id.")" }}
                                                         </a>
                                                     @else
