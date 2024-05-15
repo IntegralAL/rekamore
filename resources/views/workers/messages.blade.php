@@ -55,36 +55,44 @@
                                             </svg>
                                             <!-- Комментарий: обновление структуры вывода картинок, все корректное -->
                                             @if ($type_message == 'input')
-                                                @if ($it->user_from->is_worker)
-                                                    @if (isset($it->user_from->workers[0]->photo))
-                                                        <img src="{{ asset(Storage::url($it->user_to->workers[0]->photo)) }}" alt="">
+                                               @if (isset($it->user_from->is_worker))
+                                                    @if ($it->user_from->is_worker)
+                                                        @if (isset($it->user_from->workers[0]->photo))
+                                                            <img src="{{ asset(Storage::url($it->user_to->workers[0]->photo)) }}" alt="">
+                                                        @else
+                                                            <img src="{{ asset('images/default_man.jpg') }}" alt="">
+                                                        @endif
                                                     @else
-                                                        <img src="{{ asset('images/default_man.jpg') }}" alt="">
+                                                        @if (isset($it->user_from->employers[0]->logo))
+                                                            <img src="{{ asset(Storage::url($it->user_from->employers[0]->logo)) }}" alt="">
+                                                        @else
+                                                            <img src=" asset('images/default_man.jpg') }}" alt="">
+                                                        @endif
                                                     @endif
                                                 @else
-                                                    @if (isset($it->user_from->employers[0]->logo))
-                                                        <img src="{{ asset(Storage::url($it->user_from->employers[0]->logo)) }}" alt="">
-                                                    @else
-                                                        <img src=" asset('images/default_man.jpg') }}" alt="">
-                                                    @endif
+                                                    <img src=" asset('images/default_man.jpg') }}" alt="">
                                                 @endif
                                             @endif
 
                                             <!-- Обновление исходящих сообщений - фотографии компании и работника -->
                                             <!-- коммит 2 -->
                                             @if ($type_message == 'output')
-                                                @if ($it->user_from->is_worker)
-                                                    @if (isset($it->user_from->workers[0]->photo))
-                                                        <img src="{{ asset(Storage::url($it->user_from->workers[0]->photo)) }}" alt="">
+                                                @if (isset($it->user_from->is_worker))
+                                                    @if ($it->user_from->is_worker)
+                                                        @if (isset($it->user_from->workers[0]->photo))
+                                                            <img src="{{ asset(Storage::url($it->user_from->workers[0]->photo)) }}" alt="">
+                                                        @else
+                                                            <img src="{{ asset('images/default_man.jpg') }}" alt="">
+                                                        @endif
                                                     @else
-                                                        <img src="{{ asset('images/default_man.jpg') }}" alt="">
+                                                        @if (isset($it->user_from->employers->logo))
+                                                            <img src="{{ asset(Storage::url($it->user_from->employers->logo)) }}" alt="">
+                                                        @else
+                                                            <img src="{{ asset('images/default_man.jpg') }}" alt="">
+                                                        @endif
                                                     @endif
                                                 @else
-                                                    @if (isset($it->user_from->employers->logo))
-                                                        <img src="{{ asset(Storage::url($it->user_from->employers->logo)) }}" alt="">
-                                                    @else
-                                                        <img src="{{ asset('images/default_man.jpg') }}" alt="">
-                                                    @endif
+                                                    <img src="{{ asset('images/default_man.jpg') }}" alt="">
                                                 @endif
                                             @endif
                                         </div>
