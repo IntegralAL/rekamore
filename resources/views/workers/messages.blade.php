@@ -66,11 +66,11 @@
                                                         @if (isset($it->user_from->employers[0]->logo))
                                                             <img src="{{ asset(Storage::url($it->user_from->employers[0]->logo)) }}" alt="">
                                                         @else
-                                                            <img src=" asset('images/default_man.jpg') }}" alt="">
+                                                            <img src="{{ asset('images/default_man.jpg') }}" alt="">
                                                         @endif
                                                     @endif
                                                 @else
-                                                    <img src=" asset('images/default_man.jpg') }}" alt="">
+                                                    <img src="{{ asset('images/default_man.jpg') }}" alt="">
                                                 @endif
                                             @endif
 
