@@ -102,9 +102,9 @@
                                                     <svg>
                                                         <use xlink:href="{{ asset('images/sprite.svg#pic') }}"></use>
                                                     </svg>
-
-
                                                     @if ($type_message == 'input')
+
+                                                       @if (isset($it->user_from->is_worker))
                                                         @if ($it->user_from->is_worker)
                                                             @if (isset($it->user_from->workers[0]->photo))
                                                                 <img src="{{ asset(Storage::url($it->user_from->workers[0]->photo)) }}" alt="">
@@ -118,21 +118,28 @@
                                                                 <img src="{{ asset('images/default_man.jpg') }}" alt="">
                                                             @endif
                                                         @endif
+                                                       @else
+                                                            <img src="{{ asset('images/default_man.jpg') }}" alt="">
+                                                       @endif
                                                     @endif
 
                                                     @if ($type_message == 'output')
-                                                        @if ($it->user_from->is_worker)
-                                                            @if (isset($it->user_from->workers[0]->photo))
-                                                                <img src="{{ asset(Storage::url($it->user_from->workers[0]->photo)) }}" alt="">
+                                                        @if (isset($it->user_from->is_worker))
+                                                            @if ($it->user_from->is_worker)
+                                                                @if (isset($it->user_from->workers[0]->photo))
+                                                                    <img src="{{ asset(Storage::url($it->user_from->workers[0]->photo)) }}" alt="">
+                                                                @else
+                                                                    <img src="{{ asset('images/default_man.jpg') }}" alt="">
+                                                                @endif
                                                             @else
-                                                                <img src="{{ asset('images/default_man.jpg') }}" alt="">
+                                                                @if (isset($it->user_from->employers[0]->logo))
+                                                                    <img src="{{ asset(Storage::url($it->user_from->employers[0]->logo)) }}" alt="">
+                                                                @else
+                                                                    <img src="{{ asset('images/default_man.jpg') }}" alt="">
+                                                                @endif
                                                             @endif
                                                         @else
-                                                            @if (isset($it->user_from->employers[0]->logo))
-                                                                <img src="{{ asset(Storage::url($it->user_from->employers[0]->logo)) }}" alt="">
-                                                            @else
-                                                                <img src="{{ asset('images/default_man.jpg') }}" alt="">
-                                                            @endif
+                                                            <img src="{{ asset('images/default_man.jpg') }}" alt="">
                                                         @endif
                                                     @endif
                                                 </div>
