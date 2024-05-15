@@ -24,6 +24,6 @@ class infobloks extends Model
       один-ко-многим
     */
     public function model_dop_info() {
-        return $this->hasMany(dop_info::class, 'infoblok_id');
+        return $this->hasMany(Dop_info::class, 'infoblok_id');
     }
 }
