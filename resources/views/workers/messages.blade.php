@@ -71,6 +71,7 @@
                                             @endif
 
                                             <!-- Обновление исходящих сообщений - фотографии компании и работника -->
+                                            <!-- коммит 2 -->
                                             @if ($type_message == 'output')
                                                 @if ($it->user_from->is_worker)
                                                     @if (isset($it->user_from->workers[0]->photo))
