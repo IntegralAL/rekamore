@@ -103,10 +103,13 @@
                                                         <use xlink:href="{{ asset('images/sprite.svg#pic') }}"></use>
                                                     </svg>
 
+
                                                     @if ($type_message == 'input')
                                                         @if ($it->user_to->is_worker)
-                                                            @if (isset($it->user_to->workers->phote))
-                                                                <img src="{{ asset(Storage::url($it->user_to->workers->phote)) }}" alt="">
+                                                            @if (isset($it->user_to->workers->photo))
+                                                                <img src="{{ asset(Storage::url($it->user_to->workers->photo)) }}" alt="">
+                                                            @elseif(isset($it->user_to->file))
+                                                                <img src="{{ asset(Storage::url($it->user_to->file)) }}" alt="">
                                                             @else
                                                                 <img src="{{ asset('images/default_man.jpg') }}" alt="">
                                                             @endif
@@ -121,8 +124,8 @@
 
                                                     @if ($type_message == 'output')
                                                         @if ($it->user_from->is_worker)
-                                                            @if (isset($it->user_from->workers->phote))
-                                                                <img src="{{ asset(Storage::url($it->user_from->workers->phote)) }}" alt="">
+                                                            @if (isset($it->user_from->workers->photo))
+                                                                <img src="{{ asset(Storage::url($it->user_from->workers->photo)) }}" alt="">
                                                             @else
                                                                 <img src="{{ asset('images/default_man.jpg') }}" alt="">
                                                             @endif
