@@ -105,17 +105,15 @@
 
 
                                                     @if ($type_message == 'input')
-                                                        @if ($it->user_to->is_worker)
-                                                            @if (isset($it->user_to->workers->photo))
-                                                                <img src="{{ asset(Storage::url($it->user_to->workers->photo)) }}" alt="">
-                                                            @elseif(isset($it->user_to->file))
-                                                                <img src="{{ asset(Storage::url($it->user_to->file)) }}" alt="">
+                                                        @if ($it->user_from->is_worker)
+                                                            @if (isset($it->user_from->workers[0]->photo))
+                                                                <img src="{{ asset(Storage::url($it->user_from->workers[0]->photo)) }}" alt="">
                                                             @else
                                                                 <img src="{{ asset('images/default_man.jpg') }}" alt="">
                                                             @endif
                                                         @else
-                                                            @if (isset($it->user_to->employers->logo))
-                                                                <img src="{{ asset(Storage::url($it->user_to->employers->logo)) }}" alt="">
+                                                            @if (isset($it->user_from->employers[0]->logo))
+                                                                <img src="{{ asset(Storage::url($it->user_from->employers[0]->logo)) }}" alt="">
                                                             @else
                                                                 <img src="{{ asset('images/default_man.jpg') }}" alt="">
                                                             @endif
@@ -124,14 +122,14 @@
 
                                                     @if ($type_message == 'output')
                                                         @if ($it->user_from->is_worker)
-                                                            @if (isset($it->user_from->workers->photo))
-                                                                <img src="{{ asset(Storage::url($it->user_from->workers->photo)) }}" alt="">
+                                                            @if (isset($it->user_from->workers[0]->photo))
+                                                                <img src="{{ asset(Storage::url($it->user_from->workers[0]->photo)) }}" alt="">
                                                             @else
                                                                 <img src="{{ asset('images/default_man.jpg') }}" alt="">
                                                             @endif
                                                         @else
-                                                            @if (isset($it->user_from->employers->logo))
-                                                                <img src="{{ asset(Storage::url($it->user_from->employers->logo)) }}" alt="">
+                                                            @if (isset($it->user_from->employers[0]->logo))
+                                                                <img src="{{ asset(Storage::url($it->user_from->employers[0]->logo)) }}" alt="">
                                                             @else
                                                                 <img src="{{ asset('images/default_man.jpg') }}" alt="">
                                                             @endif
