@@ -59,7 +59,7 @@
                         </div>
                     </div>
 
-                    <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                    <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group" style="display:none">
                         <label class="form-group__label">Категория вакансии</label>
                         <div class="form-group__item">
                             <div class="select">
@@ -82,17 +82,15 @@
                         <div class="form-group__item">
                             <div class="select">
                                 <select class="js-select2" name="job_title_id" id="job_title_id">
-                                    @php $i = 1 @endphp
-                                    @if ($jobs->count())
-                                        @foreach($jobs as $j)
-                                            @if ($i == 1) <option selected> Выберите должность из списка</option>
-                                            @else
-                                                <option value="{{ $j->id }}">{{ $j->name }}</option>
-                                            @endif
-                                            @php $i++ @endphp
-                                        @endforeach
-                                    @endif
+                                    @php $i = 1;
+                                    @endphp
+                                    <option value="0"> Выберите должность из списка</option>
+                                    @foreach($jobs as $j)
+                                        <option value="{{ $j->id }}">{{ $j->name }}</option>
+                                        @php $i++ @endphp
+                                    @endforeach
                                 </select>
+
                                 @error('job_title_id')
                                 <span class="text-xs text-red-600 dark:text-red-400">
                                               {{ $message }}

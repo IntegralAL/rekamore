@@ -82,7 +82,11 @@ class MyServiceProvider extends ServiceProvider
             function($view){
                 $id = Auth::user();
                 $companies = Company::query()->limit(1)->get();
-                $jobs = Job_title::query()->where('is_remove', '=', '0')->get();
+                //$jobs = Job_title::query()->where('is_remove', '=', '0')->get();
+                $jobs = Job_title::query()->where('is_remove', '=', '0')->
+                where('is_bd', '=' , '0')->
+                OrderByDesc('sort')->OrderBy('name')->get();
+
                 $view->with(['UserId' => $id, 'companies' => $companies, 'jobs' => $jobs]);
             }
         );
@@ -116,8 +120,12 @@ class MyServiceProvider extends ServiceProvider
         $view_job_title = ['modals.register'];
         View::composer($view_job_title,
             function($view_job_title) {
+                //$Job_titles = Job_title::query()->where('is_remove', '=', '0')->
+                //                                    where('is_bd', '=' , '1')->get();
                 $Job_titles = Job_title::query()->where('is_remove', '=', '0')->
-                                                    where('is_bd', '=' , '1')->get();
+                where('is_bd', '=' , '1')->
+                OrderByDesc('sort')->OrderBy('name')->get();
+
                 $view_job_title->with(['Job_titles' => $Job_titles]);
             }
         );

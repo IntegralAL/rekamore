@@ -59,7 +59,7 @@
                         </div>
                     </div>
 
-                    <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                    <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group" style="display:none">
                         <label class="form-group__label">Категория должности</label>
                         <div class="form-group__item">
                             <div class="select">
@@ -81,6 +81,8 @@
                         <label class="form-group__label">Должность соискателя</label>
                         <div class="form-group__item">
                             <div class="select">
+                                <pre><? print_r($jobs123)?></pre>
+
                                 <select class="js-select2" name="job_title_id" id="job_title_id">
                                     @php $i = 1;
                                     @endphp

@@ -10,12 +10,12 @@
 
             $.ajax({
                 type: "GET",
-                url: "{{ route('employer.vacancy_list') }}",
-                data: "sort="+val_,
+                url: "{{ url()->current() }}",
+                data: "sort="+val_+"&search=@if ((isset($_GET['search']))&&(!empty($_GET['search']))){{$_GET['search']}}@endif",
                 success: function (data) {
                     console.log('Выбор сортировки');
                     console.log(data);
-                    history.pushState({}, '', "{{ route('employer.vacancy_list') }}?sort="+val_+"@if (isset($_GET['page']))&page={{ $_GET['page'] }}@endif");
+                    history.pushState({}, '', "{{ route('employer.vacancy_list') }}?search=@if ((isset($_GET['search']))&&(!empty($_GET['search']))){{$_GET['search']}}@endif"+"&sort="+val_+"@if (isset($_GET['page']))&page={{ $_GET['page'] }}@endif");
                     $('#main_ockar').html(data);
                 },
                 headers: {
@@ -54,8 +54,8 @@
                     <div class="cabinet__body-item">
                         <div class="cabinet__filters">
                             <div class="cabinet__filters-item">
-                                <form class="search">
-                                    <input type="search" class="input" placeholder="Поиск&hellip;" required>
+                                <form class="search" action="{{ url()->current() }}" method="GET">
+                                    <input type="search" name="search" class="input" placeholder="Поиск&hellip;" value="@if ((isset($_GET['search'])) && (!empty($_GET['search']))) {{ $_GET['search'] }}@endif">
                                     <button type="submit" class="button">Найти</button>
                                     <span>
                                             <svg>

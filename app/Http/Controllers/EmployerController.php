@@ -212,10 +212,17 @@ class EmployerController extends Controller
     // Список вакансий
     public function vacancy_list(Request $request) {
         $id = Auth()->user()->id;
+
+        //dd($request->all());
         $Employer = Employer::query()->where('user_id', $id)->first();
         $vacancy_list = Ad_employer::query()->with('jobs')->
                         with('jobs_code')->
                         where('employer_id', $Employer->id);
+
+        if (($request->has('search')) && (!empty($request->get('search')))) {
+            $search = $request->get('search');
+            $vacancy_list = $vacancy_list->where('name', 'LIKE', "%$search%");
+        }
 
         if ($request->get('sort')) {
             $sort = $request->get('sort');
@@ -742,8 +749,8 @@ class EmployerController extends Controller
     public function send_all_messages() {
         $id = Auth()->user()->id;
         $sending = Employer::query()->where('user_id', '=', "$id")->first();
-       
-		if ($sending->sending_is)
+
+        if ($sending->sending_is)
             return view('employers.send_all');
         else
             return view('employers.send_all_danger');
@@ -804,7 +811,11 @@ class EmployerController extends Controller
     // Избранные люди на корабль
     public function selected_people(Request $request) {
         $id = $request->get('id');
-        $favorite_people = Job_title::query()->Notbdif()->where('is_remove', '=', '0')->where('position_id', $id)->get();
+        $favorite_people = Job_title::query()->orderByDesc('sort')->OrderBy('name')->
+            where('is_remove', '=', '0')->
+            where('is_bd', '=', '0')->
+            where('position_id', $id)->
+            get();
         return view('favorite_people', compact('favorite_people'));
     }
 }
