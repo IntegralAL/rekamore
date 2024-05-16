@@ -106,7 +106,7 @@
                 @endif
 
                 <h1 class="thing__title">{{ $company[0]->name_company }}</h1>
-                <p class="thing__text">{!! $company[0]->text !!}</p>
+                <!--<p class="thing__text"> $company[0]->text !!}</p>-->
                 <div class="thing__buttons">
                     <button type="button" class="button">
                         <svg>

@@ -171,6 +171,7 @@ class WorkerController extends Controller
         $Query = $Query->get();
 
         $get_date = date('Y.m');
+
         $c = Static_worker::query()->where('year_month', '=', $get_date)
             ->where('user_id', '=', $worker->user_id)
             ->get();
@@ -252,8 +253,9 @@ class WorkerController extends Controller
         $Infoblocks = infobloks::query()->OrderBy('name')->get();
 
         $stat = Static_worker::query()->where('year_month', '=', $get_date)
-            ->where('user_id', '=', $Worker[0]->id)
+            ->where('user_id', '=', $id)
             ->get();
+
 
         // 10%
 
@@ -714,6 +716,12 @@ class WorkerController extends Controller
             $ad_employer = 0;
         }
 
+        if (isset($user1->id)) {
+            $sender = User_Model::query()->with('workers')->
+            with('employers')->
+            where('id', $user1->id)->first();
+        }
+
         if (isset($user2->id)) {
             $companion = User_Model::query()->with('workers')->
             with('employers')->
@@ -743,8 +751,6 @@ class WorkerController extends Controller
 
         //$ad_employer = null;
         //if (!is_null($id_vac)) $ad_employer = Ad_employer::query()->where('id', $id_vac)->first();
-        $sender = $user1;
-
 
         return view('workers.dialog', compact('companion', 'sender', 'Messages', 'ad_employer'));
     }
