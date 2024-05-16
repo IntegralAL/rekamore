@@ -149,7 +149,7 @@
                                             @if (!empty($it->email))
                                             <div>
                                                 Электронный адрес
-                                                <a href="emailto: {{ $it->email }}">{{ $it->email }}</a>
+                                                <a href="mailto: {{ $it->email }}">{{ $it->email }}</a>
                                             </div>
                                             @endif
                                             @if (!empty($it->city))
