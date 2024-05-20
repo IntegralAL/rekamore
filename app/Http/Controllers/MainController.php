@@ -264,7 +264,7 @@ class MainController extends Controller
                 case 'created_at_up': $Query = $Query->OrderBy('created_at')->orderBy('id'); break;
                 case 'created_at_down': $Query = $Query->orderByDesc('created_at')->orderBy('id'); break;
                 case 'default': $Query = $Query->orderBy('id')->orderby('updated_at'); break;
-                default: $Query = $Query->orderBy('id')->orderby('updated_at'); break;
+                default: $Query = $Query->orderbyDesc('updated_at')->orderBy('id'); break;
             }
        }
 
@@ -272,7 +272,7 @@ class MainController extends Controller
 
        $Query_count = $Query->count();
 
-       $Query = $Query->OrderBy('updated_at')->paginate(3);
+       $Query = $Query->OrderByDesc('updated_at')->paginate(3);
 
        $Reclama = reclame::query()->get();
 

@@ -233,7 +233,6 @@
                                         <tbody>
                                         @foreach($Query[0]->infobloks as $it)
                                                 <tr>
-                                                    <td>Документ:</td>
                                                     <td><b>{{ $it->name }}</b></td>
                                                     <td>
                                                         @if ($it->model_dop_info[0]->status == 0) Не указано

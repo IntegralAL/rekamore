@@ -83,7 +83,12 @@
                                             <svg>
                                                 <use xlink:href="{{ asset('images/sprite.svg#pic') }}"></use>
                                             </svg>
-                                            <img src="{{ asset('images/default_man.jpg') }}" alt="">
+                                            @if ((isset($companion->workers[0]->photo)) &&
+                                             (!empty($companion->workers[0]->photo)))
+                                                <img src="{{ asset(\Illuminate\Support\Facades\Storage::url($companion->workers[0]->photo)) }}" alt="">
+                                            @else
+                                                <img src="{{ asset('images/default_man.jpg') }}" alt="">
+                                            @endif
                                         </div>
                                         <div class="messages__item-text">
                                             <div>{{ $companion->surname." ".$companion->name_man." ".$companion->surname2." (".$companion->id.")" }} </div>
@@ -112,7 +117,12 @@
                                             <svg>
                                                 <use xlink:href="{{ asset('images/sprite.svg#pic') }}"></use>
                                             </svg>
-                                            <img src="{{ asset('images/default_man.jpg') }}" alt="">
+                                            @if ((isset($companion->employers[0]->logo)) &&
+                                               (!empty($companion->employers[0]->logo)))
+                                                <img src="{{ asset(\Illuminate\Support\Facades\Storage::url($companion->employers[0]->logo)) }}" alt="">
+                                            @else
+                                                <img src="{{ asset('images/default_man.jpg') }}" alt="">
+                                            @endif
                                         </div>
                                         <div class="messages__item-text">
                                             <div>{{ $companion->surname." ".$companion->name_man." ".$companion->surname2." (".$companion->id.")" }} </div>
@@ -139,7 +149,23 @@
                                                     <svg>
                                                         <use xlink:href="{{ asset('images/sprite.svg#pic') }}"></use>
                                                     </svg>
-                                                    <img src="{{ asset('images/default_man.jpg') }}" alt="">
+
+                                                    @if ($companion->is_worker)
+                                                        @if ((isset($companion->workers[0]->photo)) &&
+                                                            (!empty($companion->workers[0]->photo)))
+                                                            <img src="{{ asset(\Illuminate\Support\Facades\Storage::url($companion->workers[0]->photo)) }}" alt="">
+                                                        @else
+                                                            <img src="{{ asset('images/default_man.jpg') }}" alt="">
+                                                        @endif
+                                                    @else
+                                                        @if ((isset($companion->employers[0]->logo)) &&
+                                                        (!empty($companion->employers[0]->logo)))
+                                                            <img src="{{ asset(\Illuminate\Support\Facades\Storage::url($companion->employers[0]->logo)) }}" alt="">
+                                                        @else
+                                                            <img src="{{ asset('images/default_man.jpg') }}" alt="">
+                                                        @endif
+                                                    @endif
+
                                                 </div>
                                                 <div class="chatbox__item-body">
                                                     <div class="chatbox__item-text">{{ $it->text }}</div>
@@ -152,7 +178,23 @@
                                                     <svg>
                                                         <use xlink:href="{{ asset('images/sprite.svg#pic') }}"></use>
                                                     </svg>
-                                                    <img src="{{ asset('images/default_man.jpg') }}" alt="">
+
+                                                    @if ($sender->is_worker)
+                                                        @if ((isset($sender->workers[0]->photo)) &&
+                                                         (!empty($sender->workers[0]->photo)))
+                                                            <img src="{{ asset(\Illuminate\Support\Facades\Storage::url($sender->workers[0]->photo)) }}" alt="">
+                                                        @else
+                                                            <img src="{{ asset('images/default_man.jpg') }}" alt="">
+                                                        @endif
+                                                    @else
+                                                        @if ((isset($sender->employers[0]->logo)) &&
+                                                        (!empty($sender->employers[0]->logo)))
+                                                            <img src="{{ asset(\Illuminate\Support\Facades\Storage::url($sender->employers[0]->logo)) }}" alt="">
+                                                        @else
+                                                            <img src="{{ asset('images/default_man.jpg') }}" alt="">
+                                                        @endif
+                                                    @endif
+
                                                 </div>
                                                 <div class="chatbox__item-body">
                                                     <div class="chatbox__item-text">{{ $it->text }}</div>
