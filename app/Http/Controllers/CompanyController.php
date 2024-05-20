@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Ad_employer;
 use App\Models\Employer;
 use Illuminate\Http\Request;
 
@@ -52,6 +53,10 @@ class CompanyController extends Controller
 
         $title = $company[0]->name_company;
 
-        return view('info_company_new', compact('company', 'user_id', 'title'));
+        $ads = Ad_employer::query()->with('jobs')->with('jobs_code')->
+                                    OrderByDesc('id')->
+                                    where('employer_id', '=', $company[0]->id)->paginate(2);
+
+        return view('info_company_new', compact('company', 'user_id', 'title', 'ads'));
     }
 }

@@ -198,8 +198,7 @@
 
                         <div class="main__employer-page-body-item" data-body="2">
                             <div class="main__employer-page-two">
-                                @foreach ($company[0]->ads as $job)
-                                    @foreach ($job->ad_job as $item)
+                                @foreach ($ads as $job)
                                         <div class="main__employer-page-two-item">
                                             <div class="main__employer-page-two-item-toper">
                                                 @if (!empty($company[0]->logo))
@@ -208,30 +207,37 @@
                                                     <img src="{{ asset('images/default_ship.jpg') }}" alt="{{ $job->name }}">
                                                 @endif
                                                 <span>{{ $job->name }}</span>
+                                                <!--<span>Описание:
+                                                    $job->text !!}
+                                                </span>-->
                                             </div>
-                                            <div class="main__employer-page-two-item-title">{{ $item->flot }}</div>
+                                            <!--<div class="main__employer-page-two-item-title"> $item->flot }}</div>-->
                                             <div class="main__employer-page-two-item-text">
-                                                <div class="main__employer-page-two-item-text-name">
-                                                    {{ $item->job_title->name }}
-                                                </div>
-                                                <div class="main__employer-page-two-item-text-body">
-                                                    <p>Зарплата:{{ $item->min_salary }} - {{ $item->max_salary }}р + {{ $item->sytki }} суточные.</p>
-                                                    <p>Контракт: {{ $item->period }} мес.</p>
-                                                </div>
+                                                @if ((isset($job->jobs)) && ($job->jobs->count()))
+                                                    @foreach($job->jobs as $item)
+                                                    <a class="main__employer-page-two-item-text-name">
+                                                        {{ $item->name }}
+                                                    </a>
+                                                    @endforeach
+                                                @endif
+                                                <!--<div class="main__employer-page-two-item-text-body">
+                                                    <p>Зарплата: $item->min_salary }} -  $item->max_salary }}р + $item->sytki }} суточные.</p>
+                                                    <p>Контракт:  $item->period }} мес.</p>
+                                                </div>-->
                                             </div>
-                                            <div class="main__employer-page-two-item-text">
+                                            <!--<div class="main__employer-page-two-item-text">
                                                 <div class="main__employer-page-two-item-text-name">Район работы</div>
                                                 <div class="main__employer-page-two-item-text-body">
-                                                    <p>{{ $item->region }}</p>
+                                                    <p> $item->region }}</p>
                                                 </div>
                                             </div>
                                             <div class="main__employer-page-two-item-text">
                                                 <div class="main__employer-page-two-item-text-name">Посадка</div>
                                                 <div class="main__employer-page-two-item-text-body">
-                                                    <p> {{ $item->start }}</p>
-                                                    {!! $item->description !!}
+                                                    <p>  $item->start }}</p>
+                                                    !! $item->description !!}
                                                 </div>
-                                            </div>
+                                            </div>-->
                                             <div class="main__employer-page-two-item-text">
                                                 <div class="main__employer-page-two-item-text-name">Звонить по вопросам на:
                                                 </div>
@@ -247,12 +253,16 @@
                                                     <a href="mailto: {{ $job->email }}">{{ $job->email }}</a>
                                                 </div>
                                             </div>
+                                            @if ((isset($job->jobs)) && ($job->jobs->count()))
                                             <div class="main__employer-page-two-item-tags">
-                                                <span class="main__employer-page-two-item-tag">#{{ $item->job_title->name }}</span>
+                                                @foreach ($job->jobs as $item)
+                                                    <span class="main__employer-page-two-item-tag">#{{ $item->name }}</span>
+                                                @endforeach
                                             </div>
+                                            @endif
                                             <div class="main__employer-page-two-item-buttons">
 
-                                                    <button type="button" data-fancybox data-src="#send" data-vacancy="{{ $item->job_title->id }}" data-uid="{{ $user_id }}" data-tuid="{{ $company[0]->users->id }}"  data-options='{"touch":false,"autoFocus":false}'
+                                                    <button type="button" data-fancybox data-src="#send" data-vacancy="{{ $job->id }}" data-uid="{{ $user_id }}" data-tuid="{{ $company[0]->users->id }}"  data-options='{"touch":false,"autoFocus":false}'
                                                             class="button main__employer-page-two-item-button js_send_it_button">Оставить
                                                         отклик...</button>
 
@@ -269,8 +279,11 @@
                                                 </button>
                                             </div>
                                         </div>
-                                @endforeach
                             @endforeach
+
+                            <div style="margin-top: 20px">
+                                {{ $ads->onEachSide(0)->appends($_GET)->links('paginate') }}
+                            </div>
                             <!--<button type="button" class="button button_light button_more main__employer-page-two-more js-toggle js-parent-toggle">
                                     <span>Показать ещё</span>
                                     <span>Скрыть</span>

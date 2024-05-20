@@ -110,10 +110,10 @@
                                     </div>
                                 </div>
 
-                                <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                                <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group" style="display: none">
                                     <label class="form-group__label">Город посадки</label>
                                     <div class="form-group__item">
-                                        <input type="text" class="input" name="city" id="city" value="{{ old('city') ?? $ad_employer->city ?? '' }}" placeholder="Севастополь">
+                                        <input type="text" class="input" name="city" id="city" value="{{ old('city') ?? $ad_employer->city ?? 'Не указан' }}" placeholder="Севастополь">
                                         @error('city')
                                         <span class="text-xs text-red-600">
                                           {{ $message }}
@@ -146,6 +146,33 @@
                                     </div>
                                 </div>-->
 
+                                <!--foreach ($ad_employer->jobs_code as $it_um)
+                                    <pre> print_r($it_um) }}</pre>
+                                endforeach-->
+                                <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                                    <label class="form-group__label">Редактирование должностей</label>
+                                    <div class="form-group__item">
+                                        <div class="select">
+                                            <select class="js-select2" name="job_title_id[]" id="job_title_id[]" multiple="multiple">
+                                                @php $i = 1 @endphp
+                                                @if ($jobs->count())
+                                                    @foreach($jobs as $it)
+                                                        @php $selected = false; @endphp
+                                                            @foreach ($ad_employer->jobs_code as $it_um)
+                                                            @if (isset($it_um->job_title_id))
+                                                                    @if ($it_um->job_title_id == $it->id))
+                                                                        @php $selected = true; @endphp
+                                                                    @endif
+                                                            @endif
+                                                            @endforeach
+                                                        <option value="{{ $it->id }}" @if ($selected) selected @endif>{{ $it->name }}</option>
+                                                    @endforeach
+                                                @endif
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
                                 <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                     <label class="form-group__label">Описание вакансии</label>
                                     <div class="form-group__item">
@@ -158,24 +185,24 @@
                                     </div>
                                 </div>
 
-                                <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
+                                <!--<div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                     <h4 class="form-group__label">Редактирование должностей</h4>
                                     <div class="form-group__item">
-                                        <a href="{{ route('employer.add_job_in_vac', ['ad_employer' => $ad_employer->id]) }}" class="button">Добавить</a>
+                                        <a href=" route('employer.add_job_in_vac', ['ad_employer' => $ad_employer->id]) }}" class="button">Добавить</a>
 
-                                        @if ($ad_employer->jobs->count())
-                                            @foreach ($ad_employer->jobs as $key => $it_um)
-                                                <p>@if (isset($ad_employer->jobs_code[$key]))
-                                                        <a href="{{ route('employer.edit_job_in_vac', ['ad_job' => $ad_employer->jobs_code[$key]->id, 'ad_employer' => $ad_employer->id, 'job_title_id' => $it_um->id]) }}" style="text-decoration: underline">{{$it_um->name}}</a>
-                                                        <a href="{{ route('employer.delete_job_in_vac', ['ad_job' => $ad_employer->jobs_code[$key]->id]) }}" style="text-decoration: underline">(Del)</a>
-                                                    @endif
+                                        if ($ad_employer->jobs->count())
+                                            foreach ($ad_employer->jobs as $key => $it_um)
+                                                <p>if (isset($ad_employer->jobs_code[$key]))
+                                                        <a href=" route('employer.edit_job_in_vac', ['ad_job' => $ad_employer->jobs_code[$key]->id, 'ad_employer' => $ad_employer->id, 'job_title_id' => $it_um->id]) }}" style="text-decoration: underline">$it_um->name}}</a>
+                                                        <a href=" route('employer.delete_job_in_vac', ['ad_job' => $ad_employer->jobs_code[$key]->id]) }}" style="text-decoration: underline">(Del)</a>
+                                                    endif
                                                 </p>
-                                            @endforeach
-                                        @else
+                                            endforeach
+                                        else
                                             Нет связанных <br> с вакансией должностей
-                                        @endif
+                                        endif
                                     </div>
-                                </div>
+                                </div>-->
                             </div>
 
                         <a class="button cabinet__submit" href="{{ route('employer.vacancy_list') }}">Назад</a>

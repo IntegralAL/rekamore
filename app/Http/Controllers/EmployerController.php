@@ -164,18 +164,15 @@ class EmployerController extends Controller
 
         if (Auth()->user()->is_public) {
             $categories = Category::query()->active()->get();
-
             $jobs = Job_title::query()->orderByDesc('sort')->OrderBy('name')->
                     where('is_remove', '=', '0')->
                     where('is_bd', '=', '0')->
                     get();
             $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
-
             WhereHas('users',
                 function (Builder $query) use ($id) {
                     $query->Where('id', $id);
                 })->get();
-
             return view('employers.add_vacancy', compact('Employer', 'jobs', 'categories'));
         } else {
             return redirect()->route('employer.cabinet_vacancie_danger');
@@ -249,18 +246,19 @@ class EmployerController extends Controller
     public function vacancy_edit(Ad_employer $ad_employer) {
         $id = Auth()->user()->id;
         $Positions = Category::query()->where('is_remove', '=', '0')->get();
-        $jobs = Job_title::query()->OrderBy('name')->
-            where('is_remove', 0)->where('is_bd', '=' , '0')->get();
+        $jobs = Job_title::query()->orderByDesc('sort')->OrderBy('name')->
+            where('is_remove', '=', '0')->
+            where('is_bd', '=', '0')->get();
 
-        $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
-                                    where('user_id', $id)->first();
-
+        $Employer = Employer::query()->with('users')->with('ads')->
+                                       with('flots')->where('user_id', $id)->first();
         return view('employers.edit_vacancy', compact('ad_employer', 'Positions','Employer', 'jobs'));
     }
 
     // Сохранение-редактирование записи
     public function vacancy_save_me(VacancyRequestEdit $request, Ad_employer $ad_employer) {
         $params = $request->all();
+        $params_job["job_title_id"] = $params['job_title_id'];
 
         //$jobs['flot'] = $params['flot'];
         //$jobs['job_title_id'] = $params['job_title_id'];
@@ -268,6 +266,7 @@ class EmployerController extends Controller
         //unset($params['job_title_id']);
 
         $ad_employer->update($params);
+        $ad_employer->jobs()->sync($request->get('job_title_id'));
 
         //$job_ = Ad_jobs::query()->where('job_title_id', $jobs['job_title_id'])->
         //                      where('ad_employer_id', $ad_employer->id)->first();
