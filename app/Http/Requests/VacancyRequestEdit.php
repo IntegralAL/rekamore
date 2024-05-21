@@ -26,7 +26,7 @@ class VacancyRequestEdit extends FormRequest
                 'max:255',
             ],
 
-            'category_id' => [
+           /* 'category_id' => [
                 'numeric',
                 'min:0',
                 'max:9999999',
@@ -63,9 +63,9 @@ class VacancyRequestEdit extends FormRequest
             'city' => [
                 'min:3',
                 'max:255',
-            ],
+            ],*/
 
-            'job_title_id' => [
+            'job_title_id[]' => [
                 'numeric',
                 'min:1',
                 'max:9999999'
@@ -78,7 +78,7 @@ class VacancyRequestEdit extends FormRequest
                 'min:3',
                 'max:255',
             ],
-
+            /*
             'category_id' => [
                 'numeric',
                 'min:0',
@@ -93,7 +93,8 @@ class VacancyRequestEdit extends FormRequest
             'email' => [
                 'min:3',
                 'max:255',
-            ],];
+            ],*/
+        ];
     }
 
     public function messages() {

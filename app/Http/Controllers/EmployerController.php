@@ -264,7 +264,7 @@ class EmployerController extends Controller
         //$jobs['job_title_id'] = $params['job_title_id'];
         //$titles['position_id'] = $params['position_id'];
         //unset($params['job_title_id']);
-
+        //dd($params);
         $ad_employer->update($params);
         $ad_employer->jobs()->sync($request->get('job_title_id'));
 

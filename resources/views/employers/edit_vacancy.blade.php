@@ -49,7 +49,7 @@
 
                 </div>
 
-                <form class="cabinet__body" action="{{ route('employer.vacancy_save_me', ['ad_employer' => $Employer->id]) }}" method="POST">
+                <form class="cabinet__body" action="{{ route('employer.vacancy_save_me', ['ad_employer' => $ad_employer->id]) }}" method="POST">
                     @csrf
                     <input type="hidden" name="employer_id" value="{{ $Employer->id }}"/>
                     <div class="cabinet__body-item">
