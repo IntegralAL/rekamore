@@ -15,7 +15,9 @@ class InfoBloksController extends Controller
      */
     public function index()
     {
-        $infobloks = infobloks::query()->active()->orderByDesc('sort')->orderBy('name')->paginate(15);
+        $infobloks = infobloks::query()->
+        //active()->
+        orderByDesc('sort')->orderBy('name')->paginate(15);
         return view('admin.infobloks.index', compact('infobloks'));
     }
 
@@ -84,7 +86,7 @@ class InfoBloksController extends Controller
      */
     public function destroy(infobloks $infoblok)
     {
-        $infoblok->update(['is_remove' => 1]);
+        $infoblok->delete(); //  update(['is_remove' => 1]);
         return redirect()->route('admin.infobloks.index');
     }
 }

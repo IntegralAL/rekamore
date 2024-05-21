@@ -198,6 +198,7 @@ Route::group([
 
     // кабинет - пользователи
     Route::get('users', [UsersController::class, 'index'])->name('users');
+    Route::get('user-delete/{user}', [UsersController::class, 'user_delete'])->name('user_delete');
 
     // кабинет - пользователи
     Route::get('admin-users', [AdminController::class, 'index_admin'])->name('admin-users');

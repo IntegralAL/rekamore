@@ -62,6 +62,7 @@
                     <th class="px-4 py-3 text-xs">Админ</th>
                     <th class="px-4 py-3 text-xs">Менеджер</th>
                     <th class="px-4 py-3 text-xs">Дата регист.</th>
+                    <th class="px-4 py-3 text-xs">Удаление</th>
                 </tr>
                 </thead>
                 <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
@@ -110,6 +111,10 @@
 
                     <td class="px-4 py-3 text-xs">
                         {{ date('d.m.Y', strtotime($user->created_at)) }}
+                    </td>
+
+                    <td class="px-4 py-3 text-xs">
+                        <a href="{{ route('admin.user_delete', ['user' => $user->id]) }}">Del</a>
                     </td>
                 </tr>
                 @endforeach

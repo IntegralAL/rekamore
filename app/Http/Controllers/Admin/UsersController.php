@@ -45,6 +45,12 @@ class UsersController extends Controller
         }
     }
 
+    public function user_delete(User $user) {
+        $id = $user->delete();
+
+        return redirect()->route('admin.users')->with('Пользователь был удален из системы');
+    }
+
     public function index_bd(Request $request) {
         $title = 'Админка - Пользователи базы данных';
 
