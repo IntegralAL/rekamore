@@ -208,19 +208,19 @@
                                                     <img src="{{ asset('images/default_ship.jpg') }}" alt="{{ $job->name }}">
                                                 @endif
                                                 <span>{{ $job->name }}</span>
-                                                <!--<span>Описание:
-                                                    $job->text !!}
-                                                </span>-->
                                             </div>
                                             <!--<div class="main__employer-page-two-item-title"> $item->flot }}</div>-->
                                             <div class="main__employer-page-two-item-text">
-                                                @if ((isset($job->jobs)) && ($job->jobs->count()))
-                                                    @foreach($job->jobs as $item)
+                                                <span>Описание:
+                                                   {!!  $job->text !!}
+                                                </span>
+                                                <!--if ((isset($job->jobs)) && ($job->jobs->count()))
+                                                    foreach($job->jobs as $item)
                                                     <a class="main__employer-page-two-item-text-name">
-                                                        {{ $item->name }}
+                                                         $item->name }}
                                                     </a>
-                                                    @endforeach
-                                                @endif
+                                                    endforeach
+                                                endif-->
                                                 <!--<div class="main__employer-page-two-item-text-body">
                                                     <p>Зарплата: $item->min_salary }} -  $item->max_salary }}р + $item->sytki }} суточные.</p>
                                                     <p>Контракт:  $item->period }} мес.</p>
@@ -239,11 +239,12 @@
                                                     !! $item->description !!}
                                                 </div>
                                             </div>-->
-                                            <div class="main__employer-page-two-item-text">
+
+                                            <!--<div class="main__employer-page-two-item-text">
                                                 <div class="main__employer-page-two-item-text-name">Звонить по вопросам на:
                                                 </div>
                                                 <div class="main__employer-page-two-item-text-body">
-                                                    <a href="tel:{{ $job->telephone }}">{{ $job->telephone }}</a>
+                                                    <a href="tel: $job->telephone }}"> $job->telephone }}</a>
                                                 </div>
                                             </div>
                                             <div class="main__employer-page-two-item-text">
@@ -251,9 +252,10 @@
                                                     почту:
                                                 </div>
                                                 <div class="main__employer-page-two-item-text-body">
-                                                    <a href="mailto: {{ $job->email }}">{{ $job->email }}</a>
+                                                    <a href="mailto:  $job->email }}"> $job->email }}</a>
                                                 </div>
-                                            </div>
+                                            </div>-->
+
                                             @if ((isset($job->jobs)) && ($job->jobs->count()))
                                             <div class="main__employer-page-two-item-tags">
                                                 @foreach ($job->jobs as $item)
