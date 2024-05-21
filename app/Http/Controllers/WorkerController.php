@@ -172,6 +172,8 @@ class WorkerController extends Controller
 
         $get_date = date('Y.m');
 
+        $infoblocks = infobloks::query()->get();
+
         $c = Static_worker::query()->where('year_month', '=', $get_date)
             ->where('user_id', '=', $worker->user_id)
             ->get();
@@ -187,11 +189,12 @@ class WorkerController extends Controller
             $crt->user_id = $worker->user_id;
             $status = $crt->save();
         }
+
         $stat = Static_worker::query()->where('year_month', '=', $get_date)
             ->where('user_id', '=', $worker->user_id)
             ->get();
 
-        return view('worker', compact('Query', 'status_work', 'idiot', 'stat'));
+        return view('worker', compact('Query', 'infoblocks', 'status_work', 'idiot', 'stat'));
     }
 
     // скачать анкету соискателя

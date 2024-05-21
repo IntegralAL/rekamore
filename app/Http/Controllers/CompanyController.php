@@ -48,6 +48,7 @@ class CompanyController extends Controller
         } else {
             $user_id = 0;
         }
+
         $company = Employer::with('ads')->with('flots')->with('users')
                             ->where('id', '=', $company->id)->get();
 

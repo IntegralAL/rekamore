@@ -226,25 +226,41 @@
                     <div class="main__spoiler">
                         <button type="button" class="main__spoiler-toper js-toggle">Дополнительные документы</button>
                         <div class="main__spoiler-body">
+                            @if ($infoblocks->count())
+                                <table class="main__table">
+                                    <tbody>
+                                    @foreach ($infoblocks as $info)
+                                        @php $finder = false; @endphp
+                                        @if (isset($Query[0]->infobloks))
+                                            @if ($Query[0]->infobloks->count())
 
-                            @if (isset($Query[0]->infobloks))
-                                @if ($Query[0]->infobloks->count())
-                                    <table class="main__table">
-                                        <tbody>
-                                        @foreach($Query[0]->infobloks as $it)
-                                                <tr>
-                                                    <td><b>{{ $it->name }}</b></td>
-                                                    <td>
-                                                        @if ($it->model_dop_info[0]->status == 0) Не указано
-                                                        @elseif($it->model_dop_info[0]->status==1) В наличии
-                                                        @else Отсутствует
-                                                        @endif
-                                                    </td>
-                                                </tr>
-                                        @endforeach
-                                        </tbody>
-                                    </table>
-                                @endif
+                                                @foreach($Query[0]->infobloks as $it)
+                                                    @if ($info->id == $it->id)
+                                                        <tr>
+                                                            <td><b>{{ $it->name }}</b></td>
+                                                            <td>
+                                                                @if ($it->model_dop_info[0]->status == 0) Не указано
+                                                                @elseif($it->model_dop_info[0]->status==1) В наличии
+                                                                @else Отсутствует
+                                                                @endif
+                                                            </td>
+                                                        </tr>
+                                                        @php $finder = true; @endphp
+                                                    @endif
+                                                @endforeach
+                                            @endif
+                                        @endif
+                                        @if (!$finder)
+                                            <tr>
+                                                <td><b>{{ $info->name }}</b></td>
+                                                <td>
+                                                    Не указано
+                                                </td>
+                                            </tr>
+                                        @endif
+                                    @endforeach
+                                    </tbody>
+                                </table>
                             @endif
                         </div>
                     </div>

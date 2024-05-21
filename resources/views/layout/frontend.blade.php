@@ -105,11 +105,14 @@
                                     </svg></span>
                         </button>
                         <div>
+                            <a data-fancybox data-src="#reg" data-options='{"touch":false,"autoFocus":false}'>Регистрация</a>
                             <a href="{{ route('vacancies') }}">Вакансии</a>
-                            <a href="{{ route('page', ['pages' => "Usloviya-razmescheniya"]) }}">Условия размещения</a>
+                            <!--<a href=" route('page', ['pages' => "Usloviya-razmescheniya"]) }}">Условия размещения</a>-->
                             <a href="{{ route('education') }}">Образование</a>
                             <a href="{{ route('news') }}">Новости</a>
-                            <a href="{{ route('contacts') }}">Контакты</a>
+                            <a href="{{ $companies[0]->telegram }}">Телеграм</a>
+                            <a href="{{ $companies[0]->vkontact }}">ВКонтакте</a>
+                            <!--<a href=" route('contacts') }}">Контакты</a>-->
                             <a href="{{ route('page', ['pages' => "Publichnaya-oferta-soiskatelyam"]) }}">Публичная оферта</a>
                         </div>
                     </div>
@@ -121,11 +124,15 @@
                                     </svg></span>
                         </button>
                         <div>
-                            <a href="{{ route('register') }}">Регистрация</a>
+                            <a data-fancybox data-src="#reg" data-options='{"touch":false,"autoFocus":false}'>Регистрация</a>
+                            <!--<a href=" route('register') }}">Регистрация</a>-->
                             <a href="{{ route('bd_resume') }}">База резюме</a>
-                            <a href="{{ route('page', ['pages' => "Stoimost-razmescheniya"]) }}">Стоимость размещения</a>
-                            <a href="{{ route('page', ['pages' => "Instrukcii"]) }}">Инструкции</a>
-                            <a href="{{ route('page', ['pages' => "Effektivnost-obyavleniya"]) }}">Эффективность объявления</a>
+                            <a href="{{ route('page', ['pages' => "Usloviya-razmescheniya"]) }}">Условия размещения</a>
+                            <!--<a href=" route('page', ['pages' => "Stoimost-razmescheniya"]) }}">Стоимость размещения</a>-->
+                            <!--<a href=" route('page', ['pages' => "Instrukcii"]) }}">Инструкции</a>-->
+                            <!--<a href=" route('page', ['pages' => "Effektivnost-obyavleniya"]) }}">Эффективность объявления</a>-->
+                            <a href="{{ $companies[0]->telegram }}">Телеграм</a>
+                            <a href="{{ $companies[0]->vkontact }}">ВКонтакте</a>
                             <a href="{{ route('page', ['pages' => "Publichnaya-oferta-rabotodatelyam"]) }}">Публичная оферта</a>
                         </div>
                     </div>
@@ -176,22 +183,29 @@
                     <div class="footer__main-col">
                         <div class="footer__main-title">Соискателям</div>
                         <nav>
+                            <a data-fancybox data-src="#reg" data-options='{"touch":false,"autoFocus":false}'>Регистрация</a>
                             <a href="{{ route('vacancies') }}">Вакансии</a>
-                            <a href="{{ route('page', ['pages' => "Usloviya-razmescheniya"]) }}">Условия размещения</a>
+                            <!--<a href=" route('page', ['pages' => "Usloviya-razmescheniya"]) }}">Условия размещения</a>-->
                             <a href="{{ route('education') }}">Образование</a>
                             <a href="{{ route('news') }}">Новости</a>
-                            <a href="{{ route('contacts') }}">Контакты</a>
+                            <!--<a href=" route('contacts') }}">Контакты</a>-->
+                            <a href="{{ $companies[0]->telegram }}">Телеграм</a>
+                            <a href="{{ $companies[0]->vkontact }}">ВКонтакте</a>
                             <a href="{{ route('page', ['pages' => "Publichnaya-oferta-soiskatelyam"]) }}">Публичная оферта</a>
                         </nav>
                     </div>
                     <div class="footer__main-col">
                         <div class="footer__main-title">Работодателям</div>
                         <nav>
-                            <a href="{{ route('register') }}">Регистрация</a>
+                            <a data-fancybox data-src="#reg" data-options='{"touch":false,"autoFocus":false}'>Регистрация</a>
+                            <!--<a href=" route('register') }}">Регистрация</a>-->
                             <a href="{{ route('bd_resume') }}">База резюме</a>
-                            <a href="{{ route('page', ['pages' => "Stoimost-razmescheniya"]) }}">Стоимость размещения</a>
-                            <a href="{{ route('page', ['pages' => "Instrukcii"]) }}">Инструкции</a>
-                            <a href="{{ route('page', ['pages' => "Effektivnost-obyavleniya"]) }}">Эффективность объявления</a>
+                            <a href="{{ route('page', ['pages' => "Usloviya-razmescheniya"]) }}">Условия размещения</a>
+                            <!--<a href=" route('page', ['pages' => "Stoimost-razmescheniya"]) }}">Стоимость размещения</a>-->
+                            <!--<a href=" route('page', ['pages' => "Instrukcii"]) }}">Инструкции</a>-->
+                            <!--<a href=" route('page', ['pages' => "Effektivnost-obyavleniya"]) }}">Эффективность объявления</a>-->
+                            <a href="{{ $companies[0]->telegram }}">Телеграм</a>
+                            <a href="{{ $companies[0]->vkontact }}">ВКонтакте</a>
                             <a href="{{ route('page', ['pages' => "Publichnaya-oferta-rabotodatelyam"]) }}">Публичная оферта</a>
                         </nav>
                     </div>
