@@ -211,16 +211,16 @@
                                             </div>
                                             <!--<div class="main__employer-page-two-item-title"> $item->flot }}</div>-->
                                             <div class="main__employer-page-two-item-text">
+                                                @if ((isset($job->jobs)) && ($job->jobs->count()))
+                                                    @foreach($job->jobs as $item)
+                                                    <a class="main__employer-page-two-item-text-name">
+                                                        {{ $item->name }}
+                                                    </a>
+                                                    @endforeach
+                                                @endif
                                                 <span>Описание:
                                                    {!!  $job->text !!}
                                                 </span>
-                                                <!--if ((isset($job->jobs)) && ($job->jobs->count()))
-                                                    foreach($job->jobs as $item)
-                                                    <a class="main__employer-page-two-item-text-name">
-                                                         $item->name }}
-                                                    </a>
-                                                    endforeach
-                                                endif-->
                                                 <!--<div class="main__employer-page-two-item-text-body">
                                                     <p>Зарплата: $item->min_salary }} -  $item->max_salary }}р + $item->sytki }} суточные.</p>
                                                     <p>Контракт:  $item->period }} мес.</p>
