@@ -76,7 +76,9 @@
                                                 <div class="main__employer-page-two-item-text-links">
                                                     @if (isset($Q->jobs))
                                                         @foreach ($Q->jobs as $key => $j)
-                                                            <a>“{{ $j->name }}” – з/п от @if (isset($Q->jobs_code[$key]->min_salary)) {{ $Q->jobs_code[$key]->min_salary }} @endif - @if (isset($Q->jobs_code[$key]->max_salary)) {{ $Q->jobs_code[$key]->max_salary }} @endif рублей (на руки)</a>
+                                                            <a>“{{ $j->name }}”
+                                                                <!--– з/п от if (isset($Q->jobs_code[$key]->min_salary)) { $Q->jobs_code[$key]->min_salary }} endif - if (isset($Q->jobs_code[$key]->max_salary)) { $Q->jobs_code[$key]->max_salary }} endif рублей (на руки)-->
+                                                            </a>
                                                         @endforeach
                                                     @endif
                                                 </div>
@@ -87,24 +89,24 @@
                                                     {!! $Q->text !!}
                                                 </div>
                                             </div>
-                                            <div class="main__employer-page-two-item-text">
+                                            <!--<div class="main__employer-page-two-item-text">
                                                 <div class="main__employer-page-two-item-text-name">Наши ожидания:</div>
                                                 <div class="main__employer-page-two-item-text-body">
-                                                    {!! $Q->description !!}
+                                                    !! $Q->description !!}
                                                 </div>
                                             </div>
                                             <div class="main__employer-page-two-item-text">
                                                 <div class="main__employer-page-two-item-text-name">Резюме направляйте на почту:</div>
                                                 <div class="main__employer-page-two-item-text-body">
-                                                    {!! $Q->contacts_emails !!}
+                                                    !! $Q->contacts_emails !!}
                                                 </div>
                                             </div>
                                             <div class="main__employer-page-two-item-text">
                                                 <div class="main__employer-page-two-item-text-name">Или звоните:</div>
                                                 <div class="main__employer-page-two-item-text-body">
-                                                    {!! $Q->contacts_telephones !!}
+                                                    !! $Q->contacts_telephones !!}
                                                 </div>
-                                            </div>
+                                            </div>-->
                                             <div class="main__employer-page-two-item-tags">
                                                 @if (isset($Q->jobs))
                                                     @foreach ($Q->jobs as $key => $j)
