@@ -1,6 +1,33 @@
 @extends('layout.admin', ['title' => 'Админка - Справочник Должности'])
 
 @section('script')
+    <script>
+        console.log('Test system');
+        $(document).on('change', '#sort_ajax', function() {
+            var this_ = $(this);
+            var val_ = this_.val();
+            console.log('sort items '+val_);
+
+            $.ajax({
+                type: "GET",
+                url: "{{ url()->current() }}",
+                data: "sort="+val_+"&search=@if ((isset($_GET['search']))&&(!empty($_GET['search']))){{$_GET['search']}}@endif",
+                success: function (data) {
+                    console.log('Выбор сортировки');
+                    console.log(data);
+                    history.pushState({}, '', "{{ route('employer.vacancy_list') }}?search=@if ((isset($_GET['search']))&&(!empty($_GET['search']))){{$_GET['search']}}@endif"+"&sort="+val_+"@if (isset($_GET['page']))&page={{ $_GET['page'] }}@endif");
+                    $('#main_ockar').html(data);
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                error: function (data) {
+                    data = JSON.stringify(data);
+                    console.log('Error: ' + data);
+                }
+            });
+        });
+    </script>
 @endsection
 
 @section('search')
@@ -20,7 +47,7 @@
                     <th class="px-4 py-3">Родитель</th>
                     <th class="px-4 py-3">Должность</th>
                     <th class="px-4 py-3">Видимость</th>
-                    <th class="px-4 py-3">Сортировка</th>
+                    <th class="px-4 py-3"><a id="sort_jobs" name="sort_jobs" @if(isset($_GET['sort']))  @if($_GET['sort']=='up') href="?sort=down" @else href="?sort=up" @endif  @else href="?sort=down" @endif>Сортировка ↑↓</a></th>
                     <th class="px-4 py-3">Дата создания</th>
                     <th class="px-4 py-3">Изменить</th>
                 </tr>

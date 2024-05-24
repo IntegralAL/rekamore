@@ -16,6 +16,11 @@
                 @endif
                 <h1 class="thing__title">{{ $page->name }}</h1>
                 <p class="thing__text">{!! $page->anons !!}</p>
+                @if ($slug == 'Usloviya-razmescheniya')
+                <div class="thing__buttons">
+                    <a href="{{ route('shipping_companies') }}" class="button">Список компаний</a>
+                </div>
+                @endif
             </div>
         </div>
     </section>

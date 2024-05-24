@@ -98,7 +98,11 @@
                             {{$answer->id}}
                         </td>
                         <td class="px-4 py-3">
-                            {{$answer->employer->name_company}}
+                            @if (isset($answer->employer->name_company))
+                                {{$answer->employer->name_company}}
+                            @else
+                                Не определено
+                            @endif
                         </td>
                         <td class="px-4 py-3">
                             {{$answer->user->name}}

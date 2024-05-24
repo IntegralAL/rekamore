@@ -67,11 +67,13 @@
                             <div class="cabinet__filters-item">
                                 <div class="select">
                                     <select class="js-select2" id="sort_ajax" name="sort_ajax">
-                                        <option value="default">Сортировка (по умолчанию)</option>
-                                        <option value="name_up">По имени (возрастание)</option>
+                                        <option value="default" @if (isset($_GET['sort']) && ($_GET['sort'] == 'default')) selected @endif>От новых к старым (по умолчанию)</option>
+                                        <option value="public" @if (isset($_GET['sort']) && ($_GET['sort'] == 'public')) selected @endif>Опубликовано</option>
+                                        <option value="nopublic" @if (isset($_GET['sort']) && ($_GET['sort'] == 'nopublic')) selected @endif>Не опубликовано</option>
+                                        <!--<option value="name_up">По имени (возрастание)</option>
                                         <option value="name_down">По имени (убывание)</option>
                                         <option value="created_at_up">По дате (возрастание)</option>
-                                        <option value="created_at_down">По дате (убывание)</option>
+                                        <option value="created_at_down">По дате (убывание)</option>-->
                                     </select>
                                 </div>
                             </div>

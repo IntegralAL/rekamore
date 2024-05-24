@@ -16,8 +16,9 @@ class PagesController extends Controller
 {
     public function pages(pages $pages) {
        $page = pages::query()->where('slug', $pages->slug)->first();
+       $slug = $pages->slug;
 
-       return view('pages', compact('page'));
+       return view('pages', compact('page', 'slug'));
     }
 
     public function form_feedback(RequestSendAdmin $request){
