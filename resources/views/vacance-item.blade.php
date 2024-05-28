@@ -110,19 +110,19 @@
 
             @foreach ($Query as $Q)
             <div class="main__vacancies-item-page main__employer-page-two-item">
-                <div class="main__employer-page-two-item-text">
+                <!--<div class="main__employer-page-two-item-text">
                     <div class="main__employer-page-two-item-text-name">Судоходная компания ведет набор
                         специалистов на следующие должности:</div>
                     <div class="main__employer-page-two-item-text-links">
-                        @if (isset($Q->jobs))
-                            @foreach ($Q->jobs as $key => $j)
-                                <a>“{{ $j->name }}”
-                                    <!--– з/п от if (isset($Q->jobs_code[$key]->min_salary)) { $Q->jobs_code[$key]->min_salary }} endif - if (isset($Q->jobs_code[$key]->max_salary)) { $Q->jobs_code[$key]->max_salary }} endif рублей (на руки)-->
-                                </a>
-                            @endforeach
-                        @endif
+                        if (isset($Q->jobs))
+                            foreach ($Q->jobs as $key => $j)
+                                <a>“{ $j->name }}”
+                                    <!-- з/п от if (isset($Q->jobs_code[$key]->min_salary)) { $Q->jobs_code[$key]->min_salary }} endif - if (isset($Q->jobs_code[$key]->max_salary)) { $Q->jobs_code[$key]->max_salary }} endif рублей (на руки)-->
+                                <!--</a>
+                            endforeach
+                        endif
                     </div>
-                </div>
+                </div>-->
                 <div class="main__employer-page-two-item-text">
                     <div class="main__employer-page-two-item-text-name">Мы предлагаем:</div>
                     <div class="main__employer-page-two-item-text-body">
@@ -186,7 +186,7 @@
 
             @endforeach
 
-        </div> <a href="{{ redirect()->back()->getTargetUrl() }}" class="back">
+         <a href="{{ redirect()->back()->getTargetUrl() }}" class="back">
                     <svg>
                         <use xlink:href="{{ asset('images/sprite.svg#back') }}"></use>
                     </svg>
@@ -194,6 +194,7 @@
                         Вернуться к списку вакансий
                 </span>
                 </a>
+        </div>
     </main>
     </div>
 @endsection

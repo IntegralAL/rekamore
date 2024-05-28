@@ -36,19 +36,23 @@
             @else
                 <img src="{{ asset('images/default_ship.jpg') }}" alt="{{ $Rec->title }}" class="main__vacancies-thing-pic">
             @endif
-            <span>@if (!empty($Q->name)) {{ $Q->name }} @endif</span>
+            <span>@if (isset($Q->employer->name_company)) {{ $Q->employer->name_company }} @else Не определена @endif</span>
         </div>
 
         <div class="main__employer-page-two-item-text">
-            <div class="main__employer-page-two-item-text-name">Судоходная компания ведет набор
-                специалистов на следующие должности:</div>
-            <div class="main__employer-page-two-item-text-links">
-                @if (isset($Q->jobs))
-                    @foreach ($Q->jobs as $key => $j)
-                        <a>“{{ $j->name }}” – з/п от @if (isset($Q->jobs_code[$key]->min_salary)) {{ $Q->jobs_code[$key]->min_salary }} @endif - @if (isset($Q->jobs_code[$key]->max_salary)) {{ $Q->jobs_code[$key]->max_salary }} @endif рублей (на руки)</a>
-                    @endforeach
-                @endif
+            <div class="main__employer-page-two-item-text-name">
+                <h3>@if (!empty($Q->name)) {{ $Q->name }}@else Не указано @endif </h3>
             </div>
+            <!--Судоходная компания ведет набор
+            специалистов на следующие должности:</div>
+        <div class="main__employer-page-two-item-text-links">
+        if (isset($Q->jobs))
+            foreach ($Q->jobs as $key => $j)
+                <a>“{ $j->name }}” <!--– з/п от if (isset($Q->jobs_code[$key]->min_salary)) { $Q->jobs_code[$key]->min_salary }} endif - if (isset($Q->jobs_code[$key]->max_salary)) { $Q->jobs_code[$key]->max_salary }} endif рублей (на руки)-->
+            <!--  </a>
+          endforeach
+      endif
+     </div>-->
         </div>
 
         <div class="main__employer-page-two-item-text">
@@ -57,24 +61,25 @@
                 {!! $Q->text !!}
             </div>
         </div>
-        <div class="main__employer-page-two-item-text">
+        <!--<div class="main__employer-page-two-item-text">
             <div class="main__employer-page-two-item-text-name">Наши ожидания:</div>
             <div class="main__employer-page-two-item-text-body">
-                {!! $Q->description !!}
+                !! $Q->description !!}
             </div>
         </div>
         <div class="main__employer-page-two-item-text">
             <div class="main__employer-page-two-item-text-name">Резюме направляйте на почту:</div>
             <div class="main__employer-page-two-item-text-body">
-                {!! $Q->contacts_emails !!}
+                !! $Q->contacts_emails !!}
             </div>
         </div>
         <div class="main__employer-page-two-item-text">
             <div class="main__employer-page-two-item-text-name">Или звоните:</div>
             <div class="main__employer-page-two-item-text-body">
-                {!! $Q->contacts_telephones !!}
+                !! $Q->contacts_telephones !!}
             </div>
         </div>
+        -->
 
         <div class="main__employer-page-two-item-tags">
             @if (!empty($Q->jobs_code[0]->position_ship))
@@ -87,6 +92,7 @@
                 @endif
             @endif
         </div>
+
         <div class="main__employer-page-two-item-buttons">
             @guest
                 <button type="button" data-fancybox data-src="#question" data-options='{"touch":false,"autoFocus":false}'
