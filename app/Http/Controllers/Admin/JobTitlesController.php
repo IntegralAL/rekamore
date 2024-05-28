@@ -16,10 +16,19 @@ class JobTitlesController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        $Jobs = Job_title::query()->where('is_remove', '=', '0')->
-                            orderByDesc('sort')->orderBy('name')->paginate(15);
+        if ($request->has('sort')) {
+            $Jobs = Job_title::query()->where('is_remove', '=', '0');
+            if ($request->get('sort') == 'up')
+                $Jobs = $Jobs->orderBy('sort')->orderBy('name')->paginate(15);
+            else
+                $Jobs = $Jobs->orderByDesc('sort')->orderBy('name')->paginate(15);
+        } else {
+            $Jobs = Job_title::query()->where('is_remove', '=', '0')->
+            orderByDesc('sort')->orderBy('name')->paginate(15);
+        }
+
         return view('admin.job_titles.index', compact('Jobs'));
     }
 
