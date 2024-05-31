@@ -34,6 +34,12 @@ class JobTitlesRequest extends FormRequest
                 'min:0',
                 'max:9999999',
             ],
+            'sort' => [
+                'numeric',
+                'min:0',
+                'max:9999999',
+            ]
+
         ];
     }
 

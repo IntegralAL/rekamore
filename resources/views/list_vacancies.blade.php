@@ -233,20 +233,23 @@
                         @else
                             <img src="{{ asset('images/default_ship.jpg') }}" alt="{{ $Rec->title }}" class="main__vacancies-thing-pic">
                         @endif
-                        <span>@if (!empty($Q->name)) {{ $Q->name }} @endif</span>
+                        <span>@if (isset($Q->employer->name_company)) {{ $Q->employer->name_company }} @else Не определена @endif</span>
                     </div>
 
                     <div class="main__employer-page-two-item-text">
-                        <div class="main__employer-page-two-item-text-name">Судоходная компания ведет набор
+                        <div class="main__employer-page-two-item-text-name">
+                            <h3>@if (!empty($Q->name)) {{ $Q->name }}@else Не указано @endif </h3>
+                        </div>
+                            <!--Судоходная компания ведет набор
                             специалистов на следующие должности:</div>
                         <div class="main__employer-page-two-item-text-links">
-                        @if (isset($Q->jobs))
-                            @foreach ($Q->jobs as $key => $j)
-                                <a>“{{ $j->name }}” <!--– з/п от if (isset($Q->jobs_code[$key]->min_salary)) { $Q->jobs_code[$key]->min_salary }} endif - if (isset($Q->jobs_code[$key]->max_salary)) { $Q->jobs_code[$key]->max_salary }} endif рублей (на руки)-->
-                                </a>
-                            @endforeach
-                        @endif
-                       </div>
+                        if (isset($Q->jobs))
+                            foreach ($Q->jobs as $key => $j)
+                                <a>“{ $j->name }}” <!--– з/п от if (isset($Q->jobs_code[$key]->min_salary)) { $Q->jobs_code[$key]->min_salary }} endif - if (isset($Q->jobs_code[$key]->max_salary)) { $Q->jobs_code[$key]->max_salary }} endif рублей (на руки)-->
+                              <!--  </a>
+                            endforeach
+                        endif
+                       </div>-->
                     </div>
 
                     <div class="main__employer-page-two-item-text">

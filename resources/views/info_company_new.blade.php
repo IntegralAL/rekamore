@@ -207,17 +207,19 @@
                                                 @else
                                                     <img src="{{ asset('images/default_ship.jpg') }}" alt="{{ $job->name }}">
                                                 @endif
-                                                <span>{{ $job->name }}</span>
+                                                <span>{{ $company[0]->name_company }}</span>
                                             </div>
                                             <!--<div class="main__employer-page-two-item-title"> $item->flot }}</div>-->
                                             <div class="main__employer-page-two-item-text">
-                                                @if ((isset($job->jobs)) && ($job->jobs->count()))
-                                                    @foreach($job->jobs as $item)
+                                                <h3>{{ $job->name }}</h3>
+                                                <!--if ((isset($job->jobs)) && ($job->jobs->count()))
+                                                    foreach($job->jobs as $item)
                                                     <a class="main__employer-page-two-item-text-name">
-                                                        {{ $item->name }}
+                                                        { $item->name }}
                                                     </a>
-                                                    @endforeach
-                                                @endif
+                                                    endforeach
+                                                endif
+                                                    -->
                                                 <span>Описание:
                                                    {!!  $job->text !!}
                                                 </span>
