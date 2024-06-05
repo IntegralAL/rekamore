@@ -10,6 +10,8 @@ use App\Http\Requests\FlotRequest;
 use App\Http\Requests\MessagesRequiest;
 use App\Http\Requests\VacancyRequestEdit;
 use App\Http\Requests\VacansiaRequiest;
+use App\Mail\MailAdminy;
+use App\Mail\MailCreateEmployer;
 use App\Mail\MailSotrudnichestvo;
 use App\Mail\SendAllMessages;
 use App\Models\Ad_employer;
@@ -475,6 +477,9 @@ class EmployerController extends Controller
         } else {
             $user = $this->create($params);
             event(new Registered($user));
+            
+            Mail::to(env('EMAIL_ADMIN'))->send(new MailCreateEmployer($params));
+
             Auth::guard()->login($user);
         }
 
