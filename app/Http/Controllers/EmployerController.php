@@ -302,7 +302,7 @@ class EmployerController extends Controller
         $vac_emp->updated_at = $up;
         $vac_emp->save();
 
-        return redirect()->route('employer.vacancy_list');
+        return redirect()->back(); //route('employer.vacancy_list');
         // начало конца
     }
 
@@ -477,7 +477,7 @@ class EmployerController extends Controller
         } else {
             $user = $this->create($params);
             event(new Registered($user));
-            
+
             Mail::to(env('EMAIL_ADMIN'))->send(new MailCreateEmployer($params));
 
             Auth::guard()->login($user);

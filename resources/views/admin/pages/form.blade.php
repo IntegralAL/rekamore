@@ -86,9 +86,9 @@
 
     <label class="block text-sm">
         <span class="text-gray-700 dark:text-gray-400">Текст</span>
-        <textarea class="block w-full mt-1 text-sm dark:text-gray-300 dark:border-gray-600 dark:bg-gray-700 form-textarea focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray ckeditor" name="text" placeholder="Текст (html)" required
-                  rows="10">{{ old('text') ?? $page->text ?? '' }}</textarea>
-        @error('text')
+        <textarea class="block w-full mt-1 text-sm dark:text-gray-300 dark:border-gray-600 dark:bg-gray-700 form-textarea focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray ckeditor" name="text2" placeholder="Текст (html)" required
+                  rows="10">{{ old('text2') ?? $page->text2 ?? '' }}</textarea>
+        @error('text2')
         <span class="text-xs text-red-600 dark:text-red-400">
                   {{ $message }}
             </span>
@@ -139,7 +139,7 @@
 <script src="//cdn.ckeditor.com/4.14.0/standard/ckeditor.js"></script>
 <script>
     CKEDITOR.replace( 'anons');
-    CKEDITOR.replace( 'text', {
+    CKEDITOR.replace( 'text2', {
         filebrowserUploadUrl: "{{route('ckeditor.image-upload', ['_token' => csrf_token() ])}}",
         filebrowserImageUploadUrl: "{{ route('ckeditor.image-upload', ['_token' => csrf_token() ])}}",
         filebrowserUploadMethod: 'form'
