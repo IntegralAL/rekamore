@@ -60,14 +60,14 @@
                     </i>
                     <span>Мои вакансии</span>
                 </a>
-                <a href="{{ route('employer.answers', ['employer' => $id_employer]) }}" class="cabinet__menu-item @if ($item==4) active @endif">
+               <!-- <a href="{ route('employer.answers', ['employer' => $id_employer]) }}" class="cabinet__menu-item if ($item==4) active endif">
                     <i>
                         <svg>
-                            <use xlink:href="{{ asset('images/sprite.svg#cabinet-4') }}"></use>
+                            <use xlink:href="{ asset('images/sprite.svg#cabinet-4') }}"></use>
                         </svg>
                     </i>
                     <span>Отклики на вакансию</span>
-                </a>
+                </a>-->
                 <a href="{{ route('employer.messages', ['type_message' => 'input']) }}" class="cabinet__menu-item @if ($item==5) active @endif">
                     <i>
                         <svg>

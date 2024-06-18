@@ -29,7 +29,7 @@
         <div class="container">
             <div class="main__content">
                 <div class="main__content-item">
-                        {!! $page->text !!}
+                        {!! $page->text2 !!}
                 </div>
             </div>
         </div>

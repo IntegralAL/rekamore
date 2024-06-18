@@ -54,11 +54,9 @@ class PagesRequest extends FormRequest
             ],
             'anons' => [
                 'required',
-                'min:50',
             ],
-            'text' => [
+            'text2' => [
                 'required',
-                'min:255',
             ],
             'image' => [
                 'mimes:jpeg,jpg,png',

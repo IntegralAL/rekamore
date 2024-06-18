@@ -3898,7 +3898,7 @@ h1 {
   }
 }
 .main__employer-page-two .main__employer-page-two-item {
-  display: none;
+  /*display: none;*/
 }
 .main__employer-page-two .main__employer-page-two-item:nth-of-type(1), .main__employer-page-two .main__employer-page-two-item:nth-of-type(2) {
   display: -webkit-box;

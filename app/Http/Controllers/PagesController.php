@@ -4,9 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\RequestSendAdmin;
 use App\Mail\MailAdminy;
-use App\Mail\MailRepair;
 use App\Models\pages;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Redis;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;

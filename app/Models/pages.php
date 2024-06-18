@@ -16,5 +16,6 @@ class pages extends Model
         'anons',
         'author',
         'image',
+        'text2'
     ];
 }
