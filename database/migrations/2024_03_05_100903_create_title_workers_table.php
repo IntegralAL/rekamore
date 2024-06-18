@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('title_workers', function (Blueprint $table) {
             $table->id();
             $table->bigInteger('worker_id')->nullable(false);
-            $table->bigInteger('jib_title_id')->nullable(false);
+            $table->bigInteger('job_title_id')->nullable(false);
             $table->timestamps();
         });
     }
