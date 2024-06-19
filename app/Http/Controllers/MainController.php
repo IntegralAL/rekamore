@@ -10,7 +10,6 @@ use App\Models\Ad_employer;
 use App\Models\Ad_jobs;
 use App\Models\Category;
 use App\Models\Education;
-use App\Models\Employer;
 use App\Models\employers_main;
 use App\Models\Job_title;
 use App\Models\Like_vacancy;
@@ -25,7 +24,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
-use App\Classes\StatusUser;
+use App\Models\PageContent;
+use App\Enums\MainPageCounters;
 
 class MainController extends Controller
 {
@@ -96,7 +96,16 @@ class MainController extends Controller
             })->
             orderBy('sort')->get();
         $vacancy = Ad_jobs::query()->with('job_title')->orderBy('position_ship')->get();
-        return view('index', compact('news', 'Job_title', 'categories', 'employers', 'vacancy', 'Main_Job'));
+
+        $block_names = MainPageCounters::values();;
+        $blocks_counters = PageContent::select('name', 'title', 'description', 'extra')
+            ->whereIn('name', $block_names)
+            ->orderBy('name', 'asc')
+            ->get()
+            ->keyBy('name')
+            ->toArray();
+
+        return view('index', compact('news', 'Job_title', 'categories', 'employers', 'vacancy', 'Main_Job', 'blocks_counters'));
     }
 
     public function search_vacancies(Request $request) {

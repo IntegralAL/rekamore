@@ -105,62 +105,48 @@
                          $categories = 0;
 
                     @endphp
+
                     @if ($users->count())
                         @foreach ($users as $key => $it)
-                          @if (isset($it->workers[0]->position_work))
-                                @if ($categories !== $it->workers[0]->position_work)
-                                       @php
-                                           $categories = $it->workers[0]->position_work;
-                                           $i = 0;
-                                       @endphp
-                                @endif
+                            <tr>
+                                <td>{{ $it->surname." ".$it->name_man }}<br>{{ $it->surname2 }}</td>
 
-                                @if ($i == 0)
+                                <td>
 
-                                @endif
-                                    <tr>
-                                        <td>{{ $it->surname." ".$it->name_man }}<br>{{ $it->surname2 }}</td>
+                                    @if (!empty($it->workers[0]->telephone))
+                                    <a href="tel:{{ $it->workers[0]->telephone }}">
+                                        {{ $it->workers[0]->telephone }}
+                                    </a>
+                                    @else
+                                        -
+                                    @endif
 
-                                        <td>
+                                    @if (!empty($it->workers[0]->telephone2))
+                                    <br><a href="tel:{{ $it->workers[0]->telephone2 }}">
+                                        {{ $it->workers[0]->telephone2 }}
+                                    </a>
+                                    @endif
+                                </td>
 
-                                            @if (!empty($it->workers[0]->telephone))
-                                            <a href="tel:{{ $it->workers[0]->telephone }}">
-                                                {{ $it->workers[0]->telephone }}
-                                            </a>
-                                            @else
-                                                -
-                                            @endif
+                                <td>
+                                    @if (!empty($it->workers[0]->email))
+                                        <a href="emailto:{{ $it->workers[0]->email }}">{{ $it->workers[0]->email }}</a>
+                                    @else
+                                        -
+                                    @endif
+                                </td>
 
-                                            @if (!empty($it->workers[0]->telephone2))
-                                            <br><a href="tel:{{ $it->workers[0]->telephone2 }}">
-                                                {{ $it->workers[0]->telephone2 }}
-                                            </a>
-                                            @endif
-                                        </td>
-
-                                        <td>
-                                            @if (!empty($it->workers[0]->email))
-                                                <a href="emailto:{{ $it->workers[0]->email }}">{{ $it->workers[0]->email }}</a>
-                                            @else
-                                                -
-                                            @endif
-                                        </td>
-
-                                        <td>
-                                            @if (isset($it->workers[0]->id))
-                                            <a href="{{ route('resume_download', ['worker' => $it->workers[0]->id]) }}" class="table__link">
-                                                <svg>
-                                                    <use xlink:href="{{ asset('images/sprite.svg#share') }}"></use>
-                                                </svg>
-                                                Скачать
-                                            </a>
-                                            @endif
-                                        </td>
-                                    </tr>
-                                @php $i++ @endphp
-
-
-                          @endif
+                                <td>
+                                    @if (isset($it->workers[0]->id))
+                                    <a href="{{ route('resume_download', ['worker' => $it->workers[0]->id]) }}" class="table__link">
+                                        <svg>
+                                            <use xlink:href="{{ asset('images/sprite.svg#share') }}"></use>
+                                        </svg>
+                                        Скачать
+                                    </a>
+                                    @endif
+                                </td>
+                            </tr>
                         @endforeach
                     @endif
                          </tbody>

@@ -327,6 +327,10 @@ Route::group([
     // кабинет - редактор должности на главной
     Route::get('job-titles-main', [CompanyController::class, 'job_titles_main'])->name('job-titles-main');
 
+    // кабинет - счетчики на главной
+    Route::get('counters-main', [CompanyController::class, 'counters_main'])->name('counters-main');
+    Route::post('counters-main/edit/{name}', [CompanyController::class, 'counters_main_update'])->name('counters-main-update');
+
     // кабинет - редактор работодатели на главной
     Route::get('employers-main', [CompanyController::class, 'employers_main'])->name('employers-main');
 

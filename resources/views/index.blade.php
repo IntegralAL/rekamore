@@ -66,13 +66,23 @@
         </div>
     </div>
 </section>
+
+@if ($blocks_counters)
 <section class="numbers">
     <div class="container">
         <div class="numbers__body">
-            @include('TITLE_TEXT')
+            @foreach($blocks_counters as $block_counter)
+            <div class="numbers__item">
+                <b>{{$block_counter['extra']}}</b>
+                <span>{{$block_counter['title']}}</span>
+                {{$block_counter['description']}}
+            </div>
+            @endforeach
         </div>
     </div>
 </section>
+@endif
+
 <!--<section class="vacancies">
     <div class="container">
         <div class="title"><h4>Новые вакансии</h4></div>
