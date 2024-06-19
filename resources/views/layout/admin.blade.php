@@ -693,6 +693,15 @@
                                     @endif
                                 @endif
 
+                                @if ($cont->url_page == "admin/job-titles-main")
+                                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                                        (($cont->is_manager == 1) && ($is_manager == 1)))
+                                    <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.counters-main') ? 'dark:text-gray-100' : null }}">
+                                        <a class="w-full" href="{{ route('admin.counters-main') }}">Счетчики на главной</a>
+                                    </li>
+                                    @endif
+                                @endif
+
                                 @if ($cont->url_page == "admin/employers-main")
                                     @if ((($cont->is_admin == 1) && ($admin == 1)) ||
                                          (($cont->is_manager == 1) && ($is_manager == 1)))

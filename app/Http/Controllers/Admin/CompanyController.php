@@ -15,8 +15,10 @@ use App\Models\job_titles_main;
 use App\Models\pages;
 use App\Models\reclame;
 use App\Models\SEO;
+use App\Models\PageContent;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use App\Enums\MainPageCounters;
 
 class CompanyController extends Controller
 {
@@ -41,6 +43,31 @@ class CompanyController extends Controller
         } else {
             return view('admin.job_main.index', compact('jobs', 'list_job_titles'));
         }
+    }
+
+    // кабинет - блок со счетчиками на главной
+    public function counters_main(Request $request) {
+        $block_names = MainPageCounters::values();
+        $blocks = PageContent::select('name', 'title', 'description', 'extra')
+            ->whereIn('name', $block_names)
+            ->get()
+            ->keyBy('name')
+            ->toArray();
+        return view('admin.counters_main.index', compact('block_names', 'blocks'));
+    }
+
+    public function counters_main_update(Request $request, string $name) {
+        PageContent::updateOrCreate(
+            ['name' => $name],
+            array_merge(['name' => $name], $request->all())
+        );
+        $block_names = MainPageCounters::values();;
+        $blocks = PageContent::select('name', 'title', 'description', 'extra')
+            ->whereIn('name', $block_names)
+            ->get()
+            ->keyBy('name')
+            ->toArray();
+        return view('admin.counters_main.index', compact('block_names', 'blocks'));
     }
 
     ////////////////////////////////////////////////////////////////////////////////
