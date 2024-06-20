@@ -111,12 +111,12 @@ class WorkerController extends Controller
                 switch ($sort) {
                     case 'name_up':
                         $resumes = $resumes->orderBy(User::select('surname')
-                            ->whereColumn('Workers.user_id', 'users.id')
+                            ->whereColumn('workers.user_id', 'users.id')
                         );
                         break;
                     case 'name_down':
                         $resumes = $resumes->orderByDesc(User::select('surname')
-                            ->whereColumn('Workers.user_id', 'users.id')
+                            ->whereColumn('workers.user_id', 'users.id')
                         );
                         break;
                     case 'created_at_up':
