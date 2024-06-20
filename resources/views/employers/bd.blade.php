@@ -90,7 +90,7 @@
                                         </button>
                                     </div>
                                     <div class="cabinet__export-options-wrap">
-                                        @foreach ($export_options as $key => $export_option)
+                                        @foreach ($export_options as $key => $value)
                                             <label class="checkbox">
                                                 <input type="checkbox" value="1" name="{{$key}}" class="checkbox__input" checked="">
                                                 <span class="checkbox__icon">
@@ -99,7 +99,7 @@
                                                 </svg>
                                                 </span>
                                                 <span class="checkbox__text">
-                                                    <span>{{$export_option['title']}}</span>
+                                                    <span>{{$value}}</span>
                                                 </span>
                                             </label>
                                         @endforeach

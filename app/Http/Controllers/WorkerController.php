@@ -229,8 +229,8 @@ class WorkerController extends Controller
 
         foreach (DbExportColumns::toArray() as $key => $value){
             if ($request->input($key, 0)){
-                $sheet->setCellValue("{$columnMap[count($columns)]}1", ucfirst($value['title']));
-                $columns[] = $value['column'];
+                $sheet->setCellValue("{$columnMap[count($columns)]}1", ucfirst($value));
+                $columns[] = str_replace('__', '.', $key);
             }
         }
 
