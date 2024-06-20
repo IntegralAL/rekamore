@@ -2,7 +2,23 @@
 
 @section('scripts')
     <script>
-        console.log('Test system');
+        $(document).ready(function(){
+            $('[name="job_title_list[]"]').chosen({
+                width: '100%'
+            })
+            $('[name="job_title"]').change(function(){
+                if ($(this).is(':checked')){
+                    $(".job-title-list-wrap").css("display", "block");
+                } else {
+                    $(".job-title-list-wrap").css("display", "none");
+                }
+            });
+            $('.cabinet__export-button-wrap button').click(function(){
+                $('.cabinet__export-error').parent().remove();
+            });
+        });
+
+
         $(document).on('click', '.die_black', function() {
             var this_ = $(this);
             var ajax_ = $('#ajax_flot_div');
@@ -61,16 +77,49 @@
                                         </span>
                                 </form>
                             </div>
-
-                            <div class="cabinet__filters-item">
-                                <a href="{{ route('resume_download_all') }}" class="button">
-                                    <svg>
-                                        <use xlink:href="{{ asset('images/sprite.svg#share') }}"></use>
-                                    </svg>
-                                    Экспорт
-                                </a>
+                        </div>
+                        <div class="cabinet__filters">
+                            <div class="cabinet__export-wrap">
+                                <form action="{{ route('resume_download_all') }}" method="GET" target="_blank">
+                                    <div class="cabinet__export-button-wrap">
+                                        <button type="submit" class="button">
+                                            <svg>
+                                                <use xlink:href="{{ asset('images/sprite.svg#share') }}"></use>
+                                            </svg>
+                                            Экспорт
+                                        </button>
+                                    </div>
+                                    <div class="cabinet__export-options-wrap">
+                                        @foreach ($export_options as $key => $export_option)
+                                            <label class="checkbox">
+                                                <input type="checkbox" value="1" name="{{$key}}" class="checkbox__input" checked="">
+                                                <span class="checkbox__icon">
+                                                <svg>
+                                                    <use xlink:href="http://localhost/rekamore/public/images/sprite.svg#v"></use>
+                                                </svg>
+                                                </span>
+                                                <span class="checkbox__text">
+                                                    <span>{{$export_option['title']}}</span>
+                                                </span>
+                                            </label>
+                                        @endforeach
+                                    </div>
+                                    <div class="job-title-list-wrap">
+                                        <select  name="job_title_list[]" data-placeholder="Выберите должности" multiple >
+                                            @foreach($jobs_titles as $job_title)
+                                                <option value="{{$job_title['id']}}">{{$job_title['name']}}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </form>
                             </div>
                         </div>
+                        @if(session('error'))
+                            <div class="cabinet__filters">
+                                <p class="cabinet__export-error">{{ session('error') }}</p>
+                            </div>
+                        @endif
+
                     </div>
 
                     <div class="cabinet__body-item">

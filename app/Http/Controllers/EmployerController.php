@@ -5,34 +5,24 @@ namespace App\Http\Controllers;
 use App\Classes\RusDate;
 use App\Classes\Tools;
 use App\Http\Requests\BaseUser_min_Request;
-use App\Http\Requests\BaseUserRequest;
 use App\Http\Requests\FlotRequest;
 use App\Http\Requests\MessagesRequiest;
 use App\Http\Requests\VacancyRequestEdit;
-use App\Http\Requests\VacansiaRequiest;
-use App\Mail\MailAdminy;
 use App\Mail\MailCreateEmployer;
 use App\Mail\MailSotrudnichestvo;
 use App\Mail\SendAllMessages;
 use App\Models\Ad_employer;
-use App\Models\Ad_jobs;
 use App\Models\ad_response;
 use App\Models\Category;
-use App\Models\Education;
 use App\Models\Employer;
-use App\Models\employers_main;
 use App\Models\Flot;
 use App\Models\Job_title;
-use App\Models\Like_vacancy;
 use App\Models\Like_worker;
 use App\Models\Message;
-use App\Models\Positions;
 use App\Models\Worker;
 use Carbon\Carbon;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Foundation\Auth\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -40,6 +30,7 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use App\Models\User as User_Model;
 use Illuminate\Support\Facades\Validator;
+use App\Enums\DbExportColumns;
 
 class EmployerController extends Controller
 {
@@ -614,17 +605,6 @@ class EmployerController extends Controller
 
     // База данных
     public function bd(Request $request) {
-        // для типа BelongsTo
-        //$documents = Document::query()->orderBy(Location::select('name')
-        //    ->whereColumn('locations.id', 'documents.location_id')
-        //);
-
-        // для типа HasOne/Many
-        // $documents = Document::::query()->orderBy(Location::select('name')
-        //   ->whereColumn('locations.document_id', 'documents.id')
-        //);
-
-
         $users = User_Model::query()->with('workers');
 
         if ($request->has('search')) {
@@ -642,8 +622,11 @@ class EmployerController extends Controller
         $count_users = $users;
         $users = $users->paginate(5);
 
+        $export_options = DbExportColumns::toArray();
 
-        return view('employers.bd', compact('users', 'count_users'));
+        $jobs_titles = Job_title::select('id', 'name')->orderBy('name', 'asc')->get()->toArray();
+
+        return view('employers.bd', compact('users', 'count_users', 'export_options', 'jobs_titles'));
     }
 
     //Настройка уведомлений

@@ -8407,6 +8407,26 @@ main + .news {
           flex-direction: column;
   gap: 10px;
 }
+.cabinet__export-wrap{
+    padding: 10px;
+    border: 1px #cecece solid;
+    border-radius: 8px;
+    width: 100%;
+}
+.cabinet__export-button-wrap{
+    max-width: 200px;
+    margin-bottom: 10px;
+}
+.cabinet__export-options-wrap{
+    display: flex;
+    justify-content: space-between;
+}
+.job-title-list-wrap{
+    margin-top: 5px;
+}
+.cabinet__export-error{
+    color: red;
+}
 @media (min-width: 768px) {
   .cabinet__filters {
     gap: 20px;

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Classes\RusDate;
+use App\Http\Requests\BaseUserRequest;
 use App\Http\Requests\DocumentsRequest;
 use App\Http\Requests\PrevCompanyRequest;
 use App\Http\Requests\SertificationRequest;
@@ -37,6 +38,10 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+use Symfony\Component\HttpFoundation\StreamedResponse;
+use App\Enums\DbExportColumns;
 
 class WorkerController extends Controller
 {
@@ -215,23 +220,58 @@ class WorkerController extends Controller
         return $pdf->stream();
     }
 
-    public function resume_download_all() {
-        $status_work = $this->status_work;
-        $Query = Worker::query()->with('users')->with('job_titles')
-            ->with('place_worker')->with('sertificate')->with('prev_company')
-            ->with('infobloks')->
-            whereHas('users', function (Builder $query) {
-                $query->Where('is_worker', '=', '1')
-                    ->Where('is_bd', '=', '1');
-            });
-        //$Query = $Query->where('id', '=', $worker->id);
-        $Query = $Query->get()->toArray();
+    public function resume_download_all(Request $request) {
+        $spreadsheet = new Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
 
-        view()->share('Query',$Query);
+        $columnMap = range('A', 'Z');
+        $columns = [];
 
-        $pdf = PDF::loadView('layout.pdf-list-people', $Query); //->setPaper('a4', 'landscape');
+        foreach (DbExportColumns::toArray() as $key => $value){
+            if ($request->input($key, 0)){
+                $sheet->setCellValue("{$columnMap[count($columns)]}1", ucfirst($value['title']));
+                $columns[] = $value['column'];
+            }
+        }
 
-        return $pdf->stream();
+        if (empty($columns)) {
+            return redirect()->back()->with('error', 'Пожалуйста выберите хотя бы 1 колонку для экспорта.');
+        }
+
+        $query = User::select($columns)
+            ->leftJoin('workers', 'users.id', '=', 'workers.user_id')
+            ->leftJoin('job_titles', 'workers.position_work', '=', 'job_titles.id')
+            ->where('users.is_bd', '=', 1)
+            ;
+
+        $job_title_list = $request->input('job_title_list', []);
+        if (!empty($job_title_list)){
+            $query->whereIn('job_titles.id', $job_title_list);
+        }
+
+        $users = $query->get();
+        if ($users->count()){
+            $i = 2;
+            foreach ($users->toArray() as $user){
+                $j = 0;
+                foreach ($user as $field){
+                    $sheet->setCellValue("{$columnMap[$j++]}$i", $field);
+                }
+                $i++;
+            }
+        }
+        $writer = new Xlsx($spreadsheet);
+        $fileName = 'DB.xlsx';
+
+        $response = new StreamedResponse(function() use ($writer) {
+            $writer->save('php://output');
+        });
+
+        $response->headers->set('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        $response->headers->set('Content-Disposition', 'attachment;filename="' . $fileName . '"');
+        $response->headers->set('Cache-Control', 'max-age=0');
+
+        return $response;
     }
 
     // Кабинет работника
