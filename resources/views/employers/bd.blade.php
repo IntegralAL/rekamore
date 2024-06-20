@@ -95,7 +95,7 @@
                                                 <input type="checkbox" value="1" name="{{$key}}" class="checkbox__input" checked="">
                                                 <span class="checkbox__icon">
                                                 <svg>
-                                                    <use xlink:href="http://localhost/rekamore/public/images/sprite.svg#v"></use>
+                                                    <use xlink:href="{{ asset('images/sprite.svg#v') }}"></use>
                                                 </svg>
                                                 </span>
                                                 <span class="checkbox__text">
