@@ -8,10 +8,10 @@ enum DbExportColumns: string
 {
     use EnumToArray;
 
-    case job_title = ['column' => 'job_titles.name', 'title' => 'Должность'];
-    case surname = ['column' => 'users.surname', 'title' => 'Фамилия'];
-    case name_man = ['column' => 'users.name_man', 'title' => 'Имя'];
-    case surname2 = ['column' => 'users.surname2', 'title' => 'Отчетство'];
-    case email = ['column' => 'users.email', 'title' => 'Почта'];
-    case telephone = ['column' => 'users.telephone', 'title' => 'Телефон'];
+    case job_titles__name = 'Должность';
+    case users__surname = 'Фамилия';
+    case users__name_man = 'Имя';
+    case users__surname2 = 'Отчетство';
+    case users__email = 'Почта';
+    case users__telephone = 'Телефон';
 }
