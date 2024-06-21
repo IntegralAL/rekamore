@@ -3444,6 +3444,7 @@ h1 {
   gap: 4px;
   font-size: 12px;
   line-height: 1.4;
+  width: 190px;
 }
 @media (min-width: 768px) {
   .main__employer-page-item {
@@ -8156,6 +8157,112 @@ main + .news {
       -ms-flex-direction: column;
           flex-direction: column;
   gap: 6px;
+}
+.candidate-top-wrapper{
+    display: flex;
+}
+.candidate-top-wrapper .candidate-thumbnail{
+    width: 100px;
+    height: 100px;
+    min-width: 100px;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.candidate-top-wrapper .candidate-thumbnail img{
+    max-height: 100%;
+    max-width: 100%;
+}
+.candidate-top-wrapper .candidate-information{
+    padding-left: 20px;
+    font-size: 21px;
+    display: flex;
+    align-items: center;
+}
+.candidate-top-wrapper .candidate-information .candidate-title{
+    font-size: inherit;
+}
+.content-single-candidate .education-detail-description{
+    margin-bottom: 50px;
+    text-align: justify;
+}
+.content-single-candidate .education-detail-description h3.title{
+    font-size: 18px;
+    margin: 0 0 20px;
+}
+.content-single-candidate .education-detail-description .inner{
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 22px;
+    color: #77838F;
+}
+.education-detail-programs h3.title{
+    font-size: 18px;
+    margin: 0 0 20px;
+}
+.education-detail-programs .accordion{
+    margin: 1rem 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid #ECEDF2;
+}
+.education-detail-programs .accordion.sub{
+    padding-left: 20px;
+    display: none;
+}
+.education-detail-programs .accordion-item {
+    border-bottom: 1px solid #ECEDF2;
+}
+.education-detail-programs .accordion-thumb {
+    margin: 0;
+    padding: 25px 0;
+    cursor: pointer;
+    font-weight: normal;
+    color: #0E5C69;
+    font-size: 16px;
+    text-transform: uppercase;
+}
+.education-detail-programs .accordion-thumb::after {
+    content: "";
+    display: block;
+    float: right;
+    position: relative;
+    top: 6px;
+    height: 7px;
+    width: 7px;
+    margin-right: 1rem;
+    margin-left: 0.5rem;
+    border-right: 1px solid;
+    border-bottom: 1px solid;
+    border-color: #828A96;
+    transform: rotate(-45deg);
+    transition: transform 0.2s ease-out;
+}
+.education-detail-programs .accordion-item .accordion-thumb.ui-state-active::after {
+    transform: rotate(45deg);
+}
+.accordion-sub .accordion-panel{
+    display: none;
+}
+.accordion > .accordion-item > .accordion-panel{
+    opacity: 1;
+}
+.accordion-sub li{
+    list-style-type: none;
+}
+.education-detail-contacts{
+    margin-top: 50px;
+}
+.education-detail-contacts h3.title{
+    font-size: 18px;
+    margin: 0 0 20px;
+}
+.education-detail-contacts .inner > div{
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.education-detail-contacts .inner > div .icon{
+    margin-right: 20px;
 }
 @media (min-width: 768px) {
   .cabinet__avatar-form {

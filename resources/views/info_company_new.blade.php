@@ -158,7 +158,9 @@
                         </span>
                     </div>
                 </div>
-                <div class="main__employer-page-info row2">
+                <div class="main__employer-page-info">
+                    <div class="main__employer-page-item"></div>
+                    <div class="main__employer-page-item"></div>
                     <div class="main__employer-page-item">
                         <b>Почта (alt)</b>
                         <span>
