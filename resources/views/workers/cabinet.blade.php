@@ -2,7 +2,26 @@
 
 @section('scripts')
     <script>
-        console.log('Test system');
+        $(function() {
+            $('.cabinet__avatar-form [type="file"][name="photo"]').change(function (event) {
+                const file = event.target.files[0];
+
+                if (file) {
+                    var img_wrap = $('.cabinet__avatar-pic');
+                    var img = img_wrap.find('img');
+                    const reader = new FileReader();
+
+                    reader.onload = function(e) {
+                        img.attr('src', e.target.result);
+                        img_wrap.find('svg').remove();
+                        img_wrap.append(img);
+                    };
+
+                    reader.readAsDataURL(file);
+                }
+            });
+        });
+
         $(document).on('click', '#button_new_doc123', function() {
             var this_ = $(this);
             var val_ = this_.attr('data-val');
