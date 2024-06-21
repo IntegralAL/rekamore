@@ -8,12 +8,12 @@
 
                 if (file) {
                     var img_wrap = $('.cabinet__avatar-pic');
-                    var img = img_wrap.find('img');
+                    var img = $('<img src="#"/>');
                     const reader = new FileReader();
 
                     reader.onload = function(e) {
                         img.attr('src', e.target.result);
-                        img_wrap.find('svg').remove();
+                        img_wrap.find('svg, img').remove();
                         img_wrap.append(img);
                     };
 
