@@ -158,6 +158,20 @@
                         </span>
                     </div>
                 </div>
+                <div class="main__employer-page-info row2">
+                    <div class="main__employer-page-item">
+                        <b>Почта (alt)</b>
+                        <span>
+                             {{ $company[0]->email_2 }}
+                        </span>
+                    </div>
+                    <div class="main__employer-page-item">
+                        <b>Телефон (alt)</b>
+                        <span>
+                            <a href="{{ $company[0]->site }}">{{ $company[0]->telephone_2 }}</a>
+                        </span>
+                    </div>
+                </div>
 
                 <div class="main__employer-page-item">
                     <b>Описание</b>

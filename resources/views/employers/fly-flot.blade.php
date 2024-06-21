@@ -3,6 +3,27 @@
 @section('scripts')
     <script src="https://cdn.ckeditor.com/ckeditor5/23.0.0/classic/ckeditor.js"></script>
     <script>
+        $(function() {
+            $('form.cabinet__add [type="file"][name="image"]').change(function (event) {
+                const file = event.target.files[0];
+
+                if (file) {
+                    var img_wrap = $('.flot-image-wrap');
+                    var img = $('<img id="flot-img" src="#"/>');
+                    const reader = new FileReader();
+
+                    reader.onload = function(e) {
+                        img.attr('src', e.target.result);
+                        img_wrap.find('img').remove();
+                        img_wrap.append(img);
+                        $('.no-img-svg').remove();
+                    };
+
+                    reader.readAsDataURL(file);
+                }
+            });
+        });
+
         ClassicEditor
             .create( document.querySelector( '#txtarea' ) )
             .catch( error => {
@@ -44,7 +65,8 @@
                                 </span>
                                 @enderror
                                 <input type="hidden" name="employer_id" id="employer_id" value="{{ $Employer[0]->id }}"/>
-                                <svg>
+                                <div class="flot-image-wrap"></div>
+                                <svg class="no-img-svg">
                                     <use xlink:href="{{ asset('images/sprite.svg#pic') }}"></use>
                                 </svg>
                                 <span>
