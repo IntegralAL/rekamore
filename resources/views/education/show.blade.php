@@ -9,17 +9,30 @@
             var this_li = $(this);
             var thumb = this_li.find('.accordion-thumb');
             var parent_ul = this_li.closest('ul');
+            var panel = this_li.closest('.accordion-panel');
+            var added_height = parseInt(panel.data('added-height'));
+
+            if (isNaN(added_height)){
+                added_height = 0;
+            }
 
             parent_ul.find('.accordion-panel').hide(500);
 
             if (thumb.hasClass('ui-state-active')){
-                console.log(1000);
                 thumb.removeClass('ui-state-active');
+
+                var panel_height = panel.height() - parseInt(added_height);
+                panel.animate({height: panel_height + "px"}, 500 );
+                panel.data('added-height', 0);
             } else {
-                console.log(1001);
                 parent_ul.find('.accordion-thumb').removeClass('ui-state-active');
                 thumb.addClass('ui-state-active');
+
+                var add_height = this_li.find('.accordion-panel').height();
+                var panel_height = panel.height() + parseInt(add_height) - parseInt(added_height);
+                panel.animate({height: panel_height + "px"}, 500 );
                 this_li.find('.accordion-panel').show(500);
+                panel.data('added-height', add_height);
             }
         });
     });
@@ -73,7 +86,7 @@
                                 @foreach($education_programs as $education_program)
                                 <li class="accordion-item">
                                     <h3 class="accordion-thumb">{{$education_program['name']}}</h3>
-                                    <div class="accordion-panel">{{$education_program['text']}}</div>
+                                    <div class="accordion-panel">{!!$education_program['text']!!}</div>
                                 </li>
                                 @endforeach
                             </ul>
