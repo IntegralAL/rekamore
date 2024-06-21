@@ -313,35 +313,6 @@ class MainController extends Controller
        }
     }
 
-    // Образование
-    public function education(Request $request) {
-        $educations = Education::query();
-        if (($request->has('search')) && (!empty($request->get('search')))) {
-            $search = trim($request->get('search'));
-            $educations = $educations->where('name', 'LIKE', "%$search%");
-        }
-
-        if ($request->get('sort')) {
-            $sort = $request->get('sort');
-            switch ($sort) {
-                case 'name_up': $educations = $educations->orderBy('name')->orderBy('id'); break;
-                case 'name_down': $educations = $educations->orderByDesc('name')->orderby('id'); break;
-                case 'created_at_up': $educations = $educations->OrderBy('created_at')->orderBy('id'); break;
-                case 'created_at_down': $educations = $educations->orderByDesc('created_at')->orderBy('id'); break;
-                case 'default': $educations = $educations->orderBy('id')->orderby('updated_at'); break;
-                default: $educations = $educations->orderBy('id')->orderby('updated_at'); break;
-            }
-        }
-
-        $count_edu = $educations->count();
-        $educations = $educations->paginate(6);
-        if ($request->ajax()) {
-            return view('ajax.education', compact('educations'));
-        } else {
-            return view('education', compact('educations', 'count_edu'));
-        }
-    }
-
     // Контакты
     public function contacts() {
         return view('contacts');

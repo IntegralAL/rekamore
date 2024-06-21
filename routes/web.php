@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CategoryEmpController;
 use App\Http\Controllers\Admin\EducationController;
+use App\Http\Controllers\EducationController as EducationFrontController;
 use App\Http\Controllers\Admin\EmployersController;
 use App\Http\Controllers\EmployerController as FrontEmployersController;
 use App\Http\Controllers\Admin\InfoBloksController;
@@ -441,7 +442,8 @@ Route::get('shipping-companies', [FrontCompanyController::class, 'shipping_compa
 Route::get('info-company/{company}', [FrontCompanyController::class, 'info_company'])->name('info_company');
 
 //Образование
-Route::get('education', [MainController::class, 'education'])->name('education');
+Route::get('education', [EducationFrontController::class, 'index'])->name('education');
+Route::get('education/{education}', [EducationFrontController::class, 'show'])->name('show_education')->where('education', '[0-9]+');;
 
 //Новости
 Route::get('news', [MainController::class, 'news'])->name('news');

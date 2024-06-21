@@ -103,7 +103,7 @@
                             <div class="main__ads-item-body">
                                 <b>{{ $edu->name }}</b>
                                 <span>{{ $edu->program_education->count() }} учебных направлений</span>
-                                <a href="" class="button button_light">Читать далее</a>
+                                <a href="{{ route('show_education', ['education' => $edu->id]) }}" class="button button_light">Читать далее</a>
                             </div>
                         </div>
                     @endforeach
