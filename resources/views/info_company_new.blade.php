@@ -175,7 +175,7 @@
                     </div>
                 </div>
 
-                <div class="main__employer-page-item">
+                <div class="main__employer-page-item main__employer-page-description">
                     <b>Описание</b>
                     <span>
                           {!! $company[0]->text !!}

@@ -3446,6 +3446,9 @@ h1 {
   line-height: 1.4;
   width: 190px;
 }
+.main__employer-page-item.main__employer-page-description{
+    width: unset;
+}
 @media (min-width: 768px) {
   .main__employer-page-item {
     font-size: 18px;
