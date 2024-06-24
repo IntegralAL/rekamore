@@ -434,30 +434,6 @@ class EmployerController extends Controller
         if (strlen($request->get('password')) < 6) {
             return json_encode(Array("ERROR" => "Error: Недостаточная длина пароля! Увеличьте себе длину пароля!"));
         }
-        /*
-        $specsumbol   = Array('!','~', '#', '$', '%', '^', '&', '*', '(', ')', '-', '=', ';', ':', '<', '>', '?');
-        $alpha = Array('Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'Z',
-            'X', 'C', 'V', 'B', 'N', 'M');
-        $spec_bool = false;
-        $alpha_bool = false;
-
-        $haystack = $request->get('password');
-
-        foreach ($specsumbol as $it) {
-            if (strpos($haystack, $it) !== false) {
-                $spec_bool = true;
-            }
-        }
-
-        foreach ($alpha as $it) {
-            if (strpos($haystack, $it) !== false) {
-                $alpha_bool = true;
-            }
-        }
-
-        if ((!$spec_bool) || (!$alpha_bool)) {
-            return json_encode(Array("ERROR" => "Error: Нет спецсимволов в пароле, латинские буквы заглавные, а также один из символов: !~#$%^&*()-=;,:<>?"));
-        }*/
 
         if (empty($request->get('surname'))) {
             $params['surname'] = 'Неизвестно';
