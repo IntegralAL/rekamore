@@ -2,6 +2,7 @@
 
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Http\Request;
+use Symfony\Component\VarDumper\VarDumper;
 
 define('LARAVEL_START', microtime(true));
 
@@ -53,3 +54,16 @@ $response = $kernel->handle(
 )->send();
 
 $kernel->terminate($request, $response);
+
+
+function d(...$vars): void
+{
+    if (!in_array(\PHP_SAPI, ['cli', 'phpdbg'], true) && !headers_sent()) {
+        header('HTTP/1.1 500 Internal Server Error');
+    }
+
+    foreach ($vars as $v) {
+        VarDumper::dump($v);
+    }
+}
+

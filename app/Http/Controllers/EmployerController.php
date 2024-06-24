@@ -226,8 +226,11 @@ class EmployerController extends Controller
                 case 'default': $vacancy_list = $vacancy_list->orderbyDesc('updated_at')->orderBy('name'); break;
                 default: $vacancy_list = $vacancy_list->orderByDesc('id')->orderbyDesc('updated_at'); break;
             }
+        } else {
+            $vacancy_list = $vacancy_list->orderByDesc('created_at')->orderBy('id');
         }
-        $vacancy_list = $vacancy_list->paginate(4);
+
+        $vacancy_list = $vacancy_list->paginate(10);
 
         //ajax
         if ($request->ajax()) {
