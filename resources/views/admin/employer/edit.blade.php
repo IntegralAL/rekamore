@@ -146,21 +146,21 @@
                     </h4>
                     <p class="text-gray-700 dark:text-gray-400" style="float:left; margin-right: 10px">Просмотр базы резюме </p>
                     <input type="hidden" name="is_lookin" value="0" />
-                    <input name="is_lookin" <? if ($employer->users->is_lookin) echo "checked";?>
+                    <input name="is_lookin" <?php if ($employer->users->is_lookin) echo "checked";?>
                     class="block  mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray "
                            placeholder="" type="checkbox" value="1"
                     /><br>
 
                     <p class="text-gray-700 dark:text-gray-400" style="float:left; margin-right: 10px">Отправка сообщений</p>
                     <input type="hidden" name="is_message" value="0" />
-                    <input name="is_message" id="is_message" <? if ($employer->users->is_message) echo "checked";?>
+                    <input name="is_message" id="is_message" <?php if ($employer->users->is_message) echo "checked";?>
                     class="block  mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray "
                            placeholder=""  type="checkbox" value="1"
                     /><br>
 
                     <p class="text-gray-700 dark:text-gray-400" style="float:left; margin-right: 10px">Публикация вакансий</p>
                     <input type="hidden" name="is_public" value="0" />
-                    <input name="is_public" id="is_public" <? if ($employer->users->is_public) echo "checked";?>
+                    <input name="is_public" id="is_public" <?php if ($employer->users->is_public) echo "checked";?>
                     class="block mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray "
                            placeholder=""  type="checkbox" value="1"
                     /><br>
@@ -170,7 +170,7 @@
                 <label class="block text-sm">
                     <p class="text-gray-700 dark:text-gray-400" style="float:left; margin-right: 10px">Работодатель скрыт </p>
                     <input type="hidden" name="status_hidden" value="0" />
-                    <input name="status_hidden" <? if ($employer->status_hidden) echo "checked";?>
+                    <input name="status_hidden" <?php if ($employer->status_hidden) echo "checked";?>
                     class="block  mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray "
                            placeholder="" type="checkbox" value="1"
                     />
@@ -179,7 +179,7 @@
                 <label class="block text-sm">
                     <p class="text-gray-700 dark:text-gray-400" style="float:left; margin-right: 10px">Компания подтверждена </p>
                     <input type="hidden" name="oficial_status" value="0" />
-                    <input name="oficial_status" <? if ($employer->oficial_status) echo "checked";?>
+                    <input name="oficial_status" <?php if ($employer->oficial_status) echo "checked";?>
                     class="block  mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray "
                            placeholder="" type="checkbox" value="1"
                     />
@@ -188,7 +188,7 @@
                 <label class="block text-sm">
                     <p class="text-gray-700 dark:text-gray-400" style="float:left; margin-right: 10px">Разрешение публикации в соц.сетях </p>
                     <input type="hidden" name="social_is" value="0" />
-                    <input name="social_is" <? if ($employer->social_is) echo "checked";?>
+                    <input name="social_is" <?php if ($employer->social_is) echo "checked";?>
                     class="block  mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray "
                            placeholder="" type="checkbox" value="1"
                     />
@@ -197,7 +197,7 @@
                 <label class="block text-sm">
                     <p class="text-gray-700 dark:text-gray-400" style="float:left; margin-right: 10px">Рассылка </p>
                     <input type="hidden" name="sending_is" value="0" />
-                    <input name="sending_is" <? if ($employer->sending_is) echo "checked";?>
+                    <input name="sending_is" <?php if ($employer->sending_is) echo "checked";?>
                     class="block  mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray "
                            placeholder="" type="checkbox" value="1"
                     />

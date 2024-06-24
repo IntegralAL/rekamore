@@ -84,6 +84,7 @@
                     </i>
                     <span>Избранные кандидаты</span>
                 </a>
+                @if ((!Auth()->user()->is_worker) && (Auth()->user()->is_lookin))
                 <a href="{{ route('employer.bd') }}" class="cabinet__menu-item @if ($item==7) active @endif">
                     <i>
                         <svg>
@@ -92,7 +93,6 @@
                     </i>
                     <span>База данных</span>
                 </a>
-                @if ((!Auth()->user()->is_worker) && (Auth()->user()->is_lookin))
                 <a href="{{ route('bd_resume') }}" target="_blank" class="cabinet__menu-item @if ($item==8) active @endif">
                     <i>
                         <svg>
@@ -101,15 +101,6 @@
                     </i>
                     <span>База резюме</span>
                 </a>
-                @else
-                    <a href="{{ route('bd_resume_danger') }}" target="_blank" class="cabinet__menu-item @if ($item==8) active @endif">
-                        <i>
-                            <svg>
-                                <use xlink:href="{{ asset('images/sprite.svg#cabinet-8') }}"></use>
-                            </svg>
-                        </i>
-                        <span>База резюме</span>
-                    </a>
                 @endif
                 <a href="{{ route('employer.send_all_messages') }}" class="cabinet__menu-item @if ($item==9) active @endif">
                     <i>
