@@ -15,13 +15,13 @@
         <div class="modal__text">Если у вас есть предложение, вы можете сделать конретное предложение</div>
         <form class="modal__form" id="form_from_emp" name="form_from_emp" enctype="multipart/form-data" action="{{ route('employer.new_message') }}" method="POST">
             @csrf
-            <div class="modal__form-item" style="display:block">
-                Отправитель сообщения:
-                <input type="text" id="_user_id" name="_user_id" class="input" placeholder="user_id" value="">
-                Получатель сообщения:
-                <input type="text" id="_to_user_id" name="_to_user_id" class="input" placeholder="to_user_id" value="">
-                Вакансия:
-                <input type="text" id="_vacancy" name="_vacancy" class="input" placeholder="vacancy" value="">
+            <div class="modal__form-item" style="display:none">
+                <!-- Отправитель сообщения: -->
+                <input type="hidden" id="_user_id" name="_user_id" class="input" placeholder="user_id" value="">
+                <!-- Получатель сообщения: -->
+                <input type="hidden" id="_to_user_id" name="_to_user_id" class="input" placeholder="to_user_id" value="">
+                <!-- Вакансия: -->
+                <input type="hidden" id="_vacancy" name="_vacancy" class="input" placeholder="vacancy" value="">
             </div>
             <div class="modal__form-item">
                 <input id="i1" type="text" name="title" class="input" placeholder="Тема" required>

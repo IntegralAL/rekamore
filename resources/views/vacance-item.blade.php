@@ -174,7 +174,7 @@
                     @endguest
                 </div>
                 <div class="main__employer-page-two-item-bottom">
-                    <div class="main__employer-page-two-item-bottom-date">{{ date('d.m.Y H:i:s', strtotime($Q->created_at)) }}</div>
+                    <div class="main__employer-page-two-item-bottom-date">{{ date('d.m.Y', strtotime($Q->updated_at)) }}</div>
                     <button type="button"  id="like{{ $Q->id }}" data-val="{{ $Q->id }}" class="like main__employer-page-two-item-bottom-like js_vac_favorite js-toggle {{ \App\Classes\LikesClass::get_status_vacancy($Q)  }}">
                         <svg>
                             <use xlink:href="{{ asset('images/sprite.svg#heart') }}"></use>
