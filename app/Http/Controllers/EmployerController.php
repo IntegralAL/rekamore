@@ -258,20 +258,19 @@ class EmployerController extends Controller
         $params = $request->all();
         $params_job["job_title_id"] = $params['job_title_id'];
 
-        //$jobs['flot'] = $params['flot'];
-        //$jobs['job_title_id'] = $params['job_title_id'];
-        //$titles['position_id'] = $params['position_id'];
-        //unset($params['job_title_id']);
-        //dd($params);
         $ad_employer->update($params);
         $ad_employer->jobs()->sync($request->get('job_title_id'));
 
-        //$job_ = Ad_jobs::query()->where('job_title_id', $jobs['job_title_id'])->
-        //                      where('ad_employer_id', $ad_employer->id)->first();
-        //$data = Ad_jobs::find($job_->id);
-        //$ad_jobs = $data->update($jobs);
+        $id = Auth()->user()->id;
+        $Positions = Category::query()->where('is_remove', '=', '0')->get();
+        $jobs = Job_title::query()->orderByDesc('sort')->OrderBy('name')
+            ->where('is_remove', '=', '0')
+            ->where('is_bd', '=', '0')
+            ->get();
 
-        return redirect()->route('employer.vacancy_list');
+        $Employer = Employer::query()
+            ->with('users')->with('ads')->with('flots')->where('user_id', $id)->first();
+        return view('employers.edit_vacancy', compact('ad_employer', 'Positions','Employer', 'jobs'));
     }
 
     // Сохранение карточки вакансии

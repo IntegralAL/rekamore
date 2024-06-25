@@ -4028,26 +4028,36 @@ h1 {
   }
 }
 .main__resume-base-body-item-buttons {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-      -ms-flex-direction: column;
-          flex-direction: column;
-  -webkit-box-align: start;
-      -ms-flex-align: start;
-          align-items: flex-start;
-  gap: 10px;
-  position: absolute;
-  top: 10px;
-  right: 10px;
+    margin-top: 10px;
 }
-@media (min-width: 768px) {
-  .main__resume-base-body-item-buttons {
-    top: 20px;
-    right: 20px;
-  }
+.main__resume-base-body-item-buttons button, a.main__resume-base-body-item-link{
+    width: 100%;
+    margin-bottom: 10px;
+}
+.main__resume-base-body-item-buttons a.main__resume-base-body-item-link{
+    background: #377d87;
+    color: #fff;
+}
+.main__resume-base-body-item-buttons .chat.active{
+    background: #fff;
+    color: #377d87;
+}
+.main__resume-base-body-item-buttons button.like.active{
+    background-color: #ffffff;
+    color: #eb5757;
+}
+.main__resume-base-body-item-buttons button span{
+    margin-left: 10px;
+}
+.main__resume-base-body-item-buttons .like .in-favorites{
+    display: none;
+}
+.main__resume-base-body-item-buttons .like.active .in-favorites{
+    display: block;
+    color: #eb5757;
+}
+.main__resume-base-body-item-buttons .like.active .to-favorites{
+    display: none;
 }
 .main__resume-base-body-item-wrapper {
   display: -webkit-box;
@@ -4093,6 +4103,29 @@ h1 {
           flex-direction: column;
   gap: 10px;
   width: 100%;
+  row-gap: 10px;
+}
+.main__resume-base-body-item-inner .horizontal{
+    -webkit-box-orient: horizontal;
+    -ms-flex-direction: unset;
+    flex-direction: row;
+    align-items: start;
+}
+.main__resume-base-item-status{
+    width: fit-content;
+    background-color: #e6e6e6;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 8px;
+}
+.main__resume-base-item-status.looking-for-job{
+    background-color: #eb5757;
+    color: #fff;
+}
+.main__resume-base-item-updated-at{
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px #e6e6e6 solid;
 }
 @media (min-width: 768px) {
   .main__resume-base-body-item-inner {
@@ -4105,6 +4138,7 @@ h1 {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 30px;
+    row-gap: 10px;
   }
 }
 .main__resume-base-body-item-inner div {
