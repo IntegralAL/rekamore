@@ -417,7 +417,7 @@
                                     </div>
                                     <div>
                                         <b>Город проживания</b>
-                                        <span>{{ $res->city }}</span>
+                                        <span>{{ $res->city ?? "-" }}</span>
                                     </div>
                                     <div>
                                         <b>Уровень английского:</b>

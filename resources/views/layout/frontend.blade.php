@@ -316,6 +316,20 @@
             }
         }
     };
+
+    $(function() {
+        var style_link = "{{ asset('css/cke_wysiwyg_frame_style.css') }}";
+        var iterator = 0;
+        var wysiwyg_style_interval = window.setInterval(function(){
+            var frame = $('.cke_wysiwyg_frame');
+            frame.contents().find('head').append(
+                $('<link rel="stylesheet" type="text/css" href="' + style_link + '">')
+            );
+            if (frame.length || (++iterator == 6)){
+                clearInterval(wysiwyg_style_interval);
+            }
+        }, 500);
+    });
 </script>
 @include('js.modals')
 @include('js.captha')
