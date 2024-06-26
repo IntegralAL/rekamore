@@ -9172,3 +9172,17 @@ main + .news {
   display: -ms-flexbox;
   display: flex;
 }
+.main__vacancies-item .main__employer-page-two-item-text-body img {
+    display: inline !important;
+    border: none !important;
+    box-shadow: none !important;
+    height: 1em !important;
+    width: 1em !important;
+    margin: 0 0.07em !important;
+    vertical-align: -0.1em !important;
+    background: none !important;
+    padding: 0 !important;
+}
+.main__vacancies-item .main__employer-page-two-item-text-body p{
+    margin: 0 0 20px;
+}
