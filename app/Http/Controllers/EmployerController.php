@@ -604,6 +604,7 @@ class EmployerController extends Controller
 
         $jobs_titles = Job_title::select('id', 'name')
             ->where('is_remove', '=', 0)
+            ->where('is_bd', '=', 2)
             ->orderBy('name', 'asc')
             ->get()
             ->toArray()
