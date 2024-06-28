@@ -360,7 +360,7 @@
                                 </div>
                             </div>
 
-                            <div class="">
+                            <div class="width100">
                                 <h4 class="cabinet__h4 mb-10">О себе</h4>
                                 <div>{{ $worker->text }}</div>
                             </div>
