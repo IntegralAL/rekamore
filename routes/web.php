@@ -506,6 +506,8 @@ Route::group([
     // 1 страница - Моя анкета
     Route::get('cabinet', [WorkerController::class, 'cabinet'])->name('cabinet');
     Route::post('cabinet/{worker}', [WorkerController::class, 'cabinet_save'])->name('cabinet_save');
+    Route::post('cabinet/cabinet_save_foto/{worker}', [WorkerController::class, 'cabinet_save_foto'])->name('cabinet_save_foto');
+
 
     // 2 страница - Сообщения
     Route::get('cabinet/messages/{type_message}', [WorkerController::class, 'messages'])->name('messages');

@@ -4,6 +4,7 @@
 <script>
     $(function() {
         $('.cabinet__avatar-form [type="file"][name="photo"]').change(function (event) {
+            var form = $(this).closest('form');
             const file = event.target.files[0];
 
             if (file) {
@@ -15,115 +16,13 @@
                     img.attr('src', e.target.result);
                     img_wrap.find('svg, img').remove();
                     img_wrap.append(img);
+
+                    setTimeout(function () {
+                        form.submit();
+                    }, 1000);
                 };
 
                 reader.readAsDataURL(file);
-            }
-        });
-    });
-
-    $(document).on('click', '#button_new_doc123', function() {
-        var this_ = $(this);
-        var val_ = this_.attr('data-val');
-        var new_diplom = $('#new_diplom');
-        var new_diplom_val = new_diplom.val();
-        var new_data_begin = $('#new_data_begin');
-        var new_data_begin_val = new_data_begin.val();
-        var new_data_end = $('#new_data_end');
-        var new_data_end_val = new_data_end.val();
-        var education = $('#education');
-        var education_val = education.val();
-        var worker_id = $('#new_id');
-        var worker_val = worker_id.val();
-
-        console.log('sort items ' + val_);
-
-        if (new_diplom_val == '') {
-            new_diplom.addClass('err_red');
-            console.log('Border Up');
-        } else {
-            $.ajax({
-                type: "GET",
-                url: "{{ route('worker.add_serificate') }}",
-                data: "worker_id="+worker_val+"&date_begin="+new_data_begin_val + "&end_begin=" + new_data_end_val + "&name=" + new_diplom_val + "&education="+education_val,
-                success: function (data) {
-                    console.log('Блокировка...');
-                    console.log(data);
-                    $('#sertificate').html(data);
-                    if (new_diplom.hasClass('err_red')) new_diplom.removeClass('err_red');
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                error: function (data) {
-                    data = JSON.stringify(data);
-                    console.log('Error: ' + data);
-                }
-            });
-        }
-    });
-
-    $(document).on('click', '#btn_new_diplom123', function() {
-        var this_ = $(this);
-        var val_ = this_.attr('data-val');
-        var documents = $('#documents');
-        var doc_val = documents.val();
-        var block = $('#ajax_dop_diplomi');
-
-        console.log('worker_id='+val_+'it_infoblock='+ doc_val);
-
-        $.ajax({
-            type: "GET",
-            url: "",
-            data: "worker_id="+val_+"&infoblok_id="+doc_val,
-            success: function (data) {
-                location.url = data;
-                console.log('Добавление документа-диплома');
-                console.log(data);
-                block.html(data);
-            },
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            error: function (data) {
-                data = JSON.stringify(data);
-                console.log('Error: ' + data);
-            }
-        });
-    });
-
-    $(document).on('click', '#new_work', function() {
-        var this_ = $(this);
-        var val_ = this_.attr('data-val');
-        var new_diplom = $('#new_diplom').val();
-        var new_data_begin = $('#new_data_begin').val();
-        var new_data_end = $('#new_data_end').val();
-        var new_job_title = $('#new_job_title').val();
-        var new_teplohod = $('#new_teplohod').val();
-        var new_GWT = $('#new_GWT').val();
-        var new_KBT = $('#new_KBT').val();
-        var new_Begin_work = $('#new_Begin_work').val();
-        var new_End_work = $('#new_End_work').val();
-        var new_name_company = $('#new_name_company').val();
-
-        console.log('worker_id='+val_+'it_infoblock='+ doc_val);
-
-        $.ajax({
-            type: "GET",
-            url: "",
-            data: "worker_id="+val_+"&infoblok_id="+doc_val,
-            success: function (data) {
-                location.url = data;
-                console.log('Добавление документа-диплома');
-                console.log(data);
-                block.html(data);
-            },
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            error: function (data) {
-                data = JSON.stringify(data);
-                console.log('Error: ' + data);
             }
         });
     });
@@ -134,8 +33,6 @@
 
         if (val < 0)
             $('#old_year').val(0);
-
-        console.log('Возраст не может выполнить такую операцию');
     });
 </script>
 @endsection
@@ -159,9 +56,7 @@ $user = $worker->users
 
                 @include('workers.menu', ['item' => 1])
             </div>
-            <form class="cabinet__body" action="{{ route('worker.cabinet_save', ['worker' => $worker->id]) }}" enctype="multipart/form-data" method="POST">
-                @csrf
-                @include('messages_error')
+            <div class="cabinet__body">
                 <div class="cabinet__body-item">
                     <div class="cabinet__anketa">
                         <h2 class="title cabinet__title">Моя анкета</h2>
@@ -176,6 +71,7 @@ $user = $worker->users
                         </div>
                     </div>
                 </div>
+
                 <div class="cabinet__body-item">
                     <div class="cabinet__stats">
                         <h3 class="cabinet__subtitle cabinet__stats-title">Статистика</h3>
@@ -202,37 +98,42 @@ $user = $worker->users
                         <div class="cabinet__stats-bottom">Заполните профиль, чтобы повысить процент анкеты на 80%</div>
                     </div>
                 </div>
-                <div class="cabinet__body-item">
-                    <h3 class="cabinet__subtitle">Профиль</h3>
-                    <div class="cabinet__avatar">
-                        <div class="cabinet__avatar-pic">
 
-                            @if (!empty($worker->photo))
-                            <img src="{{ asset(Storage::url($worker->photo)) }}"/>
-                            @else
-                            <svg>
-                                <use xlink:href="{{ asset('images/sprite.svg#pic') }}"></use>
-                            </svg>
-                            @endif
-                        </div>
-                        <div class="cabinet__avatar-form">
-                            <label class="file">
-                                        <span class="file__input">
-                                            <input type="file" name="photo" id="photo">
+                <form class="" action="{{ route('worker.cabinet_save_foto', ['worker' => $worker->id]) }}" enctype="multipart/form-data" method="POST">
+                    @csrf
+                    @include('messages_error')
 
-                                            <span class="button">
-                                                <svg>
-                                                    <use xlink:href="{{ asset('images/sprite.svg#plus') }}"></use>
-                                                </svg>
-                                                Загрузить
+                    <div class="cabinet__body-item">
+                        <h3 class="cabinet__subtitle">Профиль</h3>
+                        <div class="cabinet__avatar">
+                            <div class="cabinet__avatar-pic">
+
+                                @if (!empty($worker->photo))
+                                <img src="{{ asset(Storage::url($worker->photo)) }}"/>
+                                @else
+                                <svg>
+                                    <use xlink:href="{{ asset('images/sprite.svg#pic') }}"></use>
+                                </svg>
+                                @endif
+                            </div>
+                            <div class="cabinet__avatar-form">
+                                <label class="file">
+                                            <span class="file__input">
+                                                <input type="file" name="photo" id="photo">
+
+                                                <span class="button">
+                                                    <svg>
+                                                        <use xlink:href="{{ asset('images/sprite.svg#plus') }}"></use>
+                                                    </svg>
+                                                    Загрузить
+                                                </span>
                                             </span>
-                                        </span>
-                            </label>
-                            <p class="cabinet__text">Загрузите фотографию в формате svg., jpg., jpeg., png.</p>
+                                </label>
+                                <p class="cabinet__text">Загрузите фотографию в формате svg., jpg., jpeg., png.</p>
+                            </div>
                         </div>
                     </div>
-                </div>
-
+                </form>
 
                 <div class="cabinet__body-item mb-40">
                     <h3 class="cabinet__subtitle font30">Основная информация</h3>
@@ -586,8 +487,7 @@ $user = $worker->users
                         Добавить контакт для рекомендации
                     </a>
                 </div>
-
-            </form>
+            </div>
         </div>
     </div>
 </section>

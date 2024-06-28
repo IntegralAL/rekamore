@@ -382,7 +382,7 @@
                                     </div>
                                     <div>
                                         <b>Предпочтение по типу судна:</b>
-                                        <span></span>
+                                        <span>{{ $res->boart_type_preference ?? '-' }}</span>
                                     </div>
                                     <div>
                                         <b>ФИО:</b>
@@ -390,13 +390,15 @@
                                     </div>
                                     <div>
                                         <b>Наличие визы:</b>
+                                        <span>{{ $res->visa_available ?? '-' }}</span>
                                     </div>
                                     <div>
                                         <b>Возраст:</b>
-                                        <span>@if (isset($res->old_year)) {{ $res->old_year }} @else - @endif</span>
+                                        <span>{{ $res->old_year ?? '-' }}</span>
                                     </div>
                                     <div>
                                         <b>Наличие танкерных документов:</b>
+                                        <span>{{ $res->tanker_documents_available ?? '-' }}</span>
                                     </div>
                                     <div>
                                         <b>Желаемые вакансии:</b>
@@ -406,14 +408,18 @@
                                                     {{ $job_title->name }}
                                                     @if (!$loop->last) / @endif
                                                 @endforeach
+                                            @else
+                                            -
                                             @endif
                                         </span>
                                     </div>
                                     <div>
                                         <b>Наличие подтверждения для работы на ВВП:</b>
+                                        <span>{{ $res->confirmation_work_for_vvp ?? '-' }}</span>
                                     </div>
                                     <div>
                                         <b>Пожелание к З/П:</b>
+                                        <span>{{ $res->salary_expectations ?? '-' }}</span>
                                     </div>
                                     <div>
                                         <b>Город проживания</b>
@@ -421,13 +427,15 @@
                                     </div>
                                     <div>
                                         <b>Уровень английского:</b>
+                                        <span>{{ $res->english_level ?? '-' }}</span>
                                     </div>
                                     <div>
                                         <b>Номер телефона</b>
-                                        <span><a href="tel:{{ $res->telephone }}">{{ $res->telephone }}</a></span>
+                                        <span><a href="tel:{{ $res->telephone }}">{{ $res->telephone ?? '-' }}</a></span>
                                     </div>
                                     <div>
                                         <b>Дата готовности к посадке:</b>
+                                        <span>{{ $res->ready_boart_date ?? '-' }}</span>
                                     </div>
                                     <div>
                                         <b>E-mail:</b>
