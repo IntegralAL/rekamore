@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="{{ asset('css/telegram.css') }}">
     <link rel="stylesheet" href="{{ asset('css/star-rating.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/style_may2024.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/helpers.css') }}">
     <style>
         .err_red {
             border: red 2px solid;

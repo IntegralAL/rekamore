@@ -3,23 +3,18 @@
 namespace App\Http\Controllers;
 
 use App\Classes\RusDate;
-use App\Http\Requests\BaseUserRequest;
 use App\Http\Requests\DocumentsRequest;
 use App\Http\Requests\PrevCompanyRequest;
 use App\Http\Requests\SertificationRequest;
 use App\Models\Ad_employer;
 use App\Models\ad_response;
-use App\Models\Category;
 use App\Models\Dop_info;
-use App\Models\Employer;
 use App\Models\infobloks;
 use App\Models\Job_title;
 use App\Models\Like_vacancy;
-use App\Models\Like_worker;
 use App\Models\Message;
 use App\Models\place_works;
 use App\Models\PrevCompany;
-use App\Models\reclame;
 use App\Models\ResponseWork;
 use App\Models\sertification;
 use App\Models\Static_worker;
@@ -31,8 +26,6 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -42,6 +35,7 @@ use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use App\Enums\DbExportColumns;
+use DateTime;
 
 class WorkerController extends Controller
 {
@@ -152,6 +146,51 @@ class WorkerController extends Controller
         } else {
             return redirect()->route('index')->withErrors(['errors' => ['Вы не можете просматривать базу резюме. Подробнее в меню: "Условия размещения"']]);
         }
+    }
+
+    public function basic_information(){
+        if (!isset(Auth()->user()->id)) {
+            abort(404);
+        }
+
+        $user_id = Auth()->user()->id;
+
+        $user = User::query()
+            ->with('workers')
+            ->with(['jobtitles' => function ($query) {
+                $query->select('job_titles.id');
+            }])
+            ->where('id', '=', $user_id)
+            ->first();
+        $user->workers[0]->job_titles = $user->workers[0]->job_titles->pluck('id')->toArray();
+
+        $job_titles = Job_title::all()->sortBy('name');
+
+        return view('workers.form_basic_information', compact('user', 'job_titles'));
+    }
+
+    public function additional_documents(){
+        if (!isset(Auth()->user()->id)) {
+            abort(404);
+        }
+
+        $user_id = Auth()->user()->id;
+
+        $info_blocks = infobloks::query()->OrderBy('name')->get();
+        $additional_document_statuses = [0 => 'Не указано', 1 => 'В наличии', 2 => 'Отсутствует'];
+
+        $worker = Worker::query()
+            ->with('users')
+            ->with('infobloks')
+            ->WhereHas('users', function (Builder $query) use ($user_id) {
+                $query->Where('id', $user_id);
+            })
+            ->first();
+        if ($worker->dop_info->count()){
+            $worker->dop_info = $worker->dop_info->keyBy('infoblok_id')->toArray();
+        }
+
+        return view('workers.form_additional_documents', compact('worker', 'info_blocks', 'additional_document_statuses'));
     }
 
     //Лайк резюме
@@ -293,7 +332,7 @@ class WorkerController extends Controller
         $Job_titles = Job_title::query()->where('is_remove', '=', '0')->
             where('is_bd', '=' , '1')->
             OrderByDesc('sort')->OrderBy('name')->get();
-        $Infoblocks = infobloks::query()->OrderBy('name')->get();
+
 
         $stat = Static_worker::query()->where('year_month', '=', $get_date)
             ->where('user_id', '=', $id)
@@ -342,10 +381,34 @@ class WorkerController extends Controller
             $persent = $persent + 5;
             $persent5 = 5;
         }
+
+        $status_work = $this->status_work;
+        $additional_document_statuses = [0 => 'Не указано', 1 => 'В наличии', 2 => 'Отсутствует'];
+        $info_blocks = infobloks::query()->OrderBy('name')->get();
+
+        $worker = Worker::query()
+            ->with('users')
+            ->with('sertificate')
+            ->with('prev_company')
+            ->with('infobloks')
+            ->with('place_worker')
+            ->with('job_titles')
+            ->WhereHas('users', function (Builder $query) use ($id) {
+                $query->Where('id', $id);
+            })
+            ->first();
+        if ($worker->dop_info->count()){
+            $worker->dop_info = $worker->dop_info->keyBy('infoblok_id')->toArray();
+        }
+
+        //dd($worker->dop_info);
+
         if ($request->has('print')) {
            dd($Worker);
         } else {
-            return view('workers.cabinet', compact('Worker', 'Infobloks', 'persent', 'Job_titles', 'Infoblocks', 'stat'));
+            return view('workers.cabinet', compact( 'persent', 'Job_titles', 'stat',
+                'worker', 'info_blocks', 'status_work', 'additional_document_statuses'
+            ));
         }
     }
 
@@ -354,19 +417,7 @@ class WorkerController extends Controller
     {
         $id = $worker->id;
         $params = $request->all();
-
         $job_title_id = $request->get('job_title_id');
-
-        unset($params['new_diplom']);
-        unset($params['new_data_begin']);
-        unset($params['new_data_end']);
-        unset($params['new_job_title']);
-        unset($params['new_teplohod']);
-        unset($params['new_GWT']);
-        unset($params['new_KBT']);
-        unset($params['new_Begin_work']);
-        unset($params['new_End_work']);
-        unset($params['new_name_company']);
 
         $rules = [
             'surname' => ['required', 'string', 'max:255'],
@@ -396,20 +447,20 @@ class WorkerController extends Controller
         } else {
 
             if ($request->has('photo')) {
-                if (!empty($Worker->photo)) {
-                    Storage::delete($Worker->photo);
+                if (!empty($worker->photo)) {
+                    Storage::delete($worker->photo);
                 }
                 $params['photo'] = $request->file('photo')->store("worker/$id", 'public');
             }
 
             if ($request->has('file')) {
-                if (!empty($Worker->file)) {
-                    Storage::delete($Worker->file);
+                if (!empty($worker->file)) {
+                    Storage::delete($worker->file);
                 }
                 $params['file'] = $request->file('file')->store("worker/$id", 'public');
             }
 
-            $id_wor = $worker->update($params);
+            $worker->update($params);
             $use = User::find($worker->user_id);
             $use->surname = $request->get('surname');
             $use->name_man = $request->get('name_man');
@@ -418,7 +469,7 @@ class WorkerController extends Controller
             $use->save();
             $worker->job_titles()->sync($job_title_id);
 
-            return redirect()->route('worker.cabinet')->with('success', 'Данные были успешно сохранены');
+            return redirect()->route('worker.basic_information')->with('success', 'Данные были успешно сохранены');
         }
     }
 
@@ -822,7 +873,19 @@ class WorkerController extends Controller
 
     // Добавление сертификата
     public function add_serificate(SertificationRequest $request) {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'end_begin' => 'required|date|date_format:d.m.Y'
+        ],
+        [
+            'name' => 'Навание сертификата обязательно для заполнения.',
+            'end_begin' => 'Формат даты должен соответствовать дд.мм.гггг'
+        ]);
+
         $params = $request->all();
+
+        $end_begin = DateTime::createFromFormat('d.m.Y', $params['end_begin']);
+        $params['end_begin'] = $end_begin->format('Y-m-d');
 
         $Sertificate = new sertification();
         $Sertificate->create($params);
@@ -845,7 +908,20 @@ class WorkerController extends Controller
 
     // Редактирование обновление сертификата
     public function update_serificate(SertificationRequest $request, sertification $doc) {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'end_begin' => 'required|date|date_format:d.m.Y'
+        ],
+        [
+            'name' => 'Навание сертификата обязательно для заполнения.',
+            'end_begin' => 'Формат даты должен соответствовать дд.мм.гггг'
+        ]);
+
         $all = $request->all();
+
+        $end_begin = DateTime::createFromFormat('d.m.Y', $all['end_begin']);
+        $all['end_begin'] = $end_begin->format('Y-m-d');
+
         $doc->worker_id = $all['worker_id'];
         $doc->name = $all['name'];
         $doc->end_begin = $all['end_begin'];

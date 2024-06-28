@@ -499,6 +499,10 @@ Route::group([
     'prefix' => 'worker', // префикс маршрута, например auth/index
     'middleware' => ['auth'], ['is_worker'],
 ], function() {
+    // Формы редактирования
+    Route::get('cabinet/basic_information', [WorkerController::class, 'basic_information'])->name('basic_information');
+    Route::get('cabinet/additional_documents', [WorkerController::class, 'additional_documents'])->name('additional_documents');
+
     // 1 страница - Моя анкета
     Route::get('cabinet', [WorkerController::class, 'cabinet'])->name('cabinet');
     Route::post('cabinet/{worker}', [WorkerController::class, 'cabinet_save'])->name('cabinet_save');

@@ -129,7 +129,7 @@ class User extends Authenticatable
         многие-ко-многим
     */
     public function jobtitles() {
-        return $this->belongsToMany(Job_title::class, 'Workers', 'user_id', 'position_work');
+        return $this->belongsToMany(Job_title::class, 'workers', 'user_id', 'position_work');
     }
 
     public function scopeActive($query) {
