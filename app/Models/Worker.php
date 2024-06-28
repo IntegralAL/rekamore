@@ -45,7 +45,15 @@ class Worker extends Model
         'file',
         'is_remove',
         'favorite_user',
-        'sroch_user'
+        'sroch_user',
+        'salary_expectations',
+        'english_level',
+        'ready_boart_date',
+        'boart_type_preference',
+        'visa_available',
+        'tanker_documents_available',
+        'confirmation_work_for_vvp',
+        'military_id_available'
     ];
 
     /*
