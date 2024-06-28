@@ -604,7 +604,12 @@ class EmployerController extends Controller
 
         $export_options = DbExportColumns::toArray();
 
-        $jobs_titles = Job_title::select('id', 'name')->orderBy('name', 'asc')->get()->toArray();
+        $jobs_titles = Job_title::select('id', 'name')
+            ->where('is_remove', '=', 0)
+            ->orderBy('name', 'asc')
+            ->get()
+            ->toArray()
+        ;
 
         return view('employers.bd', compact('users', 'count_users', 'export_options', 'jobs_titles'));
     }
