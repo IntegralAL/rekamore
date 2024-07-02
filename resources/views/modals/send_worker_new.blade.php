@@ -25,7 +25,7 @@
         <div class="modal__text">Если вы готовы владеете компитентыми навыками, напишите данному работодателю письмо</div>
         <form class="modal__form" id="form_worker" name="form_worker" enctype="multipart/form-data" action="{{ route('worker.new_message') }}" method="POST">
             @csrf
-            <div class="modal__form-item">
+            <div class="modal__form-item" style="display: none">
                 Отправитель сообщения:
                 <input type="text" id="send_user_id" name="send_user_id" class="input" placeholder="user_id" value="">
                 Получатель сообщения:
@@ -40,16 +40,6 @@
                 <input id="send_title" name="send_title" type="text" class="input" placeholder="Тема" required>
                 <label for="title">Не заполнено поле</label>
             </div>
-            <!--<div class="modal__form-item send_title_div error_">
-                <select class="js-select2" name="send_job_title_id" id="send_job_title_id">
-                    if ($jobs->count())
-                        foreach($jobs as $j)
-                            <option value=" $j->id }}"> $j->name }} ( $j->id }})</option>
-                        endforeach
-                    endif
-                </select>
-                <label for="title">Не заполнено поле</label>
-            </div>-->
             <div class="modal__form-item send_text_div">
                 <textarea id="i2" class="textarea" id="send_text" name="send_text" placeholder="Напишите текст с предложением  о работе" required></textarea>
                 <label for="i2">Не заполнено поле</label>
