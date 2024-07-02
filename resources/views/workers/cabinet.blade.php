@@ -216,9 +216,9 @@ $user = $worker->users
                             </div>
                         </div>
                         <div class="cabinet__inputs-item form-group">
-                            <label class="form-group__label">Город проживания:</label>
+                            <label class="form-group__label">Телефон:</label>
                             <div class="form-group__item">
-                                {{ $worker->city ?? '-' }}
+                                {{ $worker->telephone ?? '-' }}
                             </div>
                         </div>
 
@@ -254,6 +254,8 @@ $user = $worker->users
                                 {{ $worker->ready_boart_date ?? '-' }}
                             </div>
                         </div>
+                        <div class="cabinet__inputs-item form-group"></div>
+
                         <div class="cabinet__inputs-item form-group">
                             <label class="form-group__label">Предпочтение по типу судна:</label>
                             <div class="form-group__item">
@@ -344,14 +346,14 @@ $user = $worker->users
                                     <div class="cabinet__works-spoiler-text">Место работы {{ $loop->iteration }}</div>
                                 </div>
                                 <div class="cabinet__works-spoiler-buttons">
+                                    <a href="{{ route('worker.edit_document', ['doc' => $company->id, 'worker' => $worker->id]) }}" type="button" class="button button_light mr-10 js-works-edit">
+                                        <svg>
+                                            <use xlink:href="{{ asset('images/sprite.svg#pencil') }}"></use>
+                                        </svg>
+                                    </a>
                                     <a href="{{ route('worker.delete_document', ['doc' => $company->id]) }}" class="button button_light js-works-remove">
                                         <svg>
                                             <use xlink:href="{{ asset('images/sprite.svg#del') }}"></use>
-                                        </svg>
-                                    </a>
-                                    <a href="{{ route('worker.edit_document', ['doc' => $company->id, 'worker' => $worker->id]) }}" type="button" class="button button_light js-works-edit">
-                                        <svg>
-                                            <use xlink:href="{{ asset('images/sprite.svg#pencil') }}"></use>
                                         </svg>
                                     </a>
                                 </div>
@@ -451,14 +453,14 @@ $user = $worker->users
                             </div>
                             <div class="cabinet__inputs-item column-count-3 form-group cabinet__inputs-item-buttons">
                                 <div class="flex">
-                                    <a href="{{ route('worker.delete_prev_company', ['doc' => $it->id]) }}" class="button button_light mr-10">
-                                        <svg>
-                                            <use xlink:href="{{ asset('images/sprite.svg#del') }}"></use>
-                                        </svg>
-                                    </a>
-                                    <a href="{{ route('worker.edit_prev_company', ['worker' => $worker->id, 'doc' => $it->id ]) }}" class="button button_light">
+                                    <a href="{{ route('worker.edit_prev_company', ['worker' => $worker->id, 'doc' => $it->id ]) }}" class="button button_light mr-10">
                                         <svg>
                                             <use xlink:href="{{ asset('images/sprite.svg#pencil') }}"></use>
+                                        </svg>
+                                    </a>
+                                    <a href="{{ route('worker.delete_prev_company', ['doc' => $it->id]) }}" class="button button_light">
+                                        <svg>
+                                            <use xlink:href="{{ asset('images/sprite.svg#del') }}"></use>
                                         </svg>
                                     </a>
                                 </div>

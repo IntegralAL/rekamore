@@ -308,16 +308,6 @@
                                 <option value="created_at_down">По дате (убывание)</option>
                             </select>
                         </div>
-                        <button type="button" class="filters__item active" data-tab="1">
-                            <svg>
-                                <use xlink:href="{{ asset('images/sprite.svg#grid-1') }}"></use>
-                            </svg>
-                        </button>
-                        <button type="button" class="filters__item" data-tab="2">
-                            <svg>
-                                <use xlink:href="{{ asset('images/sprite.svg#grid-2') }}"></use>
-                            </svg>
-                        </button>
                     </div>
                 </div>
                 <div class="main__resume-base-body showed" data-body="1">
@@ -440,10 +430,6 @@
                                     <div>
                                         <b>E-mail:</b>
                                         <span><a href="mailto:{{ $res->email }}">{{ $res->email }}</a></span>
-                                    </div>
-                                    <div>
-                                        <b>Опыт работы:</b>
-                                        <span>{{ $res->experience }}</span>
                                     </div>
                                 </div>
                             </div>

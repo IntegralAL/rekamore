@@ -25,7 +25,7 @@
         <div class="modal__text">Если вы готовы владеете компитентыми навыками, напишите данному работодателю письмо</div>
         <form class="modal__form" id="form_worker" name="form_worker" enctype="multipart/form-data" action="{{ route('worker.new_message') }}" method="POST">
             @csrf
-            <div class="modal__form-item">
+            <div class="modal__form-item" style="display: none">
                 Отправитель сообщения:
                 <input type="text" id="send_user_id" name="send_user_id" class="input" placeholder="user_id" value="">
                 Получатель сообщения:
