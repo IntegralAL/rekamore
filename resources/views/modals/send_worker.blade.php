@@ -22,7 +22,6 @@
 <div id="send3" class="modal">
     <div class="modal__body">
         <div class="modal__title">Отправить сообщение работодателю</div>
-        <div class="modal__text">Если вы готовы владеете компитентыми навыками, напишите данному работодателю письмо</div>
         <form class="modal__form" id="form_worker" name="form_worker" enctype="multipart/form-data" action="{{ route('worker.new_message') }}" method="POST">
             @csrf
             <div class="modal__form-item" style="display: none">

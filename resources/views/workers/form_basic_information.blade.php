@@ -160,7 +160,7 @@
             <div class="cabinet__inputs-item form-group">
                 <label class="form-group__label">Контакты родственников:</label>
                 <div class="form-group__item">
-                    <input type="tel" name="telephone2" id="telephon2" value="{{ old('telephone2') ?? $worker->telephone2 ?? '' }}" class="input" placeholder="+7 (___) ___-__-__">
+                    <input type="text" name="telephone2" id="telephon2" value="{{ old('telephone2') ?? $worker->telephone2 ?? '' }}" class="input">
                 </div>
             </div>
             <div class="cabinet__inputs-item form-group"></div>
@@ -174,12 +174,6 @@
                 <div class="cabinet__buttons_flex">
                     <button type="submit" class="button">Сохранить</button>
                     <a href="{{ route('worker.cabinet') }}" class="button button_light active">Отменить</a>
-                    <label class="file">
-                                    <span class="file__input">
-                                        <input type="file" name="file" id="file">
-                                        <span class="button button_light">@if (empty($worker->file)) Прикрепить резюме @else Обновить резюме @endif</span>
-                                    </span>
-                    </label>
                 </div>
             </div>
         </div>
