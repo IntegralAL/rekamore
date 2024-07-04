@@ -83,89 +83,161 @@
                                         </span>
                                 </form>
                             </div>
-                            <!--<div class="cabinet__filters-item">
-                                <div class="select">
-                                    <select class="js-select2" id="sort_ajax" name="sort_ajax">
-                                        <option value="default">Сортировка (по умолчанию)</option>
-                                        <option value="name (asc)">По имени (возрастание)</option>
-                                        <option value="name (desc)">По имени (убывание)</option>
-                                        <option value="created_at (asc)">По дате (возрастание)</option>
-                                        <option value="created_at (desc)">По дате (убывание)</option>
-                                    </select>
-                                </div>
-                            </div>-->
                         </div>
                         <div class="cvs">
-                            <!--<button type="button" class="cvs__button js-toggle js-parent-toggle button button_light button_more">
-                                <span>Показать ещё</span>
-                                <span>Скрыть</span>
-                            </button>-->
                         @if ((isset($Workers) && ($Workers->count())))
                             @foreach ($Workers as $it)
                                 <div class="cvs__body">
                                     <div class="cvs__item">
-                                        <button type="button" id="elem_{{ $it->id }}" data-val="{{ $it->id }}" class="like cvs__item-like js_box_favorit js-toggle {{ \App\Classes\LikesClass::get_status_worker($it) }}">
-                                            <svg>
-                                                <use xlink:href="{{ asset('images/sprite.svg#heart') }}"></use>
-                                            </svg>
-                                        </button>
-                                        <div class="cvs__item-photo">
-                                            <svg>
-                                                <use xlink:href="{{ asset('images/sprite.svg#pic') }}"></use>
-                                            </svg>
-                                            @if (!empty($it->photo))
+
+                                        <div class="cvs__item-header">
+                                            <div class="cvs__item-photo">
+                                                <svg>
+                                                    <use xlink:href="{{ asset('images/sprite.svg#pic') }}"></use>
+                                                </svg>
+                                                @if (!empty($it->photo))
                                                 <img src="{{ asset(\Illuminate\Support\Facades\Storage::url($it->photo)) }}" alt="">
-                                            @else
+                                                @else
                                                 <img src="{{ asset('images/default_man.jpg') }}" alt="">
-                                            @endif
+                                                @endif
+                                            </div>
+
+                                            <div class="cvs__item-buttons">
+                                                <button type="button" id="elem_{{ $it->id }}" data-val="{{ $it->id }}" class="like cvs__item-like js_box_favorit js-toggle {{ \App\Classes\LikesClass::get_status_worker($it) }}">
+                                                    <svg class="mr-10">
+                                                        <use xlink:href="{{ asset('images/sprite.svg#heart') }}"></use>
+                                                    </svg>
+                                                    <span class="to-favorites">Добавить в избранное</span>
+                                                    <span class="in-favorites">Убрать из избранного</span>
+                                                </button>
+
+                                                @guest
+                                                    <button type="button" data-fancybox data-src="#question" data-options='{"touch":false,"autoFocus":false}'
+                                                            class="chat">
+                                                        <svg class="mr-10">
+                                                            <use xlink:href="{{ asset('images/sprite.svg#chat') }}"></use>
+                                                        </svg>
+                                                        <span>Написать</span>
+                                                    </button>
+                                                @else
+                                                    @if (App\Classes\StatusUser::Status()==0)
+                                                    @if ((!Auth()->user()->is_worker) && (Auth()->user()->is_message))
+                                                    <button type="button" class="chat" data-fancybox data-src="#send2" data-vacancy="0" data-uid="{{ Auth()->user()->id }}" data-tuid="{{ $it->users->id }}"  data-options='{"touch":false,"autoFocus":false}'>
+                                                        <svg class="mr-10">
+                                                            <use xlink:href="{{ asset('images/sprite.svg#chat') }}"></use>
+                                                        </svg>
+                                                        <span>Написать</span>
+                                                    </button>
+                                                    @endif
+                                                    @else
+                                                    <button type="button" data-fancybox data-src="#question2" data-options='{"touch":false,"autoFocus":false}'
+                                                            class="chat">
+                                                        <svg class="mr-10">
+                                                            <use xlink:href="{{ asset('images/sprite.svg#chat') }}"></use>
+                                                        </svg>
+                                                        <span>Написать</span>
+                                                    </button>
+                                                    @endif
+                                                @endif
+
+                                                <a href="{{ route('resume_profile', ['worker' => $it->id]) }}" class="button">Подробнее</a>
+                                            </div>
                                         </div>
+
+
                                         <div class="cvs__item-text">
-                                            <div>
-                                                Статус
-                                                <span>@if ($it->status_work == 0) Ищу работу
-                                                      @elseif ($it->status_work == 1) Не указано
-                                                      @elseif ($it->status_work == 2) Не ищу
-                                                      @endif
-                                                </span>
-                                            </div>
-                                            <div>
-                                                Имя кандидата
-                                                <span>({{ $it->id }}) @if (isset($it->users)) {{ $it->users->surname." ".$it->users->name_man." ".$it->users->surname2." (".$it->users->id.")" }} @endif</span>
+                                            <div class="cvs__item-text-row">
+                                                <div class="flex" style="align-items: start;">
+                                                    <div class="cvs__item-text-status @if ($it->status_work == 0) looking-for-job @endif">
+                                                        @if ($it->status_work == 0) Ищу работу
+                                                        @elseif ($it->status_work == 1) Не указано
+                                                        @elseif ($it->status_work == 2) Не ищу
+                                                        @endif
+                                                    </div>
+                                                    <div class="cvs__item-text-updated-at">
+                                                        Обновлено: {{ date('d.m.Y', strtotime($it->updated_at)) }}
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <b>Предпочтение по типу судна:</b>
+                                                    <div>{{ $it->boart_type_preference ?? '-' }}</div>
+                                                </div>
                                             </div>
 
-                                            @if (!empty($it->telephone))
-                                            <div>
-                                                Номер телефона
-                                                <a href="tel:{{ $it->telephone }}">{{ $it->telephone }}</a>
+                                            <div class="cvs__item-text-row">
+                                                <div>
+                                                    <b>ФИО:</b>
+                                                    <div>@if (isset($it->users)){{ $it->users->surname." ".$it->users->name_man." ".$it->users->surname2 }} @endif</div>
+                                                </div>
+                                                <div>
+                                                    <b>Наличие визы:</b>
+                                                    <div>{{ $it->visa_available ?? '-' }}</div>
+                                                </div>
                                             </div>
-                                            @endif
 
-                                            @if (!empty($it->telephone2))
-                                            <div>
-                                                Номер телефона2
-                                                <a href="tel:{{ $it->telephone2 }}">{{ $it->telephone2 }}</a>
+                                            <div class="cvs__item-text-row">
+                                                <div>
+                                                    <b>Возраст:</b>
+                                                    <div>{{ $it->old_year ?? '-' }}</div>
+                                                </div>
+                                                <div>
+                                                    <b>Наличие танкерных документов:</b>
+                                                    <div>{{ $it->tanker_documents_available ?? '-' }}</div>
+                                                </div>
                                             </div>
-                                            @endif
-                                            @if (!empty($it->email))
-                                            <div>
-                                                Электронный адрес
-                                                <a href="mailto: {{ $it->email }}">{{ $it->email }}</a>
-                                            </div>
-                                            @endif
-                                            @if (!empty($it->city))
-                                            <div>
-                                                Город проживания
-                                                <span>{{ $it->city }}, {{ $it->address }}</span>
-                                            </div>
-                                            @endif
 
-                                            <div>
-                                                Опыт работы на танкерах
-                                                <span>@if (!empty($it->experience)) {{ $it->experience }} @else 0 @endif годов (лет).</span>
+                                            <div class="cvs__item-text-row">
+                                                <div>
+                                                    <b>Желаемые вакансии:</b>
+                                                    <div>
+                                                        @if ($it->job_titles->count())
+                                                            @foreach ($it->job_titles as $job_title)
+                                                                {{ $job_title->name }}
+                                                                @if (!$loop->last) / @endif
+                                                            @endforeach
+                                                        @else
+                                                        -
+                                                        @endif
+                                                    </div>
+                                                </div>
+                                                <div>
+                                                    <b>Наличие подтверждения для работы на ВВП:</b>
+                                                    <div>{{ $it->confirmation_work_for_vvp ?? '-' }}</div>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div class="cvs__item-button">
-                                            <a href="{{ route('resume_profile', ['worker' => $it->id]) }}" class="button">Перейти к профилю</a>
+
+                                            <div class="cvs__item-text-row">
+                                                <div>
+                                                    <b>Пожелание к З/П:</b>
+                                                    <div>{{ $it->salary_expectations ?? '-' }}</div>
+                                                </div>
+                                                <div>
+                                                    <b>Город проживания</b>
+                                                    <div>{{ $it->city ?? "-" }}</div>
+                                                </div>
+                                            </div>
+
+                                            <div class="cvs__item-text-row">
+                                                <div>
+                                                    <b>Уровень английского:</b>
+                                                    <div>{{ $it->english_level ?? '-' }}</div>
+                                                </div>
+                                                <div>
+                                                    <b>Телефон:</b>
+                                                    <div><a href="tel:{{ $it->telephone }}">{{ $it->telephone ?? '-' }}</a></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="cvs__item-text-row">
+                                                <div>
+                                                    <b>Дата готовности к посадке:</b>
+                                                    <div>{{ $it->ready_boart_date ?? '-' }}</div>
+                                                </div>
+                                                <div>
+                                                    <b>E-mail:</b>
+                                                    <div><a href="mailto:{{ $it->email }}">{{ $it->email }}</a></div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                     </div>

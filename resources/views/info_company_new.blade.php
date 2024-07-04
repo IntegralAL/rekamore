@@ -225,54 +225,12 @@
                                                 @endif
                                                 <span>{{ $company[0]->name_company }}</span>
                                             </div>
-                                            <!--<div class="main__employer-page-two-item-title"> $item->flot }}</div>-->
-                                            <div class="main__employer-page-two-item-text">
+                                            <div class="main__employer-page-two-item-text-body">
                                                 <h3>{{ $job->name }}</h3>
-                                                <!--if ((isset($job->jobs)) && ($job->jobs->count()))
-                                                    foreach($job->jobs as $item)
-                                                    <a class="main__employer-page-two-item-text-name">
-                                                        { $item->name }}
-                                                    </a>
-                                                    endforeach
-                                                endif
-                                                    -->
                                                 <span>Описание:
                                                    {!!  $job->text !!}
                                                 </span>
-                                                <!--<div class="main__employer-page-two-item-text-body">
-                                                    <p>Зарплата: $item->min_salary }} -  $item->max_salary }}р + $item->sytki }} суточные.</p>
-                                                    <p>Контракт:  $item->period }} мес.</p>
-                                                </div>-->
                                             </div>
-                                            <!--<div class="main__employer-page-two-item-text">
-                                                <div class="main__employer-page-two-item-text-name">Район работы</div>
-                                                <div class="main__employer-page-two-item-text-body">
-                                                    <p> $item->region }}</p>
-                                                </div>
-                                            </div>
-                                            <div class="main__employer-page-two-item-text">
-                                                <div class="main__employer-page-two-item-text-name">Посадка</div>
-                                                <div class="main__employer-page-two-item-text-body">
-                                                    <p>  $item->start }}</p>
-                                                    !! $item->description !!}
-                                                </div>
-                                            </div>-->
-
-                                            <!--<div class="main__employer-page-two-item-text">
-                                                <div class="main__employer-page-two-item-text-name">Звонить по вопросам на:
-                                                </div>
-                                                <div class="main__employer-page-two-item-text-body">
-                                                    <a href="tel: $job->telephone }}"> $job->telephone }}</a>
-                                                </div>
-                                            </div>
-                                            <div class="main__employer-page-two-item-text">
-                                                <div class="main__employer-page-two-item-text-name">Анкеты присылать на
-                                                    почту:
-                                                </div>
-                                                <div class="main__employer-page-two-item-text-body">
-                                                    <a href="mailto:  $job->email }}"> $job->email }}</a>
-                                                </div>
-                                            </div>-->
 
                                             @if ((isset($job->jobs)) && ($job->jobs->count()))
                                             <div class="main__employer-page-two-item-tags">

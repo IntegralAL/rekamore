@@ -5,6 +5,7 @@
         $(function(){
             $('[name="footer-like-button"]').click(function(){
                 $('[name="header-like-button"]').click();
+                $(this).toggleClass('active');
             });
             $('[name="header-like-button"]').click(function(){
                 $('[name="footer-like-button"]').toggleClass('active');
@@ -78,20 +79,28 @@
                     <h1 class="thing__title">@if (isset($Query[0]->users)) {{ $Query[0]->users->surname." ".$Query[0]->users->name_man." ".$Query[0]->users->surname2 }} @else Неизвестно @endif</h1>
                     <p class="thing__text">Сложно сказать, почему ключевые особенности структуры проекта рассмотрены
                         исключительно в разрезе маркетинговых и финансовых предпосылок.</p>
-                    <div class="thing__bottom">
+                    <div class="main__resume-profile-about-buttons thing__bottom">
+                        <button type="button" class="like js-toggle js_box_favorit {{ \App\Classes\LikesClass::get_status_worker($Query[0]) }}" data-val="{{ $Query[0]->id }}" id="elem{{ $Query[0]->id }}"
+                                name="header-like-button"
+                        >
+                            <svg class="mr-10">
+                                <use xlink:href="{{ asset('images/sprite.svg#heart') }}"></use>
+                            </svg>
+                            <span class="to-favorites">В избранное</span>
+                            <span class="in-favorites">В избранном</span>
+                        </button>
+                        <div class="button button_light mr-10 main__resume-profile-about-button js_it_button" data-fancybox data-src="#send2" data-vacancy="0" data-uid="{{ $idiot }}" data-tuid="{{ $Query[0]->users->id }}"  data-options='{"touch":false,"autoFocus":false}'>
+                            <svg>
+                                <use xlink:href="{{ asset('images/sprite.svg#chat') }}"></use>
+                            </svg>
+                            Написать
+                        </div>
                         <a class="button" href="{{ route('resume_download', ['worker' => $Query[0]->id]) }}">
                             Скачать резюме
                             <svg>
                                 <use xlink:href="{{ asset('images/sprite.svg#download') }}"></use>
                             </svg>
                         </a>
-                        <button type="button" class="like js-toggle js_box_favorit {{ \App\Classes\LikesClass::get_status_worker($Query[0]) }}" data-val="{{ $Query[0]->id }}" id="elem{{ $Query[0]->id }}"
-                            name="header-like-button"
-                        >
-                            <svg>
-                                <use xlink:href="{{ asset('images/sprite.svg#heart') }}"></use>
-                            </svg>
-                        </button>
                     </div>
                 </div>
             </div>
@@ -275,7 +284,7 @@
                                                 <td><b>Водоизмещение (DWT):</b></td>
                                                 <td><b>Название компании:</b></td>
                                                 <td><b>Начало контракта:</b></td>
-                                                <td><b>Конец контракта:</b></td>
+                                                <td><b>Окончание контракта:</b></td>
                                             </tr>
                                             @foreach($Query[0]->place_worker as $it)
                                                 <tr>
@@ -333,10 +342,11 @@
                                 <button type="button" class="like js-toggle mr-10 js_box_favorit {{ \App\Classes\LikesClass::get_status_worker($Query[0]) }}"
                                     name="footer-like-button"
                                 >
-                                    <svg class="mr-5">
+                                    <svg class="mr-10">
                                         <use xlink:href="{{ asset('images/sprite.svg#heart') }}"></use>
                                     </svg>
-                                    В избранное
+                                    <span class="to-favorites">В избранное</span>
+                                    <span class="in-favorites">В избранном</span>
                                 </button>
                                 <div class="button button_light mr-10 main__resume-profile-about-button js_it_button" data-fancybox data-src="#send2" data-vacancy="0" data-uid="{{ $idiot }}" data-tuid="{{ $Query[0]->users->id }}"  data-options='{"touch":false,"autoFocus":false}'>
                                     <svg>
@@ -359,7 +369,7 @@
                     <h2 class="main__resume-profile-info-title">Количество просмотров страницы: ({{ $stat[0]->lookin }})</h2>
                 </div>
 
-                    <div class="main__resume-profile-info">
+                <div class="main__resume-profile-info">
                     <h2 class="main__resume-profile-info-title">Отзывы о работнике ({{ $Query[0]->response->count() }})</h2>
                     <div class="main__resume-profile-info-body">
                         @if ((isset($Query[0]->response)) && ($Query[0]->response->count()))

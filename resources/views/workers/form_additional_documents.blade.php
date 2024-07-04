@@ -1,43 +1,11 @@
 @extends('workers.cabinet_layout', ['title' => 'Дополнительные документы - РекаМоре'])
 
-@section('scripts')
-<script>
-    $(function () {
-        $('.sertificates_js').change(function(){
-            var this_btn = $(this);
-            var wrap = this_btn.closest('.cabinet__inputs-item');
-            var infoblock_id = this_btn.attr('data-info');
-            var val = this_btn.val();
-
-            $.ajax({
-                type: "GET",
-                url: "{{ route('worker.delete_add_diplom', ['worker' => $worker->id]) }}",
-                data: "&infoblok_id=" + infoblock_id+"&val="+val,
-                success: function (data) {
-                    wrap.find('.form-group__label').append('<span class="success font12 ml-10 green">Сохранено</span>');
-                    setTimeout(function(){
-                        wrap.find('.form-group__label .success').fadeOut(300, function(){
-                            wrap.find('.form-group__label .success').remove();
-                        });
-                    }, 2000);
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                error: function (data) {
-                    data = JSON.stringify(data);
-                    console.log('Error: ' + data);
-                }
-            });
-        });
-    });
-</script>
-@endsection
-
 @section('cabinet_content')
-<div class="mb-40" name="ajax_dop_diplomi" id="ajax_dop_diplomi">
+<form action="{{ route('worker.edit_diploms', ['worker' => $worker->id]) }}" class="cabinet__inputs" method="POST">
     @csrf
+    @method('PUT')
 
+<div class="mb-40" name="ajax_dop_diplomi" id="ajax_dop_diplomi">
     <div class="cabinet__body-item">
         <div class="cabinet__anketa">
             <h2 class="title cabinet__title">Дополнительные документы</h2>
@@ -57,7 +25,7 @@
                         @php $status = $worker->dop_info[$info_block->id]['status']; @endphp
                     @endif
 
-                    <select data-info="{{ $info_block->id }}" class="js-select2 sertificates_js">
+                    <select name="diploms[{{ $info_block->id }}]" data-info="{{ $info_block->id }}" class="js-select2 sertificates_js">
                     @foreach($additional_document_statuses as $key => $value)
                         <option value="{{ $key }}" @if ($status == $key) selected @endif>{{ $value }}</option>
                     @endforeach
@@ -69,10 +37,12 @@
 
             <div class="cabinet__body-item cabinet__inputs-item-full-row">
                 <div class="cabinet__buttons_flex">
-                    <a href="{{ route('worker.cabinet') }}" class="button button_light active">Назад</a>
+                    <button type="submit" class="button mr-10">Сохранить</button>
+                    <a href="{{ route('worker.cabinet') }}" class="button button_light active">Отменить</a>
                 </div>
             </div>
         </div>
     </div>
 </div>
+</form>
 @endsection

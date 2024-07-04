@@ -420,7 +420,7 @@
                                         <span>{{ $res->english_level ?? '-' }}</span>
                                     </div>
                                     <div>
-                                        <b>Номер телефона</b>
+                                        <b>Номер телефона:</b>
                                         <span><a href="tel:{{ $res->telephone }}">{{ $res->telephone ?? '-' }}</a></span>
                                     </div>
                                     <div>

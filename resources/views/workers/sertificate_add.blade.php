@@ -14,7 +14,7 @@
                     @error('name')
                         <div class="error red">{{ $message }}</div>
                     @enderror
-                    <input type="text" name="name" id="name" class="input" value="{{ old('name') ?? 'Начальная подготовка' }}" required>
+                    <input type="text" name="name" id="name" class="input" value="{{ old('name') ?? '' }}" required>
                 </div>
             </div>
             <div class="cabinet__inputs-item form-group">
@@ -23,7 +23,7 @@
                     @error('end_begin')
                         <div class="error red">{{ $message }}</div>
                     @enderror
-                    <input type="text" name="end_begin" id="end_begin" class="input" value="{{ old('end_begin') ?? date('d.m.Y', strtotime('+1 year')) }}" required>
+                    <input type="text" name="end_begin" id="end_begin" class="input" value="{{ old('end_begin') ?? '' }}" required>
                 </div>
             </div>
         </div>

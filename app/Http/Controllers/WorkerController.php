@@ -475,7 +475,7 @@ class WorkerController extends Controller
 
     public function cabinet_save_foto(Worker $worker, Request $request){
         $params = ['photo' => null];
-        
+
         if ($request->has('photo')) {
             if (!empty($worker->photo)) {
                 Storage::delete($worker->photo);
@@ -949,6 +949,23 @@ class WorkerController extends Controller
         $doc->save();
 
         return redirect()->route('worker.cabinet')->with('success', 'Вы успешно отредактировали запись!');
+    }
+
+    public function edit_diploms(Request $request, Worker $worker) {
+        $dop_info_data = $request->input('diploms');
+
+        if (empty($dop_info_data)) {
+            return redirect()->route('worker.additional_documents')->with('error', 'Данные не предоставлены!');
+        }
+
+        foreach ($dop_info_data as $infoblok_id => $status) {
+            Dop_info::updateOrCreate(
+                ['worker_id' => $worker->id, 'infoblok_id' => $infoblok_id],
+                ['status' => $status]
+            );
+        }
+
+        return redirect()->route('worker.additional_documents')->with('success', 'Успешно сохранено!');
     }
 
     public function delete_add_diplom(Request $request, Worker $worker) {
