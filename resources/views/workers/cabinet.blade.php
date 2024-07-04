@@ -139,134 +139,150 @@ $user = $worker->users
                     <h3 class="cabinet__subtitle font30">Основная информация</h3>
 
                     <div class="cabinet__inputs">
-                        <div class="cabinet__inputs-item form-group">
-                            <label class="form-group__label">Фамилия:</label>
-                            <div class="form-group__item">
-                                {{ $user->surname }}
+                        <div class="cabinet__inputs_to_columns_wrap">
+                            <div class="cabinet__inputs_to_column cabinet__inputs_to_columns_left">
+                                <div class="cabinet__inputs-item form-group">
+                                    <label class="form-group__label">Фамилия:</label>
+                                    <div class="form-group__item">
+                                        {{ $user->surname }}
+                                    </div>
+                                </div>
+                                <div class="cabinet__inputs-item form-group">
+                                    <label class="form-group__label">Имя:</label>
+                                    <div class="form-group__item">
+                                        {{ $user->name_man }}
+                                    </div>
+                                </div>
+                                <div class="cabinet__inputs-item form-group">
+                                    <label class="form-group__label">Отчество:</label>
+                                    <div class="form-group__item">
+                                        {{ $user->surname2 }}
+                                    </div>
+                                </div>
+                                <div class="cabinet__inputs-item form-group">
+                                    <label class="form-group__label">Возраст:</label>
+                                    <div class="form-group__item">
+                                        {{ $worker->old_year ?? '-' }}
+                                    </div>
+                                </div>
+                                <div class="cabinet__inputs-item form-group">
+                                    <label class="form-group__label">Статус:</label>
+                                    <div class="form-group__item">
+                                        {{ $status_work[$worker->status_work] ?? '-' }}
+                                    </div>
+                                </div>
+                                <div class="cabinet__inputs-item form-group">
+                                    <label class="form-group__label">Желаемые вакансии:</label>
+                                    <div class="form-group__item">
+                                        @if ($worker->job_titles->count())
+                                        @foreach($worker->job_titles as $job_title)
+                                        {{ $job_title->name }}
+                                        @if (!$loop->last) / @endif
+                                        @endforeach
+                                        @endif
+                                    </div>
+                                </div>
+                                <div class="cabinet__inputs-item form-group">
+                                    <label class="form-group__label">Пожелания к З/П:</label>
+                                    <div class="form-group__item">
+                                        {{ $worker->salary_expectations ?? '-' }}
+                                    </div>
+                                </div>
+                                <div class="cabinet__inputs-item form-group">
+                                    <label class="form-group__label">Уровень английского:</label>
+                                    <div class="form-group__item">
+                                        {{ $worker->english_level ?? '-' }}
+                                    </div>
+                                </div>
+                                <div class="cabinet__inputs-item form-group">
+                                    <label class="form-group__label">Дата готовности к посадке:</label>
+                                    <div class="form-group__item">
+                                        {{ $worker->ready_boart_date ?? '-' }}
+                                    </div>
+                                </div>
+                                <div class="cabinet__inputs-item form-group">
+                                    <label class="form-group__label">Предпочтение по типу судна:</label>
+                                    <div class="form-group__item">
+                                        {{ $worker->boart_type_preference ?? '-' }}
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                        <div class="cabinet__inputs-item form-group">
-                            <label class="form-group__label">Наличие визы:</label>
-                            <div class="form-group__item">
-                                {{ $worker->visa_available }}
+
+                            <div class="cabinet__inputs_to_column cabinet__inputs_to_columns_right">
+                                <div class="cabinet__inputs-item form-group">
+                                    <label class="form-group__label">Наличие визы:</label>
+                                    <div class="form-group__item">
+                                        {{ $worker->visa_available }}
+                                    </div>
+                                </div>
+
+
+                                <div class="cabinet__inputs-item form-group">
+                                    <label class="form-group__label">Наличие танкерных документов:</label>
+                                    <div class="form-group__item">
+                                        {{ $worker->tanker_documents_available ?? '-' }}
+                                    </div>
+                                </div>
+
+
+                                <div class="cabinet__inputs-item form-group">
+                                    <label class="form-group__label">Наличие подтверждения для работы на ВВП:</label>
+                                    <div class="form-group__item">
+                                        {{ $worker->confirmation_work_for_vvp ?? '-' }}
+                                    </div>
+                                </div>
+
+
+                                <div class="cabinet__inputs-item form-group">
+                                    <label class="form-group__label">Наличие военного билета / приписного свидетельства:</label>
+                                    <div class="form-group__item">
+                                        {{ $worker->military_id_available ?? '-' }}
+                                    </div>
+                                </div>
+
+
+                                <div class="cabinet__inputs-item form-group">
+                                    <label class="form-group__label">Город проживания:</label>
+                                    <div class="form-group__item">
+                                        {{ $worker->city ?? '-' }}
+                                    </div>
+                                </div>
+
+
+                                <div class="cabinet__inputs-item form-group">
+                                    <label class="form-group__label">Телефон:</label>
+                                    <div class="form-group__item">
+                                        {{ $worker->telephone ?? '-' }}
+                                    </div>
+                                </div>
+
+
+                                <div class="cabinet__inputs-item form-group">
+                                    <label class="form-group__label">E-mail:</label>
+                                    <div class="form-group__item">
+                                        {{ $worker->email ?? '-' }}
+                                    </div>
+                                </div>
+
+
+                                <div class="cabinet__inputs-item form-group">
+                                    <label class="form-group__label">Контакты родственников:</label>
+                                    <div class="form-group__item">
+                                        {{ $worker->telephon2 ?? '-' }}
+                                    </div>
+                                </div>
+
+
+
+                                <div class="width100">
+                                    <h4 class="cabinet__h4 mb-10">О себе</h4>
+                                    <div>{{ $worker->text }}</div>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="cabinet__inputs-item form-group">
-                            <label class="form-group__label">Имя:</label>
-                            <div class="form-group__item">
-                                {{ $user->name_man }}
-                            </div>
-                        </div>
-                        <div class="cabinet__inputs-item form-group">
-                            <label class="form-group__label">Наличие танкерных документов:</label>
-                            <div class="form-group__item">
-                                {{ $worker->tanker_documents_available ?? '-' }}
-                            </div>
-                        </div>
 
-                        <div class="cabinet__inputs-item form-group">
-                            <label class="form-group__label">Отчество:</label>
-                            <div class="form-group__item">
-                                {{ $user->surname2 }}
-                            </div>
-                        </div>
-                        <div class="cabinet__inputs-item form-group">
-                            <label class="form-group__label">Наличие подтверждения для работы на ВВП:</label>
-                            <div class="form-group__item">
-                                {{ $worker->confirmation_work_for_vvp ?? '-' }}
-                            </div>
-                        </div>
 
-                        <div class="cabinet__inputs-item form-group">
-                            <label class="form-group__label">Возраст:</label>
-                            <div class="form-group__item">
-                                {{ $worker->old_year ?? '-' }}
-                            </div>
-                        </div>
-                        <div class="cabinet__inputs-item form-group">
-                            <label class="form-group__label">Наличие военного билета / приписного свидетельства:</label>
-                            <div class="form-group__item">
-                                {{ $worker->military_id_available ?? '-' }}
-                            </div>
-                        </div>
-
-                        <div class="cabinet__inputs-item form-group">
-                            <label class="form-group__label">Статус:</label>
-                            <div class="form-group__item">
-                                {{ $status_work[$worker->status_work] ?? '-' }}
-                            </div>
-                        </div>
-                        <div class="cabinet__inputs-item form-group">
-                            <label class="form-group__label">Город проживания:</label>
-                            <div class="form-group__item">
-                                {{ $worker->city ?? '-' }}
-                            </div>
-                        </div>
-
-                        <div class="cabinet__inputs-item form-group">
-                            <label class="form-group__label">Желаемые вакансии:</label>
-                            <div class="form-group__item">
-                                @if ($worker->job_titles->count())
-                                @foreach($worker->job_titles as $job_title)
-                                {{ $job_title->name }}
-                                @if (!$loop->last) / @endif
-                                @endforeach
-                                @endif
-                            </div>
-                        </div>
-                        <div class="cabinet__inputs-item form-group">
-                            <label class="form-group__label">Телефон:</label>
-                            <div class="form-group__item">
-                                {{ $worker->telephone ?? '-' }}
-                            </div>
-                        </div>
-
-                        <div class="cabinet__inputs-item form-group">
-                            <label class="form-group__label">Пожелания к З/П:</label>
-                            <div class="form-group__item">
-                                {{ $worker->salary_expectations ?? '-' }}
-                            </div>
-                        </div>
-                        <div class="cabinet__inputs-item form-group">
-                            <label class="form-group__label">E-mail:</label>
-                            <div class="form-group__item">
-                                {{ $worker->email ?? '-' }}
-                            </div>
-                        </div>
-
-                        <div class="cabinet__inputs-item form-group">
-                            <label class="form-group__label">Уровень английского:</label>
-                            <div class="form-group__item">
-                                {{ $worker->english_level ?? '-' }}
-                            </div>
-                        </div>
-                        <div class="cabinet__inputs-item form-group">
-                            <label class="form-group__label">Контакты родственников:</label>
-                            <div class="form-group__item">
-                                {{ $worker->telephon2 ?? '-' }}
-                            </div>
-                        </div>
-
-                        <div class="cabinet__inputs-item form-group">
-                            <label class="form-group__label">Дата готовности к посадке:</label>
-                            <div class="form-group__item">
-                                {{ $worker->ready_boart_date ?? '-' }}
-                            </div>
-                        </div>
-                        <div class="cabinet__inputs-item form-group"></div>
-
-                        <div class="cabinet__inputs-item form-group">
-                            <label class="form-group__label">Предпочтение по типу судна:</label>
-                            <div class="form-group__item">
-                                {{ $worker->boart_type_preference ?? '-' }}
-                            </div>
-                        </div>
-
-                        <div class="width100">
-                            <h4 class="cabinet__h4 mb-10">О себе</h4>
-                            <div>{{ $worker->text }}</div>
-                        </div>
 
                         <div class="">
                             <a href="{{ route('worker.basic_information') }}" class="button active">Редактировать  основную информацию</a>
