@@ -21,29 +21,25 @@
                 <div>Тысячи соискателей увидят Ваше объявление</div>
                 <div>Десятки компаний выкладывают объявления каждый день</div>
             </div>
-            <form class="search work__form" action="{{ route('search_vacancies') }}" method="GET">
-                <input type="search" id="search" name="search" class="input" placeholder="Желаемая должность" required>
-                <!--<div class="select select_search thing__select">
+            <form class="work__form width100 flex" action="{{ route('vacancies') }}" method="GET">
+
+                <div class="select select_search width100">
                     <div class="select__icon">
                         <svg>
-                            <use xlink:href=" asset('images/sprite.svg#search') }}"></use>
+                            <use xlink:href="{{ asset('images/sprite.svg#search') }}"></use>
                         </svg>
                     </div>
-                    <select class="js-select2 jobs" id="search" name="search">
+                    <select class="js-select2 jobs" id="job" name="job">
                         <option value="0">Выберите должность</option>
-                        if ($Job_title->count())
-                            foreach($Job_title as $JT)
-                                <option value=" $JT->id }}" if ((isset($_GET['job'])) && ($_GET['job'] == $JT->id)) selected endif> $JT->name }}</option>
-                            endforeach
-                        endif
+                        @if ($Job_title->count())
+                            @foreach($Job_title as $JT)
+                                <option value="{{ $JT->id }}" @if ((isset($_GET['job'])) && ($_GET['job'] == $JT->id)) selected @endif>{{ $JT->name }}</option>
+                            @endforeach
+                        @endif
                     </select>
-                </div>-->
-                <button type="submit" class="button button_light">Посмотреть вакансии</button>
-                <span>
-                    <svg>
-                        <use xlink:href="{{ asset('images/sprite.svg#search') }}"></use>
-                    </svg>
-                </span>
+                </div>
+
+                <button type="submit" class="button button_light" style="height: 50px;">Посмотреть&nbsp;вакансии</button>
             </form>
             @guest
             <a data-fancybox data-src="#question2" data-options='{"touch":false,"autoFocus":false}' class="button work__search">Я ищу сотрудника</a>
