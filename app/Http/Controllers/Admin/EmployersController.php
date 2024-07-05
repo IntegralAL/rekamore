@@ -12,16 +12,12 @@ use App\Models\Flot;
 use App\Models\Static_ad;
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 
 class EmployersController extends Controller
 {
     public function index(Request $request) {
-        //$all_employer = User::where('is_worker', '0')->count();
-       $all_public = -1;
-       $all_status = -1;
         if ($request->ajax()) {
             $user = User::find($request->id);
             $request->offsetUnset('id');
@@ -58,30 +54,25 @@ class EmployersController extends Controller
         if (isset($request->find)) {
             $find_key = $request->find;
             $users = $users->where(function($query) use($find_key) {
-                $query->Where('users.name', 'LIKE', "%$find_key%")
+                $query->where('users.name', 'LIKE', "%$find_key%")
                     ->orWhere('emp.email', 'LIKE', "%$find_key%")
-                    ->orWhere('emp.telephone', 'LIKE', "%$find_key%");
+                    ->orWhere('emp.telephone', 'LIKE', "%$find_key%")
+                    ->orWhere('emp.name_company', 'LIKE', "%$find_key%")
+                ;
             });
         }
 
-        //DB::enableQueryLog();
         $all_current = $users->count();
         $users = $users->paginate(15);
-        //dd(DB::getQueryLog());
 
         $select_category = CategoryEmp::query()->active()->get();
 
         if ($request->ajax()) {
             return view('admin.employer.index_ajax', compact('users'));
         } else {
-            return view('admin.employer.index', compact('users',
-                                                            'find_key',
-                                                                      'find_cat',
-                                                                      'all_employer',
-                                                                      'all_public',
-                                                                      'all_status',
-                                                                      'all_current',
-                                                                      'select_category'));
+            return view('admin.employer.index', compact('users', 'find_key', 'find_cat', 'all_employer',
+                'all_public', 'all_status', 'all_current', 'select_category'
+            ));
         }
     }
 
