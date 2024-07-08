@@ -40,7 +40,7 @@ class MainController extends Controller
             ->get();
 
         $Job_title = Job_title::query()->where('is_remove', '=', '0')->
-        where('is_bd', '=', '0')->orderBy('name')->get();
+        where('is_bd', '=', '0')->orderByDesc('sort')->get();
 
         $Data = DB::table('job_titles')->
             selectRaw('job_titles.name as jn, count(`ad_jobs`.`job_title_id`) as cnt, job_titles.id as id_job, categories.name as catname, categories.id as id_cat')->

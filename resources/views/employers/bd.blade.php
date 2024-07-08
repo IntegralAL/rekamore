@@ -6,7 +6,7 @@
             $('[name="job_title_list[]"]').chosen({
                 width: '100%'
             })
-            $('[name="job_title"]').change(function(){
+            $('[name="job_titles__name"]').change(function(){
                 if ($(this).is(':checked')){
                     $(".job-title-list-wrap").css("display", "block");
                 } else {
@@ -124,11 +124,11 @@
 
                     <div class="cabinet__body-item">
                         <div class="cabinet__table-header">
-                            <div><!--_if (isset($it->workers[0]->job_titles[0]->name)) _ $it->workers[0]->job_titles[0]->name }}_else Не указано _endif-->
+                            <div>
                                 Позиции работников
                             </div>
                             <span>
-                                    Всего вакансий найдено:
+                                    Пользователей найдено:
                                     <b>{{ $count_users->count() }}</b>
                             </span>
                         </div>
@@ -144,8 +144,7 @@
                                         <thead>
                                         <tr>
                                             <th>ФИО соискателя</th>
-                                            <th>Номер телефона</th>
-                                            <th>Электронная<br>почта</th>
+                                            <th>Должность</th>
                                             <th>Наличие<br>анкеты</th>
                                         </tr>
                                         </thead>
@@ -160,30 +159,7 @@
                             <tr>
                                 <td>{{ $it->surname." ".$it->name_man }}<br>{{ $it->surname2 }}</td>
 
-                                <td>
-
-                                    @if (!empty($it->workers[0]->telephone))
-                                    <a href="tel:{{ $it->workers[0]->telephone }}">
-                                        {{ $it->workers[0]->telephone }}
-                                    </a>
-                                    @else
-                                        -
-                                    @endif
-
-                                    @if (!empty($it->workers[0]->telephone2))
-                                    <br><a href="tel:{{ $it->workers[0]->telephone2 }}">
-                                        {{ $it->workers[0]->telephone2 }}
-                                    </a>
-                                    @endif
-                                </td>
-
-                                <td>
-                                    @if (!empty($it->workers[0]->email))
-                                        <a href="emailto:{{ $it->workers[0]->email }}">{{ $it->workers[0]->email }}</a>
-                                    @else
-                                        -
-                                    @endif
-                                </td>
+                                <td>{{ $it->jobtitles[0]->name ?? '-' }}</td>
 
                                 <td>
                                     @if (isset($it->workers[0]->id))
