@@ -585,7 +585,21 @@ class EmployerController extends Controller
 
     // База данных
     public function bd(Request $request) {
-        $users = User_Model::query()->with('workers');
+        for ($i = 0; $i < 5; $i++) {
+            echo "i = $i\n<br>";
+            for ($j = 0; $j < 5; $j++) {
+                echo "  j = $j\n<br>";
+                for ($k = 0; $k < 5; $k++) {
+                    if ($k == 2) {
+                        continue;
+                    }
+                    echo "    k = $k\n<br>";
+                }
+            }
+        }
+
+        dd('OK');
+        $users = User_Model::query()->with('workers')->with('jobtitles');
 
         if ($request->has('search')) {
             $find_key = $request->get('search');

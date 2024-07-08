@@ -265,6 +265,7 @@ $user = $worker->users
                                 </div>
 
 
+<<<<<<< HEAD
                                 <div class="cabinet__inputs-item form-group">
                                     <label class="form-group__label">Контакты родственников:</label>
                                     <div class="form-group__item">
@@ -277,12 +278,22 @@ $user = $worker->users
                                 <div class="width100">
                                     <h4 class="cabinet__h4 mb-10">О себе</h4>
                                     <div>{{ $worker->text }}</div>
+=======
+                                    <div class="cabinet__inputs-item form-group">
+                                        <label class="form-group__label">Контакты родственников:</label>
+                                        <div class="form-group__item">
+                                            {{ $worker->telephone2 ?? '-' }}
+                                        </div>
+                                    </div>
+>>>>>>> b67b944770e95eb4bd433dde26daedbcb4bc6ae9
                                 </div>
                             </div>
                         </div>
 
-
-
+                            <div class="width100">
+                                <h4 class="cabinet__h4 mb-10">О себе</h4>
+                                <div>{{ $worker->text }}</div>
+                            </div>
 
                         <div class="">
                             <a href="{{ route('worker.basic_information') }}" class="button active">Редактировать  основную информацию</a>
