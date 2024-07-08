@@ -47,7 +47,7 @@
                 <div class="candidate-top-wrapper">
                     <div class="candidate-thumbnail">
                         @if($education->image)
-                        <img width="150" height="150" src="asset(Storage::url($education->image)) }}" alt="">
+                        <img width="150" height="150" src="{{ asset(Storage::url($education->image)) }}" alt="">
                         @endif
                     </div>
                     <div class="candidate-information">
