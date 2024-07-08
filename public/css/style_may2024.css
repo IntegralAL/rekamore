@@ -9252,3 +9252,9 @@ main + .news {
     border-bottom: 1px #cccccc solid;
     padding-bottom: 25px;
 }
+@media (max-width: 1280px) {
+    #prev_worker .cabinet__inputs-item-buttons{
+        position: absolute;
+        right: 0;
+    }
+}
