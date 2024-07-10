@@ -28,7 +28,7 @@
                 parent_ul.find('.accordion-thumb').removeClass('ui-state-active');
                 thumb.addClass('ui-state-active');
 
-                var add_height = this_li.find('.accordion-panel').height();
+                var add_height = this_li.find('.accordion-panel').height() + 20;
                 var panel_height = panel.height() + parseInt(add_height) - parseInt(added_height);
                 panel.animate({height: panel_height + "px"}, 500 );
                 this_li.find('.accordion-panel').show(500);

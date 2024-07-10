@@ -136,10 +136,6 @@ class WorkerController extends Controller
                 if ($request->has('block') && ($request->get('block') == 1)) {
                     return view('ajax.resume_1', compact('resumes', 'status_work', 'res_count', 'idiot'));
                 }
-
-                if ($request->has('block') && ($request->get('block') == 2)) {
-                    return view('ajax.resume_2', compact('resumes', 'status_work', 'res_count', 'idiot'));
-                }
             } else {
                 return view('resume', compact('resumes', 'status_work', 'res_count', 'idiot', 'Job_title'));
             }
@@ -164,7 +160,7 @@ class WorkerController extends Controller
             ->first();
         $user->workers[0]->job_titles = $user->workers[0]->job_titles->pluck('id')->toArray();
 
-        $job_titles = Job_title::all()->sortBy('name');
+        $job_titles = Job_title::all()->where('is_bd', '=', 1)->sortByDesc('sort');
 
         return view('workers.form_basic_information', compact('user', 'job_titles'));
     }
