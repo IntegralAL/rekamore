@@ -219,8 +219,8 @@ class EmployerController extends Controller
             switch ($sort) {
                 case 'name_up': $vacancy_list = $vacancy_list->orderBy('name')->orderBy('id'); break;
                 case 'name_down': $vacancy_list = $vacancy_list->orderByDesc('name')->orderby('id'); break;
-                case 'nopublic': $vacancy_list = $vacancy_list->OrderBy('active_is')->orderBy('id'); break;
-                case 'public': $vacancy_list = $vacancy_list->OrderByDesc('active_is')->orderBy('id'); break;
+                case 'nopublic': $vacancy_list->where('active_is', '=', 0)->orderBy('id');break;
+                case 'public':$vacancy_list->where('active_is', '=', 1)->orderBy('id');break;
                 case 'created_at_up': $vacancy_list = $vacancy_list->OrderBy('created_at')->orderBy('id'); break;
                 case 'created_at_down': $vacancy_list = $vacancy_list->orderByDesc('created_at')->orderBy('id'); break;
                 case 'default': $vacancy_list = $vacancy_list->orderbyDesc('updated_at')->orderBy('name'); break;
@@ -607,6 +607,7 @@ class EmployerController extends Controller
         $jobs_titles = Job_title::select('id', 'name')
             ->where('is_remove', '=', 0)
             ->where('is_bd', '=', 2)
+            ->orderByDesc('sort')
             ->orderBy('name', 'asc')
             ->get()
             ->toArray()

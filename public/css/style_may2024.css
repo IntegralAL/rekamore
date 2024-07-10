@@ -8295,6 +8295,11 @@ main + .news {
 .accordion-sub li{
     list-style-type: none;
 }
+.accordion-sub .accordion-item .accordion-panel{
+    white-space: pre-wrap;
+    white-space: -moz-pre-wrap;
+    white-space: -o-pre-wrap;
+}
 .education-detail-contacts{
     margin-top: 50px;
 }
@@ -9257,4 +9262,8 @@ main + .news {
         position: absolute;
         right: 0;
     }
+}
+body .cke_notifications_area{
+    opacity: 0;
+    display: none !important;
 }
