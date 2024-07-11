@@ -163,7 +163,8 @@ class WorkerController extends Controller
         $job_titles = Job_title::query()
             ->where('is_remove', '=', 0)
             ->where('is_bd', '=', 1)
-            ->sortByDesc('sort')
+            ->orderByDesc('sort')
+            ->get()
         ;
 
         return view('workers.form_basic_information', compact('user', 'job_titles'));
