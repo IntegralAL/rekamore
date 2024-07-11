@@ -160,7 +160,11 @@ class WorkerController extends Controller
             ->first();
         $user->workers[0]->job_titles = $user->workers[0]->job_titles->pluck('id')->toArray();
 
-        $job_titles = Job_title::all()->where('is_bd', '=', 1)->sortByDesc('sort');
+        $job_titles = Job_title::query()
+            ->where('is_remove', '=', 0)
+            ->where('is_bd', '=', 1)
+            ->sortByDesc('sort')
+        ;
 
         return view('workers.form_basic_information', compact('user', 'job_titles'));
     }
