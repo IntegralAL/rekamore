@@ -95,7 +95,7 @@
                             </svg>
                             Написать
                         </div>
-                        <a class="button" href="{{ route('resume_download', ['worker' => $Query[0]->id]) }}">
+                        <a class="button" href="{{ route('resume_download', ['worker' => $Query[0]->id]) }}" target="_blank">
                             Скачать резюме
                             <svg>
                                 <use xlink:href="{{ asset('images/sprite.svg#download') }}"></use>
