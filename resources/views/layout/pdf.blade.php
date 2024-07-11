@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html lang="ru">
 
+@php
+$worker = $Query[0];
+@endphp
+
 <head>
     <meta charset="utf-8">
     <title>Резюме соискателя</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#377D87">
-    <!--<link rel="stylesheet" href=" asset('css/style.css') }}">-->
-
     <style>
         body {
             font-family:'DejaVu Sans',sans-serif;
@@ -181,9 +183,9 @@
     <div class="container">
         <div class="thing__profile">
             @if (!empty($Query[0]['photo']))
-                <img src="{{ asset(Storage::url($Query[0]['photo'])) }}" alt="" class="thing__profile-photo">
+            <img src="{{ asset(Storage::url($Query[0]['photo'])) }}" alt="" class="thing__profile-photo">
             @else
-                <img src="{{ asset('images/default_man.jpg') }}" alt="" class="thing__profile-photo">
+            <img src="{{ asset('images/default_man.jpg') }}" alt="" class="thing__profile-photo">
             @endif
             <div class="thing__profile-body">
                 <h1 class="thing__title">{{ $Query[0]['users']['surname']." ".$Query[0]['users']['name_man']." ".$Query[0]['users']['surname2'] }}</h1>
@@ -192,7 +194,7 @@
             </div>
         </div>
         @if (!empty($Query[0]['users']['file']))
-            <a href="{{ asset(Storage::url($Query[0]['users']['file'])) }}">Анкета-файл</a>
+        <a href="{{ asset(Storage::url($Query[0]['users']['file'])) }}">Анкета-файл</a>
         @endif
     </div>
 </section>
@@ -201,8 +203,6 @@
         <div class="main__resume-profile">
             <div class="main__content">
                 <div class="main__spoiler">
-                    <!-- <button type="button" class="main__spoiler-toper js-toggle active">Основная
-                        информация</button> -->
                     <div class="main__spoiler-body">
                         <table class="main__table">
                             <thead>
@@ -212,55 +212,89 @@
                             </thead>
                             <tbody>
                             <tr>
-                                <td>Имя:</td>
-                                <td><b>{{ $Query[0]['users']['name_man'] }}</b></td>
+                                <td><b>Статус:</b></td>
+                                <td>{{ $status_work[$worker->status_work] }}</td>
                             </tr>
                             <tr>
-                                <td>Должность:</td>
+                                <td><b>ФИО:</b></td>
+                                <td>{{ $worker->users->surname." ".$worker->users->name_man." ".$worker->users->surname2 }}</td>
+                            </tr>
+                            <tr>
+                                <td><b>Возраст:</b></td>
+                                <td>{{ $worker->old_year ?? '-' }}</td>
+                            </tr>
+                            <tr>
+                                <td><b>Желаемые вакансии:</b></td>
                                 <td>
-                                    @foreach ($Query[0]['job_titles'] as $it)
-                                    <b>{{ $it['name'] }}</b><br>
+                                    @if ($Query[0]->job_titles->count())
+                                    @foreach ($Query[0]->job_titles as $it)
+                                    @if ($it->is_remove == 0)
+                                    {{ $it->name }} /
+                                    @endif
                                     @endforeach
+                                    @else
+                                    -
+                                    @endif
                                 </td>
                             </tr>
                             <tr>
-                                <td>Телефон:</td>
-                                <td><b><a>{{ $Query[0]['telephone'] }}</a></b>
-                                    <b><a>{{ $Query[0]['telephone2'] }}</a></b>
-                                </td>
+                                <td><b>Пожелания по З/П:</b></td>
+                                <td>{{ $worker->salary_expectations ?? '-' }}</td>
                             </tr>
                             <tr>
-                                <td>E-mail:</td>
-                                <td><b><a>{{ $Query[0]['email'] }}</a></b></td>
+                                <td><b>Опыт работы:</b></td>
+                                <td>{{ $worker->experience ?? '-' }}</td>
                             </tr>
                             <tr>
-                                <td>Возраст:</td>
-                                <td><b>{{ $Query[0]['old_year'] }}</b></td>
+                                <td><b>Уровень английского:</b></td>
+                                <td>{{ $worker->english_level ?? '-' }}</td>
                             </tr>
                             <tr>
-                                <td>Статус:</td>
-                                <td>
-                                    @php $code = $Query[0]['status_work']; @endphp
-                                    <b>@if ($code == 0) Ищу работу @elseif($code == 1) Не указано @else Не ищу работу @endif</b></td>
+                                <td><b>Дата готовности к посадке:</b></td>
+                                <td>{{ $worker->ready_boart_date ?? '-' }}</td>
                             </tr>
                             <tr>
-                                <td>Город проживания:</td>
-                                <td><b>{{ $Query[0]['city'] }}</b></td>
+                                <td><b>Предпочтение по типу судна:</b></td>
+                                <td>{{ $worker->boart_type_preference ?? '-' }}</td>
                             </tr>
                             <tr>
-                                <td>Уровень английского:</td>
-                                <td><b>{{ $Query[0]['en_is'] }}</b></td>
+                                <td><b>Наличие визы:</b></td>
+                                <td>{{ $worker->visa_available ?? '-' }}</td>
                             </tr>
                             <tr>
-                                <td>Опыт работы:</td>
-                                <td><b>{{ $Query[0]['old_year'] }}</b></td>
+                                <td><b>Наличие танкерных документов:</b></td>
+                                <td>{{ $worker->tanker_documents_available ?? '-' }}</td>
+                            </tr>
+                            <tr>
+                                <td><b>Наличие подтверждения для работы на ВВП:</b></td>
+                                <td>{{ $worker->confirmation_work_for_vvp ?? '-' }}</td>
+                            </tr>
+                            <tr>
+                                <td><b>Наличие военного билета / приписного свидетельства:</b></td>
+                                <td>{{ $worker->military_id_available ?? '-' }}</td>
+                            </tr>
+                            <tr>
+                                <td><b>Город проживания:</b></td>
+                                <td>{{ $worker->city ?? '-' }}</td>
+                            </tr>
+                            <tr>
+                                <td><b>Телефон:</b></td>
+                                <td>{{ $worker->telephone ?? '-' }}</td>
+                            </tr>
+                            <tr>
+                                <td><b>E-mail:</b></td>
+                                <td>{{ $worker->email ?? '-' }}</td>
+                            </tr>
+                            <tr>
+                                <td><b>Контакты родственников:</b></td>
+                                <td>{{ $worker->telephone2 ?? '-' }}</td>
                             </tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
-                <div class="main__spoiler">
 
+                <div class="main__spoiler">
                     <div class="main__spoiler-body">
                         <table class="main__table">
                             <thead>
@@ -269,94 +303,159 @@
                             </tr>
                             </thead>
                             <tbody>
-                                @if (count($Query[0]['sertificate']))
-                                    @foreach($Query[0]['sertificate'] as $it)
-                                        <tr>
-                                            <td>{{ $it['name']." ".$it['education']  }}</td>
-                                            <td><a>{{ date('d.m.Y H:i:s', strtotime($it['date_begin']))."-".date('d.m.Y H:i:s', strtotime($it['end_begin'])) }}</a></td>
-                                        </tr>
-                                    @endforeach
-                                @else
-                                    <tr>
-                                        <td> - </td>
-                                        <td> - </td>
-                                    </tr>
-                                @endif
+                            <tr>
+                                <td><b>Название сертификата:</b></td>
+                                <td><b>Действителен до:</b></td>
+                            </tr>
+                            @if (isset($Query[0]->sertificate) && $Query[0]->sertificate->count())
+                            @foreach($Query[0]->sertificate as $it)
+                            <tr>
+                                <td>{{ $it->name }}</td>
+                                <td>{{ date('d.m.Y', strtotime($it->end_begin)) }}</td>
+                            </tr>
+                            @endforeach
+                            @else
+                            <tr>
+                                <td> - </td>
+                                <td> - </td>
+                            </tr>
+                            @endif
                             </tbody>
                         </table>
                     </div>
                 </div>
-                <div class="main__spoiler">
 
+                <div class="main__spoiler">
+                    <div class="main__spoiler-body">
+                        <table class="main__table">
+                            <thead>
+                            <tr>
+                                <th colspan="2">Дополнительные документы</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @if ($infoblocks->count())
+                            @foreach ($infoblocks as $info)
+                            @php $finder = false; @endphp
+                            @if (isset($Query[0]->infobloks))
+                            @if ($Query[0]->infobloks->count())
+
+                            @foreach($Query[0]->infobloks as $it)
+                            @if ($info->id == $it->id)
+                            <tr>
+                                <td><b>{{ $it->name }}</b></td>
+                                <td>
+                                    @if ($it->model_dop_info[0]->status == 0) Не указано
+                                    @elseif($it->model_dop_info[0]->status==1) В наличии
+                                    @else Отсутствует
+                                    @endif
+                                </td>
+                            </tr>
+                            @php $finder = true; @endphp
+                            @endif
+                            @endforeach
+                            @endif
+                            @endif
+                            @if (!$finder)
+                            <tr>
+                                <td><b>{{ $info->name }}</b></td>
+                                <td>
+                                    Не указано
+                                </td>
+                            </tr>
+                            @endif
+                            @endforeach
+                            @endif
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="main__spoiler">
                     <div class="main__spoiler-body">
                         <table class="main__table main__table_three">
                             <thead>
                             <tr>
-                                <th colspan="3">Опыт работы</th>
+                                <th colspan="9">Опыт работы</th>
                             </tr>
                             </thead>
                             <tbody>
-                                @if (count($Query[0]['place_worker']) > 0)
-                                    @foreach($Query[0]['place_worker'] as $it)
-                                        <tr>
-                                            <td>{{ $it['begin_work']." - ".$it['end_work'] }}
-                                                </td>
-                                            <td><b>{{ $it['name_company'] }}</b>
-                                                </td>
-                                            <td><b>{{ $it['job_title'] }}</b>
-                                                Судно: {{ $it['teplohod'] }}
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                @endif
+                            <tr>
+                                <td><b>Должность:</b></td>
+                                <td><b>Название т/х:</b></td>
+                                <td><b>Тип судна:</b></td>
+                                <td><b>Марка ГД:</b></td>
+                                <td><b>Мощность ГД (кВТ):</b></td>
+                                <td><b>Водоизмещение (DWT):</b></td>
+                                <td><b>Название компании:</b></td>
+                                <td><b>Начало контракта:</b></td>
+                                <td><b>Окончание контракта:</b></td>
+                            </tr>
+                            @if (count($Query[0]->place_worker) > 0)
+                            @foreach($Query[0]->place_worker as $it)
+                            <tr>
+                                <td>{{ $it->job_title }}</td>
+                                <td>{{ $it->teplohod }}</td>
+                                <td>{{ $it->GWT }}</td>
+                                <td>{{ $it->Marka_GD }}</td>
+                                <td>{{ $it->KBT }}</td>
+                                <td>{{ $it->GRT }}</td>
+                                <td>{{ $it->name_company }}</td>
+                                <td>{{ date('d.m.Y', strtotime($it->begin_work)) }}</td>
+                                <td>{{ date('d.m.Y', strtotime($it->end_work)) }}</td>
+                            </tr>
+                            @endforeach
+                            @else
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                            <td>-</td>
+                            @endif
                             </tbody>
                         </table>
                     </div>
                 </div>
-            </div>
-            <div class="main__resume-profile-about">
-                <h2 class="main__resume-profile-about-title">О себе</h2>
-                <p class="main__resume-profile-about-text">{{ $Query[0]['text'] }}</p>
-            </div>
-            <div class="main__resume-profile-info">
-                <h2 class="main__resume-profile-info-title">Данные о прошлых компаниях</h2>
-                <div class="main__resume-profile-info-body">
-                    @if ((isset($Query[0]['prev_company'])) && (count($Query[0]['prev_company']) > 0))
-                        @foreach ($Query[0]['prev_company'] as $it)
-                            <div class="main__resume-profile-info-body-item">
-                                <h3 class="main__resume-profile-info-body-subtitle">{{ $it['name_company'] }}</h3>
-                                <ul class="main__resume-profile-info-body-inner">
-                                    <li>
-                                        <b>Руководитель</b>
-                                        <span>{{ $it['direct'] }}</span>
-                                    </li>
-                                    <li>
-                                        <b>Телефон того, кто может дать рекомендацию</b>
-                                        <span>
-                                                <a>{{ $it['telephone'] }}</a>
-                                                <a>{{ $it['telephone2'] }}</a>
-                                        </span>
-                                    </li>
-                                </ul>
-                            </div>
-                        @endforeach
-                    @else
-                        <div class="main__resume-profile-info-body-item">
-                            <h3 class="main__resume-profile-info-body-subtitle">Не указано</h3>
-                            <ul class="main__resume-profile-info-body-inner">
-                                <li>
-                                    <b>Руководитель</b>
-                                    <span>Нет сведений</span>
-                                </li>
-                                <li>
-                                    <b>Телефон того, кто может дать рекомендацию</b>
-                                    <span>
-                                         <a>Нет сведений</a>
-                                    </span>
-                                </li>
-                            </ul>
-                        </div>
-                    @endif
+
+                <div class="main__spoiler">
+                    <div class="main__spoiler-body">
+                        <table class="main__table main__table_three">
+                            <thead>
+                            <tr>
+                                <th colspan="4">Данные о прошлых компаниях</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td><b>Название компании:</b></td>
+                                <td><b>ФИО сотрудника:</b></td>
+                                <td><b>Должность сотрудника:</b></td>
+                                <td><b>Телефон сотрудника:</b></td>
+                            </tr>
+                            @if ((isset($worker->prev_company)) && ($worker->prev_company->count()))
+                            @foreach ($worker->prev_company as $prev_company)
+                            <tr>
+                                <td>{{ $prev_company->name_company }}</td>
+                                <td>{{ $prev_company->direct }}</td>
+                                <td>{{ $prev_company->telephone }}</td>
+                                <td>{{ $prev_company->telephone2 }}</td>
+                            </tr>
+                            @endforeach
+                            @else
+                            <tr>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                            @endif
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </div>

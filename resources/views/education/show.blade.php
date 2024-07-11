@@ -92,7 +92,7 @@
             @foreach($levels_education_programs as $level_name => $education_programs)
                 <li class="accordion-item">
                     <h3 class="accordion-thumb">{{$level_name}}</h3>
-                    <div class="accordion-panel">
+                    <div class="accordion-panel pb-20">
                         <div>
                             <ul class="accordion-sub">
                                 @foreach($education_programs as $education_program)

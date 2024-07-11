@@ -250,12 +250,19 @@ class WorkerController extends Controller
             ->with('place_worker')->with('sertificate')->with('prev_company')
             ->with('infobloks');
         $Query = $Query->where('id', '=', $worker->id);
-        $Query = $Query->get()->toArray();
+        $Query = $Query->get();
 
         view()->share('Query',$Query);
 
+        $status_work = $this->status_work;
+        $infoblocks = infobloks::query()->get();
 
-        $pdf = PDF::loadView('layout.pdf', $Query); //->setPaper('a4', 'landscape');
+
+        $pdf = PDF::loadView('layout.pdf', [
+            'Query' => $Query,
+            'status_work' => $status_work,
+            'infoblocks' => $infoblocks
+        ])->setPaper('a4', 'landscape');
 
         return $pdf->stream();
     }

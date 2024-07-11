@@ -8300,6 +8300,9 @@ main + .news {
     white-space: -moz-pre-wrap;
     white-space: -o-pre-wrap;
 }
+.accordion-sub li:last-child {
+    border-bottom: unset;
+}
 .education-detail-contacts{
     margin-top: 50px;
 }
