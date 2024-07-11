@@ -22,7 +22,13 @@
                 thumb.removeClass('ui-state-active');
 
                 var panel_height = panel.height() - parseInt(added_height);
-                panel.animate({height: panel_height + "px"}, 500 );
+                panel.animate({height: panel_height + "px"}, {
+                    easing: 'swing',
+                    duration: 500,
+                    complete: function () {
+                        panel.css('height', 'auto');
+                    }
+                });
                 panel.data('added-height', 0);
             } else {
                 parent_ul.find('.accordion-thumb').removeClass('ui-state-active');
@@ -30,7 +36,13 @@
 
                 var add_height = this_li.find('.accordion-panel').height() + 20;
                 var panel_height = panel.height() + parseInt(add_height) - parseInt(added_height);
-                panel.animate({height: panel_height + "px"}, 500 );
+                panel.animate({height: panel_height + "px"}, {
+                    easing: 'swing',
+                    duration: 500,
+                    complete: function () {
+                        panel.css('height', 'auto');
+                    }
+                });
                 this_li.find('.accordion-panel').show(500);
                 panel.data('added-height', add_height);
             }
