@@ -257,7 +257,7 @@ class WorkerController extends Controller
         $status_work = $this->status_work;
         $infoblocks = infobloks::query()->get();
 
-
+        //return view('layout.pdf', compact('Query', 'status_work', 'infoblocks'));
         $pdf = PDF::loadView('layout.pdf', [
             'Query' => $Query,
             'status_work' => $status_work,

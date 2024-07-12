@@ -25,11 +25,6 @@
 
         .thing {
             color: #3a3b3c;
-            /* background-color: #f2f5fc; */
-        }
-
-        .thing__profile {
-
         }
 
         .thing__profile-photo {
@@ -37,10 +32,6 @@
             border-radius: 8px;
             float: left;
             margin-right: 20px;
-        }
-
-        .thing__profile-body {
-
         }
 
         .thing__title {
@@ -59,10 +50,6 @@
 
         .main__spoiler {
             margin: 0px 0px 32px 0px;
-        }
-
-        .main__spoiler-body {
-
         }
 
         .main__table {
@@ -110,6 +97,15 @@
             width: 25% !important;
         }
 
+        .main__table_experience td {
+            width: 25% !important;
+            hyphens: auto;
+            overflow: hidden;
+        }
+        .main__table_experience body td:nth-child(1){
+            width: 50% !important;
+        }
+
         .main__table_three td:last-child {
             width: 50% !important;
         }
@@ -125,32 +121,6 @@
             font-size: 14px;
             line-height: 1.4;
             margin: 15px 0 0 0;
-        }
-
-        .main__resume-profile-info {
-            margin: 30px 0px 0px 0px;
-        }
-
-        .main__resume-profile-info-title {
-            margin-bottom: 20px !important;
-            color: #3a3b3c;
-        }
-
-        .main__resume-profile-info-body-item {
-            margin: 0px 0px 20px 0px;
-        }
-
-        .main__resume-profile-info-body-subtitle {
-            color: #4d88d9;
-            margin: 0px 0px 10px 0px;
-            font-weight: 700;
-            font-size: 22px;
-        }
-
-        .main__resume-profile-info-body-inner {
-            margin: 0;
-            padding: 0;
-            font-size: 12px;
         }
 
         .main__resume-profile-info-body-inner li {
@@ -373,7 +343,7 @@
 
                 <div class="main__spoiler">
                     <div class="main__spoiler-body">
-                        <table class="main__table main__table_three">
+                        <table class="main__table main__table_experience">
                             <thead>
                             <tr>
                                 <th colspan="9">Опыт работы</th>
@@ -381,15 +351,15 @@
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td><b>Должность:</b></td>
-                                    <td><b>Название т/х:</b></td>
-                                    <td><b>Тип судна:</b></td>
-                                    <td><b>Марка ГД:</b></td>
-                                    <td><b>Мощность ГД (кВТ):</b></td>
-                                    <td><b>Водоизмещение (DWT):</b></td>
-                                    <td><b>Название компании:</b></td>
-                                    <td><b>Начало контракта:</b></td>
-                                    <td><b>Окончание контракта:</b></td>
+                                    <td style="width: 20.1%;"><b>Должность</b></td>
+                                    <td style="width: 11.1%;"><b>Название т/х</b></td>
+                                    <td style="width: 11.1%;"><b>Тип судна</b></td>
+                                    <td style="width: 11.1%;"><b>Марка ГД</b></td>
+                                    <td style="width: 11.1%;"><b>Мощность ГД (кВТ)</b></td>
+                                    <td style="width: 11.1%;"><b>Водо- измещение (DWT)</b></td>
+                                    <td style="width: 11.1%;"><b>Название компании</b></td>
+                                    <td style="width: 11.1%;"><b>Начало контракта</b></td>
+                                    <td style="width: 11.1%;"><b>Окончание контракта</b></td>
                                 </tr>
                                 @if (count($Query[0]->place_worker) > 0)
                                     @foreach($Query[0]->place_worker as $it)
@@ -431,10 +401,10 @@
                             </thead>
                             <tbody>
                             <tr>
-                                <td><b>Название компании:</b></td>
-                                <td><b>ФИО сотрудника:</b></td>
-                                <td><b>Должность сотрудника:</b></td>
-                                <td><b>Телефон сотрудника:</b></td>
+                                <td><b>Название компании</b></td>
+                                <td><b>ФИО сотрудника</b></td>
+                                <td><b>Должность сотрудника</b></td>
+                                <td><b>Телефон сотрудника</b></td>
                             </tr>
                             @if ((isset($worker->prev_company)) && ($worker->prev_company->count()))
                             @foreach ($worker->prev_company as $prev_company)
