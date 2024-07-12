@@ -3,7 +3,22 @@
 @section('scripts')
 <script>
     $(function(){
-        $( ".accordion").accordion();
+        $('ul.accordion > li.accordion-item').click(function(e){
+            if (e.target.closest('.accordion-sub')) {
+                return;
+            }
+
+            var this_li = $(this);
+            var thumb = this_li.find('> .accordion-thumb');
+
+            if (thumb.hasClass('ui-state-active')){
+                thumb.removeClass('ui-state-active');
+                this_li.find('> .accordion-panel').hide(500);
+            } else {
+                thumb.addClass('ui-state-active');
+                this_li.find('> .accordion-panel').show(500);
+            }
+        });
 
         $('ul.accordion-sub li.accordion-item').click(function(){
             var this_li = $(this);
@@ -16,12 +31,12 @@
                 added_height = 0;
             }
 
-            parent_ul.find('.accordion-panel').hide(500);
-
             if (thumb.hasClass('ui-state-active')){
+                this_li.find('.accordion-panel').hide(500);
                 thumb.removeClass('ui-state-active');
 
-                var panel_height = panel.height() - parseInt(added_height);
+                var reduce_height = this_li.find('.accordion-panel').height() + 20;
+                var panel_height = panel.height() - parseInt(reduce_height);
                 panel.animate({height: panel_height + "px"}, {
                     easing: 'swing',
                     duration: 500,
@@ -29,13 +44,17 @@
                         panel.css('height', 'auto');
                     }
                 });
-                panel.data('added-height', 0);
+
+                added_height = parseInt(added_height) - parseInt(reduce_height);
+                if (added_height < 0){
+                    added_height = 0;
+                }
+                panel.data('added-height', added_height);
             } else {
-                parent_ul.find('.accordion-thumb').removeClass('ui-state-active');
                 thumb.addClass('ui-state-active');
 
                 var add_height = this_li.find('.accordion-panel').height() + 20;
-                var panel_height = panel.height() + parseInt(add_height) - parseInt(added_height);
+                var panel_height = panel.height() + parseInt(add_height);
                 panel.animate({height: panel_height + "px"}, {
                     easing: 'swing',
                     duration: 500,
@@ -44,7 +63,9 @@
                     }
                 });
                 this_li.find('.accordion-panel').show(500);
-                panel.data('added-height', add_height);
+
+                added_height = parseInt(added_height) + parseInt(add_height);
+                panel.data('added-height', added_height);
             }
         });
     });
@@ -92,7 +113,7 @@
             @foreach($levels_education_programs as $level_name => $education_programs)
                 <li class="accordion-item">
                     <h3 class="accordion-thumb">{{$level_name}}</h3>
-                    <div class="accordion-panel pb-20">
+                    <div class="accordion-panel hide pb-20">
                         <div>
                             <ul class="accordion-sub">
                                 @foreach($education_programs as $education_program)

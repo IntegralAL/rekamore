@@ -2,7 +2,6 @@
 
 @section('scripts')
     <script>
-        console.log('Test system');
         $(document).on('change', '#sort_ajax', function() {
             var this_ = $(this);
             var val_ = this_.val();
@@ -31,11 +30,8 @@
         $(document).ready(function(){
             var sel = $('#select2-sort_ajax-container');
             var key = getUrlParameter('sort');
-            console.log(sel);
-            console.log(key);
 
             if (key !=='') {
-                console.log(key);
                 switch (key) {
                     case "default": sel.html('Сортировка (по умолчанию)'); break;
                     case "name_up": sel.html('По имени (возрастание)'); break;
@@ -94,11 +90,6 @@
                         <div class="main__ads-item">
                             <div class="main__ads-item-pic">
                                 <img src="@if (!empty($edu->image)) {{ asset(Storage::url($edu->image)) }} @else {{ asset('images/education.jpg') }} @endif" alt="{{ $edu->name }}">
-                                <span>
-                                        <svg>
-                                            <use xlink:href="{{ asset('images/sprite.svg#v') }}"></use>
-                                        </svg>
-                                </span>
                             </div>
                             <div class="main__ads-item-body">
                                 <b>{{ $edu->name }}</b>

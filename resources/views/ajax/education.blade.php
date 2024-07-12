@@ -4,11 +4,6 @@
             <div class="main__ads-item">
                 <div class="main__ads-item-pic">
                     <img src="@if (!empty($edu->image)) {{ asset(Storage::url($edu->image)) }} @else {{ asset('images/education.jpg') }} @endif" alt="{{ $edu->name }}">
-                    <span>
-                                        <svg>
-                                            <use xlink:href="{{ asset('images/sprite.svg#v') }}"></use>
-                                        </svg>
-                                </span>
                 </div>
                 <div class="main__ads-item-body">
                     <b>{{ $edu->name }}</b>
