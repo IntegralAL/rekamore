@@ -26,6 +26,8 @@ class EducationController extends Controller
                 case 'default': $educations = $educations->orderBy('id')->orderby('updated_at'); break;
                 default: $educations = $educations->orderBy('id')->orderby('updated_at'); break;
             }
+        } else {
+            $educations->orderBy('name');
         }
 
         $count_edu = $educations->count();
