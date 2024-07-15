@@ -98,12 +98,12 @@ $worker = $Query[0];
         }
 
         .main__table_experience td {
-            width: 25% !important;
+            width: 5%;
             hyphens: auto;
             overflow: hidden;
         }
-        .main__table_experience body td:nth-child(1){
-            width: 50% !important;
+        .main__table_experience td:first-child {
+            width: 80%;
         }
 
         .main__table_three td:last-child {
@@ -346,20 +346,19 @@ $worker = $Query[0];
                         <table class="main__table main__table_experience">
                             <thead>
                             <tr>
-                                <th colspan="9">Опыт работы</th>
+                                <th colspan="8">Опыт работы</th>
                             </tr>
                             </thead>
                             <tbody>
                             <tr>
-                                <td style="width: 20.1%;"><b>Должность</b></td>
-                                <td style="width: 11.1%;"><b>Название т/х</b></td>
-                                <td style="width: 11.1%;"><b>Тип судна</b></td>
-                                <td style="width: 11.1%;"><b>Марка ГД</b></td>
-                                <td style="width: 11.1%;"><b>Мощность ГД (кВТ)</b></td>
-                                <td style="width: 11.1%;"><b>Водо- измещение (DWT)</b></td>
-                                <td style="width: 11.1%;"><b>Название компании</b></td>
-                                <td style="width: 11.1%;"><b>Начало контракта</b></td>
-                                <td style="width: 11.1%;"><b>Окончание контракта</b></td>
+                                <td><b>Должность</b></td>
+                                <td><b>Название т/х</b></td>
+                                <td><b>Тип судна</b></td>
+                                <td><b>Марка ГД</b></td>
+                                <td><b>Мощность ГД (кВТ)</b></td>
+                                <td><b>Водо- измещение (DWT)</b></td>
+                                <td><b>Название компании</b></td>
+                                <td><b>Начало и окончание контракта</b></td>
                             </tr>
                             @if (count($Query[0]->place_worker) > 0)
                             @foreach($Query[0]->place_worker as $it)
@@ -371,12 +370,14 @@ $worker = $Query[0];
                                 <td>{{ $it->KBT }}</td>
                                 <td>{{ $it->GRT }}</td>
                                 <td>{{ $it->name_company }}</td>
-                                <td>{{ date('d.m.Y', strtotime($it->begin_work)) }}</td>
-                                <td>{{ date('d.m.Y', strtotime($it->end_work)) }}</td>
+                                <td>
+                                    {{ date('d.m.Y', strtotime($it->begin_work)) }}
+                                    -
+                                    {{ date('d.m.Y', strtotime($it->end_work)) }}
+                                </td>
                             </tr>
                             @endforeach
                             @else
-                            <td>-</td>
                             <td>-</td>
                             <td>-</td>
                             <td>-</td>

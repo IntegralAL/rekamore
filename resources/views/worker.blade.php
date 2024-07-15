@@ -201,7 +201,7 @@
                     </div>
 
                     <div class="main__spoiler">
-                        <button type="button" class="main__spoiler-toper js-toggle">Сертификаты / документы</button>
+                        <button type="button" class="main__spoiler-toper js-toggle active">Сертификаты / документы</button>
                         <div class="main__spoiler-body">
 
                             @if (isset($Query[0]->sertificate))
@@ -226,7 +226,7 @@
                     </div>
 
                     <div class="main__spoiler">
-                        <button type="button" class="main__spoiler-toper js-toggle">Дополнительные документы</button>
+                        <button type="button" class="main__spoiler-toper js-toggle active">Дополнительные документы</button>
                         <div class="main__spoiler-body">
                             @if ($infoblocks->count())
                             <table class="main__table">
@@ -268,7 +268,7 @@
                     </div>
 
                     <div class="main__spoiler">
-                        <button type="button" class="main__spoiler-toper js-toggle">Опыт работы</button>
+                        <button type="button" class="main__spoiler-toper js-toggle active">Опыт работы</button>
                         <div class="main__spoiler-body">
 
                             @if (isset($Query[0]->place_worker))
@@ -307,7 +307,7 @@
                     </div>
 
                     <div class="main__spoiler">
-                        <button type="button" class="main__spoiler-toper js-toggle">Данные о прошлых компаниях</button>
+                        <button type="button" class="main__spoiler-toper js-toggle active">Данные о прошлых компаниях</button>
                         <div class="main__spoiler-body">
                             @if ((isset($worker->prev_company)) && ($worker->prev_company->count()))
                                 <table class="main__table">
@@ -339,7 +339,7 @@
                     @if (App\Classes\StatusUser::Status()==0)
                         @if ((!Auth()->user()->is_worker) && (Auth()->user()->is_message))
                             <div class="main__resume-profile-about-buttons flex width100">
-                                <button type="button" class="like js-toggle mr-10 js_box_favorit {{ \App\Classes\LikesClass::get_status_worker($Query[0]) }}"
+                                <button type="button" class="like js-toggle active mr-10 js_box_favorit {{ \App\Classes\LikesClass::get_status_worker($Query[0]) }}"
                                     name="footer-like-button"
                                 >
                                     <svg class="mr-10">
