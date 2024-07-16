@@ -248,8 +248,12 @@
                             <tr>
                                 <td>Статус:</td>
                                 <td>
-                                    @php $code = $Q['status_work']; @endphp
-                                    <b>@if ($code == 0) Ищу работу @elseif($code == 1) Не указано @else Не ищу работу @endif</b></td>
+                                    @php
+                                        $worker_statuses = App\Enums\WorkerStatuses::getWorkerStatuses();
+                                        $code = $Q['status_work'];
+                                    @endphp
+                                    <b>{{ $worker_statuses[$code]  }}</b>
+                                </td>
                             </tr>
                             <tr>
                                 <td>Город проживания:</td>

@@ -149,10 +149,10 @@
                                             <div class="cvs__item-text-row">
                                                 <div class="flex" style="align-items: start;">
                                                     <div class="cvs__item-text-status @if ($it->status_work == 0) looking-for-job @endif">
-                                                        @if ($it->status_work == 0) Ищу работу
-                                                        @elseif ($it->status_work == 1) Не указано
-                                                        @elseif ($it->status_work == 2) Не ищу работу
-                                                        @endif
+                                                        @php
+                                                            $worker_statuses = App\Enums\WorkerStatuses::getWorkerStatuses();
+                                                        @endphp
+                                                        {{ $worker_statuses[$it->status_work]  }}
                                                     </div>
                                                     <div class="cvs__item-text-updated-at">
                                                         Обновлено: {{ date('d.m.Y', strtotime($it->updated_at)) }}

@@ -47,9 +47,9 @@
                 <div class="form-group__item">
                     <div class="select">
                         <select class="js-select2" name="status_work" id="status_work">
-                            <option value="1" @if ($worker->status_work == 1) selected @endif>Не указано</option>
-                            <option value="2" @if ($worker->status_work == 2) selected @endif>Не ищу работу</option>
-                            <option value="0" @if ($worker->status_work == 0) selected @endif>Ищу работу</option>
+                            @foreach(App\Enums\WorkerStatuses::getWorkerStatuses() as $status_id => $status_label)
+                                <option value="{{ $status_id }}" @if ($worker->status_work == $status_id) selected @endif> {{ $status_label }} </option>
+                            @endforeach
                         </select>
                     </div>
                 </div>

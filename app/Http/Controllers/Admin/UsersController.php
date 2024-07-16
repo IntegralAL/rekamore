@@ -63,7 +63,9 @@ class UsersController extends Controller
                 ->orWhere('telephone', 'LIKE', "%$find_key%");
         }
 
-        $users = $users->Baseuser()->paginate(15);
+        $users = $users->Baseuser()
+            ->orderByDesc(Worker::select('created_at')->whereColumn('workers.user_id', 'users.id'))
+            ->paginate(15);
 
         if ($request->ajax()) {
             return view('admin.users.index_bd_ajax', compact('users'));
