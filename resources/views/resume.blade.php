@@ -240,11 +240,10 @@
                     <div class="filters__body">
                         <div class="select filters__select">
                             <select class="js-select2" id="sort_ajax" name="sort_ajax">
-                                <option value="default">Сортировка (по умолчанию)</option>
-                                <option value="name_up">По имени (возрастание)</option>
-                                <option value="name_down">По имени (убывание)</option>
-                                <option value="created_at_up">По дате (возрастание)</option>
-                                <option value="created_at_down">По дате (убывание)</option>
+                                <option value="all_workers">Все кандидаты</option>
+                                <option value="looking_for_work">Ищу работу</option>
+                                <option value="considering_offers">Рассматриваю предложения</option>
+                                <option value="not_looking_for_work">Не ищу работу</option>
                             </select>
                         </div>
                     </div>

@@ -120,9 +120,10 @@
                             Написать сообщение
                         </a>
                     @else
-                    <a data-fancybox data-src="#question" data-options='{"touch":false,"autoFocus":false}' class="js_send_it_button button">
+                    <button type="button" data-fancybox data-src="#send" data-vacancy="0"  data-uid="{{ $user_id }}" data-tuid="{{ $company[0]->users->id }}"  data-options='{"touch":false,"autoFocus":false}'
+                            class="button js_send_it_button">
                         Написать сообщение
-                    </a>
+                    </button>
                     @endif
                 </div>
             </div>

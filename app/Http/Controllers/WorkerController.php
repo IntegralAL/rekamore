@@ -35,12 +35,11 @@ use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 use App\Enums\DbExportColumns;
+use App\Enums\WorkerStatuses;
 use DateTime;
 
 class WorkerController extends Controller
 {
-    public $status_work = array(0 => 'Ищу работу', 1 => 'Не указано', 2 => 'Не ищу работу');
-
     //профиль
     public function profile(Worker $worker)
     {
@@ -81,8 +80,8 @@ class WorkerController extends Controller
         }
 
         if ($look) {
-            $status_work = $this->status_work;
-            $resumes = Worker::query()->with('users')->with('job_titles');
+            $status_work = WorkerStatuses::getWorkerStatuses();
+            $resumes = Worker::query()->with('users')->with('job_titles')->orderByDesc('updated_at');;
             $resumes = $resumes->whereHas('users', function (Builder $query) {
                 $query->Where('is_worker', '=', '1')
                     ->Where('is_bd', '=', '0');
@@ -103,27 +102,14 @@ class WorkerController extends Controller
             if ($request->get('sort')) {
                 $sort = $request->get('sort');
                 switch ($sort) {
-                    case 'name_up':
-                        $resumes = $resumes->orderBy(User::select('surname')
-                            ->whereColumn('workers.user_id', 'users.id')
-                        );
+                    case 'looking_for_work':
+                        $resumes->where('status_work', '=', WorkerStatuses::LookingForWork->value);
                         break;
-                    case 'name_down':
-                        $resumes = $resumes->orderByDesc(User::select('surname')
-                            ->whereColumn('workers.user_id', 'users.id')
-                        );
+                    case 'considering_offers':
+                        $resumes->where('status_work', '=', WorkerStatuses::ConsideringOffers->value);
                         break;
-                    case 'created_at_up':
-                        $resumes = $resumes->OrderBy('created_at')->orderBy('id');
-                        break;
-                    case 'created_at_down':
-                        $resumes = $resumes->orderByDesc('created_at')->orderBy('id');
-                        break;
-                    case 'default':
-                        $resumes = $resumes->orderBy('id')->orderby('updated_at');
-                        break;
-                    default:
-                        $resumes = $resumes->orderBy('id')->orderby('updated_at');
+                    case 'not_looking_for_work':
+                        $resumes->where('status_work', '=', WorkerStatuses::NotLookingForWork->value);
                         break;
                 }
             }
@@ -208,7 +194,7 @@ class WorkerController extends Controller
             $idiot = 0;
         }
 
-        $status_work = $this->status_work;
+        $status_work = WorkerStatuses::getWorkerStatuses();
         $Query = Worker::query()->with('users')->with('job_titles')
             ->with('place_worker')->with('sertificate')->with('prev_company')
             ->with('infobloks')->with('response');
@@ -245,7 +231,7 @@ class WorkerController extends Controller
     // скачать анкету соискателя
     public function resume_download(Worker $worker)
     {
-        $status_work = $this->status_work;
+        $status_work = WorkerStatuses::getWorkerStatuses();
         $Query = Worker::query()->with('users')->with('job_titles')
             ->with('place_worker')->with('sertificate')->with('prev_company')
             ->with('infobloks');
@@ -254,7 +240,7 @@ class WorkerController extends Controller
 
         view()->share('Query',$Query);
 
-        $status_work = $this->status_work;
+        $status_work = WorkerStatuses::getWorkerStatuses();
         $infoblocks = infobloks::query()->get();
 
         //return view('layout.pdf', compact('Query', 'status_work', 'infoblocks'));
@@ -390,7 +376,7 @@ class WorkerController extends Controller
             $persent5 = 5;
         }
 
-        $status_work = $this->status_work;
+        $status_work = WorkerStatuses::getWorkerStatuses();
         $additional_document_statuses = [0 => 'Не указано', 1 => 'В наличии', 2 => 'Отсутствует'];
         $info_blocks = infobloks::query()->OrderBy('name')->get();
 

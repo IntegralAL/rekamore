@@ -12,19 +12,12 @@ use App\Models\Worker;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
+use App\Enums\WorkerStatuses;
 
 class WorkersController extends Controller
 {
-
-    public $Status_work = [
-                            '0' => 'Не ищу работу',
-                            '1' => 'Ищу работу',
-                            '2' => 'Не указано'
-                          ];
-
     public function index(Request $request) {
         if ($request->ajax()) {
             $user = User::find($request->id);
@@ -69,7 +62,7 @@ class WorkersController extends Controller
 
         $users = $users->orderByDesc('id')->Realuser()->paginate(15);
 
-        $status_wor = $this->Status_work;
+        $status_wor = WorkerStatuses::getWorkerStatuses();
 
         if ($request->ajax()) {
             return view('admin.worker.index_ajax', compact('users', 'status_wor'));
