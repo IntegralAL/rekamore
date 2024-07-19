@@ -14,6 +14,7 @@ use App\Mail\SendAllMessages;
 use App\Models\Ad_employer;
 use App\Models\ad_response;
 use App\Models\Category;
+use App\Models\Chat;
 use App\Models\Employer;
 use App\Models\Flot;
 use App\Models\Job_title;
@@ -337,7 +338,19 @@ class EmployerController extends Controller
     public function messages($type_message) {
         $user_id = Auth()->user()->id;
 
-        $messages_input = Message::query()->with('vacancies')->with('user_from')->
+        $chats = Chat::query()
+            ->with('user')
+            ->with('worker')
+            ->with('employer')
+            ->with('last_message')
+            ->where('user_id', '=', $user_id)
+            ->orderByDesc('is_fixed')
+            ->orderByDesc('last_message_date')
+            ->paginate(5)
+        ;
+        //dd($chats);
+
+        /*$messages_input = Message::query()->with('vacancies')->with('user_from')->
                                 Where('to_user_id', $user_id)->OrderByDesc('created_at');
 
         $messages_output = Message::query()->with('vacancies')->
@@ -353,12 +366,12 @@ class EmployerController extends Controller
 
         if ($type_message == 'output') {
             $messages = $messages_output->paginate(5);
-        }
+        }*/
 
         //dd($user_id, $messages[2]->vacancies);
         //jobs);
 
-        return view('employers.messages', compact('messages', 'count_input', 'count_output', 'type_message', 'user_id'));
+        return view('employers.messages', compact('chats','user_id'));
     }
 
     // Диалог между пользователями
@@ -535,10 +548,8 @@ class EmployerController extends Controller
             return redirect()->route('employer.dialog', ['user1' => $user1, 'user2' => $user2])
                 ->withErrors($validator);
         } else {
-            if ($request->has('file')) {
-                $params['file'] = $request->file('file')->store("messages", 'public');
-            }
-            Message::create($params);
+            Message::add_message($request, $user1, $user2, $request->all(), file_store_path: 'messages');
+
             //return redirect()->route('employer.dialog', ['user1' => $user1, 'user2' => $user2]);
             return redirect()->route('employer.dialog',
                 ['user1' => $user1, 'user2' => $user2, 'ad_employer' => $id_vacancy, 'ad_name' => $ad_name]);
@@ -756,25 +767,23 @@ class EmployerController extends Controller
     //////////////////////////////////////////////////////////////////
     public function new_message(Request $request) {
         $params = $request->all();
+
         $id = $params['_user_id'];
-        $message = new Message();
-        $message->user_id = $params['_user_id'];
-        $message->to_user_id = $params['_to_user_id'];
-        $message->title = $params['title'];
-        $message->text = $params['text'];
-        if ($request->has('_file')) {
-            $message->file = $request->file('_file')->store("worker/$id", 'public');
-        }
-        $message->ad_employer_id = $params['_vacancy'];
-        $message->flag_new = 1;
-        $id_message = $message->save();
+        $message_params = [
+            'title' => $params['title'],
+            'text' => $params['text'],
+            'ad_employer_id' => $params['_vacancy'],
+            'flag_new' => 1
+        ];
 
-        //$data['message_id'] = $id_message;
-        //$data['ad_employer_id'] = $params['_vacancy'];
-        //$data['job_title_id'] = 0;
+        Message::add_message(
+            $request,
+            $params['_user_id'],
+            $params['_to_user_id'],
+            $message_params,
+            file_store_path: "worker/$id"
+        );
 
-        $data['flag'] = 1;
-        //$ad_responce = ad_response::create($data);
         return redirect()->route('employer.messages', ['type_message' => 'output']);
     }
 

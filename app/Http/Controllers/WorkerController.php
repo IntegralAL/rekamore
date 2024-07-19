@@ -1046,17 +1046,20 @@ class WorkerController extends Controller
         $params = $request->all();
 
         $id = $params['send_user_id'];
-        $message = new Message();
-        $message->user_id = $params['send_user_id'];
-        $message->to_user_id = $params['send_to_user_id'];
-        $message->title = $params['send_title'];
-        $message->text = $params['send_text'];
-        $message->ad_employer_id = $params['send_vacancy'];
-        if ($request->has('send_file')) {
-            $message->file = $request->file('send_file')->store("worker/$id", 'public');
-        }
-        $message->flag_new = 1;
-        $id_message = $message->save();
+        $message_params = [
+            'title' => $params['send_title'],
+            'text' => $params['send_text'],
+            'ad_employer_id' => $params['send_vacancy'],
+            'flag_new' => 1
+        ];
+
+        $id_message = Message::add_message(
+            $request,
+            $params['send_user_id'],
+            $params['send_to_user_id'],
+            $message_params,
+            file_store_path: "worker/$id"
+        );
 
         $data['message_id'] = $id_message;
         $data['ad_employer_id'] = $params['send_vacancy'];
@@ -1098,11 +1101,8 @@ class WorkerController extends Controller
             return redirect()->route('worker.dialog', ['user1' => $user1, 'user2' => $user2, 'ad_employer' => $id_vacancy, 'ad_name' => $ad_name])
                 ->withErrors($validator);
         } else {
-            if ($request->has('file')) {
-                $params['file'] = $request->file('file')->store("messages", 'public');
-            }
-            Message::create($params);
-            //return redirect()->route('employer.dialog', ['user1' => $user1, 'user2' => $user2]);
+            Message::add_message($request, $user1, $user2, $request->all(), file_store_path: 'messages');
+
             return redirect()->route('worker.dialog',
                 ['user1' => $user1, 'user2' => $user2, 'ad_employer' => $id_vacancy, 'ad_name' => $ad_name]);
 

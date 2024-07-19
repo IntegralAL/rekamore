@@ -69,149 +69,55 @@
                         <h2 class="title cabinet__title">Сообщения</h2>
                     </div>
                     <div class="cabinet__body-item">
-                        <div class="cabinet__filters">
-                            <div class="cabinet__filters-item">
-                                <div class="cabinet__filters-buttons">
-                                    <a href="{{ route('employer.messages', ['type_message' => 'input']) }}" class="button button_light @if ($type_message == 'input') active @endif">Входящие ({{ $count_input }})</a>
-                                    <a href="{{ route('employer.messages', ['type_message' => 'output']) }}" class="button button_light @if ($type_message == 'output') active @endif">Исходящие ({{ $count_output }})</a>
-                                </div>
-                            </div>
-                            <!--<div class="cabinet__filters-item">
-                                <div class="select">
-                                    <select class="js-select2" id="sort_ajax" name="sort_ajax">
-                                        <option value="default">Сортировка (по умолчанию)</option>
-                                        <option value="name (asc)">По имени (возрастание)</option>
-                                        <option value="name (desc)">По имени (убывание)</option>
-                                        <option value="created_at (asc)">По дате (возрастание)</option>
-                                        <option value="created_at (desc)">По дате (убывание)</option>
-                                    </select>
-                                </div>
-                            </div>-->
-                        </div>
                         <div class="messages">
-                            <!--<button type="button" class="messages__button js-toggle js-parent-toggle button button_light button_more">
-                                <span>Показать ещё</span>
-                                <span>Скрыть</span>
-                            </button>-->
                             <div class="messages__body">
-                                @if ($messages->count())
-                                    @foreach($messages as $it)
-                                        <div class="messages__item">
-                                            <div class="messages__item-info">
-                                                <div class="messages__item-photo">
-                                                    <svg>
-                                                        <use xlink:href="{{ asset('images/sprite.svg#pic') }}"></use>
-                                                    </svg>
-                                                    @if ($type_message == 'input')
-                                                       @if (isset($it->user_from->is_worker))
-                                                        @if ($it->user_from->is_worker)
-                                                            @if (isset($it->user_from->workers[0]->photo))
-                                                                <img src="{{ asset(Storage::url($it->user_from->workers[0]->photo)) }}" alt="">
-                                                            @else
-                                                                <img src="{{ asset('images/default_man.jpg') }}" alt="">
-                                                            @endif
-                                                        @else
-                                                            @if (isset($it->user_from->employers[0]->logo))
-                                                                <img src="{{ asset(Storage::url($it->user_from->employers[0]->logo)) }}" alt="">
-                                                            @else
-                                                                <img src="{{ asset('images/default_man.jpg') }}" alt="">
-                                                            @endif
-                                                        @endif
-                                                       @else
-                                                            <img src="{{ asset('images/default_man.jpg') }}" alt="">
-                                                       @endif
-                                                    @endif
-
-                                                    @if ($type_message == 'output')
-                                                        @if (isset($it->user_from->is_worker))
-                                                            @if ($it->user_from->is_worker)
-                                                                @if (isset($it->user_from->workers[0]->photo))
-                                                                    <img src="{{ asset(Storage::url($it->user_from->workers[0]->photo)) }}" alt="">
-                                                                @else
-                                                                    <img src="{{ asset('images/default_man.jpg') }}" alt="">
-                                                                @endif
-                                                            @else
-                                                                @if (isset($it->user_from->employers[0]->logo))
-                                                                    <img src="{{ asset(Storage::url($it->user_from->employers[0]->logo)) }}" alt="">
-                                                                @else
-                                                                    <img src="{{ asset('images/default_man.jpg') }}" alt="">
-                                                                @endif
-                                                            @endif
+                                @if ($chats->count())
+                                    @foreach($chats as $chat)
+                                        <div class="">
+                                            <a class="messages__item hover-shadow" href="{{ route('worker.dialog', ['user1' => $chat->user_id, 'user2' => $chat->to_user_id]) }}">
+                                                <div class="messages__item-info">
+                                                    <div class="messages__item-photo">
+                                                        @if (isset($chat->worker->photo))
+                                                            <img src="{{ asset(Storage::url($chat->worker->photo)) }}" alt="">
                                                         @else
                                                             <img src="{{ asset('images/default_man.jpg') }}" alt="">
                                                         @endif
-                                                    @endif
-                                                </div>
-                                                <div class="messages__item-text">
-                                                    <div>
-                                                        От: @if (isset($it->user_from))
-                                                                @if ($it->user_from->id !== $user_id)
-                                                                    <!--<a href=" route('employer.dialog', ['user1' => $user_id, 'user2' => $it->user_from->id]) }}" style="text-decoration: underline">-->
-                                                                        {{ $it->user_from->surname." ".$it->user_from->name_man." ".$it->user_from->surname2." (".$it->user_from->id.")" }}
-                                                                    <!--</a>-->
-                                                                @else
-                                                                    {{ $it->user_from->surname." ".$it->user_from->name_man." ".$it->user_from->surname2." (".$it->user_from->id.")" }}
-                                                                @endif
-                                                        @else
-                                                            Удаленный пользователь
-                                                        @endif
-                                                        <br>
-                                                        К: @if (isset($it->user_to))
-                                                                @if ($it->user_to->id !== $user_id)
-                                                                    <!--<a href=" route('employer.dialog', ['user1' => $user_id, 'user2' => $it->user_to->id]) }}" style="text-decoration: underline">-->
-                                                                        {{ $it->user_to->surname." ".$it->user_to->name_man." ".$it->user_to->surname2." (".$it->user_to->id.")" }}
-                                                                    <!--</a>-->
-                                                                @else
-                                                                    {{ $it->user_to->surname." ".$it->user_to->name_man." ".$it->user_to->surname2." (".$it->user_to->id.")" }}
-                                                                @endif
-                                                           @else
-                                                              Удаленный пользователь
-                                                           @endif
                                                     </div>
-                                                    <div>
-                                                        <span>Вакансия: </span>
-                                                        @if (isset($it->user_from))
-                                                            @if ($it->user_from->id !== $user_id)
-                                                                @if (isset($it->vacancies))
-                                                                    <a href="{{ route('employer.dialog', ['user1' => $user_id, 'user2' => $it->user_from->id, 'ad_employer' => $it->vacancies->id, 'ad_name' => $it->vacancies->name ]) }}" style="text-decoration: underline">
-                                                                        {{ $it->vacancies->name." (".($it->vacancies->id).")" }}
-                                                                    </a>
-                                                                @else
-                                                                    <a href="{{ route('employer.dialog', ['user1' => $user_id, 'user2' => $it->user_from->id, 'ad_employer' => 0, 'ad_name' => 'Не указана вакансия' ]) }}" style="text-decoration: underline">
-                                                                        Вакансия не указана
-                                                                    </a>
-                                                                @endif
+                                                    <div class="messages__item-text">
+                                                        <div>
+                                                            <b>
+                                                            @if ($chat->employer && $chat->employer->name_company)
+                                                                {{ $chat->employer->name_company }}
                                                             @else
-
+                                                                {{ $chat->user->surname . ' ' . $chat->user->name_man . ' ' . $chat->user->surname2  }}
                                                             @endif
-                                                        @endif
-
-                                                        @if (isset($it->user_to))
-                                                            @if ($it->user_to->id !== $user_id)
-                                                                @if (isset($it->vacancies))
-                                                                    <a href="{{ route('employer.dialog', ['user1' => $user_id, 'user2' => $it->user_to->id, 'ad_employer' => $it->vacancies->id, 'ad_name' => $it->vacancies->name ]) }}" style="text-decoration: underline">
-                                                                        {{ $it->vacancies->name." (".($it->vacancies->id).")" }}
-                                                                    </a>
-                                                                @else
-                                                                    <a href="{{ route('employer.dialog', ['user1' => $user_id, 'user2' => $it->user_to->id, 'ad_employer' => 0, 'ad_name' => 'Не указана вакансия' ]) }}" style="text-decoration: underline">
-                                                                        Вакансия не указана
-                                                                    </a>
-                                                                @endif
-                                                            @else
-
-                                                            @endif
-                                                        @endif
-
+                                                            </b>
+                                                        </div>
+                                                        <div>
+                                                            {{ $chat->last_message->text }}
+                                                        </div>
                                                     </div>
-                                                    <div><span>Текст:</span>{{ $it->text }}</div>
                                                 </div>
-                                            </div>
 
-                                            <div class="messages__item-date">{{ $it->created_at }}</div>
+                                                <div class="messages__item-actions">
+                                                    <div class="messages__item-date max-content">{{ date(' H:i, d.m.Y', strtotime($chat->created_at)) }}</div>
+                                                    <div class="messages__item-buttons">
+                                                        <button class="mr-10">
+                                                            <img src="{{ asset("images/icon-pin-empty.png") }}"/>
+                                                        </button>
+                                                        <button class="">
+                                                            <svg>
+                                                                <use xlink:href="{{ asset('images/sprite.svg#del') }}"></use>
+                                                            </svg>
+                                                        </button>
+                                                    </div>
+                                                    <div class="clear"></div>
+                                                </div>
+                                            </a>
                                         </div>
                                     @endforeach
                                     <div style="margin-top: 20px">
-                                        {{ $messages->onEachSide(0)->appends($_GET)->links('paginate') }}
+                                        {{ $chats->onEachSide(0)->appends($_GET)->links('paginate') }}
                                     </div><!-- конец -->
                                 @else
                                     <div class="notify">

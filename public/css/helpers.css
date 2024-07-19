@@ -896,4 +896,10 @@
   border: 0;
 }
 
+.hover-shadow:hover{
+    -webkit-box-shadow: 0px 0px 8px 1px rgba(66, 68, 90, 1);
+    -moz-box-shadow: 0px 0px 8px 1px rgba(66, 68, 90, 1);
+    box-shadow: 0px 0px 8px 1px rgba(66, 68, 90, 1);
+}
+
 /*# sourceMappingURL=helpers.css.map */
