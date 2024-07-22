@@ -90,10 +90,6 @@
                                                 <img src="{{ asset('images/default_man.jpg') }}" alt="">
                                             @endif
                                         </div>
-                                        <div class="messages__item-text">
-                                            <div>{{ $companion->surname." ".$companion->name_man." ".$companion->surname2." (".$companion->id.")" }} </div>
-                                            <div><span>Вакансия:</span> @if (!is_null($ad_employer)) <a href="{{ route('vacancie', ['vacancy' => $ad_employer->id]) }}">{{ $ad_employer->name}}</a> @else Не указано @endif</div>
-                                        </div>
                                     </div>
                                     @if (isset($companion->worker->id))
                                     <a href="{{ route('resume_profile', ['worker' => $companion->worker->id]) }}" class="button chatbox__toper-button">

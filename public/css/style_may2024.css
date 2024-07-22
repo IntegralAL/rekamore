@@ -6866,6 +6866,8 @@ main + .news {
 }
 .messages__item-buttons{
     float: right;
+    display: flex;
+    align-items: center;
 }
 .messages__item-buttons button{
     padding: 0;
@@ -6877,8 +6879,17 @@ main + .news {
     height: 25px;
     color: gray;
 }
-.messages__item-buttons button svg:hover{
+.messages__item-buttons button svg path{
+    stroke: gray;
+}
+.messages__item-buttons button:hover svg{
     color: black;
+}
+.messages__item-buttons button:hover svg path{
+    stroke: black;
+}
+.messages__item-buttons button:hover svg#pin_on path{
+    fill: black;
 }
 .messages__item-date {
     color: #00000070;
@@ -9287,4 +9298,10 @@ main + .news {
 body .cke_notifications_area{
     opacity: 0;
     display: none !important;
+}
+.unread-messages-count{
+    background-color: #377d87;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 45px;
 }

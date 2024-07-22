@@ -35,4 +35,9 @@ class Chat extends Model
         return $this->belongsTo(Message::class, 'last_message_id');
     }
 
+    public function unread_messages()
+    {
+        return $this->hasMany(Message::class, 'user_id', 'to_user_id');
+    }
+
 }

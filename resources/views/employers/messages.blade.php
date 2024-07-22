@@ -74,7 +74,7 @@
                                 @if ($chats->count())
                                     @foreach($chats as $chat)
                                         <div class="">
-                                            <a class="messages__item hover-shadow" href="{{ route('worker.dialog', ['user1' => $chat->user_id, 'user2' => $chat->to_user_id]) }}">
+                                            <a class="messages__item hover-shadow" href="{{ route('employer.dialog', ['user1' => $chat->user_id, 'user2' => $chat->to_user_id, 'ad_employer' => 0]) }}">
                                                 <div class="messages__item-info">
                                                     <div class="messages__item-photo">
                                                         @if (isset($chat->worker->photo))
@@ -102,8 +102,16 @@
                                                 <div class="messages__item-actions">
                                                     <div class="messages__item-date max-content">{{ date(' H:i, d.m.Y', strtotime($chat->created_at)) }}</div>
                                                     <div class="messages__item-buttons">
-                                                        <button class="mr-10">
-                                                            <img src="{{ asset("images/icon-pin-empty.png") }}"/>
+                                                        @if($chat->unread_messages_count > 0)
+                                                            <div class="unread-messages-count mr-15">{{ $chat->unread_messages_count }}</div>
+                                                        @endif
+
+                                                        <button class="mr-15">
+                                                            @if(intval($chat->is_fixed) == 1)
+                                                                @include('svg.pin_on')
+                                                            @else
+                                                                @include('svg.pin_off')
+                                                            @endif
                                                         </button>
                                                         <button class="">
                                                             <svg>

@@ -343,6 +343,9 @@ class EmployerController extends Controller
             ->with('worker')
             ->with('employer')
             ->with('last_message')
+            ->withCount(['unread_messages' => function ($query) use($user_id) {
+                $query->where('to_user_id', '=', $user_id)->where('flag_new', '=', 1);
+            }])
             ->where('user_id', '=', $user_id)
             ->orderByDesc('is_fixed')
             ->orderByDesc('last_message_date')
@@ -402,6 +405,11 @@ class EmployerController extends Controller
         //$ad_employer = null;
         //if (!is_null($id_vac)) $ad_employer = Ad_employer::query()->where('id', $id_vac)->first();
         $sender = $user1;
+
+        Message::where('user_id', '=', $user2->id)
+            ->where('to_user_id', '=', $user1->id)
+            ->update(['flag_new' => 0])
+        ;
 
         return view('employers.dialog', compact('companion', 'sender', 'ad_employer', 'Messages'));
     }
