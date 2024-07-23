@@ -338,43 +338,10 @@ class EmployerController extends Controller
     public function messages($type_message) {
         $user_id = Auth()->user()->id;
 
-        $chats = Chat::query()
-            ->with('user')
-            ->with('worker')
-            ->with('employer')
-            ->with('last_message')
-            ->withCount(['unread_messages' => function ($query) use($user_id) {
-                $query->where('to_user_id', '=', $user_id)->where('flag_new', '=', 1);
-            }])
-            ->where('user_id', '=', $user_id)
-            ->orderByDesc('is_fixed')
-            ->orderByDesc('last_message_date')
-            ->paginate(5)
-        ;
-        //dd($chats);
+        $chats = Chat::get_user_chats($user_id);
+        $user_type = 'employer';
 
-        /*$messages_input = Message::query()->with('vacancies')->with('user_from')->
-                                Where('to_user_id', $user_id)->OrderByDesc('created_at');
-
-        $messages_output = Message::query()->with('vacancies')->
-                                    with('user_to')->where('user_id', $user_id)->
-                                    OrderByDesc('created_at');
-
-        $count_input = $messages_input->count();
-        $count_output = $messages_output->count();
-
-        if ($type_message == 'input') {
-            $messages = $messages_input->paginate(5);
-        }
-
-        if ($type_message == 'output') {
-            $messages = $messages_output->paginate(5);
-        }*/
-
-        //dd($user_id, $messages[2]->vacancies);
-        //jobs);
-
-        return view('employers.messages', compact('chats','user_id'));
+        return view('employers.messages', compact('chats','user_id', 'user_type'));
     }
 
     // Диалог между пользователями
@@ -392,18 +359,17 @@ class EmployerController extends Controller
                                         where('id', $user2->id)->first();
         }
 
-        $Messages = Message::query()->
-            where('ad_employer_id', '=', $ad_employer)->
-            where(function($query) use ($user1, $user2) {
-            $query->where('user_id', $user1->id)->where('to_user_id', $user2->id);
-        })->orWhere(function($query) use ($user1, $user2) {
-            $query->where('user_id', $user2->id)->where('to_user_id', $user1->id);
-        })->where('ad_employer_id', '=', $ad_employer)->OrderBy('created_at')->get();
+        $Messages = Message::query()
+            ->where(function($query) use ($user1, $user2) {
+                $query->where('user_id', $user1->id)->where('to_user_id', $user2->id);
+            })
+            ->orWhere(function($query) use ($user1, $user2) {
+                $query->where('user_id', $user2->id)->where('to_user_id', $user1->id);
+            })
+            ->orderBy('created_at')
+            ->get()
+        ;
 
-        $id_vac = $Messages[$Messages->count() - 1]->ad_employer_id;
-
-        //$ad_employer = null;
-        //if (!is_null($id_vac)) $ad_employer = Ad_employer::query()->where('id', $id_vac)->first();
         $sender = $user1;
 
         Message::where('user_id', '=', $user2->id)
@@ -412,6 +378,18 @@ class EmployerController extends Controller
         ;
 
         return view('employers.dialog', compact('companion', 'sender', 'ad_employer', 'Messages'));
+    }
+
+    public function pin_chat(Request $request){
+        $chat_id = $request->get('id');
+        $is_fixed = $request->get('is_fixed');
+
+        Chat::pin_chat($chat_id, $is_fixed);
+    }
+
+    public function remove_chat(Request $request){
+        $chat_id = $request->get('id');
+        Chat::remove_chat($chat_id);
     }
 
     // Регистрация работодателя

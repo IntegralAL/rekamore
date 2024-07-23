@@ -6748,23 +6748,12 @@ main + .news {
   gap: 20px;
 }
 .messages__body {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-orient: vertical;
-  -webkit-box-direction: normal;
-      -ms-flex-direction: column;
-          flex-direction: column;
-  gap: 10px;
-  width: 100%;
-}
-@media (min-width: 768px) {
-  .messages__body {
-    gap: 20px;
-  }
+    width: 100%;
+    max-height: 800px;
+    overflow: auto;
+    padding: 5px;
 }
 .messages__item {
-  display: none;
   -webkit-box-align: center;
       -ms-flex-align: center;
           align-items: center;
@@ -6773,18 +6762,15 @@ main + .news {
   background: linear-gradient(95deg, #f2f5fc 59.82%, #ebf2fc 99.99%);
   padding: 10px;
   font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
 }
 @media (min-width: 768px) {
   .messages__item {
     padding: 20px;
     font-size: 18px;
   }
-}
-.messages__item:nth-of-type(1), .messages__item:nth-of-type(2), .messages__item:nth-of-type(3), .messages__item:nth-of-type(4), .messages__item:nth-of-type(5), .messages__item:nth-of-type(6) {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-    justify-content: space-between;
 }
 .messages__item-info {
   display: -webkit-box;
@@ -6888,8 +6874,11 @@ main + .news {
 .messages__item-buttons button:hover svg path{
     stroke: black;
 }
-.messages__item-buttons button:hover svg#pin_on path{
+.messages__item-buttons button.pin-on:hover svg#pin_off path{
     fill: black;
+}
+.messages__item-buttons button.pin-on svg{
+    fill: gray;
 }
 .messages__item-date {
     color: #00000070;
@@ -9304,4 +9293,27 @@ body .cke_notifications_area{
     color: #fff;
     padding: 5px 10px;
     border-radius: 45px;
+}
+
+/* Диалог модал */
+.modal-dialog{
+    border-radius: 10px;
+}
+.modal-dialog .modal-dialog-footer{
+    display: flex;
+    justify-content: space-between;
+}
+
+.button-loader {
+    border: 2px solid #f3f3f3;
+    -webkit-animation: spin 1s linear infinite;
+    animation: spin 1s linear infinite;
+    border-top: 2px solid #555;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }

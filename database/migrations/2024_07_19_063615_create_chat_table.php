@@ -19,6 +19,7 @@ return new class extends Migration
             $table->integer('to_user_id');
             $table->boolean('is_removed')->default(false);
             $table->boolean('is_fixed')->default(false);
+            $table->dateTime('fixation_date')->nullable(true);
             $table->dateTime('last_message_date')->nullable(false);
             $table->integer('last_message_id')->nullable(false);
             $table->dateTime('fixed_time')->nullable(true);

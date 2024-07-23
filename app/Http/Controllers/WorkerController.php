@@ -8,6 +8,7 @@ use App\Http\Requests\PrevCompanyRequest;
 use App\Http\Requests\SertificationRequest;
 use App\Models\Ad_employer;
 use App\Models\ad_response;
+use App\Models\Chat;
 use App\Models\Dop_info;
 use App\Models\infobloks;
 use App\Models\Job_title;
@@ -494,27 +495,10 @@ class WorkerController extends Controller
     {
         $user_id = Auth()->user()->id;
 
-        $messages_input = Message::query()->with('vacancies')->with('user_from')->
-        Where('to_user_id', $user_id)->OrderByDesc('created_at');
+        $chats = Chat::get_user_chats($user_id);
+        $user_type = 'worker';
 
-        $messages_output = Message::query()->with('vacancies')->
-        with('user_to')->where('user_id', $user_id)->
-        OrderByDesc('created_at');
-
-        $count_input = $messages_input->count();
-        $count_output = $messages_output->count();
-
-        if ($type_message == 'input') {
-            $messages = $messages_input->paginate(5);
-        }
-
-        if ($type_message == 'output') {
-            $messages = $messages_output->paginate(5);
-        }
-
-        //dd($messages);
-        // Вернуть все 100%
-        return view('workers.messages', compact('messages', 'count_input', 'count_output', 'type_message', 'user_id'));
+        return view('workers.messages', compact('chats','user_id', 'user_type'));
     }
 
     // Избранный
@@ -840,28 +824,13 @@ class WorkerController extends Controller
         }
 
         $Messages = Message::query()->
-        //with('response')->
-        where(function($query) use ($user1, $user2) {
-            $query->where('user_id', $user1->id)->where('to_user_id', $user2->id);
-        })->orWhere(function($query) use ($user1, $user2) {
-            $query->where('user_id', $user2->id)->where('to_user_id', $user1->id);
-        })->OrderBy('created_at')->get();
-
-        $id_vac = null;
-        /*foreach ($Messages as $it) {
-            if (isset($it->response)) {
-                foreach ($it->response as $r) {
-                    if (isset($r->ad_employer_id)) {
-                        $id_vac = $r->ad_employer_id;
-                        break;
-                    }
-                }
-            }
-            if (!is_null($id_vac)) break;
-        }*/
-
-        //$ad_employer = null;
-        //if (!is_null($id_vac)) $ad_employer = Ad_employer::query()->where('id', $id_vac)->first();
+            where(function($query) use ($user1, $user2) {
+                $query->where('user_id', $user1->id)->where('to_user_id', $user2->id);
+            })->orWhere(function($query) use ($user1, $user2) {
+                $query->where('user_id', $user2->id)->where('to_user_id', $user1->id);
+            })->OrderBy('created_at')
+        ->get()
+        ;
 
         return view('workers.dialog', compact('companion', 'sender', 'Messages', 'ad_employer'));
     }
