@@ -652,6 +652,9 @@ Route::group([
 
     // Отправил сообщение
     Route::post('сообщение/', [EmployerController::class, 'new_message'])->name('new_message');
+
+    Route::post('pin_chat/', [EmployerController::class, 'pin_chat'])->name('pin_chat');
+    Route::post('remove_chat/', [EmployerController::class, 'remove_chat'])->name('remove_chat');
 });
 
 Route::get('TestWorker', [WorkerController::class, 'TestWorker'])->name('TestWorker');

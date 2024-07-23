@@ -8,6 +8,7 @@ use App\Http\Requests\PrevCompanyRequest;
 use App\Http\Requests\SertificationRequest;
 use App\Models\Ad_employer;
 use App\Models\ad_response;
+use App\Models\Chat;
 use App\Models\Dop_info;
 use App\Models\infobloks;
 use App\Models\Job_title;
@@ -494,27 +495,10 @@ class WorkerController extends Controller
     {
         $user_id = Auth()->user()->id;
 
-        $messages_input = Message::query()->with('vacancies')->with('user_from')->
-        Where('to_user_id', $user_id)->OrderByDesc('created_at');
+        $chats = Chat::get_user_chats($user_id);
+        $user_type = 'worker';
 
-        $messages_output = Message::query()->with('vacancies')->
-        with('user_to')->where('user_id', $user_id)->
-        OrderByDesc('created_at');
-
-        $count_input = $messages_input->count();
-        $count_output = $messages_output->count();
-
-        if ($type_message == 'input') {
-            $messages = $messages_input->paginate(5);
-        }
-
-        if ($type_message == 'output') {
-            $messages = $messages_output->paginate(5);
-        }
-
-        //dd($messages);
-        // Вернуть все 100%
-        return view('workers.messages', compact('messages', 'count_input', 'count_output', 'type_message', 'user_id'));
+        return view('workers.messages', compact('chats','user_id', 'user_type'));
     }
 
     // Избранный
@@ -839,28 +823,13 @@ class WorkerController extends Controller
         }
 
         $Messages = Message::query()->
-        //with('response')->
-        where(function($query) use ($user1, $user2) {
-            $query->where('user_id', $user1->id)->where('to_user_id', $user2->id);
-        })->orWhere(function($query) use ($user1, $user2) {
-            $query->where('user_id', $user2->id)->where('to_user_id', $user1->id);
-        })->OrderBy('created_at')->get();
-
-        $id_vac = null;
-        /*foreach ($Messages as $it) {
-            if (isset($it->response)) {
-                foreach ($it->response as $r) {
-                    if (isset($r->ad_employer_id)) {
-                        $id_vac = $r->ad_employer_id;
-                        break;
-                    }
-                }
-            }
-            if (!is_null($id_vac)) break;
-        }*/
-
-        //$ad_employer = null;
-        //if (!is_null($id_vac)) $ad_employer = Ad_employer::query()->where('id', $id_vac)->first();
+            where(function($query) use ($user1, $user2) {
+                $query->where('user_id', $user1->id)->where('to_user_id', $user2->id);
+            })->orWhere(function($query) use ($user1, $user2) {
+                $query->where('user_id', $user2->id)->where('to_user_id', $user1->id);
+            })->OrderBy('created_at')
+        ->get()
+        ;
 
         return view('workers.dialog', compact('companion', 'sender', 'Messages', 'ad_employer'));
     }
@@ -1045,17 +1014,20 @@ class WorkerController extends Controller
         $params = $request->all();
 
         $id = $params['send_user_id'];
-        $message = new Message();
-        $message->user_id = $params['send_user_id'];
-        $message->to_user_id = $params['send_to_user_id'];
-        $message->title = $params['send_title'];
-        $message->text = $params['send_text'];
-        $message->ad_employer_id = $params['send_vacancy'];
-        if ($request->has('send_file')) {
-            $message->file = $request->file('send_file')->store("worker/$id", 'public');
-        }
-        $message->flag_new = 1;
-        $id_message = $message->save();
+        $message_params = [
+            'title' => $params['send_title'],
+            'text' => $params['send_text'],
+            'ad_employer_id' => $params['send_vacancy'],
+            'flag_new' => 1
+        ];
+
+        $id_message = Message::add_message(
+            $request,
+            $params['send_user_id'],
+            $params['send_to_user_id'],
+            $message_params,
+            file_store_path: "worker/$id"
+        );
 
         $data['message_id'] = $id_message;
         $data['ad_employer_id'] = $params['send_vacancy'];
@@ -1097,11 +1069,8 @@ class WorkerController extends Controller
             return redirect()->route('worker.dialog', ['user1' => $user1, 'user2' => $user2, 'ad_employer' => $id_vacancy, 'ad_name' => $ad_name])
                 ->withErrors($validator);
         } else {
-            if ($request->has('file')) {
-                $params['file'] = $request->file('file')->store("messages", 'public');
-            }
-            Message::create($params);
-            //return redirect()->route('employer.dialog', ['user1' => $user1, 'user2' => $user2]);
+            Message::add_message($request, $user1, $user2, $request->all(), file_store_path: 'messages');
+
             return redirect()->route('worker.dialog',
                 ['user1' => $user1, 'user2' => $user2, 'ad_employer' => $id_vacancy, 'ad_name' => $ad_name]);
 
