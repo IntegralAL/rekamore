@@ -6760,7 +6760,7 @@ main + .news {
   border-radius: 8px;
   border: 1px solid #e7e7e7;
   background: linear-gradient(95deg, #f2f5fc 59.82%, #ebf2fc 99.99%);
-  padding: 10px;
+  padding: 0px;
   font-size: 12px;
     display: flex;
     justify-content: space-between;
@@ -6768,7 +6768,6 @@ main + .news {
 }
 @media (min-width: 768px) {
   .messages__item {
-    padding: 20px;
     font-size: 18px;
   }
 }
@@ -6780,6 +6779,7 @@ main + .news {
       -ms-flex-align: center;
           align-items: center;
   width: calc(100% - 90px);
+    padding: 20px;
 }
 @media (min-width: 768px) {
   .messages__item-info {
@@ -6848,7 +6848,7 @@ main + .news {
   color: #000;
 }
 .messages__item-actions{
-
+    padding: 20px;
 }
 .messages__item-buttons{
     float: right;
@@ -7074,7 +7074,6 @@ main + .news {
 }
 @media (min-width: 768px) {
   .chatbox__toper {
-    padding: 20px;
     -webkit-box-orient: horizontal;
     -webkit-box-direction: normal;
         -ms-flex-direction: row;
@@ -9303,6 +9302,10 @@ body .cke_notifications_area{
     display: flex;
     justify-content: space-between;
 }
+.modal-dialog .modal-dialog-footer.center{
+    display: flex;
+    justify-content: center;
+}
 
 .button-loader {
     border: 2px solid #f3f3f3;
@@ -9316,4 +9319,9 @@ body .cke_notifications_area{
 @keyframes spin {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
+}
+.error-block{
+    color:red;
+    padding: 0;
+    width: 100%;
 }
