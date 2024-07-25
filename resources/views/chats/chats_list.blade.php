@@ -2,35 +2,31 @@
     @csrf
     @foreach($chats as $chat)
         <div class="messages__item hover-shadow {{ intval($chat->is_fixed) == 1 ? 'chat-fixed' : '' }}">
-            <div class="messages__item-info">
+            <a class="messages__item-info" href="{{ route($user_type . '.dialog', ['user1' => $chat->user_id, 'user2' => $chat->to_user_id, 'ad_employer' => 0]) }}">
                 <div class="messages__item-photo">
-                    <a class="" href="{{ route($user_type . '.dialog', ['user1' => $chat->user_id, 'user2' => $chat->to_user_id, 'ad_employer' => 0]) }}">
-                        @if (isset($chat->employer->logo))
-                            <img src="{{ asset(Storage::url($chat->employer->logo)) }}" alt="">
-                        @elseif(isset($chat->worker->photo))
-                            <img src="{{ asset(Storage::url($chat->worker->photo)) }}" alt="">
-                        @else
-                            <img src="{{ asset('images/default_man.jpg') }}" alt="">
-                        @endif
-                    </a>
+                    @if (isset($chat->employer->logo))
+                        <img src="{{ asset(Storage::url($chat->employer->logo)) }}" alt="">
+                    @elseif(isset($chat->worker->photo))
+                        <img src="{{ asset(Storage::url($chat->worker->photo)) }}" alt="">
+                    @else
+                        <img src="{{ asset('images/default_man.jpg') }}" alt="">
+                    @endif
                 </div>
                 <div class="messages__item-text">
                     <div>
-                        <a class="messages__item-target" href="{{ route($user_type . '.dialog', ['user1' => $chat->user_id, 'user2' => $chat->to_user_id, 'ad_employer' => 0]) }}">
-                            <b>
-                                @if ($chat->employer && $chat->employer->name_company)
-                                    {{ $chat->employer->name_company }}
-                                @else
-                                    {{ $chat->user->surname . ' ' . $chat->user->name_man . ' ' . $chat->user->surname2  }}
-                                @endif
-                            </b>
-                        </a>
+                        <b>
+                            @if ($chat->employer && $chat->employer->name_company)
+                                {{ $chat->employer->name_company }}
+                            @else
+                                {{ $chat->user->surname . ' ' . $chat->user->name_man . ' ' . $chat->user->surname2  }}
+                            @endif
+                        </b>
                     </div>
                     <div>
                         {{ $chat->last_message->text }}
                     </div>
                 </div>
-            </div>
+            </a>
 
             <div class="messages__item-actions" data-chat-id="{{ $chat->id }}">
                 <div class="messages__item-date max-content">{{ date(' H:i, d.m.Y', strtotime($chat->created_at)) }}</div>

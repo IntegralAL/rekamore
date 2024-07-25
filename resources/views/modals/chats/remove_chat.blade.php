@@ -1,13 +1,15 @@
-<div id="remove_chat" class="modal-dialog">
-    <div class="modal-dialog-title">
-        <h2>Удалить чат</h2>
-    </div>
-    <div class="modal-dialog-body">
-        <p>Вы действительно хотите удалить час с "<b><span class="target-chat"></span></b>"?</p>
-    </div>
-    <div class="modal-dialog-footer">
-        <button type="button" class="button remove-chat-button">Удалить</button>
-        <button type="button" class="button button_light" onclick="$.fancybox.close();">Закрыть</button>
+<div class="hide">
+    <div id="remove_chat" class="modal-dialog">
+        <div class="modal-dialog-title">
+            <h2>Удалить чат</h2>
+        </div>
+        <div class="modal-dialog-body">
+            <p>Вы действительно хотите удалить час с "<b><span class="target-chat"></span></b>"?</p>
+        </div>
+        <div class="modal-dialog-footer">
+            <button type="button" class="button remove-chat-button">Удалить</button>
+            <button type="button" class="button button_light" onclick="$.fancybox.close();">Закрыть</button>
+        </div>
     </div>
 </div>
 

@@ -873,9 +873,10 @@ class WorkerController extends Controller
 
         $Sertificate = new sertification();
         $Sertificate->create($params);
-        $Docs = sertification::query()->where('worker_id', $request->get('worker_id'))->get();
-        return redirect()->route('worker.cabinet');
-        //return view('ajax.documents', compact('Docs'));
+
+        return response()->json([
+            'success' => true
+        ]);
     }
 
     // Удалить сертификат

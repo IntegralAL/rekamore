@@ -96,7 +96,7 @@
                                         <svg>
                                             <use xlink:href="{{ asset('images/sprite.svg#cabinet-1') }}"></use>
                                         </svg>
-                                        Перейти в резюме
+                                        Перейти в профиль
                                     </a>
                                     @endif
                                 @else
@@ -122,7 +122,7 @@
                                         <svg>
                                             <use xlink:href="{{ asset('images/sprite.svg#cabinet-1') }}"></use>
                                         </svg>
-                                        Перейти в резюме
+                                        Перейти в профиль
                                     </a>
                                     @endif
                                 @endif
