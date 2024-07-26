@@ -9325,3 +9325,7 @@ body .cke_notifications_area{
     padding: 0;
     width: 100%;
 }
+
+.review-image-modal{
+    cursor: pointer;
+}

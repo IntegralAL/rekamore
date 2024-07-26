@@ -90,8 +90,6 @@
                         'X-CSRF-TOKEN': $('[name="_token"]').val()
                     },
                     success: function(res){
-                        console.log('success');
-                        console.log(res);
                         spinStop(this_btn);
                         $('.open-after_add_serificate_chat-button').click();
                     },
