@@ -987,8 +987,8 @@ class WorkerController extends Controller
     //Сохранение стандартого документа
     public function add_document_save(DocumentsRequest $request) {
         $params = $request->all();
-        $place_work = place_works::create($params);
-        return redirect()->route('worker.cabinet')->with('success', 'Вы успешно добавили запись!');
+        place_works::create($params);
+        return response()->json(['success' => true]);
     }
 
     // Редактирование документа
@@ -1087,9 +1087,9 @@ class WorkerController extends Controller
     public function add_prev_company(PrevCompanyRequest $request) {
         // Возвращение параметров
         $all = $request->all();
-        $PrevCompany = PrevCompany::create($all);
+        PrevCompany::create($all);
 
-        return redirect()->route('worker.cabinet')->with('success', 'Вы успешно отредактировали запись');
+        return response()->json(['success' => true]);
     }
 
     // Редактирование контакта компании
