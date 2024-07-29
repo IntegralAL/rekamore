@@ -101,9 +101,13 @@
                 @endif
 
                 @if (!empty($company[0]->logo))
-                    <img src="{{ asset(Storage::url($company[0]->logo)) }}" alt="{{ $company[0]->name_company }}" class="thing__pic review-image-modal">
+                    <a href="{{ asset(Storage::url($company[0]->logo)) }}" data-fancybox="gallery" class="review-image-modal">
+                        <img src="{{ asset(Storage::url($company[0]->logo)) }}" alt="{{ $company[0]->name_company }}" class="thing__pic">
+                    </a>
                 @else
-                    <img src="{{ asset('images/logo_emp.png') }}" alt="{{ $company[0]->name_company }}" class="thing__pic">
+                    <a href="{{ asset('images/logo_emp.png') }}" data-fancybox="gallery" class="review-image-modal">
+                        <img src="{{ asset('images/logo_emp.png') }}" alt="{{ $company[0]->name_company }}" class="thing__pic">
+                    </a>
                 @endif
 
                 <h1 class="thing__title">{{ $company[0]->name_company }}</h1>
@@ -196,19 +200,18 @@
                             <div class="main__employer-page-one">
                                 @if ($company[0]->flots->count())
                                     @foreach ($company[0]->flots as $flot)
-                                        <a href="" class="main__employer-page-one-item">
+                                        <div class="main__employer-page-one-item flot-one-ship">
                                             @if (!empty($flot->image))
                                                 <img src="{{ asset(Storage::url($flot->image)) }}" alt="{{ $flot->name }}">
                                             @else
                                                 <img src="{{ asset('images/default_ship.jpg') }}" alt="{{ $flot->name }}">
                                             @endif
-                                            <b>{{ $flot->name }}</b>
-                                            <b>{{ $flot->region }}</b>
-                                            <span><i>DWT</i> {{ $flot->DWT }}</span>
-                                            <span><i>Мощность ГД</i> {{ $flot->POWER_GD }}</span>
-                                            <span><i>IMO</i> {{ $flot->IMO }}</span>
-                                            <span>{{ $flot->power }}</span>
-                                        </a>
+
+                                            <div class="bold font20">{{ $flot->name }}</div>
+                                            <div class="flot-label"><div class="flot-label-name">DWT</div> {{ $flot->DWT }}</div>
+                                            <div class="flot-label"><div class="flot-label-name">Мощность</div> {{ $flot->POWER_GD }}</div>
+                                            <div class="flot-label"><div class="flot-label-name">IMO</div> {{ $flot->IMO }}</div>
+                                        </div>
                                     @endforeach
                                 @endif
                             </div>
