@@ -9329,3 +9329,12 @@ body .cke_notifications_area{
 .review-image-modal{
     cursor: pointer;
 }
+
+.flot-one-ship .flot-label{
+    font-weight: bold;
+    display: flex;
+}
+.flot-one-ship .flot-label .flot-label-name{
+    color: #377d87;
+    min-width: 120px;
+}

@@ -1,15 +1,12 @@
 $(function(){
-    $('.review-image-modal').click(function(){
-        cl($(this));
-        $(this).fancybox({
-            'autoScale': true,
-            'transitionIn': 'elastic',
-            'transitionOut': 'elastic',
-            'speedIn': 500,
-            'speedOut': 300,
-            'autoDimensions': true,
-            'centerOnScroll': true
-        })
+    $(".review-image-modal").fancybox({
+        buttons: [
+            "zoom",
+            "fullScreen",
+            "download",
+            "thumbs",
+            "close"
+        ]
     });
 });
 
