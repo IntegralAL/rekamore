@@ -530,6 +530,20 @@ class EmployerController extends Controller
 
         $validator = Validator::make($request->all(), $rules, $messages);
 
+        /*if ($validator->fails()) {
+            return redirect()->route('employer.dialog', ['user1' => $user1, 'user2' => $user2])
+                ->withErrors($validator);
+        } else {
+            if ($request->has('file')) {
+                $params['file'] = $request->file('file')->store("messages", 'public');
+            }
+            Message::create($params);
+            //return redirect()->route('employer.dialog', ['user1' => $user1, 'user2' => $user2]);
+            return redirect()->route('employer.dialog',
+                ['user1' => $user1, 'user2' => $user2, 'ad_employer' => $id_vacancy, 'ad_name' => $ad_name]);
+
+        }*/
+
         if ($validator->fails()) {
             return redirect()->route('employer.dialog', ['user1' => $user1, 'user2' => $user2])
                 ->withErrors($validator);

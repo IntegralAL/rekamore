@@ -173,7 +173,7 @@
             <div class="cabinet__body-item cabinet__inputs-item-full-row">
                 <div class="cabinet__buttons_flex">
                     <button type="submit" class="button">Сохранить</button>
-                    <a href="{{ route('worker.cabinet') }}" class="button button_light active">Отменить</a>
+                    <a href="{{ route('worker.cabinet') }}" class="button button_light active">Назад</a>
                 </div>
             </div>
         </div>

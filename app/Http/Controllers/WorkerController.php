@@ -818,9 +818,12 @@ class WorkerController extends Controller
         }
 
         if (isset($user2->id)) {
-            $companion = User_Model::query()->with('workers')->
-            with('employers')->
-            where('id', $user2->id)->first();
+            $companion = User_Model::query()
+                ->with('workers')
+                ->with('employers')
+                ->where('id', $user2->id)
+                ->first()
+            ;
         }
 
         $Messages = Message::query()->
@@ -831,6 +834,10 @@ class WorkerController extends Controller
             })->OrderBy('created_at')
         ->get()
         ;
+
+        Message::where('user_id', '=', $user2->id)
+            ->where('to_user_id', '=', $user1->id)
+            ->update(['flag_new' => 0]);
 
         return view('workers.dialog', compact('companion', 'sender', 'Messages', 'ad_employer'));
     }

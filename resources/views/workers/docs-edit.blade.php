@@ -82,7 +82,7 @@
 
                 <div class="flex">
                     <button type="submit" class="button mr-10">Сохранить</button>
-                    <a href="{{ route('worker.cabinet') }}" class="button button_light active">Отмена</a>
+                    <a href="{{ route('worker.cabinet') }}" class="button button_light active">Назад</a>
                 </div>
             </div>
         </div>
