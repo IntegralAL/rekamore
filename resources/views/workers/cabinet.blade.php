@@ -118,15 +118,18 @@ $user = $worker->users
                             </div>
                             <div class="cabinet__avatar-form">
                                 <label class="file">
-                                            <span class="file__input">
+                                            <span class="file__input flex">
                                                 <input type="file" name="photo" id="photo">
 
-                                                <span class="button">
+                                                <span class="button mr-20">
                                                     <svg>
                                                         <use xlink:href="{{ asset('images/sprite.svg#plus') }}"></use>
                                                     </svg>
                                                     Загрузить
                                                 </span>
+                                                @if (!empty($worker->photo))
+                                                    <button type="submit" class="button">Удалить фото</button>
+                                                @endif
                                             </span>
                                 </label>
                                 <p class="cabinet__text">Загрузите фотографию в формате svg., jpg., jpeg., png.</p>

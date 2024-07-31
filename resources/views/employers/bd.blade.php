@@ -16,6 +16,11 @@
             $('.cabinet__export-button-wrap button').click(function(){
                 $('.cabinet__export-error').parent().remove();
             });
+
+            $('.search-reset-button').click(function(){
+                var wrap = $(this).closest('.cabinet__filters');
+                wrap.find('[name="search"]').val('');
+            });
         });
 
 
@@ -65,18 +70,19 @@
                         <h2 class="title cabinet__title">База данных</h2>
                     </div>
                     <div class="cabinet__body-item">
-                        <div class="cabinet__filters">
+                        <div class="cabinet__filters" style="display: flex;flex-direction: unset;justify-content: left;align-items: center;">
                             <div class="cabinet__filters-item">
                                 <form class="search" action="{{ route('employer.bd') }}">
                                     <input type="search" name="search" id="search" class="input" placeholder="Поиск&hellip;" value="@if (isset($_GET['search'])) {{ $_GET['search'] }} @endif">
                                     <button type="submit" class="button">Найти</button>
                                     <span>
-                                            <svg>
-                                                <use xlink:href="{{ asset('images/sprite.svg#search') }}"></use>
-                                            </svg>
-                                        </span>
+                                        <svg>
+                                            <use xlink:href="{{ asset('images/sprite.svg#search') }}"></use>
+                                        </svg>
+                                    </span>
                                 </form>
                             </div>
+                            <a href="javascript:void(0)" class="search-reset-button bold font18" style="color: #377d87;">Сбросить поиск</a>
                         </div>
                         <div class="cabinet__filters">
                             <div class="cabinet__export-wrap">

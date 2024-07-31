@@ -2,7 +2,11 @@
 
 @section('scripts')
     <script>
-        console.log('Test system');
+        $(function(){
+            var chatbox_div = $('.chatbox__list');
+            chatbox_div.scrollTop(chatbox_div.prop("scrollHeight"));
+        });
+
         $(document).on('change', '#send_btn', function() {
             var this_ = $(this);
             var val_ = this_.val();

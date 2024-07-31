@@ -2,7 +2,11 @@
 
 @section('scripts')
     <script>
-        console.log('Test system');
+        $(function(){
+            var chatbox_div = $('.chatbox__list');
+            chatbox_div.scrollTop(chatbox_div.prop("scrollHeight"));
+        });
+
         $(document).on('change', '#send_btn', function() {
             var this_ = $(this);
             var val_ = this_.val();
@@ -91,8 +95,8 @@
                                             @endif
                                         </div>
                                     </div>
-                                    @if (isset($companion->worker->id))
-                                    <a href="{{ route('resume_profile', ['worker' => $companion->worker->id]) }}" class="button chatbox__toper-button">
+                                    @if (isset($companion->workers[0]->id))
+                                    <a href="{{ route('resume_profile', ['worker' => $companion->workers[0]->id]) }}" class="button chatbox__toper-button">
                                         <svg>
                                             <use xlink:href="{{ asset('images/sprite.svg#cabinet-1') }}"></use>
                                         </svg>
@@ -100,7 +104,7 @@
                                     </a>
                                     @endif
                                 @else
-                                    <div class="chatbox__toper-info messages__item-info">
+                                    <div class="chatbox__toper-info messages__item-info 222">
                                         <div class="messages__item-photo">
                                             <svg>
                                                 <use xlink:href="{{ asset('images/sprite.svg#pic') }}"></use>
@@ -117,8 +121,8 @@
                                             <div><span>Статус:</span> Работодатель или Администратор</div>
                                         </div>
                                     </div>
-                                    @if (isset($companion->employer->id))
-                                    <a href="" class="button chatbox__toper-button">
+                                    @if (isset($companion->employers[0]->id))
+                                    <a href="{{ route('info_company', ['company' => $companion->employers[0]->id]) }}" class="button chatbox__toper-button">
                                         <svg>
                                             <use xlink:href="{{ asset('images/sprite.svg#cabinet-1') }}"></use>
                                         </svg>
@@ -127,6 +131,16 @@
                                     @endif
                                 @endif
                             </div>
+
+                            @if ($errors->any())
+                                <div class="red bold">
+                                    <ul>
+                                        @foreach ($errors->all() as $error)
+                                            <li>{{ $error }}</li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
 
                             <div class="chatbox__list" id="dialogs" name="dialogs">
                                @if ($Messages->count())
