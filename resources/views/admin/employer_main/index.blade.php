@@ -85,7 +85,7 @@
                 </tr>
                 </thead>
                 <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
-                <? foreach($employers as $emp) {?>
+                @foreach($employers as $emp)
                     <tr class="text-gray-700 dark:text-gray-400">
                         <td class="px-4 py-3">
                             {{$emp->id}}
@@ -127,7 +127,7 @@
                             </select>
                         </td>
                     </tr>
-                <? } ?>
+                @endforeach
                 </tbody>
             </table>
         </div>

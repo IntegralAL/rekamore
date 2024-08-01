@@ -464,7 +464,7 @@ class WorkerController extends Controller
             $use->save();
             $worker->job_titles()->sync($job_title_id);
 
-            return redirect()->route('worker.basic_information')->with('success', 'Данные были успешно сохранены');
+            return redirect()->route('worker.cabinet')->with('success', 'Данные были успешно сохранены');
         }
     }
 
