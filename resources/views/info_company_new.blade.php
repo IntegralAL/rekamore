@@ -202,9 +202,13 @@
                                     @foreach ($company[0]->flots as $flot)
                                         <div class="main__employer-page-one-item flot-one-ship">
                                             @if (!empty($flot->image))
-                                                <img src="{{ asset(Storage::url($flot->image)) }}" alt="{{ $flot->name }}">
+                                                <a href="{{ asset(Storage::url($flot->image)) }}" data-fancybox="gallery" class="review-image-modal">
+                                                    <img src="{{ asset(Storage::url($flot->image)) }}" alt="{{ $flot->name }}">
+                                                </a>
                                             @else
-                                                <img src="{{ asset('images/default_ship.jpg') }}" alt="{{ $flot->name }}">
+                                                <a href="{{ asset('images/default_ship.jpg') }}" data-fancybox="gallery" class="review-image-modal">
+                                                    <img src="{{ asset('images/default_ship.jpg') }}" alt="{{ $flot->name }}">
+                                                </a>
                                             @endif
 
                                             <div class="bold font20">{{ $flot->name }}</div>
