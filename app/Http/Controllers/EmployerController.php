@@ -10,6 +10,7 @@ use App\Http\Requests\MessagesRequiest;
 use App\Http\Requests\VacancyRequestEdit;
 use App\Mail\MailCreateEmployer;
 use App\Mail\MailSotrudnichestvo;
+use App\Mail\MassSendingMessages;
 use App\Mail\SendAllMessages;
 use App\Models\Ad_employer;
 use App\Models\ad_response;
@@ -21,6 +22,7 @@ use App\Models\Job_title;
 use App\Models\Like_worker;
 use App\Models\Message;
 use App\Models\Worker;
+use App\Models\MessagesRequests;
 use Carbon\Carbon;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Database\Eloquent\Builder;
@@ -736,8 +738,16 @@ class EmployerController extends Controller
     public function send_all_messages() {
         $id = Auth()->user()->id;
         $sending = Employer::query()->where('user_id', '=', "$id")->first();
+
+        $job_titles = Job_title::query()
+            ->where('is_remove', '=', 0)
+            ->where('is_bd', '=', 1)
+            ->orderByDesc('sort')
+            ->get()
+        ;
+
         if ($sending->sending_is)
-            return view('employers.send_all');
+            return view('employers.send_all', compact('job_titles'));
         else
             return view('employers.send_all_danger');
     }
@@ -745,14 +755,25 @@ class EmployerController extends Controller
     // Отправка сообщений для информации
     public function send_all_post(Request $request) {
         $data = $request->all();
+        $data['user'] = Auth()->user();
 
-        $emails = User_Model::query()->where('is_worker', '1')->get();
+        $id = MessagesRequests::create([
+            'user_id' => Auth()->user()->id,
+            'job_titles' => json_encode($data['job_title_ids']),
+            'text' => $data['message_text'],
+        ]);
+
+        if (!empty($id)){
+            Mail::to(env('EMAIL_ADMIN'))->send(new MassSendingMessages($data));
+        }
+
+        /*$emails = User_Model::query()->where('is_worker', '1')->get();
 
         foreach ($emails as $e) {
             Mail::to($e->email)->send(new SendAllMessages($data));
-        }
+        }*/
 
-        return redirect()->route('employer.send_all_messages')->with('success', 'Письма были отправлены');
+        return redirect()->route('employer.send_all_messages')->with('success', 'Запрос на рассылку был успешно отправлен.');
     }
 
     // База резюме

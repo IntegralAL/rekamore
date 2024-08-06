@@ -80,7 +80,7 @@
                     <p class="thing__text">Сложно сказать, почему ключевые особенности структуры проекта рассмотрены
                         исключительно в разрезе маркетинговых и финансовых предпосылок.</p>
                     <div class="main__resume-profile-about-buttons thing__bottom">
-                        <button type="button" class="like js-toggle js_box_favorit {{ \App\Classes\LikesClass::get_status_worker($Query[0]) }}" data-val="{{ $Query[0]->id }}" id="elem{{ $Query[0]->id }}"
+                        <button type="button" class="like js_box_favorit {{ \App\Classes\LikesClass::get_status_worker($Query[0]) }}" data-val="{{ $Query[0]->id }}" id="elem{{ $Query[0]->id }}"
                                 name="header-like-button"
                         >
                             <svg class="mr-10">
@@ -339,7 +339,7 @@
                     @if (App\Classes\StatusUser::Status()==0)
                         @if ((!Auth()->user()->is_worker) && (Auth()->user()->is_message))
                             <div class="main__resume-profile-about-buttons flex width100">
-                                <button type="button" class="like js-toggle active mr-10 js_box_favorit {{ \App\Classes\LikesClass::get_status_worker($Query[0]) }}"
+                                <button type="button" class="like mr-10 js_box_favorit {{ \App\Classes\LikesClass::get_status_worker($Query[0]) }}"
                                     name="footer-like-button"
                                 >
                                     <svg class="mr-10">

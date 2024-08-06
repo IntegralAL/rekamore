@@ -32,21 +32,7 @@
 
     <script>
         $(document).ready(function() {
-            $(document).on('click', '.js_box_favorites', function () {
-                var _this = $(this);
-                var id_worker = _this.attr('data-val');
 
-                if (_this.hasClass('active')) {
-                    add_in_array(id_worker);
-                    console.log('Добавлено в избранное id=' + id_worker);
-                } else {
-                    delete_in_array(id_worker);
-                    console.log('Удалено из избранных id='+id_worker)
-                }
-                var str = $.cookie('favorite_worker');
-                console.log("Вывод куков "+str);
-
-            });
         });
 
         //помеченный элемент
