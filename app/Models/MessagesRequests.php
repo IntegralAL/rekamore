@@ -16,4 +16,14 @@ class MessagesRequests extends Model
         'is_rejected',
         'is_sent'
     ];
+
+    public function getJobsAttribute()
+    {
+        $job_titles_ids = json_decode($this->attributes['job_titles'], true);
+        return Job_title::whereIn('id', $job_titles_ids)->get();
+    }
+
+    public function user() {
+        return $this->belongsTo(User::class, 'user_id');
+    }
 }

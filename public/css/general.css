@@ -1,0 +1,51 @@
+/* Диалог модал */
+.modal-dialog{
+    border-radius: 10px;
+}
+.modal-dialog .modal-dialog-footer{
+    display: flex;
+    justify-content: space-between;
+}
+.modal-dialog .modal-dialog-footer.center{
+    display: flex;
+    justify-content: center;
+}
+.modal-dialog .modal-dialog-title h2{
+    font-weight: bold;
+    font-size: 24px;
+    text-align: center;
+}
+.modal-dialog .modal-dialog-body{
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+.modal-dialog .modal-dialog-footer .button-admin{
+    padding: 5px 10px;
+    border: 1px #000 solid;
+    border-radius: 8px;
+}
+/* Конец Диалог модал */
+
+.button-loader {
+    border: 2px solid #f3f3f3;
+    -webkit-animation: spin 1s linear infinite;
+    animation: spin 1s linear infinite;
+    border-top: 2px solid #555;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+}
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+.error-block{
+    color:red;
+    padding: 0;
+    width: 100%;
+}
+
+.review-image-modal{
+    cursor: pointer;
+}
