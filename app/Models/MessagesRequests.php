@@ -26,4 +26,12 @@ class MessagesRequests extends Model
     public function user() {
         return $this->belongsTo(User::class, 'user_id');
     }
+
+    public static function send_message($message_request_id)
+    {
+        $message_request = MessagesRequests::find($message_request_id);
+        $message_request->update(['is_sent' => now()]);
+
+        return true;
+    }
 }

@@ -281,6 +281,9 @@ Route::group([
     // кабинет - sql - конструкция запросов
     Route::get('messages-sql', [MsgAnswersController::class, 'messages_sql'])->name('messages-sql');
 
+    Route::post('admin-reject-message', [MsgAnswersController::class, 'reject_message'])->name('reject_message');
+    Route::post('admin-send-message', [MsgAnswersController::class, 'send_message'])->name('send_message');
+
     /*
      * Расписанный подход в описании каждой директорий групп пользователей.
      */

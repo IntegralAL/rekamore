@@ -6,11 +6,23 @@
             $('.rejecte-button').click(function(){
                 var this_btn = $(this);
                 var wrap = this_btn.closest('tr');
-                var chat_id = wrap.data('message-id');
+                var message_id = wrap.data('message-id');
                 var target = wrap.find('.user-name').text();
 
-                $('#rejecte_message').data('chat-id', chat_id);
+                $('#rejecte_message').data('message-id', message_id);
                 $('#rejecte_message').find('.user-name').text(target.trim());
+                $('#rejecte_message').find('.message-id').text(message_id);
+            });
+
+            $('.send-button').click(function(){cl(1000);
+                var this_btn = $(this);
+                var wrap = this_btn.closest('tr');
+                var message_id = wrap.data('message-id');
+                var target = wrap.find('.user-name').text();
+
+                $('#send_message').data('message-id', message_id);
+                $('#send_message').find('.user-name').text(target.trim());
+                $('#send_message').find('.message-id').text(message_id);
             });
 
             $(document).on('change', '.checkread', function () {
@@ -109,7 +121,9 @@
                                     >
                                         Отклонить
                                     </button>
-                                    <button class="send-button px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-green-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple">
+                                    <button class="send-button px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-green-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple"
+                                            data-fancybox data-src="#send_message"
+                                    >
                                         Отправить
                                     </button>
                                 </div>
@@ -195,4 +209,5 @@
     </div>
 
     @include('modals.admin.messages.rejecte_message')
+    @include('modals.admin.messages.send_message')
 @endsection

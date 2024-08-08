@@ -7,13 +7,8 @@
             <p>Вы действительно хотите отклонить сообщение №<span class="message-id"></span> от "<b><span class="user-name"></span></b>"?</p>
         </div>
         <div class="modal-dialog-footer">
-            <button type="button" class="rejecte-message-button flex px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-red-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple">
-                Отклонить
-            </button>
-            <button type="button" class="px-3 py-1 text-sm font-medium leading-5 transition-colors duration-150 bg-white border border-transparent rounded-md border-gray-300"
-                    onclick="$.fancybox.close();">
-                Закрыть
-            </button>
+            @include('modals.admin.modal_buttons.red', ['adm_modal_btn_class' => 'rejecte-message-button', 'adm_modal_btn_title' => 'Отклонить'])
+            @include('modals.admin.modal_buttons.close', ['adm_modal_btn_title' => 'Закрыть'])
         </div>
     </div>
 </div>
@@ -23,13 +18,13 @@
         $('.rejecte-message-button').click(function(){
             spinStart($(this));
             var wrap = $(this).closest('#rejecte_message');
-            var chat_id = wrap.data('chat-id');
+            var message_id = wrap.data('message-id');
 
-            /*$.ajax({
+            $.ajax({
                 type: "POST",
-                url: "{{ route('employer.remove_chat')  }}",
+                url: "{{ route('admin.reject_message')  }}",
                 data: {
-                    id: chat_id
+                    id: message_id
                 },
                 headers: {
                     'X-CSRF-TOKEN': $('[name="_token"]').val()
@@ -37,7 +32,7 @@
                 success: function(){
                     location.reload();
                 }
-            });*/
+            });
         });
     });
 </script>

@@ -98,6 +98,21 @@ class MsgAnswersController extends Controller
 
     }
 
+    public function reject_message(Request $request)
+    {
+        $message_request_id = $request->get('id');
+        $message_request = MessagesRequests::find($message_request_id);
+        $message_request->update(['is_rejected' => now()]);
+        return response()->json(['success' => true]);
+    }
+
+    public function send_message(Request $request)
+    {
+        $message_request_id = $request->get('id');
+        MessagesRequests::send_message($message_request_id);
+        return response()->json(['success' => true]);
+    }
+
     public function admin_messages(Request $request) {
         if ($request->ajax()) {
             $msg = Message::find($request->id);
