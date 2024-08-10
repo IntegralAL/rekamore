@@ -63,7 +63,7 @@
 @section('content')
     <div class="w-full overflow-hidden rounded-lg shadow-xs" id="ajax_block">
         <div class="w-full overflow-x-auto">
-            <table class="w-full whitespace-no-wrap">
+            <table class="w-full">
                 <thead>
                 <tr
                     class="text-xs font-semibold tracking-wide text-left text-gray-500 uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800"
@@ -73,7 +73,7 @@
                     <th class="px-4 py-3">Должности</th>
                     <th class="px-4 py-3">Текст</th>
                     <th class="px-4 py-3">Дата</th>
-                    <th class="px-4 py-3">Прочтено</th>
+                    <th class="px-4 py-3"></th>
                 </tr>
                 </thead>
                 <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
@@ -116,7 +116,7 @@
                                 Отправлено
                             @else
                                 <div class="">
-                                    <button class="rejecte-button px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-red-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple"
+                                    <button class="rejecte-button mb-10 px-3 py-1 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-red-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple"
                                             data-fancybox data-src="#rejecte_message"
                                     >
                                         Отклонить
