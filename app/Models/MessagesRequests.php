@@ -33,18 +33,21 @@ class MessagesRequests extends Model
         $job_ids = json_decode($message_request->job_titles);
 
         if (!empty($job_ids)){
-            $workers = Title_worker::select('worker_id')
+            $title_workers = Title_worker::select('worker_id')
+                ->with('worker')
                 ->whereIN('job_title_id', $job_ids)
                 ->groupBy('worker_id')
                 ->get()
             ;
 
-            if ($workers->count()){
+
+
+            if ($title_workers->count()){
                 $message_params = [
                     'text' => $message_request->text
                 ];
-                foreach ($workers as $worker){
-                    Message::add_message(null, $message_request->user_id, $worker->worker_id, $message_params, file_store_path : '/', is_admin_chat: true);
+                foreach ($title_workers as $title_worker){
+                    Message::add_message(null, $message_request->user_id, $title_worker->worker->user_id, $message_params, file_store_path : '/', is_admin_chat: true);
                 }
             }
         }

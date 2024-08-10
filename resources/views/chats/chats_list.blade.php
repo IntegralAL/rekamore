@@ -17,6 +17,11 @@
 
             <div class="messages__item-actions" data-chat-id="{{ $admin_chat->id }}">
                 <div class="messages__item-date max-content">{{ date(' H:i, d.m.Y', strtotime($admin_chat->created_at)) }}</div>
+                <div class="messages__item-buttons">
+                    @if($admin_chat->admin_chat_unread_messages_count > 0)
+                        <div class="unread-messages-count mr-15">{{ $admin_chat->admin_chat_unread_messages_count }}</div>
+                    @endif
+                </div>
             </div>
         </div>
     @endif

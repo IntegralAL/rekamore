@@ -42,6 +42,11 @@ class Chat extends Model
         return $this->hasMany(Message::class, 'user_id', 'to_user_id');
     }
 
+    public function admin_chat_unread_messages()
+    {
+        return $this->hasMany(Message::class, 'to_user_id', 'to_user_id');
+    }
+
     public static function pin_chat(int $chat_id, $fixed)
     {
         return self::where('id', '=', $chat_id)
@@ -79,8 +84,8 @@ class Chat extends Model
     {
         return Chat::query()
             ->with('last_message')
-            ->withCount(['unread_messages' => function ($query) use($user_id) {
-                $query->where('to_user_id', '=', $user_id)->where('flag_new', '=', 1);
+            ->withCount(['admin_chat_unread_messages' => function ($query) use($user_id) {
+                $query->whereNull('chat_id_from')->where('to_user_id', '=', $user_id)->where('flag_new', '=', 1);
             }])
             ->where('to_user_id', '=', $user_id)
             ->where('is_admin_chat', 1)

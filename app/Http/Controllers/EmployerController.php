@@ -534,11 +534,10 @@ class EmployerController extends Controller
             return redirect()->route('employer.dialog', ['user1' => $user1, 'user2' => $user2])
                 ->withErrors($validator);
         } else {
-            Message::add_message($request, $user1, $user2, $request->all(), file_store_path: 'messages');
+            $new_message = Message::add_message($request, $user1, $user2, $request->all(), file_store_path: 'messages');
 
             //return redirect()->route('employer.dialog', ['user1' => $user1, 'user2' => $user2]);
-            return redirect()->route('employer.dialog',
-                ['user1' => $user1, 'user2' => $user2, 'ad_employer' => $id_vacancy, 'ad_name' => $ad_name]);
+            return redirect()->route('employer.dialog', ['chat' => $new_message->chat_id_from]);
 
         }
     }
