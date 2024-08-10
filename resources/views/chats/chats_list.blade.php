@@ -1,31 +1,32 @@
-@csrf
+@if ($chats->count() || $admin_chat)
+    @csrf
 
-@if($admin_chat)
-    <div class="messages__item hover-shadow admin-chat-wrap">
-        <a class="messages__item-info" href="{{ route($user_type . '.dialog', ['chat' => $admin_chat->id]) }}">
-            @include('svg.logo_icon')
-            <div class="messages__item-text">
-                <div>
-                    <b>Администратор сайта</b>
+    @if($admin_chat)
+        <div class="messages__item hover-shadow admin-chat-wrap">
+            <a class="messages__item-info" href="{{ route($user_type . '.dialog', ['chat' => $admin_chat->id]) }}">
+                @include('svg.logo_icon')
+                <div class="messages__item-text">
+                    <div>
+                        <b>Администратор сайта</b>
+                    </div>
+                    <div>
+                        {{ $admin_chat->last_message->text }}
+                    </div>
                 </div>
-                <div>
-                    {{ $admin_chat->last_message->text }}
-                </div>
-            </div>
-        </a>
+            </a>
 
-        <div class="messages__item-actions" data-chat-id="{{ $admin_chat->id }}">
-            <div class="messages__item-date max-content">{{ date(' H:i, d.m.Y', strtotime($admin_chat->created_at)) }}</div>
-            <div class="messages__item-buttons">
-                @if($admin_chat->admin_chat_unread_messages_count > 0)
-                    <div class="unread-messages-count mr-15">{{ $admin_chat->admin_chat_unread_messages_count }}</div>
-                @endif
+            <div class="messages__item-actions" data-chat-id="{{ $admin_chat->id }}">
+                <div class="messages__item-date max-content">{{ date(' H:i, d.m.Y', strtotime($admin_chat->created_at)) }}</div>
+                <div class="messages__item-buttons">
+                    @if($admin_chat->admin_chat_unread_messages_count > 0)
+                        <div class="unread-messages-count mr-15">{{ $admin_chat->admin_chat_unread_messages_count }}</div>
+                    @endif
+                </div>
             </div>
         </div>
-    </div>
-@endif
+    @endif
 
-@if ($chats->count())
+    @if ($chats->count())
     @foreach($chats as $chat)
         <div class="messages__item hover-shadow {{ intval($chat->is_fixed) == 1 ? 'chat-fixed' : '' }}">
             <a class="messages__item-info" href="{{ route($user_type . '.dialog', ['chat' => $chat->id]) }}">
@@ -77,6 +78,7 @@
     <div style="margin-top: 20px">
         {{ $chats->onEachSide(0)->appends($_GET)->links('paginate') }}
     </div><!-- конец -->
+     @endif
 @else
     <div class="notify">
         <svg>
