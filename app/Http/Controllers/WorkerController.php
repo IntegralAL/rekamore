@@ -816,9 +816,7 @@ class WorkerController extends Controller
 
         $Messages = Chat::get_chat_messages($chat);
 
-        Message::where('user_id', '=', $chat->to_user_id)
-            ->where('to_user_id', '=', $chat->user_id)
-            ->update(['flag_new' => 0]);
+        Message::where('chat_id_to', '=', $chat->id)->update(['flag_new' => 0]);
 
         return view('workers.dialog', compact('companion', 'sender', 'chat', 'Messages', 'ad_employer'));
     }
@@ -1061,8 +1059,7 @@ class WorkerController extends Controller
         } else {
             $new_message = Message::add_message($request, $user1, $user2, $request->all(), file_store_path: 'messages');
 
-            return redirect()->route('worker.dialog',
-                ['user1' => $user1, 'user2' => $user2, 'chat' => $new_message->chat_id_from]);
+            return redirect()->route('worker.dialog', ['chat' => $new_message->chat_id_from]);
 
         }
     }

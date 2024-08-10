@@ -8,4 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class Title_worker extends Model
 {
     use HasFactory;
+
+    public function worker() {
+        return $this->belongsTo(Worker::class, 'worker_id');
+    }
 }
