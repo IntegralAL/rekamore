@@ -211,10 +211,10 @@
                                                 </a>
                                             @endif
 
-                                            <div class="bold font20">{{ $flot->name }}</div>
-                                            <div class="flot-label"><div class="flot-label-name">DWT</div> {{ $flot->DWT }}</div>
-                                            <div class="flot-label"><div class="flot-label-name">Мощность</div> {{ $flot->POWER_GD }}</div>
-                                            <div class="flot-label"><div class="flot-label-name">IMO</div> {{ $flot->IMO }}</div>
+                                            <div class="flot-label"><div class="flot-label-name">Название:</div>{{ $flot->name }}</div>
+                                            <div class="flot-label"><div class="flot-label-name">DWT:</div> {{ $flot->DWT }}</div>
+                                            <div class="flot-label"><div class="flot-label-name">Мощность:</div> {{ $flot->POWER_GD }}</div>
+                                            <div class="flot-label"><div class="flot-label-name">IMO:</div> {{ $flot->IMO }}</div>
                                         </div>
                                     @endforeach
                                 @endif

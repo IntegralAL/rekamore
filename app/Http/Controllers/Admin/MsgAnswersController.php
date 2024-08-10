@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Message;
+use App\Models\MessagesRequests;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -97,6 +98,21 @@ class MsgAnswersController extends Controller
 
     }
 
+    public function reject_message(Request $request)
+    {
+        $message_request_id = $request->get('id');
+        $message_request = MessagesRequests::find($message_request_id);
+        $message_request->update(['is_rejected' => now()]);
+        return response()->json(['success' => true]);
+    }
+
+    public function send_message(Request $request)
+    {
+        $message_request_id = $request->get('id');
+        MessagesRequests::send_message($message_request_id);
+        return response()->json(['success' => true]);
+    }
+
     public function admin_messages(Request $request) {
         if ($request->ajax()) {
             $msg = Message::find($request->id);
@@ -107,23 +123,16 @@ class MsgAnswersController extends Controller
         $id_admin = Auth::user()->id;
         $users = User::query()->OrderBy('name')->where('is_bd', '=', '0')->get();
 
-        $Msgs = Message::with('user_from')->with('user_to') //->with('response')
-                                ->where(function($query) use ($id_admin) {
-                                    $query->where('user_id', '=', $id_admin)
-                                        ->orWhere('to_user_id', '=', $id_admin);
-                                });
-
-        $find_key = '';
-        $find_cat = '';
-
-        $Msgs = $this->filter($Msgs, $request, $find_key, $find_cat);
-
-        $Msgs = $Msgs->orderByDesc('created_at')->paginate(5);
+        $Msgs = MessagesRequests::query()
+            ->with('user')
+            ->orderByDesc('created_at')
+            ->paginate(10)
+        ;
 
         if ($request->ajax())
             return view('admin.message.index_ajax', compact('Msgs', 'id_admin', 'users'));
         else
-            return view('admin.message.index', compact('Msgs', 'id_admin', 'users', 'find_key', 'find_cat'));
+            return view('admin.message.index', compact('Msgs', 'id_admin', 'users'));
     }
 
     public function messages_sql(Request $request) {

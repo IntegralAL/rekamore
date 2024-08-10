@@ -21,6 +21,11 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.0/jquery.min.js"></script>
     <script src="{{ asset('./assets/js/charts-lines.js') }}" defer></script>
     <script src="{{ asset('./assets/js/charts-pie.js') }}" defer></script>
+    <script src="{{ asset('js/jquery.fancybox.js') }}"></script>
+    <script src="{{ asset('./js/func.js') }}"></script>
+    <link rel="stylesheet" href="{{ asset('css/helpers.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/jquery.fancybox.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/general.css') }}">
 </head>
 <body>
 <div class="flex h-screen bg-gray-50 dark:bg-gray-900" :class="{ 'overflow-hidden': isSideMenuOpen }">

@@ -10,6 +10,7 @@
 @import url(jquery.select2.css);
 @import url(star-rating.min.css);
 @import url(swiper.css);
+@import url(general.css);
 html {
   line-height: 1.15; /* 1 */
   -webkit-text-size-adjust: 100%; /* 2 */
@@ -7213,6 +7214,19 @@ main + .news {
   padding: 10px;
   line-height: 1.6;
 }
+.chatbox__item-text .admin-chat-answer{
+    padding: 2px 5px;
+    height: auto;
+    float: right;
+    margin-left: 10px;
+}
+.chatbox__item-text .reply-message{
+    border-left: 1px grey solid;
+    padding-left: 11px;
+    font-size: 12px;
+    font-style: italic;
+    margin-top: 10px;
+}
 .chatbox__item-time {
   width: 100%;
   padding-left: 54px;
@@ -9294,42 +9308,6 @@ body .cke_notifications_area{
     color: #fff;
     padding: 5px 10px;
     border-radius: 45px;
-}
-
-/* Диалог модал */
-.modal-dialog{
-    border-radius: 10px;
-}
-.modal-dialog .modal-dialog-footer{
-    display: flex;
-    justify-content: space-between;
-}
-.modal-dialog .modal-dialog-footer.center{
-    display: flex;
-    justify-content: center;
-}
-
-.button-loader {
-    border: 2px solid #f3f3f3;
-    -webkit-animation: spin 1s linear infinite;
-    animation: spin 1s linear infinite;
-    border-top: 2px solid #555;
-    border-radius: 50%;
-    width: 20px;
-    height: 20px;
-}
-@keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-}
-.error-block{
-    color:red;
-    padding: 0;
-    width: 100%;
-}
-
-.review-image-modal{
-    cursor: pointer;
 }
 
 .flot-one-ship .flot-label{

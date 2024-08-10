@@ -5,6 +5,13 @@
         $(function(){
             var chatbox_div = $('.chatbox__list');
             chatbox_div.scrollTop(chatbox_div.prop("scrollHeight"));
+
+            $('.admin-chat-answer').click(function(){
+                var modal = $('#answer_from_admin_chat_modal');
+
+                modal.data('to-user-id', $(this).data('to-user-id'));
+                modal.data('message-id', $(this).data('message-id'));
+            });
         });
 
         $(document).on('change', '#send_btn', function() {
@@ -81,7 +88,14 @@
                         </a>
                         <div class="chatbox">
                             <div class="chatbox__toper">
-                                @if ($companion->is_worker)
+                                @if($chat->is_admin_chat)
+                                    <div class="chatbox__toper-info messages__item-info">
+                                        @include('svg.logo_icon')
+                                        <div class="messages__item-text bold font20">
+                                            Администратор сайта
+                                        </div>
+                                    </div>
+                                @elseif ($companion->is_worker)
                                     <div class="chatbox__toper-info messages__item-info">
                                         <div class="messages__item-photo">
                                             <svg>
@@ -104,7 +118,7 @@
                                     </a>
                                     @endif
                                 @else
-                                    <div class="chatbox__toper-info messages__item-info 222">
+                                    <div class="chatbox__toper-info messages__item-info">
                                         <div class="messages__item-photo">
                                             <svg>
                                                 <use xlink:href="{{ asset('images/sprite.svg#pic') }}"></use>
@@ -151,7 +165,7 @@
                                                     <svg>
                                                         <use xlink:href="{{ asset('images/sprite.svg#pic') }}"></use>
                                                     </svg>
-                                                    @if ($companion->is_worker)
+                                                    @if($companion->is_worker)
                                                         @if ((isset($companion->workers[0]->photo)) &&
                                                             (!empty($companion->workers[0]->photo)))
                                                             <img src="{{ asset(\Illuminate\Support\Facades\Storage::url($companion->workers[0]->photo)) }}" alt="">
@@ -174,29 +188,49 @@
                                             </div>
                                         @else
                                             <div class="chatbox__item chatbox__item_reverse">
-                                                <div class="chatbox__item-photo">
-                                                    <svg>
-                                                        <use xlink:href="{{ asset('images/sprite.svg#pic') }}"></use>
-                                                    </svg>
-                                                    @if ($sender->is_worker)
-                                                        @if ((isset($sender->workers[0]->photo)) &&
-                                                         (!empty($sender->workers[0]->photo)))
-                                                            <img src="{{ asset(\Illuminate\Support\Facades\Storage::url($sender->workers[0]->photo)) }}" alt="">
-                                                        @else
-                                                            <img src="{{ asset('images/default_man.jpg') }}" alt="">
-                                                        @endif
+                                                <div class="@if(!$chat->is_admin_chat) chatbox__item-photo @endif">
+                                                    @if($chat->is_admin_chat)
+                                                        @include('svg.logo_icon')
                                                     @else
-                                                        @if ((isset($sender->employers[0]->logo)) &&
-                                                        (!empty($sender->employers[0]->logo)))
-                                                            <img src="{{ asset(\Illuminate\Support\Facades\Storage::url($sender->employers[0]->logo)) }}" alt="">
+                                                        @if ($sender->is_worker)
+                                                            @if ((isset($sender->workers[0]->photo)) &&
+                                                             (!empty($sender->workers[0]->photo)))
+                                                                <img src="{{ asset(\Illuminate\Support\Facades\Storage::url($sender->workers[0]->photo)) }}" alt="">
+                                                            @else
+                                                                <img src="{{ asset('images/default_man.jpg') }}" alt="">
+                                                            @endif
                                                         @else
-                                                            <img src="{{ asset('images/default_man.jpg') }}" alt="">
+                                                            <svg>
+                                                                <use xlink:href="{{ asset('images/sprite.svg#pic') }}"></use>
+                                                            </svg>
+
+                                                            @if ((isset($sender->employers[0]->logo)) &&
+                                                            (!empty($sender->employers[0]->logo)))
+                                                                <img src="{{ asset(\Illuminate\Support\Facades\Storage::url($sender->employers[0]->logo)) }}" alt="">
+                                                            @else
+                                                                <img src="{{ asset('images/default_man.jpg') }}" alt="">
+                                                            @endif
                                                         @endif
                                                     @endif
-
                                                 </div>
                                                 <div class="chatbox__item-body">
-                                                    <div class="chatbox__item-text">{{ $it->text }}</div>
+                                                    <div class="chatbox__item-text">
+                                                        @if($chat->is_admin_chat)
+                                                            <button class="button admin-chat-answer" data-fancybox data-src="#answer_from_admin_chat_modal"
+                                                                data-to-user-id="{{ $it->user_id }}" data-message-id="{{ $it->id }}"
+                                                            >
+                                                                Ответить
+                                                            </button>
+                                                        @endif
+
+                                                        {{ $it->text }}
+
+                                                        @if($it->reply_message_id)
+                                                            <div class="reply-message">
+                                                                {{ $it->reply_message->text }}
+                                                            </div>
+                                                        @endif
+                                                    </div>
                                                     @if ((isset($it->file)) && (!empty($it->file)))
                                                         <a href="{{ asset(Storage::url($it->file)) }}" class="chatbox__item-text">
                                                             <svg>
@@ -212,6 +246,7 @@
                                     @endforeach
                                 @endif
                             </div>
+                            @if(!$chat->is_admin_chat)
                             <form action="{{ route('worker.test123') }}" class="chatbox__bottom" enctype="multipart/form-data" method="POST" >
                                 @csrf
                                 <label class="chatbox__bottom-file">
@@ -232,6 +267,7 @@
                                     </svg>
                                 </button>
                             </form>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -239,4 +275,6 @@
         </div>
     </section>
     </div>
+
+    @include('modals.chats.answer_from_admin_chat')
 @endsection

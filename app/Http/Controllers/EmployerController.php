@@ -10,6 +10,7 @@ use App\Http\Requests\MessagesRequiest;
 use App\Http\Requests\VacancyRequestEdit;
 use App\Mail\MailCreateEmployer;
 use App\Mail\MailSotrudnichestvo;
+use App\Mail\MassSendingMessages;
 use App\Mail\SendAllMessages;
 use App\Models\Ad_employer;
 use App\Models\ad_response;
@@ -21,6 +22,7 @@ use App\Models\Job_title;
 use App\Models\Like_worker;
 use App\Models\Message;
 use App\Models\Worker;
+use App\Models\MessagesRequests;
 use Carbon\Carbon;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Database\Eloquent\Builder;
@@ -342,12 +344,13 @@ class EmployerController extends Controller
 
         $chats = Chat::get_user_chats($user_id);
         $user_type = 'employer';
+        $admin_chat = false;
 
-        return view('employers.messages', compact('chats','user_id', 'user_type'));
+        return view('employers.messages', compact('chats', 'admin_chat', 'user_id', 'user_type'));
     }
 
     // Диалог между пользователями
-    public function dialog(Request $request, User_Model $user1, User_Model $user2) {
+    public function dialog(Chat $chat, Request $request) {
         // Получение параметров.
         if ($request->has('ad_employer')){
             $ad_employer = $request->get('ad_employer');
@@ -355,29 +358,12 @@ class EmployerController extends Controller
             $ad_employer = 0;
         }
 
-        if (isset($user2->id)) {
-            $companion = User_Model::query()->with('workers')->
-                                        with('employers')->
-                                        where('id', $user2->id)->first();
-        }
+        $sender = User_Model::query()->with('workers')->with('employers')->where('id', $chat->user_id)->first();
+        $companion = User_Model::query()->with('workers')->with('employers')->where('id', $chat->to_user_id)->first();
 
-        $Messages = Message::query()
-            ->where(function($query) use ($user1, $user2) {
-                $query->where('user_id', $user1->id)->where('to_user_id', $user2->id);
-            })
-            ->orWhere(function($query) use ($user1, $user2) {
-                $query->where('user_id', $user2->id)->where('to_user_id', $user1->id);
-            })
-            ->orderBy('created_at')
-            ->get()
-        ;
+        $Messages = Chat::get_chat_messages($chat);
 
-        $sender = $user1;
-
-        Message::where('user_id', '=', $user2->id)
-            ->where('to_user_id', '=', $user1->id)
-            ->update(['flag_new' => 0])
-        ;
+        Message::where('user_id', '=', $chat->to_user_id)->where('to_user_id', '=', $chat->user_id)->update(['flag_new' => 0]);
 
         return view('employers.dialog', compact('companion', 'sender', 'ad_employer', 'Messages'));
     }
@@ -739,8 +725,15 @@ class EmployerController extends Controller
         $id = Auth()->user()->id;
         $sending = Employer::query()->where('user_id', '=', "$id")->first();
 
+        $job_titles = Job_title::query()
+            ->where('is_remove', '=', 0)
+            ->where('is_bd', '=', 1)
+            ->orderByDesc('sort')
+            ->get()
+        ;
+
         if ($sending->sending_is)
-            return view('employers.send_all');
+            return view('employers.send_all', compact('job_titles'));
         else
             return view('employers.send_all_danger');
     }
@@ -748,14 +741,25 @@ class EmployerController extends Controller
     // Отправка сообщений для информации
     public function send_all_post(Request $request) {
         $data = $request->all();
+        $data['user'] = Auth()->user();
 
-        $emails = User_Model::query()->where('is_worker', '1')->get();
+        $id = MessagesRequests::create([
+            'user_id' => Auth()->user()->id,
+            'job_titles' => json_encode($data['job_title_ids']),
+            'text' => $data['message_text'],
+        ]);
+
+        if (!empty($id)){
+            Mail::to(env('EMAIL_ADMIN'))->send(new MassSendingMessages($data));
+        }
+
+        /*$emails = User_Model::query()->where('is_worker', '1')->get();
 
         foreach ($emails as $e) {
             Mail::to($e->email)->send(new SendAllMessages($data));
-        }
+        }*/
 
-        return redirect()->route('employer.send_all_messages')->with('success', 'Письма были отправлены');
+        return redirect()->route('employer.send_all_messages')->with('success', 'Запрос на рассылку был успешно отправлен.');
     }
 
     // База резюме
