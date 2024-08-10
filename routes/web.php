@@ -514,7 +514,7 @@ Route::group([
 
     // 2 страница - Сообщения
     Route::get('cabinet/messages/{type_message}', [WorkerController::class, 'messages'])->name('messages');
-    Route::get('cabinet/dialog/{user1}/{user2}', [WorkerController::class, 'dialog'])->name('dialog');
+    Route::get('cabinet/dialog/{chat}', [WorkerController::class, 'dialog'])->name('dialog');
     // 3 страница - Избранные вакансии
     Route::get('cabinet/favorite', [WorkerController::class, 'favorite'])->name('favorite');
     // Продолжение борьбы против колорадов - избранные вакансии
@@ -617,7 +617,7 @@ Route::group([
 
    // 5 страница - Сообщения
     Route::get('cabinet/messages/{type_message}', [EmployerController::class, 'messages'])->name('messages');
-    Route::get('cabinet/dialog/{user1}/{user2}', [EmployerController::class, 'dialog'])->name('dialog');
+    Route::get('cabinet/dialog/{chat}', [EmployerController::class, 'dialog'])->name('dialog');
     Route::post('cabinet/send-message', [EmployerController::class, 'send_message'])->name('send_message');
     Route::post('test123', [EmployerController::class, 'test123'])->name('test123');
 
@@ -658,4 +658,6 @@ Route::group([
 });
 
 Route::get('TestWorker', [WorkerController::class, 'TestWorker'])->name('TestWorker');
+
+Route::post('send_message', [HomeController::class, 'send_message'])->name('send_message');
 

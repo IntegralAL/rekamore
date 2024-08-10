@@ -17,7 +17,8 @@ class Chat extends Model
         'is_fixed',
         'last_message_date',
         'last_message_id',
-        'fixed_time'
+        'fixed_time',
+        'is_admin_chat'
     ];
 
     public function user() {
@@ -72,6 +73,48 @@ class Chat extends Model
             ->orderByDesc('last_message_date')
             ->paginate(5)
         ;
+    }
+
+    public static function get_user_admin_chat(int $user_id)
+    {
+        return Chat::query()
+            ->with('last_message')
+            ->withCount(['unread_messages' => function ($query) use($user_id) {
+                $query->where('to_user_id', '=', $user_id)->where('flag_new', '=', 1);
+            }])
+            ->where('to_user_id', '=', $user_id)
+            ->where('is_admin_chat', 1)
+            ->first()
+            ;
+    }
+
+    public static function get_chat_messages(Chat $chat){
+        if ($chat->is_admin_chat){
+            return Message::query()
+                ->where('chat_id_to', $chat->id)
+                ->where('to_user_id', $chat->to_user_id)
+                ->orderBy('created_at')
+                ->get()
+            ;
+        } else {
+            return Message::query()
+                ->where(function ($query) use ($chat) {
+                    $query->where('chat_id_from', $chat->id)->orWhere('chat_id_to', $chat->id);
+                })
+                ->where(function($query) use ($chat) {
+                    $query
+                        ->where(function($query) use ($chat) {
+                            $query->where('user_id', $chat->user_id)->where('to_user_id', $chat->to_user_id);
+                        })
+                        ->orWhere(function($query) use ($chat) {
+                            $query->where('user_id', $chat->to_user_id)->where('to_user_id', $chat->user_id);
+                        })
+                    ;
+                })
+                ->OrderBy('created_at')
+                ->get()
+            ;
+        }
     }
 
 }

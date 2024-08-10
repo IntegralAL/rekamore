@@ -163,7 +163,14 @@
 
                                                 </div>
                                                 <div class="chatbox__item-body">
-                                                    <div class="chatbox__item-text">{{ $it->text }}</div>
+                                                    <div class="chatbox__item-text">
+                                                        {{ $it->text }}
+                                                        @if($it->reply_message_id)
+                                                            <div class="reply-message">
+                                                                {{ $it->reply_message->text }}
+                                                            </div>
+                                                        @endif
+                                                    </div>
                                                 </div>
                                                 <div class="chatbox__item-time">{{ $it->created_at }}</div>
                                             </div>

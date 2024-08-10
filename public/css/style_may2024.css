@@ -7214,6 +7214,19 @@ main + .news {
   padding: 10px;
   line-height: 1.6;
 }
+.chatbox__item-text .admin-chat-answer{
+    padding: 2px 5px;
+    height: auto;
+    float: right;
+    margin-left: 10px;
+}
+.chatbox__item-text .reply-message{
+    border-left: 1px grey solid;
+    padding-left: 11px;
+    font-size: 12px;
+    font-style: italic;
+    margin-top: 10px;
+}
 .chatbox__item-time {
   width: 100%;
   padding-left: 54px;

@@ -496,9 +496,10 @@ class WorkerController extends Controller
         $user_id = Auth()->user()->id;
 
         $chats = Chat::get_user_chats($user_id);
+        $admin_chat = Chat::get_user_admin_chat($user_id);
         $user_type = 'worker';
 
-        return view('workers.messages', compact('chats','user_id', 'user_type'));
+        return view('workers.messages', compact('chats', 'admin_chat','user_id', 'user_type'));
     }
 
     // Избранный
@@ -803,7 +804,7 @@ class WorkerController extends Controller
     }
 
     //Переписка
-    public function dialog(User_Model $user1, User_Model $user2, Request $request) {
+    public function dialog(Chat $chat, Request $request) {
         // Получение параметров.
         if ($request->has('ad_employer')){
             $ad_employer = $request->get('ad_employer');
@@ -811,35 +812,16 @@ class WorkerController extends Controller
             $ad_employer = 0;
         }
 
-        if (isset($user1->id)) {
-            $sender = User_Model::query()->with('workers')->
-            with('employers')->
-            where('id', $user1->id)->first();
-        }
+        $sender = User_Model::query()->with('workers')->with('employers')->where('id', $chat->user_id)->first();
+        $companion = User_Model::query()->with('workers')->with('employers')->where('id', $chat->to_user_id)->first();
 
-        if (isset($user2->id)) {
-            $companion = User_Model::query()
-                ->with('workers')
-                ->with('employers')
-                ->where('id', $user2->id)
-                ->first()
-            ;
-        }
+        $Messages = Chat::get_chat_messages($chat);
 
-        $Messages = Message::query()->
-            where(function($query) use ($user1, $user2) {
-                $query->where('user_id', $user1->id)->where('to_user_id', $user2->id);
-            })->orWhere(function($query) use ($user1, $user2) {
-                $query->where('user_id', $user2->id)->where('to_user_id', $user1->id);
-            })->OrderBy('created_at')
-        ->get()
-        ;
-
-        Message::where('user_id', '=', $user2->id)
-            ->where('to_user_id', '=', $user1->id)
+        Message::where('user_id', '=', $chat->to_user_id)
+            ->where('to_user_id', '=', $chat->user_id)
             ->update(['flag_new' => 0]);
 
-        return view('workers.dialog', compact('companion', 'sender', 'Messages', 'ad_employer'));
+        return view('workers.dialog', compact('companion', 'sender', 'chat', 'Messages', 'ad_employer'));
     }
 
     // Даунылоады
@@ -1078,10 +1060,10 @@ class WorkerController extends Controller
             return redirect()->route('worker.dialog', ['user1' => $user1, 'user2' => $user2, 'ad_employer' => $id_vacancy, 'ad_name' => $ad_name])
                 ->withErrors($validator);
         } else {
-            Message::add_message($request, $user1, $user2, $request->all(), file_store_path: 'messages');
+            $new_message = Message::add_message($request, $user1, $user2, $request->all(), file_store_path: 'messages');
 
             return redirect()->route('worker.dialog',
-                ['user1' => $user1, 'user2' => $user2, 'ad_employer' => $id_vacancy, 'ad_name' => $ad_name]);
+                ['user1' => $user1, 'user2' => $user2, 'chat' => $new_message->chat_id_from]);
 
         }
     }

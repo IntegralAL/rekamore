@@ -342,12 +342,13 @@ class EmployerController extends Controller
 
         $chats = Chat::get_user_chats($user_id);
         $user_type = 'employer';
+        $admin_chat = false;
 
-        return view('employers.messages', compact('chats','user_id', 'user_type'));
+        return view('employers.messages', compact('chats', 'admin_chat', 'user_id', 'user_type'));
     }
 
     // Диалог между пользователями
-    public function dialog(Request $request, User_Model $user1, User_Model $user2) {
+    public function dialog(Chat $chat, Request $request) {
         // Получение параметров.
         if ($request->has('ad_employer')){
             $ad_employer = $request->get('ad_employer');
@@ -355,29 +356,12 @@ class EmployerController extends Controller
             $ad_employer = 0;
         }
 
-        if (isset($user2->id)) {
-            $companion = User_Model::query()->with('workers')->
-                                        with('employers')->
-                                        where('id', $user2->id)->first();
-        }
+        $sender = User_Model::query()->with('workers')->with('employers')->where('id', $chat->user_id)->first();
+        $companion = User_Model::query()->with('workers')->with('employers')->where('id', $chat->to_user_id)->first();
 
-        $Messages = Message::query()
-            ->where(function($query) use ($user1, $user2) {
-                $query->where('user_id', $user1->id)->where('to_user_id', $user2->id);
-            })
-            ->orWhere(function($query) use ($user1, $user2) {
-                $query->where('user_id', $user2->id)->where('to_user_id', $user1->id);
-            })
-            ->orderBy('created_at')
-            ->get()
-        ;
+        $Messages = Chat::get_chat_messages($chat);
 
-        $sender = $user1;
-
-        Message::where('user_id', '=', $user2->id)
-            ->where('to_user_id', '=', $user1->id)
-            ->update(['flag_new' => 0])
-        ;
+        Message::where('user_id', '=', $chat->to_user_id)->where('to_user_id', '=', $chat->user_id)->update(['flag_new' => 0]);
 
         return view('employers.dialog', compact('companion', 'sender', 'ad_employer', 'Messages'));
     }
