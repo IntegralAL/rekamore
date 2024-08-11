@@ -81,7 +81,7 @@ class UsersController extends Controller
 
     public function add_store_bd(BaseUserRequest $request) {
         $params =  $request->all();
-        $position_work = $request->position_work;
+        $positions_work = json_encode($request->input('positions_work', []));
 
         if ($request->has('file')) {
             $params['file'] = $request->file('file')->store('basedata', 'public');
@@ -94,7 +94,7 @@ class UsersController extends Controller
         $user = User::create($params);
         $user_id = $user->id;
         $worker = new Worker();
-        $worker->position_work = $position_work;
+        $worker->positions_work = $positions_work;
         $worker->user_id = $user_id;
         $worker->save();
 
@@ -109,7 +109,7 @@ class UsersController extends Controller
 
     public function update_bd(BaseUserRequest $request, User $user) {
         $params = $request->all();
-        $position_work = $request->position_work;
+        $positions_work = $request->input('positions_work', []);
 
         if ($request->has('file')) {
             if (!empty($user->file)) Storage::delete($user->file);
@@ -125,12 +125,12 @@ class UsersController extends Controller
         $user->update($params);
         if (isset($user->workers[0]->id)) {
             $worker = Worker::find($user->workers[0]->id);
-            $worker->position_work = $position_work;
+            $worker->positions_work = $positions_work;
             $worker->save();
         } else {
             $worker = new Worker();
             $worker->user_id = $user->id;
-            $worker->position_work = $position_work;
+            $worker->positions_work = $positions_work;
             $worker->save();
         }
 

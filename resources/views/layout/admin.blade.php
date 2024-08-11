@@ -26,6 +26,8 @@
     <link rel="stylesheet" href="{{ asset('css/helpers.css') }}">
     <link rel="stylesheet" href="{{ asset('css/jquery.fancybox.css') }}">
     <link rel="stylesheet" href="{{ asset('css/general.css') }}">
+    <link rel="stylesheet" href="{{ asset('js/chosen/chosen.min.css') }}">
+    <script src="{{ asset('js/chosen/chosen.jquery.min.js') }}"></script>
 </head>
 <body>
 <div class="flex h-screen bg-gray-50 dark:bg-gray-900" :class="{ 'overflow-hidden': isSideMenuOpen }">
