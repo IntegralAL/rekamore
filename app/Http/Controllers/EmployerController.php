@@ -208,9 +208,12 @@ class EmployerController extends Controller
 
         //dd($request->all());
         $Employer = Employer::query()->where('user_id', $id)->first();
-        $vacancy_list = Ad_employer::query()->with('jobs')->
-                        with('jobs_code')->
-                        where('employer_id', $Employer->id);
+        $vacancy_list = Ad_employer::query()
+            ->with('jobs')
+            ->with('jobs_code')
+            ->where('employer_id', $Employer->id)
+            ->where('is_remove', 0)
+        ;
 
         if (($request->has('search')) && (!empty($request->get('search')))) {
             $search = $request->get('search');

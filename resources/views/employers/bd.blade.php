@@ -139,10 +139,6 @@
                             </span>
                         </div>
                         <div class="table table_spoiler">
-                            <!--<button type="button" class="table__button js-toggle js-parent-toggle button button_light button_more">
-                                <span>Показать ещё</span>
-                                <span>Свернуть</span>
-                            </button>-->
 
                             <div class="table__scroll">
                                 <div class="table__body table__body_min-width">
@@ -165,7 +161,16 @@
                             <tr>
                                 <td>{{ $it->surname." ".$it->name_man }}<br>{{ $it->surname2 }}</td>
 
-                                <td>{{ $it->jobtitles[0]->name ?? '-' }}</td>
+                                <td>
+                                @if($it->workers[0]->positions_work)
+                                    @foreach($it->workers[0]->jobs as $job)
+                                        {{ $job->name }}
+                                        @if(!$loop->last)
+                                            <br>
+                                        @endif
+                                    @endforeach
+                                @endif
+                                </td>
 
                                 <td>
                                     @if (isset($it->workers[0]->id))

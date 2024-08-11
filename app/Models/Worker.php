@@ -15,6 +15,7 @@ class Worker extends Model
         'user_id',
         'status_work',
         'position_work',
+        'positions_work',
         'telephone',
         'telephone2',
         'persent_anketa',
@@ -55,6 +56,28 @@ class Worker extends Model
         'confirmation_work_for_vvp',
         'military_id_available'
     ];
+
+    /**
+     * Получить значение поля positions_work как массив.
+     *
+     * @param  string  $value
+     * @return array
+     */
+    public function getPositionsWorkAttribute($value)
+    {
+        return json_decode($value, true);
+    }
+
+    /**
+     * Установить значение поля positions_work как JSON.
+     *
+     * @param  array|string  $value
+     * @return void
+     */
+    public function setPositionsWorkAttribute($value)
+    {
+        $this->attributes['positions_work'] = is_array($value) ? json_encode($value) : $value;
+    }
 
     /*
      * Связь таблицы users с таблицей workers
@@ -99,6 +122,12 @@ class Worker extends Model
 
     public function response() {
         return $this->hasMany(ResponseWork::class);
+    }
+
+    public function getJobsAttribute()
+    {
+        $job_titles_ids = json_decode($this->attributes['positions_work'], true);
+        return Job_title::whereIn('id', $job_titles_ids)->get();
     }
 
 }
