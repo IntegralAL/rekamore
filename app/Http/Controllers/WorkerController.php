@@ -95,10 +95,12 @@ class WorkerController extends Controller
                 });
             }
 
-            $Job_title = Job_title::query()->
-                            where('is_remove', '=', '0')->
-                            where('is_bd', '=' , '1')->
-                            get();
+            $Job_title = Job_title::query()
+                ->where('is_remove', '=', '0')
+                ->where('is_bd', '=' , '1')
+                ->orderByDesc('sort')
+                ->get()
+            ;
 
             if ($request->get('sort')) {
                 $sort = $request->get('sort');
