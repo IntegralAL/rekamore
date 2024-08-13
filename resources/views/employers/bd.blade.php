@@ -20,6 +20,7 @@
             $('.search-reset-button').click(function(){
                 var wrap = $(this).closest('.cabinet__filters');
                 wrap.find('[name="search"]').val('');
+                wrap.find('button').click();
             });
         });
 
