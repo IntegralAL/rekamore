@@ -519,27 +519,22 @@ class EmployerController extends Controller
 
         $validator = Validator::make($request->all(), $rules, $messages);
 
-        /*if ($validator->fails()) {
-            return redirect()->route('employer.dialog', ['user1' => $user1, 'user2' => $user2])
-                ->withErrors($validator);
-        } else {
-            if ($request->has('file')) {
-                $params['file'] = $request->file('file')->store("messages", 'public');
-            }
-            Message::create($params);
-            //return redirect()->route('employer.dialog', ['user1' => $user1, 'user2' => $user2]);
-            return redirect()->route('employer.dialog',
-                ['user1' => $user1, 'user2' => $user2, 'ad_employer' => $id_vacancy, 'ad_name' => $ad_name]);
-
-        }*/
-
         if ($validator->fails()) {
-            return redirect()->route('employer.dialog', ['user1' => $user1, 'user2' => $user2])
-                ->withErrors($validator);
+            $chat = Chat::where('user_id', $user1)
+                ->where('to_user_id', $user2)
+                ->where('is_removed', 0)
+                ->first()
+            ;
+            if ($chat->id){
+                return redirect()->route('employer.dialog', ['chat' => $chat->id])
+                    ->withErrors($validator);
+            } else {
+                return redirect()->route('cabinet.messages', ['type_message' => 'input'])->withErrors($validator);
+            }
+
         } else {
             $new_message = Message::add_message($request, $user1, $user2, $request->all(), file_store_path: 'messages');
 
-            //return redirect()->route('employer.dialog', ['user1' => $user1, 'user2' => $user2]);
             return redirect()->route('employer.dialog', ['chat' => $new_message->chat_id_from]);
 
         }
