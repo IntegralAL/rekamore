@@ -496,15 +496,13 @@ class EmployerController extends Controller
         $params = $request->all();
         $user1 = $params['user_id'];
         $user2 = $params['to_user_id'];
-        $id_vacancy = $params['ad_employer_id'];
-        $ad_name = $params['ad_name'];
 
         $rules = [
-            'text' => 'required|min:1|max:150000',
-            'file' => 'file|mimes:doc,docx,xlsx,csv,txt,xlx,xls,pdf|max:150000'
+            'text' => 'nullable|required_without:file|min:1|max:150000',
+            'file' => 'nullable|file|mimes:doc,docx,xlsx,csv,txt,xlx,xls,pdf|max:150000'
         ];
         $messages = [
-            'required' => 'Укажите обязательное поле',
+            'required_without' => 'Поле «:attribute» обязательно, если файл не прикреплен',
             'min' => [
                 'string' => 'Поле «:attribute» должно быть не меньше :min символов',
                 'integer' => 'Поле «:attribute» должно быть :min или больше',
@@ -526,8 +524,7 @@ class EmployerController extends Controller
                 ->first()
             ;
             if ($chat->id){
-                return redirect()->route('employer.dialog', ['chat' => $chat->id])
-                    ->withErrors($validator);
+                return redirect()->route('employer.dialog', ['chat' => $chat->id])->withErrors($validator);
             } else {
                 return redirect()->route('cabinet.messages', ['type_message' => 'input'])->withErrors($validator);
             }

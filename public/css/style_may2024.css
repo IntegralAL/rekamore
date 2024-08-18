@@ -7214,6 +7214,29 @@ main + .news {
   padding: 10px;
   line-height: 1.6;
 }
+.chatbox__item-body-file-name-wrap{
+    display: flex;
+    align-items: center;
+}
+.chatbox__item-body-file-name-wrap svg{
+    height: 20px;
+    width: 20px;
+}
+.chatbox__item-body-file-name-wrap a{
+    margin-left: 20px;
+    border-radius: 8px;
+    padding: 2px 8px;
+    -webkit-box-shadow: inset 0px 0px 14px -7px rgba(66, 68, 90, 1);
+    -moz-box-shadow: inset 0px 0px 14px -7px rgba(66, 68, 90, 1);
+    box-shadow: inset 0px 0px 14px -7px rgba(66, 68, 90, 1);
+}
+.chatbox__item_reverse .chatbox__item-body-file-name-wrap a{
+    margin-left: 0px;
+    margin-right: 20px;
+}
+.chatbox__item-body-file-name-wrap a:hover{
+    box-shadow: 0px 0px 5px 1px rgb(139 136 136);
+}
 .chatbox__item-text .admin-chat-answer{
     padding: 2px 5px;
     height: auto;

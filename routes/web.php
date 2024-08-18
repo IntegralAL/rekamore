@@ -337,6 +337,8 @@ Route::group([
 
     // кабинет - редактор работодатели на главной
     Route::get('employers-main', [CompanyController::class, 'employers_main'])->name('employers-main');
+    Route::post('employers-main-add', [CompanyController::class, 'employers_main_add'])->name('employers-main-add');
+    Route::post('employers-main-remove', [CompanyController::class, 'employers_main_remove'])->name('employers-main-remove');
 
 
     // кабинет - редактор seo-сайта

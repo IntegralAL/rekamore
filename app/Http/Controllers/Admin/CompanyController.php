@@ -138,10 +138,44 @@ class CompanyController extends Controller
         $list_employers = Employer::query()->active()->orderBy('name_company')->get();
 
         if ($request->ajax()) {
-            return view('admin.employer_main.index_ajax', compact('employers', 'list_employers'));
+            return view('admin.employer_main.table', compact('employers', 'list_employers'));
         } else {
             return view('admin.employer_main.index', compact('employers', 'list_employers'));
         }
+    }
+
+    public function employers_main_add(Request $request)
+    {
+        $page = $request->get('page', 1);
+        $page = intval($page);
+
+        employers_main::insert([
+            'employer_id' => 0,
+            'sort' => 100
+        ]);
+
+        $pageSize = 10;
+        $offset = ($page - 1) * $pageSize;
+        $employers = employers_main::query()->OrderBy('sort')->offset($offset)->limit($pageSize)->get();
+        $list_employers = Employer::query()->active()->orderBy('name_company')->get();
+        return view('admin.employer_main.table', compact('employers', 'list_employers'));
+    }
+
+    public function employers_main_remove(Request $request)
+    {
+        $id = $request->get('id', 0);
+        $page = $request->get('page', 1);
+        $page = intval($page);
+
+        if ($id !== 0) {
+            employers_main::where('id', $id)->delete();
+        }
+
+        $pageSize = 10;
+        $offset = ($page - 1) * $pageSize;
+        $employers = employers_main::query()->OrderBy('sort')->offset($offset)->limit($pageSize)->get();
+        $list_employers = Employer::query()->active()->orderBy('name_company')->get();
+        return view('admin.employer_main.table', compact('employers', 'list_employers'));
     }
 
     //////////// кабинет - редактор seo-сайта /////////////////////////////

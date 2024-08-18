@@ -27,6 +27,7 @@
 /* Конец Диалог модал */
 
 .button-loader {
+    display: inline-block;
     border: 2px solid #f3f3f3;
     -webkit-animation: spin 1s linear infinite;
     animation: spin 1s linear infinite;
