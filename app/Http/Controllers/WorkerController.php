@@ -1032,15 +1032,13 @@ class WorkerController extends Controller
         $params = $request->all();
         $user1 = $params['user_id'];
         $user2 = $params['to_user_id'];
-        $id_vacancy = $params['ad_employer_id'];
-        $ad_name = $params['ad_name'];
 
         $rules = [
-            'text' => 'required|min:1|max:150000',
-            'file' => 'file|mimes:doc,docx,xlsx,csv,txt,xlx,xls,pdf|max:150000'
+            'text' => 'nullable|required_without:file|min:1|max:150000',
+            'file' => 'nullable|file|mimes:doc,docx,xlsx,csv,txt,xlx,xls,pdf|max:150000'
         ];
         $messages = [
-            'required' => 'Укажите обязательное поле',
+            'required_without' => 'Поле «:attribute» обязательно, если файл не прикреплен',
             'min' => [
                 'string' => 'Поле «:attribute» должно быть не меньше :min символов',
                 'integer' => 'Поле «:attribute» должно быть :min или больше',
@@ -1056,8 +1054,17 @@ class WorkerController extends Controller
         $validator = Validator::make($request->all(), $rules, $messages);
 
         if ($validator->fails()) {
-            return redirect()->route('worker.dialog', ['user1' => $user1, 'user2' => $user2, 'ad_employer' => $id_vacancy, 'ad_name' => $ad_name])
-                ->withErrors($validator);
+            $chat = Chat::where('user_id', $user1)
+                ->where('to_user_id', $user2)
+                ->where('is_removed', 0)
+                ->first()
+            ;
+
+            if ($chat->id){
+                return redirect()->route('worker.dialog', ['chat' => $chat->id])->withErrors($validator);
+            } else {
+                return redirect()->route('cabinet.messages', ['type_message' => 'input'])->withErrors($validator);
+            }
         } else {
             $new_message = Message::add_message($request, $user1, $user2, $request->all(), file_store_path: 'messages');
 

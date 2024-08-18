@@ -24,6 +24,7 @@ class Message extends Model
         'chat_id_from',
         'chat_id_to',
         'reply_message_id',
+        'original_file_name',
     ];
 
 
@@ -57,7 +58,9 @@ class Message extends Model
         $message_params['user_id'] = $user_id;
         $message_params['to_user_id'] = $to_user_id;
         if ($request && $request->has('file')) {
-            $message_params['file'] = $request->file('file')->store($file_store_path, 'public');
+            $file = $request->file('file');
+            $message_params['file'] = $file->store($file_store_path, 'public');
+            $message_params['original_file_name'] = $file->getClientOriginalName();
         }
 
         $chat_form = Chat::firstOrCreate([

@@ -5,6 +5,11 @@
         $(function(){
             var chatbox_div = $('.chatbox__list');
             chatbox_div.scrollTop(chatbox_div.prop("scrollHeight"));
+
+            $('form.chatbox__bottom [name="file"]').on('change', function() {
+                var fileName = $(this).val().split('\\').pop();
+                $('.chatbox-file-name-wrap').text('Добавлен файл: ' + fileName);
+            });
         });
 
         $(document).on('change', '#send_btn', function() {
@@ -173,14 +178,33 @@
 
                                                 </div>
                                                 <div class="chatbox__item-body">
-                                                    <div class="chatbox__item-text">
-                                                        {{ $it->text }}
-                                                        @if($it->reply_message_id)
-                                                            <div class="reply-message">
-                                                                {{ $it->reply_message->text }}
+                                                    @if($it->text || $it->reply_message_id)
+                                                        <div class="chatbox__item-text">
+                                                            {{ $it->text ?? '' }}
+
+                                                            @if($it->reply_message_id)
+                                                                <div class="reply-message">
+                                                                    {{ $it->reply_message->text }}
+                                                                </div>
+                                                            @endif
+                                                        </div>
+                                                    @endif
+                                                    @if ((isset($it->file)) && (!empty($it->file)))
+                                                        <div class="chatbox__item-text chatbox__item-body-file-name-wrap">
+                                                            <div class="">
+                                                                @if($it->original_file_name)
+                                                                    {{ $it->original_file_name }}
+                                                                @else
+                                                                    <svg>
+                                                                        <use xlink:href="{{ asset('images/sprite.svg#clip') }}"></use>
+                                                                    </svg>
+                                                                @endif
                                                             </div>
-                                                        @endif
-                                                    </div>
+                                                            <a href="{{ asset(Storage::url($it->file)) }}" class="">
+                                                                Скачать
+                                                            </a>
+                                                        </div>
+                                                    @endif
                                                 </div>
                                                 <div class="chatbox__item-time">{{ $it->created_at }}</div>
                                             </div>
@@ -209,13 +233,24 @@
 
                                                 </div>
                                                 <div class="chatbox__item-body">
-                                                    <div class="chatbox__item-text">{{ $it->text }}</div>
+                                                    @if($it->text)
+                                                        <div class="chatbox__item-text">{{ $it->text }}</div>
+                                                    @endif
                                                     @if ((isset($it->file)) && (!empty($it->file)))
-                                                        <a href="{{ asset(Storage::url($it->file)) }}" class="chatbox__item-text">
-                                                            <svg>
-                                                                <use xlink:href="{{ asset('images/sprite.svg#clip') }}"></use>
-                                                            </svg>
-                                                        </a>
+                                                        <div class="chatbox__item-text chatbox__item-body-file-name-wrap">
+                                                            <a href="{{ asset(Storage::url($it->file)) }}" class="">
+                                                                Скачать
+                                                            </a>
+                                                            <div class="">
+                                                                @if($it->original_file_name)
+                                                                    {{ $it->original_file_name }}
+                                                                @else
+                                                                    <svg>
+                                                                        <use xlink:href="{{ asset('images/sprite.svg#clip') }}"></use>
+                                                                    </svg>
+                                                                @endif
+                                                            </div>
+                                                        </div>
                                                     @endif
                                                 </div>
                                                 <div class="chatbox__item-time">{{ $it->created_at }}</div>
@@ -225,26 +260,29 @@
                                     @endforeach
                                 @endif
                             </div>
-                            <form action="{{ route('employer.test123') }}" class="chatbox__bottom" enctype="multipart/form-data" method="POST" >
-                                @csrf
-                                <label class="chatbox__bottom-file">
-                                    <input id="file" name="file" type="file">
-                                    <svg>
-                                        <use xlink:href="{{ asset('images/sprite.svg#clip') }}"></use>
-                                    </svg>
-                                </label>
-                                <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
-                                <input type="hidden" id="user_id" name="user_id" value="{{ $sender->id }}"/>
-                                <input type="hidden" id="to_user_id" name="to_user_id" value="{{ $companion->id }}"/>
-                                <input type="hidden" id="ad_employer_id" name="ad_employer_id" value="{{ $ad_employer }}"/>
-                                <input type="hidden" id="ad_name" name="ad_name" value="@if (isset($_GET['ad_name'])){{ $_GET['ad_name'] }} @endif"/>
-                                <input id="text" name="text" type="text" class="input chatbox__bottom-text" placeholder="Ответить">
-                                <button type="submit" id="send_btn" name="send_btn" class="chatbox__bottom-send">
-                                    <svg>
-                                        <use xlink:href="{{ asset('images/sprite.svg#arrow') }}"></use>
-                                    </svg>
-                                </button>
-                            </form>
+                            <div>
+                                <form action="{{ route('employer.test123') }}" class="chatbox__bottom" enctype="multipart/form-data" method="POST" >
+                                    @csrf
+                                    <label class="chatbox__bottom-file">
+                                        <input id="file" name="file" type="file">
+                                        <svg>
+                                            <use xlink:href="{{ asset('images/sprite.svg#clip') }}"></use>
+                                        </svg>
+                                    </label>
+                                    <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
+                                    <input type="hidden" id="user_id" name="user_id" value="{{ $sender->id }}"/>
+                                    <input type="hidden" id="to_user_id" name="to_user_id" value="{{ $companion->id }}"/>
+                                    <input type="hidden" id="ad_employer_id" name="ad_employer_id" value="{{ $ad_employer }}"/>
+                                    <input type="hidden" id="ad_name" name="ad_name" value="@if (isset($_GET['ad_name'])){{ $_GET['ad_name'] }} @endif"/>
+                                    <input id="text" name="text" type="text" class="input chatbox__bottom-text" placeholder="Ответить">
+                                    <button type="submit" id="send_btn" name="send_btn" class="chatbox__bottom-send">
+                                        <svg>
+                                            <use xlink:href="{{ asset('images/sprite.svg#arrow') }}"></use>
+                                        </svg>
+                                    </button>
+                                </form>
+                                <div class="chatbox-file-name-wrap mt-5 fw600"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
