@@ -101,13 +101,9 @@
                 @endif
 
                 @if (!empty($company[0]->logo))
-                    <a href="{{ asset(Storage::url($company[0]->logo)) }}" data-fancybox="gallery" class="review-image-modal">
-                        <img src="{{ asset(Storage::url($company[0]->logo)) }}" alt="{{ $company[0]->name_company }}" class="thing__pic">
-                    </a>
+                    <img src="{{ asset(Storage::url($company[0]->logo)) }}" alt="{{ $company[0]->name_company }}" class="thing__pic">
                 @else
-                    <a href="{{ asset('images/logo_emp.png') }}" data-fancybox="gallery" class="review-image-modal">
-                        <img src="{{ asset('images/logo_emp.png') }}" alt="{{ $company[0]->name_company }}" class="thing__pic">
-                    </a>
+                    <img src="{{ asset('images/logo_emp.png') }}" alt="{{ $company[0]->name_company }}" class="thing__pic">
                 @endif
 
                 <h1 class="thing__title">{{ $company[0]->name_company }}</h1>
