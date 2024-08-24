@@ -39,7 +39,7 @@
                     </select>
                 </div>
 
-                <button type="submit" class="button button_light" style="height: 50px;">Посмотреть&nbsp;вакансии</button>
+                <button type="submit" class="button button_light" style="height: auto;">Посмотреть&nbsp;вакансии</button>
             </form>
             @guest
             <a data-fancybox data-src="#question2" data-options='{"touch":false,"autoFocus":false}' class="button work__search">Я ищу сотрудника</a>

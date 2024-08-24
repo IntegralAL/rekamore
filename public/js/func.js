@@ -8,6 +8,21 @@ $(function(){
             "close"
         ]
     });
+
+    $('.header .header__burger').click(function(){
+        var this_btn = $(this);
+        var wrap = this_btn.closest('.header');
+
+        wrap.toggleClass('active-menu');
+    });
+
+    $('body').click(function(e){
+        var target = $(e.target);
+
+        if (!target.hasClass('.header__burger') && target.closest('.header__burger').length === 0){
+            $('header.header').removeClass('active-menu');
+        }
+    });
 });
 
 
@@ -26,5 +41,7 @@ var spinStop= function(button) {
 var cl = function(obj){
     console.log(obj);
 }
+
+
 
 
