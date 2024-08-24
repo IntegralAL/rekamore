@@ -1011,7 +1011,7 @@ class WorkerController extends Controller
             'flag_new' => 1
         ];
 
-        $id_message = Message::add_message(
+        $message = Message::add_message(
             $request,
             $params['send_user_id'],
             $params['send_to_user_id'],
@@ -1019,7 +1019,7 @@ class WorkerController extends Controller
             file_store_path: "worker/$id"
         );
 
-        $data['message_id'] = $id_message;
+        $data['message_id'] = $message->id;
         $data['ad_employer_id'] = $params['send_vacancy'];
         $data['job_title_id'] = $params['send_job_title_id'];
         $data['flag'] = 1;
