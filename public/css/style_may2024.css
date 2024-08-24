@@ -2345,10 +2345,22 @@ h1 {
 }
 .header__menu {
   display: none;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  gap: 20px;
+}
+.header.active-menu{
+    position: unset;
+}
+.header.active-menu .header__menu{
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    z-index: 999;
+    top: 48px;
+    background: #fff;
+    -webkit-box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.2);
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.2);
+    left: 0;
+    border: 1px solid #e9e9e9;
+    width: 100%;
 }
 @media (min-width: 768px) {
   .header__menu {
@@ -2356,6 +2368,12 @@ h1 {
     display: -ms-flexbox;
     display: flex;
   }
+}
+.header__menu-item{
+    padding: 5px 10px;
+}
+.header__menu-item:hover, .header__menu-item:active{
+    border: 1px solid #cfcfcf;
 }
 .header__menu-item:hover {
   color: #377d87;
@@ -7260,7 +7278,7 @@ main + .news {
   text-align: right;
 }
 .chatbox__bottom {
-  background: #4d88d9;
+  background: #377d87;
   padding: 10px;
   border-radius: 8px;
   display: -webkit-box;
@@ -7308,11 +7326,7 @@ main + .news {
 .chatbox__bottom-file svg {
   width: 50%;
   aspect-ratio: 1/1;
-}
-@media (min-width: 768px) {
-  .chatbox__bottom-file svg {
-    width: 40%;
-  }
+  stroke-width: 1.5px;
 }
 .chatbox__bottom-text {
   width: calc(100% - 60px);

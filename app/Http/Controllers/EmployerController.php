@@ -213,6 +213,7 @@ class EmployerController extends Controller
             ->with('jobs_code')
             ->where('employer_id', $Employer->id)
             ->where('is_remove', 0)
+            ->orderbyDesc('updated_at')
         ;
 
         if (($request->has('search')) && (!empty($request->get('search')))) {
@@ -223,14 +224,9 @@ class EmployerController extends Controller
         if ($request->get('sort')) {
             $sort = $request->get('sort');
             switch ($sort) {
-                case 'name_up': $vacancy_list = $vacancy_list->orderBy('name')->orderBy('id'); break;
-                case 'name_down': $vacancy_list = $vacancy_list->orderByDesc('name')->orderby('id'); break;
-                case 'nopublic': $vacancy_list->where('active_is', '=', 0)->orderBy('id');break;
-                case 'public':$vacancy_list->where('active_is', '=', 1)->orderBy('id');break;
-                case 'created_at_up': $vacancy_list = $vacancy_list->OrderBy('created_at')->orderBy('id'); break;
-                case 'created_at_down': $vacancy_list = $vacancy_list->orderByDesc('created_at')->orderBy('id'); break;
-                case 'default': $vacancy_list = $vacancy_list->orderbyDesc('updated_at')->orderBy('name'); break;
-                default: $vacancy_list = $vacancy_list->orderByDesc('id')->orderbyDesc('updated_at'); break;
+                case 'nopublic': $vacancy_list->where('active_is', '=', 0);break;
+                case 'public':$vacancy_list->where('active_is', '=', 1);break;
+                default: $vacancy_list = $vacancy_list->orderByDesc('id'); break;
             }
         } else {
             $vacancy_list = $vacancy_list->orderByDesc('updated_at')->orderBy('id');
