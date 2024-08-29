@@ -2,7 +2,6 @@
 
 @section('scripts')
     <script>
-        console.log('Test system');
         $(document).on('change', '#sort_ajax', function() {
             var this_ = $(this);
             var val_ = this_.val();

@@ -1,5 +1,4 @@
 <script>
-    console.log('Сообщение работнику');
     $("#form_worker" ).submit(function(event) {
         var val = $(this).val();
         var send_title = $('#send_title');

@@ -1,3 +1,8 @@
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
+
 @if ($chats->count() || $admin_chat)
     @csrf
 
@@ -41,7 +46,7 @@
                 </div>
                 <div class="messages__item-text">
                     <div>
-                        <b>
+                        <b id="chat_name">
                             @if ($chat->employer && $chat->employer->name_company)
                                 {{ $chat->employer->name_company }}
                             @else
@@ -65,7 +70,7 @@
                     <button class="pin-chat {{ intval($chat->is_fixed) == 1 ? 'pin-on' : 'pin-off' }} mr-15">
                         @include('svg.pin_off')
                     </button>
-                    <button class="remove-chat" data-fancybox data-src="#remove_chat">
+                    <button class="remove-chat" data-user="{{ $chat->user_id }}" data-fancybox data-src="#remove_chat">
                         <svg>
                             <use xlink:href="{{ asset('images/sprite.svg#del') }}"></use>
                         </svg>
@@ -115,7 +120,7 @@
             var this_btn = $(this);
             var chat_id = this_btn.closest('.messages__item-actions').data('chat-id');
             var wrap = this_btn.closest('.messages__item');
-            var target = wrap.find('.messages__item-target').text();
+            var target = wrap.find('.messages__item-text').find('#chat_name').text();
 
             $('#remove_chat').data('chat-id', chat_id);
             $('#remove_chat').find('.target-chat').text(target.trim());
