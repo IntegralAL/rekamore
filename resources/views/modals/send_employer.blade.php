@@ -1,5 +1,4 @@
 <script>
-    console.log('Сообщение работнику');
     $(document).on('change', '#btn_send_file', function() {
         var send_name = $('#send_name');
         var send_name_val = send_name.val();

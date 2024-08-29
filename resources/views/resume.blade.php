@@ -3,7 +3,6 @@
 @section('scripts')
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery-cookie/1.4.1/jquery.cookie.min.js"></script>
     <script>
-        console.log('Test system');
         $(document).on('change', '#jobs', function() {
             var val = $(this).val();
             var main_oskar = $('#main_ockar');
@@ -158,7 +157,6 @@
     </script>
 
     <script>
-        console.log('Test system');
         $(document).on('change', '.jobs', function() {
             var val = $(this).val();
 

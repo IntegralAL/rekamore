@@ -108,7 +108,9 @@
                                     </svg></span>
                         </button>
                         <div>
+                            @if (\Illuminate\Support\Facades\Auth::user() === null)
                             <a data-fancybox data-src="#reg" data-options='{"touch":false,"autoFocus":false}'>Регистрация</a>
+                            @endif
                             <a href="{{ route('vacancies') }}">Вакансии</a>
                             <!--<a href=" route('page', ['pages' => "Usloviya-razmescheniya"]) }}">Условия размещения</a>-->
                             <a href="{{ route('education') }}">Образование</a>
@@ -127,7 +129,9 @@
                                     </svg></span>
                         </button>
                         <div>
+                            @if (\Illuminate\Support\Facades\Auth::user() === null)
                             <a data-fancybox data-src="#reg" data-options='{"touch":false,"autoFocus":false}'>Регистрация</a>
+                            @endif
                             <!--<a href=" route('register') }}">Регистрация</a>-->
                             <a href="{{ route('bd_resume') }}">База резюме</a>
                             <a href="{{ route('page', ['pages' => "Usloviya-razmescheniya"]) }}">Условия размещения</a>
@@ -186,7 +190,9 @@
                     <div class="footer__main-col">
                         <div class="footer__main-title">Соискателям</div>
                         <nav>
+                            @if (\Illuminate\Support\Facades\Auth::user() === null)
                             <a data-fancybox data-src="#reg" data-options='{"touch":false,"autoFocus":false}'>Регистрация</a>
+                            @endif
                             <a href="{{ route('vacancies') }}">Вакансии</a>
                             <!--<a href=" route('page', ['pages' => "Usloviya-razmescheniya"]) }}">Условия размещения</a>-->
                             <a href="{{ route('education') }}">Образование</a>
@@ -200,7 +206,9 @@
                     <div class="footer__main-col">
                         <div class="footer__main-title">Работодателям</div>
                         <nav>
+                            @if (\Illuminate\Support\Facades\Auth::user() === null)
                             <a data-fancybox data-src="#reg" data-options='{"touch":false,"autoFocus":false}'>Регистрация</a>
+                            @endif
                             <!--<a href=" route('register') }}">Регистрация</a>-->
                             <a href="{{ route('bd_resume') }}">База резюме</a>
                             <a href="{{ route('page', ['pages' => "Usloviya-razmescheniya"]) }}">Условия размещения</a>

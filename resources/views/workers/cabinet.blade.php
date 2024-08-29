@@ -279,7 +279,7 @@
 
                             <div class="width100">
                                 <h4 class="cabinet__h4 mb-10">О себе</h4>
-                                <div>{{ $worker->text }}</div>
+                                <div style="white-space:break-spaces; word-break: break-word;">{{ $worker->text }}</div>
                             </div>
 
                             <div class="">

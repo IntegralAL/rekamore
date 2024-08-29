@@ -7,9 +7,6 @@
         var captha1 = $('#captcha1').html();
         var captha2 = $('#captcha2').html();
 
-        console.log('captha1='+captha1);
-        console.log('captha2='+captha2);
-
         document.getElementById('captcha1').innerHTML = "";
         document.getElementById('captcha2').innerHTML = "";
         var charsArray =
