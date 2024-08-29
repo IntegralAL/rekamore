@@ -2,7 +2,6 @@
 
 @section('scripts')
     <script>
-        console.log('Test system');
         $(document).on('change', '#sort_ajax', function() {
             var this_ = $(this);
             var val_ = this_.val();
@@ -78,6 +77,13 @@
             to_user_id.val(code_to_user_id);
             vacancy.val(code_vacancy);
         });
+
+        $("#list_button").on('click', function () {
+            $('#flot').removeClass('active');
+            $('#flot_list').removeClass('showed');
+            $('#vacancy').addClass('active');
+            $('#vacancy_list').addClass('showed');
+        })
     </script>
     @include('js.favorite-vacancy-45')
 @endsection
@@ -109,12 +115,14 @@
                 <h1 class="thing__title">{{ $company[0]->name_company }}</h1>
                 <!--<p class="thing__text"> $company[0]->text !!}</p>-->
                 <div class="thing__buttons">
-                    <button type="button" class="button">
-                        <svg>
-                            <use xlink:href="{{ asset('images/sprite.svg#grid-1') }}"></use>
-                        </svg>
-                        {{ $company[0]->ads->count() }} вакансии
-                    </button>
+                    <a href="#vacancy" id="list_button">
+                        <button  type="button" class="button">
+                            <svg>
+                                <use xlink:href="{{ asset('images/sprite.svg#grid-1') }}"></use>
+                            </svg>
+                            {{ $company[0]->ads->count() }} вакансии
+                        </button>
+                    </a>
                     @if ($user_id == 0)
                         <a data-fancybox data-src="#question" data-options='{"touch":false,"autoFocus":false}' class="js_send_it_button button">
                             Написать сообщение
@@ -186,13 +194,12 @@
                 <div>
 
                     <div class="main__employer-page-tabs">
-                        <button type="button" class="main__employer-page-tabs-item active"
-                                data-tab="1">Флот</button>
-                        <button type="button" class="main__employer-page-tabs-item" data-tab="2">Вакансии</button>
+                        <button id="flot" type="button" class="main__employer-page-tabs-item active" data-tab="1">Флот</button>
+                        <button id="vacancy" type="button" class="main__employer-page-tabs-item" data-tab="2">Вакансии</button>
                     </div>
 
                     <div class="main__employer-page-body">
-                        <div class="main__employer-page-body-item showed" data-body="1">
+                        <div id="flot_list"  class="main__employer-page-body-item showed" data-body="1">
                             <div class="main__employer-page-one">
                                 @if ($company[0]->flots->count())
                                     @foreach ($company[0]->flots as $flot)
@@ -217,7 +224,7 @@
                             </div>
                         </div>
 
-                        <div class="main__employer-page-body-item" data-body="2">
+                        <div id="vacancy_list"  class="main__employer-page-body-item" data-body="2">
                             <div class="main__employer-page-two">
                                 @foreach ($ads as $job)
                                         <div class="main__employer-page-two-item">

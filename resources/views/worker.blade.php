@@ -12,7 +12,6 @@
             });
         });
 
-        console.log('Test system');
         $(document).on('change', '#jobs', function() {
             var val = $(this).val();
             var main_oskar = $('#main_ockar');

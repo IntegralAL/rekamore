@@ -6,7 +6,6 @@
 
 @section('scripts')
     <script>
-        console.log('Test system');
         $(document).on('change', '#jobs', function() {
             var val = $(this).val();
             var main_oskar = $('#main_ockar');
@@ -223,7 +222,7 @@
                             <use xlink:href="{{ asset('images/sprite.svg#back') }}"></use>
                         </svg>
                         <span>
-                                Вернуться к списку вакансий 123
+                                Вернуться к списку вакансий
                         </span>
                     </a>
 

@@ -6,8 +6,6 @@
         //clear the contents of captcha div first
         var captha1 = $('#captcha1').html();
 
-        console.log('captha1='+captha1);
-
         document.getElementById('captcha1').innerHTML = "";
         document.getElementById('captcha2').innerHTML = "";
         var charsArray =
@@ -87,7 +85,6 @@
         }
     }
 
-    console.log('Test system');
     $(document).on('click', '#button_send', function() {
         var field_login = $('#email_input');
         var field_pwd = $('#password');

@@ -277,8 +277,7 @@ class WorkerController extends Controller
         $query = User::select($columns)
             ->leftJoin('workers', 'users.id', '=', 'workers.user_id')
             ->leftJoin('job_titles', 'workers.position_work', '=', 'job_titles.id')
-            ->where('users.is_bd', '=', 1)
-            ;
+            ->where('users.is_bd', '=', 1);
 
         $job_title_list = $request->input('job_title_list', []);
         if (!empty($job_title_list)){
@@ -320,16 +319,16 @@ class WorkerController extends Controller
 
         $Infobloks = infobloks::query()->get();
 
-        $Worker = Worker::query()->with('users')->with('sertificate')->with('prev_company')->
-        with('infobloks')->with('place_worker')->
-        WhereHas('users',
-            function (Builder $query) use ($id) {$query->Where('id', $id);
+        $Worker = Worker::query()
+            ->with(['users', 'sertificate', 'prev_company', 'infobloks', 'place_worker'])
+            ->WhereHas('users', function (Builder $query) use ($id) {
+                $query->Where('id', $id);
             })->get();
 
-        $Job_titles = Job_title::query()->where('is_remove', '=', '0')->
-            where('is_bd', '=' , '1')->
-            OrderByDesc('sort')->OrderBy('name')->get();
-
+        $Job_titles = Job_title::query()->where('is_remove', '=', '0')
+            ->where('is_bd', '=' , '1')
+            ->OrderByDesc('sort')->OrderBy('name')
+            ->get();
 
         $stat = Static_worker::query()->where('year_month', '=', $get_date)
             ->where('user_id', '=', $id)
@@ -781,16 +780,22 @@ class WorkerController extends Controller
             $Query = Ad_employer::query()->where('id', '=', '0');
         }
 
-        $Query = $Query->with('jobs')->
-        with('cat')->
-        with('employer')->
-        whereHas('jobs_code', function ($query) use ($request) {
-            if ($request->ajax()) {
-                if (null !== ($request->get('job'))) {
-                    $query->where('job_title_id', $request->get('job'));
+        $Query = $Query->with(['jobs', 'cat', 'employer'])
+            ->whereHas('jobs_code', function ($query) use ($request) {
+                if ($request->ajax()) {
+                    if (null !== ($request->get('job'))) {
+                        $query->where('job_title_id', $request->get('job'));
+                    }
                 }
-            }
-        })->select('ad_employers.*');
+            })
+            ->select('ad_employers.*');
+
+        if ($request->get('search') !== null) {
+            $search = $request->get('search');
+            $Query->where('name', 'LIKE', "%$search%");
+        }
+
+        //dd($Query->get());
 
         $Job_title = Job_title::query()->OrderBy('name')->get();
 

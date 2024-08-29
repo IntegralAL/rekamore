@@ -1,6 +1,4 @@
 <script>
-    console.log('js выполняется...123');
-
     $(document).ready(function() {
         $(document).on('click', '.js_vac_favorite', function () {
             var _this = $(this);
@@ -9,7 +7,6 @@
             console.log('active='+id);
 
             if ($( "#"+id ).hasClass( "active" )) {
-                console.log('Download 41... final');
                 $.ajax({
                     type: "GET",
                     url: "{{ route('like-vacancy') }}",
@@ -28,7 +25,6 @@
                     }
                 });
             } else {
-                console.log('Не выполнить условие никогда');
                 $.ajax({
                     type: "GET",
                     url: "{{ route('like-vacancy') }}",
