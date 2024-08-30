@@ -29,11 +29,13 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use App\Models\User as User_Model;
 use Illuminate\Support\Facades\Validator;
 use App\Enums\DbExportColumns;
+use Throwable;
 
 class EmployerController extends Controller
 {
@@ -717,10 +719,9 @@ class EmployerController extends Controller
 
         $job_titles = Job_title::query()
             ->where('is_remove', '=', 0)
-            ->where('is_bd', '=', 1)
+            //->where('is_bd', '=', 1)
             ->orderByDesc('sort')
-            ->get()
-        ;
+            ->get();
 
         if ($sending->sending_is)
             return view('employers.send_all', compact('job_titles'));
@@ -739,15 +740,14 @@ class EmployerController extends Controller
             'text' => $data['message_text'],
         ]);
 
-        if (!empty($id)){
-            Mail::to(env('EMAIL_ADMIN'))->send(new MassSendingMessages($data));
+        try {
+            if (!empty($id)) {
+                Mail::to(env('EMAIL_ADMIN'))->send(new MassSendingMessages($data));
+            }
+        } catch (Throwable $e) {
+            Log::error($e);
+            return redirect()->route('employer.send_all_messages')->with('error', 'Ошибка почтового сервера, пожалуйста, повторите рассылку позднее');
         }
-
-        /*$emails = User_Model::query()->where('is_worker', '1')->get();
-
-        foreach ($emails as $e) {
-            Mail::to($e->email)->send(new SendAllMessages($data));
-        }*/
 
         return redirect()->route('employer.send_all_messages')->with('success', 'Запрос на рассылку был успешно отправлен.');
     }
