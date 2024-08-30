@@ -10,7 +10,7 @@ class EducationController extends Controller
 {
     // Образование
     public function index(Request $request) {
-        $educations = Education::query();
+        $educations = Education::query()->active();
         if (($request->has('search')) && (!empty($request->get('search')))) {
             $search = trim($request->get('search'));
             $educations = $educations->where('name', 'LIKE', "%$search%");

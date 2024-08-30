@@ -137,7 +137,7 @@ Route::group([
 Route::group([
     'as' => 'admin.', // имя маршрута, например auth.index
     'prefix' => 'admin', // префикс маршрута, например auth/index
-    'middleware' => ['auth'], ['admin'],
+    'middleware' => ['auth', 'admin'],
 ], function() {
 
     // выход
@@ -502,7 +502,7 @@ Route::get('cookies', function() {
 Route::group([
     'as' => 'worker.', // имя маршрута, например auth.index
     'prefix' => 'worker', // префикс маршрута, например auth/index
-    'middleware' => ['auth'], ['is_worker'],
+    'middleware' => ['auth', 'is_worker'],
 ], function() {
     // Формы редактирования
     Route::get('cabinet/basic_information', [WorkerController::class, 'basic_information'])->name('basic_information');
@@ -573,7 +573,7 @@ Route::group([
 Route::group([
     'as' => 'employer.', // имя маршрута, например auth.index
     'prefix' => 'employer', // префикс маршрута, например auth/index
-    'middleware' => ['auth'], !['is_worker'],
+    'middleware' => ['auth', 'is_employer'],
 ], function() {
    // 0 страница - Личные данные работодателя
    Route::get('cabinet/employer_info', [EmployerController::class, 'employer_info'])->name('employer_info');
