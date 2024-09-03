@@ -707,11 +707,6 @@ class EmployerController extends Controller
         }
     }
 
-    // FAQ - Вопросы/ответы для работодателей и соискателей
-    public function faq() {
-        return view('employers.faq');
-    }
-
     // Рассылка сообщений
     public function send_all_messages() {
         $id = Auth()->user()->id;

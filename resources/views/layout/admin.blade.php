@@ -719,6 +719,15 @@
                                     @endif
                                 @endif
 
+                                @if ($cont->url_page == "admin/faq")
+                                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                                    <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.faq.list') ? 'dark:text-gray-100' : null }}">
+                                        <a class="w-full" href="{{ route('admin.faq.list') }}">FAQ</a>
+                                    </li>
+                                    @endif
+                                @endif
+
                             @endforeach
                         </ul>
                     </template>
@@ -1383,7 +1392,16 @@
                                     @if ((($cont->is_admin == 1) && ($admin == 1)) ||
                                          (($cont->is_manager == 1) && ($is_manager == 1)))
                                     <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.employers-main') ? 'dark:text-gray-100' : null }}">
-                                        <a class="w-full" href="{{ route('admin.employers-main') }}">Работодатели на главной</a>
+                                        <a class="w-full" href="{{ route('admin.employers-main') }}">Работодатели на главной11</a>
+                                    </li>
+                                    @endif
+                                @endif
+
+                                @if ($cont->url_page == "faq/list")
+                                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                                    <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.faq.list') ? 'dark:text-gray-100' : null }}">
+                                        <a class="w-full" href="{{ route('admin.faq.list') }}">FAQ</a>
                                     </li>
                                     @endif
                                 @endif
