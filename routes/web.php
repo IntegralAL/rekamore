@@ -17,6 +17,7 @@ use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CKEditorController;
+use App\Http\Controllers\FaqController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\WorkerController;
 use App\Models\Ad_jobs;
@@ -404,6 +405,17 @@ Route::group([
     Route::get('logs', function() {
         $files = Storage::files('logs/laravel.log');
     })->name('logs');
+
+    Route::prefix('faq')->as('faq.')->group(function () {
+        Route::middleware('admin')->group(function () {
+            Route::get('/', [FaqController::class, 'showListForAdmin'])->name('list');
+            Route::get('/create', [FaqController::class, 'create'])->name('create');
+            Route::post('/create', [FaqController::class, 'store'])->name('store');
+            Route::get('/edit/{id}', [FaqController::class, 'edit'])->name('edit');
+            Route::put('/edit/{id}', [FaqController::class, 'update'])->name('update');
+            Route::get('/destroy/{id}', [FaqController::class, 'destroy'])->name('destroy');
+        });
+    });
 });
 
 // Инструментальные страницы
@@ -639,8 +651,8 @@ Route::group([
     Route::get('cabinet/send-all-messages', [EmployerController::class, 'send_all_messages'])->name('send_all_messages');
     Route::post('cabinet/send-all-messages/send', [EmployerController::class, 'send_all_post'])->name('send_all_post');
 
-    // 10 страница FAQ  вопросы
-    Route::get('cabinet/faq', [EmployerController::class, 'faq'])->name('faq');
+    // 10 страница FAQ  вопрос
+    Route::get('cabinet/faq', [FaqController::class, 'showListForUser'])->name('faq');
 
     // 11 страница - Настройка уведомлений
     Route::get('cabinet/subscribe', [EmployerController::class, 'subscribe'])->name('subscribe');
