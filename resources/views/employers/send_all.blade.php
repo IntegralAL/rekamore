@@ -35,7 +35,7 @@
                                 <label class="form-group__label">Выберите должность</label>
                                 <div class="form-group__item">
                                     <div class="select">
-                                        <select class="js-select2" name="job_title_ids[]" id="job_title_ids[]" multiple="multiple">
+                                        <select class="js-select2" name="job_title_ids[]" id="job_title_ids[]" multiple="multiple" required>
                                             @if ($job_titles->count())
                                                 @foreach($job_titles as $job_title)
                                                     <option value="{{ $job_title->id }}">{{ $job_title->name }}</option>
