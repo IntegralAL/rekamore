@@ -114,7 +114,7 @@
                                     <div class="job-title-list-wrap">
                                         <select  name="job_title_list[]" data-placeholder="Выберите должности" multiple >
                                             @foreach($jobs_titles as $job_title)
-                                                <option value="{{$job_title['id']}}">{{$job_title['name']}}</option>
+                                                <option hover="background-color: #377d87;" value="{{$job_title['id']}}">{{$job_title['name']}}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -174,8 +174,8 @@
                                 </td>
 
                                 <td>
-                                    @if (isset($it->workers[0]->id))
-                                    <a href="{{ route('resume_download', ['worker' => $it->workers[0]->id]) }}" class="table__link">
+                                    @if ($it->file !== null)
+                                    <a href="{{ asset(Storage::url($it->file)) }}" class="table__link">
                                         <svg>
                                             <use xlink:href="{{ asset('images/sprite.svg#share') }}"></use>
                                         </svg>

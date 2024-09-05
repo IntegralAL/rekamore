@@ -180,17 +180,6 @@
                 @endif
                 <div class="filters main__vacancies-filters">
                     <div class="filters__label" id="col-vo" name="col-vo">Показано {{ $Query->firstItem() }} – {{ $Query->lastItem() }} из @isset($Query_count) {{ $Query_count }} @else 0 @endisset результатов поиска</div>
-                    <div class="filters__body">
-                        <div class="select filters__select">
-                            <select class="js-select2" id="sort_ajax" name="sort_ajax">
-                                <option value="default">Сортировка (по умолчанию)</option>
-                                <option value="name_up">По имени (возрастание)</option>
-                                <option value="name_down">По имени (убывание)</option>
-                                <option value="created_at_up">По дате (возрастание)</option>
-                                <option value="created_at_down">По дате (убывание)</option>
-                            </select>
-                        </div>
-                    </div>
                 </div>
 
                 <div class="main__vacancies" style="width:100%;" id="main_ockar" name="main_oskar">

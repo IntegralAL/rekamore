@@ -146,6 +146,9 @@ Route::group([
 
     // кабинет главная страница
     Route::get('cabinet', [AdminController::class, 'index'])->name('index');
+    Route::get('/', function () {
+        return redirect()->route('admin.index');
+    });
 
     // кабинет профиль админа - форма
     Route::get('profile', [AdminController::class, 'profile'])->name('profile');

@@ -730,8 +730,8 @@ class EmployerController extends Controller
         $data['user'] = Auth()->user();
 
         $id = MessagesRequests::create([
-            'user_id' => Auth()->user()->id,
-            'job_titles' => json_encode($data['job_title_ids']),
+            'user_id' => $data['user']->id,
+            'job_titles' => isset($data['job_title_ids']) ? json_encode($data['job_title_ids']) : null,
             'text' => $data['message_text'],
         ]);
 
