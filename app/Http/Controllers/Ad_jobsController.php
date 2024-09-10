@@ -2,40 +2,17 @@
 
 namespace App\Http\Controllers;
 
-use App\Classes\RusDate;
-use App\Classes\Tools;
-use App\Http\Requests\FlotRequest;
-use App\Http\Requests\MessagesRequiest;
-use App\Http\Requests\VacancyRequestEdit;
-use App\Http\Requests\VacansiaRequiest;
+use App\Components\Integrations\Telegram\VacancyChannel;
 use App\Mail\MailSotrudnichestvo;
-use App\Mail\SendAllMessages;
 use App\Models\Ad_employer;
 use App\Models\Ad_jobs;
-use App\Models\ad_response;
 use App\Models\Category;
-use App\Models\Education;
 use App\Models\Employer;
-use App\Models\employers_main;
-use App\Models\Flot;
 use App\Models\Job_title;
-use App\Models\Like_vacancy;
-use App\Models\Like_worker;
-use App\Models\Message;
-use App\Models\Positions;
-use App\Models\Worker;
-use Carbon\Carbon;
-use Illuminate\Auth\Events\Registered;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Foundation\Auth\User;
+use http\Exception\RuntimeException;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Storage;
-use App\Models\User as User_Model;
-use Illuminate\Support\Facades\Validator;
+use Telegram\Bot\Exceptions\TelegramSDKException;
 
 class Ad_jobsController extends Controller
 {
@@ -125,5 +102,22 @@ class Ad_jobsController extends Controller
     public function delete_job_in_vac(Ad_jobs $ad_job) {
         $ad_job->delete();
         return redirect()->route('employer.vacancy_list');
+    }
+
+    /**
+     * @throws TelegramSDKException
+     */
+    public function sendVacancyToSocial(string $social, Ad_employer $vacancy): RedirectResponse
+    {
+        switch ($social) {
+            case 'tg':
+                $handler =  new VacancyChannel();
+                break;
+            default:
+                throw new RuntimeException('Unkown social');
+        }
+
+        $handler->sendVacancy($vacancy);
+        return response()->redirectTo(route('employer.vacancy_list'));
     }
 }
