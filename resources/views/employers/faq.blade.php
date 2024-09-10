@@ -40,7 +40,9 @@
                                                 </svg>
                                             </i>
                                         </button>
-                                        <div class="faqs__item-body" style="white-space:break-spaces; word-break: break-word;">{{ $question->answer }}</div>
+                                        <div class="faqs__item-body" style="white-space:break-spaces; word-break: break-word;">
+                                            {!! $question->answer !!}
+                                        </div>
                                     </div>
                                 </div>
                                 @endforeach
@@ -59,7 +61,9 @@
                                                     </svg>
                                                 </i>
                                             </button>
-                                            <div class="faqs__item-body" style="white-space:break-spaces; word-break: break-word;">{{ $question->answer }}</div>
+                                            <div class="faqs__item-body" style="white-space:break-spaces; word-break: break-word;">
+                                                {!! $question->answer !!}
+                                            </div>
                                         </div>
                                     </div>
                                 @endforeach

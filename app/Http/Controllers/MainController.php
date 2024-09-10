@@ -157,7 +157,7 @@ class MainController extends Controller
             $Data->where('job_title_id', $request->get('job'));
         }
 
-        $Data->leftJoin('ad_jobs', 'ad_jobs.job_title_id', '=', 'job_titles.id')
+        $Data = $Data->leftJoin('ad_jobs', 'ad_jobs.job_title_id', '=', 'job_titles.id')
             ->join('categories', 'categories.id', '=', 'job_titles.position_id')
             ->groupBy('job_titles.id')
             ->orderBy('categories.id')
