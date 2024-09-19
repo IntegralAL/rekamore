@@ -55,6 +55,7 @@ class Message extends Model
         string $file_store_path = '/',
         bool $is_admin_chat = false
     ) {
+        dd($request->all());
         $message_params['user_id'] = $user_id;
         $message_params['to_user_id'] = $to_user_id;
         if ($request && $request->has('file')) {

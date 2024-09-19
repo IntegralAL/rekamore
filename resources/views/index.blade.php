@@ -14,16 +14,16 @@
                 <h4>Работа в море /
                 <span class="br">Работа на реке</span></h4>
             </div>
-            <div class="work__text">Профессиональная сеть морского сообщества «RekaMore.su» приветствует вас —
-                тех, кто не представляет себе жизнь без моря, тех, кто готов связать свою жизнь с работой в
-                сложных, но очень интересных условиях. </div>
+            <div class="work__text">Информационный портал rekamore.su - место где работники морского и речного флота могут найти для себя хорошую работу,
+                а работодатели отличных специалистов
+            </div>
             <div class="work__list">
                 <div>Тысячи соискателей увидят Ваше объявление</div>
                 <div>Десятки компаний выкладывают объявления каждый день</div>
             </div>
-            <form class="work__form width100 flex" action="{{ route('vacancies') }}" method="GET">
+            <form class="work__form width100 flex" style="" action="{{ route('vacancies') }}" method="GET">
 
-                <div class="select select_search width100">
+                <div class="select select_search" style="max-width: 60%">
                     <div class="select__icon">
                         <svg>
                             <use xlink:href="{{ asset('images/sprite.svg#search') }}"></use>
@@ -132,14 +132,18 @@
                 <div class="about__line"></div>
                 <div class="about__item">
                     <b>Для работодателей</b>
-                    <span>Наш ресурс позволит Вам за демократичную цену найти нужных специалистов в кратчайшие
-                                сроки, подробнее об условиях можно узнать <a href="{{ route('page', ['pages' => 'Stoimost-razmescheniya']) }}">здесь</a>.</span>
+                    <span>
+                        Нашим ресурсом пользуются более 150 судоходных компаний России и СНГ, в настоящее время мы самая эффективная площадка.
+                        Подробности о работе сервиса и стоимости обслуживания можно получить перейдя по ссылке
+                        <a href="{{ route('page', ['pages' => 'Stoimost-razmescheniya']) }}">здесь</a>.
+                    </span>
                     <a class="about__button button button_whited" style="text-decoration: none" href="{{ route('bd_resume') }}">Поиск сотрудников</a>
                 </div>
                 <div class="about__item">
                     <b>Для сотрудников</b>
-                    <span>Наше преимущество — это большой объем вакансий, более 70 судоходных компаний России и
-                                СНГ ищут сотрудников через наши ресурсы</span>
+                    <span>
+                        Работа найдется для каждого, а удобная фильтрация вакансий по должностям сделает поиск приятным
+                    </span>
                     <a class="about__button button button_whited" style="text-decoration: none" href="{{ route('vacancies') }}">Ищу работу</a>
                 </div>
             </div>
@@ -202,8 +206,9 @@
         <div class="info__body">
             <div class="title info__title"><h4>Мы в социальных сетях</h4></div>
             <div class="info__item">
-                <div class="info__text">Телеграм — Подпишитесь на наш телеграм канал и получайте уведомления о
-                    новых вакансиях прямо на свой смартфон</div>
+                <div class="info__text">
+                    Телеграм — Подпишитесь на наш телеграм канал и получайте уведомления о новых вакансиях прямо на свой смартфон
+                </div>
                 <a href="{{ $companies[0]->telegram }}" class="info__link" style="background:#20A0E1">
                     <svg>
                         <use xlink:href="{{ asset('images/sprite.svg#tg') }}"></use>
@@ -212,8 +217,9 @@
                 </a>
             </div>
             <div class="info__item">
-                <div class="info__text">ВКонтакте — Лучшие вакансии за неделю выкладываем именно тут, информация
-                    о судоходных компаниях, инструкции по работе с сайтом, конкурсы и многое другое</div>
+                <div class="info__text">
+                    Вконтакте — Сообщество работников морского и речного флота, актуальная подборка вакансий
+                </div>
                 <a href="{{ $companies[0]->vkontact }}" class="info__link" style="background:#2787F5">
                     <svg>
                         <use xlink:href="{{ asset('images/sprite.svg#vk') }}"></use>

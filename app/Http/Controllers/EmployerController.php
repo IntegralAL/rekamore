@@ -393,7 +393,6 @@ class EmployerController extends Controller
             'password' => ['required', 'string', 'min:6'],
         ];
 
-
         $messages = [
             'required' => 'Укажите обязательное поле',
             'min' => [
@@ -430,12 +429,16 @@ class EmployerController extends Controller
         $validator = Validator::make($params, $rules, $messages);
 
         if ($validator->fails()) {
-            return json_encode(Array("ERROR" => "Error1: Регистрация оборвалась ошибкой! Не все обязательные поля заполнены. Либо вы уже были зарегистрированы в системе."));
+            return json_encode(Array("ERROR" => "Error: Регистрация оборвалась ошибкой! Не все обязательные поля заполнены. Либо вы уже были зарегистрированы в системе."));
         } else {
             $user = $this->create($params);
             event(new Registered($user));
 
-            Mail::to(env('EMAIL_ADMIN'))->send(new MailCreateEmployer($params));
+            try {
+                Mail::to(env('EMAIL_ADMIN'))->send(new MailCreateEmployer($params));
+            } catch (Throwable $e) {
+                Log::error($e);
+            }
 
             Auth::guard()->login($user);
         }
@@ -538,36 +541,28 @@ class EmployerController extends Controller
     }
 
     //Избранные люди
-    public function favorites(Request $request) {
-        $IP_address = RusDate::ip_addr_client();
-        $Arr = Like_worker::Query()->select('code_record')->where('ip_address', '=', $IP_address)->get();
+    public function favorites(Request $request)
+    {
+        $likedWorkersIds = Like_worker::query()
+            ->where('user_id', Auth::user()->id)
+            ->get()
+            ->pluck('code_record')
+            ->toArray();
 
-        if ($Arr->count()) {
-            $A = Array();
-            foreach ($Arr as $it) {
-                $A[] = $it->code_record;
-            }
-
-            $Workers = Worker::query()->whereIn('id', $A);
-        } else {
-            $Workers = Worker::query()->where('id', '=', '0');
-        }
+        $workerBuilder = Worker::query()
+            ->whereIn('id', $likedWorkersIds);
 
         if (($request->has('search')) && (!empty($request->get('search')))) {
             $search = $request->get('search');
 
-            $Workers =  $Workers->WhereHas('users',
-                function (Builder $query) use ($search) {
-                    $query->Where('surname', 'LIKE', "%$search%")
-                        ->orWhere('name_man', 'LIKE', "%$search%")
-                        ->orWhere('surname2', 'LIKE', "%$search%");
-                });
-        } else {
-            $Workers = $Workers->with('users');
+            $workerBuilder->whereHas('users', function (Builder $query) use ($search) {
+                $query->where('surname', 'LIKE', "%$search%")
+                    ->oWhere('name_man', 'LIKE', "%$search%")
+                    ->orWhere('surname2', 'LIKE', "%$search%");
+            });
         }
 
-        $Workers = $Workers->get();
-
+        $Workers = $workerBuilder->get();
 
         return view('employers.favorite', compact('Workers'));
     }
@@ -714,7 +709,7 @@ class EmployerController extends Controller
 
         $job_titles = Job_title::query()
             ->where('is_remove', '=', 0)
-            //->where('is_bd', '=', 1)
+            ->where('is_bd', '=', 1)
             ->orderByDesc('sort')
             ->get();
 
@@ -757,7 +752,8 @@ class EmployerController extends Controller
     //////////////////////////////////////////////////////////////////
     // Отправил сообщение
     //////////////////////////////////////////////////////////////////
-    public function new_message(Request $request) {
+    public function new_message(Request $request)
+    {
         $params = $request->all();
 
         $id = $params['_user_id'];
@@ -767,6 +763,8 @@ class EmployerController extends Controller
             'ad_employer_id' => $params['_vacancy'],
             'flag_new' => 1
         ];
+
+        dd($params);
 
         Message::add_message(
             $request,

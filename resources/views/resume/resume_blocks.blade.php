@@ -6,7 +6,12 @@
             <img src="@isset ($res->photo) {{ asset(Storage::url($res->photo)) }} @else {{ asset('images/default_man.jpg')}} @endif" alt="" class="main__resume-base-body-item-photo">
             <div>
                 <div class="main__resume-base-body-item-buttons">
-                    <button type="button" data-id="{{ $res->id }}" id="elem{{ $res->id }}" class="like js_box_favorit {{ \App\Classes\LikesClass::get_status_worker($res) }}" data-val="{{ $res->id }}">
+                    <button type="button"
+                            data-id="{{ $res->id }}"
+                            id="elem{{ $res->id }}"
+                            class="like js_box_favorit {{ \App\Classes\LikesClass::get_status_worker($res) }}"
+                            data-val="{{ $res->id }}"
+                    >
                         <svg>
                             <use xlink:href="{{ asset('images/sprite.svg#heart') }}"></use>
                         </svg>
@@ -23,24 +28,24 @@
                         <span>Написать</span>
                     </button>
                     @else
-                    @if (App\Classes\StatusUser::Status()==0)
-                    @if ((!Auth()->user()->is_worker) && (Auth()->user()->is_message))
-                    <button type="button" class="chat js-toggle js_it_button" data-fancybox data-src="#send2" data-vacancy="0" data-uid="{{ $idiot}}" data-tuid="{{ $res->users->id }}"  data-options='{"touch":false,"autoFocus":false}'>
-                        <svg>
-                            <use xlink:href="{{ asset('images/sprite.svg#chat') }}"></use>
-                        </svg>
-                        <span>Написать</span>
-                    </button>
-                    @endif
-                    @else
-                    <button type="button" data-fancybox data-src="#question2" data-options='{"touch":false,"autoFocus":false}'
-                            class="chat js-toggle js_it_button">
-                        <svg>
-                            <use xlink:href="{{ asset('images/sprite.svg#chat') }}"></use>
-                        </svg>
-                        <span>Написать</span>
-                    </button>
-                    @endif
+                        @if (App\Classes\StatusUser::Status()==0)
+                            @if ((!Auth()->user()->is_worker) && (Auth()->user()->is_message))
+                                <button type="button" class="chat js-toggle js_it_button" data-fancybox data-src="#send2" data-vacancy="0" data-uid="{{ Auth::user()->id }}" data-tuid="{{ $res->users->id }}"  data-options='{"touch":false,"autoFocus":false}'>
+                                <svg>
+                                    <use xlink:href="{{ asset('images/sprite.svg#chat') }}"></use>
+                                </svg>
+                                <span>Написать</span>
+                            </button>
+                            @endif
+                        @else
+                            <button type="button" data-fancybox data-src="#question2" data-options='{"touch":false,"autoFocus":false}'
+                                class="chat js-toggle js_it_button">
+                            <svg>
+                                <use xlink:href="{{ asset('images/sprite.svg#chat') }}"></use>
+                            </svg>
+                            <span>Написать</span>
+                        </button>
+                        @endif
                     @endif
 
                     <a href="{{ route('resume_profile', ['worker' => $res->id]) }}" class="button button_light main__resume-base-body-item-link">Подробнее</a>

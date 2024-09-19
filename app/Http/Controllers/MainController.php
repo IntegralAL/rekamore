@@ -89,41 +89,46 @@ class MainController extends Controller
     }
 
     // Лайк вакансии
-    public function like_vacancy(Request $request) {
-        $IP_address = RusDate::ip_addr_client();
-
-            if ($request->has('code_record')) {
-                if ($request->has('delete')) {
-                    $code = $request->get('code_record');
-                    $atomic_era = Like_vacancy::select('id')->
-                                    where('code_record', '=', $code)->toSql();
-                    DB::table('like_vacancy')->where('code_record', $request->get('code_record'))->delete();
-
-                } else {
-                    $params = $request->all();
-                    $params['ip_address'] = $IP_address;
-                    Like_vacancy::create($params);
-                }
-            }
-    }
-
-    // Лайк соискателю.
-    public function like_worker(Request $request) {
-        $IP_address = RusDate::ip_addr_client();
+    public function like_vacancy(Request $request)
+    {
+        if(Auth::user() === null) {
+            return;//todo unauthenticated behavior
+        }
 
         if ($request->has('code_record')) {
             if ($request->has('delete')) {
-                $atomic_era = Like_worker::select('id')->
-                where('code_record', '=', $request->
-                get('code_record'))->first();
+                DB::table('like_vacancy')
+                    ->where('code_record', $request->get('code_record'))
+                    ->where('user_id', Auth::user()->id)
+                    ->delete();
 
-                DB::table('like_worker')->where('code_record', $request->get('code_record'))->delete();
+            } else {
+                $params = $request->all();
+                $params['user_id'] = Auth::user()->id;
+                Like_vacancy::create($params);
+            }
+        }
+    }
+
+    // Лайк соискателю.
+    public function like_worker(Request $request)
+    {
+        if(Auth::user() === null) {
+            return;//todo unauthenticated behavior
+        }
+
+        if ($request->has('code_record')) {//fixme make non-absurd validation
+            if ($request->has('delete')) {
+                DB::table('like_worker')
+                    ->where('code_record', $request->get('code_record'))
+                    ->where('user_id', Auth::user()->id)
+                    ->delete();
 
                 return "Вот и результат удаления!";
 
             } else {
                 $params = $request->all();
-                $params['ip_address'] = $IP_address;
+                $params['user_id'] = Auth::user()->id;
                 Like_worker::create($params);
             }
         }

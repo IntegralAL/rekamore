@@ -19,13 +19,16 @@ class JobTitlesController extends Controller
     public function index(Request $request)
     {
         if ($request->has('sort')) {
-            $Jobs = Job_title::query()->where('is_remove', '=', '0');
-            if ($request->get('sort') == 'up')
+            $Jobs = Job_title::query()
+                ->where('is_remove', '0');
+
+            if ($request->get('sort') == 'up') {
                 $Jobs = $Jobs->orderBy('sort')->orderBy('name')->paginate(15);
-            else
+            } else {
                 $Jobs = $Jobs->orderByDesc('sort')->orderBy('name')->paginate(15);
+            }
         } else {
-            $Jobs = Job_title::query()->where('is_remove', '=', '0')->
+            $Jobs = Job_title::query()->where('is_remove', '0')->
             orderByDesc('sort')->orderBy('name')->paginate(15);
         }
 

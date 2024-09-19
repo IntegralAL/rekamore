@@ -38,4 +38,9 @@ class AdEmployerController extends Controller
 
         return view('public.ad.profile', compact('ad_employer', 'stat'));
     }
+
+    public function getById(Ad_employer $vacancy)
+    {
+        return $vacancy;
+    }
 }

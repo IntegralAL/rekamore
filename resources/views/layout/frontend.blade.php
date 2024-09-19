@@ -304,6 +304,8 @@
     <!-- Подверждение об удалении профиля -->
     @include('modals.success_delete_profile')
 
+    @include('modals.send_message_low_profile_percent')
+
 </div> <!-- END MODALS WRAPPER -->
 
 

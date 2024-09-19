@@ -54,7 +54,11 @@
                     <li><b>Образование</b></li>
                 </ul>
                 <h1 class="thing__title">Образование</h1>
-                <p class="thing__text">Прежде всего, современная методология разработки представляет собой интересный эксперимент проверки направлений прогрессивного развития.</p>
+                <p class="thing__text">
+                    В данном разделе представлены образовательные учреждения (ОУ) и учебно-тренажерные центры (УТЦ)
+
+                    С услугами и ценами Вы можете ознакомиться перейдя в профиль ОУ или УТЦ
+                </p>
                 <div class="search thing__search">
                     <input type="search" class="input" id="search" name="search" placeholder="Введите наименование работодателя" value="@if (!empty($_GET['search'])) {{ $_GET['search'] }} @endif">
                     <button type="submit" class="button">Найти</button>

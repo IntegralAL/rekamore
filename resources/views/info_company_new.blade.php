@@ -151,19 +151,19 @@
                     <div class="main__employer-page-item">
                         <b>Сайт</b>
                         <span>
-                            <a href="{{ $company[0]->site }}">{{ $company[0]->site }}</a>
+                            {{ $company[0]->site }}
                         </span>
                     </div>
                     <div class="main__employer-page-item">
                         <b>Почта</b>
                         <span>
-                            <a href="mailto:">{{ $company[0]->email }}</a>
+                            {{ $company[0]->email }}
                         </span>
                     </div>
                     <div class="main__employer-page-item">
                         <b>Телефон</b>
                         <span>
-                                <a href="tel:{{ $company[0]->telephone }}">{{ $company[0]->telephone }}</a>
+                            {{ $company[0]->telephone }}
                         </span>
                     </div>
                 </div>
@@ -179,7 +179,7 @@
                     <div class="main__employer-page-item">
                         <b>Телефон (alt)</b>
                         <span>
-                            <a href="{{ $company[0]->site }}">{{ $company[0]->telephone_2 }}</a>
+                            {{ $company[0]->telephone_2 }}
                         </span>
                     </div>
                 </div>
@@ -192,7 +192,6 @@
                 </div>
 
                 <div>
-
                     <div class="main__employer-page-tabs">
                         <button id="flot" type="button" class="main__employer-page-tabs-item active" data-tab="1">Флот</button>
                         <button id="vacancy" type="button" class="main__employer-page-tabs-item" data-tab="2">Вакансии</button>
