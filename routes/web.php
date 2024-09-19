@@ -582,7 +582,9 @@ Route::group([
     Route::get('кабинет/delete_document/{doc}', [WorkerController::class, 'delete_document'])->name('delete_document');
 
     // Отправка сообщения работодателю от соискателя
-    Route::post('сообщение/', [WorkerController::class, 'new_message'])->name('new_message');
+    Route::post('сообщение/', [WorkerController::class, 'new_message'])
+        ->withoutMiddleware('is_worker')
+        ->name('new_message');
 });
 
 // Личный кабинет работодателя

@@ -521,23 +521,12 @@ class EmployerController extends Controller
         $validator = Validator::make($request->all(), $rules, $messages);
 
         if ($validator->fails()) {
-            $chat = Chat::where('user_id', $user1)
-                ->where('to_user_id', $user2)
-                ->where('is_removed', 0)
-                ->first()
-            ;
-            if ($chat->id){
-                return redirect()->route('employer.dialog', ['chat' => $chat->id])->withErrors($validator);
-            } else {
-                return redirect()->route('cabinet.messages', ['type_message' => 'input'])->withErrors($validator);
-            }
-
-        } else {
-            $new_message = Message::add_message($request, $user1, $user2, $request->all(), file_store_path: 'messages');
-
-            return redirect()->route('employer.dialog', ['chat' => $new_message->chat_id_from]);
-
+            return redirect()->route('cabinet.messages', ['type_message' => 'input'])->withErrors($validator);
         }
+
+        $new_message = Message::add_message($request, $user1, $user2, $request->all(), file_store_path: 'messages');
+        return redirect()->route('employer.dialog', ['chat' => $new_message->chat_id_from]);
+
     }
 
     //Избранные люди
@@ -756,25 +745,23 @@ class EmployerController extends Controller
     {
         $params = $request->all();
 
-        $id = $params['_user_id'];
+        $id = $params['send_user_id'];
         $message_params = [
-            'title' => $params['title'],
-            'text' => $params['text'],
-            'ad_employer_id' => $params['_vacancy'],
+            'title' => $params['send_title'],
+            'text' => $params['send_text'],
+            'ad_employer_id' => $params['send_vacancy'],
             'flag_new' => 1
         ];
 
-        dd($params);
-
-        Message::add_message(
+        $message = Message::add_message(
             $request,
-            $params['_user_id'],
-            $params['_to_user_id'],
+            $params['send_user_id'],
+            $params['send_to_user_id'],
             $message_params,
             file_store_path: "worker/$id"
         );
 
-        return redirect()->route('employer.messages', ['type_message' => 'output']);
+        return redirect()->route('employer.dialog', ['chat' => $message->chat_id_to]);
     }
 
     // Восстановление пароля
