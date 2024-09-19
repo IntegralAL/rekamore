@@ -266,7 +266,6 @@ Route::group([
 
     Route::get('program-education/delete/{program}/{education}', [EducationController::class, 'delete_program'])->name('delete-program-education');
 
-    //Route::get('job-titles', [AdminController::class, 'index'])->name('job-titles');
     /*
     * кабинет - CRUD-операции по справочнику должности
      *
@@ -454,6 +453,8 @@ Route::get('like-vacancy', [MainController::class, 'like_vacancy'])->name('like-
 
 //Детальная страница вакансии - работодателя
 Route::get('vacancie/{vacancy}', [FrontEmployersController::class, 'vacancie'])->name('vacancie');
+
+Route::get('vacancy/{vacancy}', [AdEmployerController::class, 'getById'])->name('get-vacancy-by-id');
 
 //Судоходные компании
 Route::get('shipping-companies', [FrontCompanyController::class, 'shipping_companies'])->name('shipping_companies');
@@ -674,7 +675,9 @@ Route::group([
     Route::get('cabinet/action-ajax-delete-people', [EmployerController::class, 'ajax_delete_user'])->name('ajax_delete_user');
 
     // Отправил сообщение
-    Route::post('сообщение/', [EmployerController::class, 'new_message'])->name('new_message');
+    Route::post('сообщение/', [EmployerController::class, 'new_message'])
+        ->withoutMiddleware('is_employer')
+        ->name('new_message');
 
     Route::post('pin_chat/', [EmployerController::class, 'pin_chat'])->name('pin_chat');
     Route::post('remove_chat/', [EmployerController::class, 'remove_chat'])->name('remove_chat');

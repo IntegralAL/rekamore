@@ -10,16 +10,11 @@
             var val = $(this).val();
             var main_oskar = $('#main_ockar');
             var ti_head = $('#title_head');
-
-            console.log('Code='+val);
-            console.log('Click change...');
             $.ajax({
                 type: "GET",
                 url: "{{ route('list-vacancies', ['categories' => $categories->id]) }}",
                 data: "job="+val,
                 success: function (data) {
-                    console.log('Выбор сделан!');
-
                     main_oskar.html(data);
                     history.pushState({}, '', "{{ route('list-vacancies', ['categories' => $categories->id]) }}?job="+val+"@if (isset($_GET['sort']))&sort={{ $_GET['sort'] }}@endif"+"@if (isset($_GET['page']))&page={{ $_GET['page'] }}@endif");
                 },
@@ -40,8 +35,6 @@
                     url: "{{ route('list-vacancies', ['categories' => $categories->id]) }}?@if (isset($_GET['sort']))&sort={{ $_GET['sort'] }}@endif",
                     data: "job=" + val +"&title=1",
                     success: function (data) {
-
-                        console.log(data);
                     },
 
                     headers: {
@@ -53,7 +46,6 @@
                         console.log('Error: ' + data);
                     }
                 });
-
             }
         });
 
@@ -65,8 +57,6 @@
              var user_id = $('#_user_id');
              var to_user_id = $('#_to_user_id');
              var vacancy = $('#_vacancy');
-
-            console.log('Клик на кнопки...');
 
             user_id.val(code_user_id);
             to_user_id.val(code_to_user_id);
@@ -82,28 +72,38 @@
             var to_user_id = $('#send_to_user_id');
             var vacancy = $('#send_vacancy');
 
-            console.log('code_to_user_id='+code_to_user_id);
-            console.log('code_user_id='+code_user_id);
-            console.log('code_vacancy='+code_vacancy);
-            console.log('Клик на кнопке...');
-
             user_id.val(code_user_id);
             to_user_id.val(code_to_user_id);
             vacancy.val(code_vacancy);
         });
 
+        $(document).on('click', '.js_ask_percent', function() {
+            var this_ = $(this);
+            var code_user_id = this_.attr('data-uid');
+            var code_to_user_id = this_.attr('data-tuid');
+            var code_vacancy = this_.attr('data-vacancy');
+            var user_id = $('#modal_user_id');
+            var to_user_id = $('#modal_to_user_id');
+            var vacancy = $('#modal_vacancy');
+
+            user_id.val(code_user_id);
+            to_user_id.val(code_to_user_id);
+            vacancy.val(code_vacancy);
+
+            user_id.trigger('change');
+            to_user_id.trigger('change');
+            vacancy.trigger('change');
+        });
+
         $(document).on('change', '#sort_ajax', function() {
             var this_ = $(this);
             var val_ = this_.val();
-            console.log('sort items '+val_);
 
             $.ajax({
                 type: "GET",
                 url: "{{ route('list-vacancies', ['categories' => $categories->id]) }}",
                 data: "sort="+val_+"&block=1",
                 success: function (data) {
-                    console.log('Выбор сортировки');
-                    console.log(data);
                     $('#main_ockar').html(data);
                     history.pushState({}, '', "{{ route('list-vacancies', ['categories' => $categories->id]) }}?sort="+val_+"@if (isset($_GET['job']))&job={{ $_GET['job'] }}@endif"+"@if (isset($_GET['page']))&page={{ $_GET['page'] }}@endif");
                 },
@@ -117,16 +117,11 @@
             });
         });
 
-
-
         $(document).ready(function(){
             var sel = $('#select2-sort_ajax-container');
             var key = getUrlParameter('sort');
-            console.log(sel);
-            console.log(key);
 
             if (key !=='') {
-                console.log(key);
                 switch (key) {
                     case "default": sel.html('Сортировка (по умолчанию)'); break;
                     case "name_up": sel.html('По имени (возрастание)'); break;
@@ -204,107 +199,84 @@
                             </div>
                         @endif
                     @endforeach
-                <div class="main__vacancies-item main__employer-page-two-item" data-id="{{ $Q->id }}">
+                    <div class="main__vacancies-item main__employer-page-two-item" data-id="{{ $Q->id }}">
 
-                    <a href="{{ route('list-vacancies', ['categories' => $categories->id]) }}" class="back main__employer-page-two-item-back">
-                        <svg>
-                            <use xlink:href="{{ asset('images/sprite.svg#back') }}"></use>
-                        </svg>
-                        <span>
-                                Вернуться к списку вакансий
-                        </span>
-                    </a>
-
-                    <div class="main__employer-page-two-item-toper">
-                        @if (!empty($Q->employer->logo))
-                            <img src="{{ asset(Storage::url($Q->employer->logo)) }}" alt="{{ $Q->employer->name }}">
-                        @else
-                            <img src="{{ asset('images/default_ship.jpg') }}" alt="{{ $Rec->title }}" class="main__vacancies-thing-pic">
-                        @endif
-                        <span>@if (isset($Q->employer->name_company)) {{ $Q->employer->name_company }} @else Не определена @endif</span>
-                    </div>
-
-                    <div class="main__employer-page-two-item-text">
-                        <div class="main__employer-page-two-item-text-name">
-                            <h3>@if (!empty($Q->name)) {{ $Q->name }}@else Не указано @endif </h3>
-                        </div>
-                            <!--Судоходная компания ведет набор
-                            специалистов на следующие должности:</div>
-                        <div class="main__employer-page-two-item-text-links">
-                        if (isset($Q->jobs))
-                            foreach ($Q->jobs as $key => $j)
-                                <a>“{ $j->name }}” <!--– з/п от if (isset($Q->jobs_code[$key]->min_salary)) { $Q->jobs_code[$key]->min_salary }} endif - if (isset($Q->jobs_code[$key]->max_salary)) { $Q->jobs_code[$key]->max_salary }} endif рублей (на руки)-->
-                              <!--  </a>
-                            endforeach
-                        endif
-                       </div>-->
-                    </div>
-
-                    <div class="main__employer-page-two-item-text">
-                        <div class="main__employer-page-two-item-text-name">Мы предлагаем:</div>
-                        <div class="main__employer-page-two-item-text-body">
-                            {!! $Q->text !!}
-                        </div>
-                    </div>
-                    <!--<div class="main__employer-page-two-item-text">
-                        <div class="main__employer-page-two-item-text-name">Наши ожидания:</div>
-                        <div class="main__employer-page-two-item-text-body">
-                            !! $Q->description !!}
-                        </div>
-                    </div>
-                    <div class="main__employer-page-two-item-text">
-                        <div class="main__employer-page-two-item-text-name">Резюме направляйте на почту:</div>
-                        <div class="main__employer-page-two-item-text-body">
-                            !! $Q->contacts_emails !!}
-                        </div>
-                    </div>
-                    <div class="main__employer-page-two-item-text">
-                        <div class="main__employer-page-two-item-text-name">Или звоните:</div>
-                        <div class="main__employer-page-two-item-text-body">
-                            !! $Q->contacts_telephones !!}
-                        </div>
-                    </div>-->
-
-                    <div class="main__employer-page-two-item-tags">
-                        @if (!empty($Q->jobs_code[0]->position_ship))
-                            <span class="main__employer-page-two-item-tag"> #{{ $Q->jobs_code[0]->position_ship }}</span>
-                        @else
-                            @if (isset($Q->jobs))
-                                @foreach ($Q->jobs as $key => $j)
-                                    <span class="main__employer-page-two-item-tag"> #{{ $j->name }}</span>
-                                @endforeach
-                            @endif
-                        @endif
-                    </div>
-                    <div class="main__employer-page-two-item-buttons">
-                        @guest
-                            <button type="button" data-fancybox data-src="#question" data-options='{"touch":false,"autoFocus":false}'
-                                    class="button main__employer-page-two-item-button">Откликнуться</button>
-                        @else
-                            @if (App\Classes\StatusUser::Status()==1)
-                                <button type="button" data-fancybox data-src="#send" data-vacancy="{{ $Q->id }}" data-uid="{{ $uid }}" data-tuid="{{ $Q->employer->user_id }}"  data-options='{"touch":false,"autoFocus":false}'
-                                    class="button main__employer-page-two-item-button js_send_for_emp">Откликнуться</button>
-                            @else
-                                <button type="button" data-fancybox data-src="#send2" data-vacancy="{{ $Q->id }}" data-uid="{{ $uid }}" data-tuid="{{ $Q->employer->user_id }}"  data-options='{"touch":false,"autoFocus":false}'
-                                        class="button main__employer-page-two-item-button js_send_it_button">Откликнуться</button>
-                            @endif
-                        @endguest
-                        <a href="{{ route('vacancie', ['vacancy' => $Q->id]) }}" class="button button_light main__employer-page-two-item-button">Подробнее</a>
-                    </div>
-                    <div class="main__employer-page-two-item-bottom">
-                        <div class="main__employer-page-two-item-bottom-date">{{ date('d.m.Y', strtotime($Q->updated_at)) }}</div>
-                        <button type="button" id="like{{ $Q->id }}" data-val="{{ $Q->id }}"   class="like main__employer-page-two-item-bottom-like js-toggle js_vac_favorite {{ \App\Classes\LikesClass::get_status_vacancy($Q) }}">
+                        <a href="{{ route('list-vacancies', ['categories' => $categories->id]) }}" class="back main__employer-page-two-item-back">
                             <svg>
-                                <use xlink:href="{{ asset('images/sprite.svg#heart') }}"></use>
+                                <use xlink:href="{{ asset('images/sprite.svg#back') }}"></use>
                             </svg>
-                        </button>
+                            <span>
+                                    Вернуться к списку вакансий
+                            </span>
+                        </a>
+
+                        <div class="main__employer-page-two-item-toper">
+                            @if (!empty($Q->employer->logo))
+                                <img src="{{ asset(Storage::url($Q->employer->logo)) }}" alt="{{ $Q->employer->name }}">
+                            @else
+                                <img src="{{ asset('images/default_ship.jpg') }}" alt="{{ $Rec->title }}" class="main__vacancies-thing-pic">
+                            @endif
+                            <span>@if (isset($Q->employer->name_company)) {{ $Q->employer->name_company }} @else Не определена @endif</span>
+                        </div>
+
+                        <div class="main__employer-page-two-item-text">
+                            <div class="main__employer-page-two-item-text-name">
+                                <h3>@if (!empty($Q->name)) {{ $Q->name }}@else Не указано @endif </h3>
+                            </div>
+                        </div>
+
+                        <div class="main__employer-page-two-item-text">
+                            <div class="main__employer-page-two-item-text-name">Мы предлагаем:</div>
+                            <div class="main__employer-page-two-item-text-body">
+                                {!! $Q->text !!}
+                            </div>
+                        </div>
+
+                        <div class="main__employer-page-two-item-tags">
+                            @if (!empty($Q->jobs_code[0]->position_ship))
+                                <span class="main__employer-page-two-item-tag"> #{{ $Q->jobs_code[0]->position_ship }}</span>
+                            @else
+                                @if (isset($Q->jobs))
+                                    @foreach ($Q->jobs as $key => $j)
+                                        <span class="main__employer-page-two-item-tag"> #{{ $j->name }}</span>
+                                    @endforeach
+                                @endif
+                            @endif
+                        </div>
+                        <div class="main__employer-page-two-item-buttons">
+                            @guest
+                                <button type="button" data-fancybox data-src="#question" data-options='{"touch":false,"autoFocus":false}'
+                                        class="button main__employer-page-two-item-button">Откликнуться</button>
+                            @else
+                                @if (App\Classes\StatusUser::Status() == 0)
+                                    <button type="button" data-fancybox data-src="#send" data-vacancy="{{ $Q->id }}" data-uid="{{ $uid }}" data-tuid="{{ $Q->employer->user_id }}"  data-options='{"touch":false,"autoFocus":false}'
+                                        class="button main__employer-page-two-item-button js_send_for_emp">Откликнуться</button>
+                                @else
+                                    @if(\App\Classes\Tools::getWorkerProfilePercent(Auth()->user()->workers[0]) > 51)
+                                        <button type="button" data-fancybox data-src="#send2" data-vacancy="{{ $Q->id }}" data-uid="{{ $uid }}" data-tuid="{{ $Q->employer->user_id }}"  data-options='{"touch":false,"autoFocus":false}'
+                                            class="button main__employer-page-two-item-button js_send_it_button">Откликнуться</button>
+                                    @else
+                                        <button type="button" data-fancybox data-src="#ask_percent" data-vacancy="{{ $Q->id }}" data-uid="{{ $uid }}" data-tuid="{{ $Q->employer->user_id }}"  data-options='{"touch":false,"autoFocus":false}'
+                                            class="button main__employer-page-two-item-button js_ask_percent">Откликнуться</button>
+                                    @endif
+                                @endif
+                            @endguest
+                            <a href="{{ route('vacancie', ['vacancy' => $Q->id]) }}" class="button button_light main__employer-page-two-item-button">Подробнее</a>
+                        </div>
+                        <div class="main__employer-page-two-item-bottom">
+                            <div class="main__employer-page-two-item-bottom-date">{{ date('d.m.Y', strtotime($Q->updated_at)) }}</div>
+                            <button type="button" id="like{{ $Q->id }}" data-val="{{ $Q->id }}"   class="like main__employer-page-two-item-bottom-like js-toggle js_vac_favorite {{ \App\Classes\LikesClass::get_status_vacancy($Q) }}">
+                                <svg>
+                                    <use xlink:href="{{ asset('images/sprite.svg#heart') }}"></use>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
-                </div>
-                        @php $i++ @endphp
+                    @php $i++ @endphp
                 @endforeach
-                    <div style="margin-top: 20px">
+                <div style="margin-top: 20px">
                         {{ $Query->onEachSide(0)->appends($_GET)->links('paginate') }}
-                    </div><!-- конец -->
+                    </div>
 
                 </div>
             </div>

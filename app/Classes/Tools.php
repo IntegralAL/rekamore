@@ -4,6 +4,8 @@
 namespace App\Classes;
 
 
+use App\Models\Worker;
+
 class Tools
 {
     static function generator_id($length = 6)
@@ -21,5 +23,34 @@ class Tools
             $word .= $arr[random_int(0, count($arr) - 1)];
         }
         return $word;
+    }
+
+    public static function getWorkerProfilePercent(Worker $Worker): int
+    {
+        $persent = 10;
+
+        if ((!empty($Worker->telephone)) &&
+            (!empty($Worker->email)) && (!empty($Worker->experience)) &&
+            (!empty($Worker->city)) && (!empty($Worker->old_year))) {
+            $persent = $persent + 40;
+        }
+
+        if ($Worker->sertificate->count() > 0) {
+            $persent = $persent + 15;
+        }
+
+        if ($Worker->infobloks->count() > 0) {
+            $persent = $persent + 20;
+        }
+
+        if ($Worker->prev_company->count() > 0) {
+            $persent = $persent + 10;
+        }
+
+        if (!empty($Worker->photo)) {
+            $persent = $persent + 5;
+        }
+
+        return $persent;
     }
 }

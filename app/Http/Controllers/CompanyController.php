@@ -57,6 +57,7 @@ class CompanyController extends Controller
         $ads = Ad_employer::query()->with('jobs')->with('jobs_code')
             ->where('employer_id', '=', $company[0]->id)
             ->where('is_remove', '=', '0')
+            ->where('active_is', 1)
             ->OrderByDesc('id')
             ->paginate(50)
         ;

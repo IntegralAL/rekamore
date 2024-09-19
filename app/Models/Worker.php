@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -129,5 +130,4 @@ class Worker extends Model
         $job_titles_ids = json_decode($this->attributes['positions_work'], true);
         return Job_title::whereIn('id', $job_titles_ids)->get();
     }
-
 }

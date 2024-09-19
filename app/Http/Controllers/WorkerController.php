@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Classes\RusDate;
+use App\Classes\Tools;
 use App\Http\Requests\DocumentsRequest;
 use App\Http\Requests\PrevCompanyRequest;
 use App\Http\Requests\SertificationRequest;
@@ -72,64 +73,64 @@ class WorkerController extends Controller
     // лист база резюме
     public function bd_resume(Request $request)
     {
-        $look = false;
-        $idiot = 0;
         if (isset(Auth()->user()->id)) {
-            $idiot = Auth()->user()->id;
-            if ((!Auth()->user()->is_worker) && (Auth()->user()->is_lookin))
-                $look = true;
+            if ((Auth()->user()->is_worker) || (!Auth()->user()->is_lookin))
+                return redirect()->route('index')->withErrors(['errors' => ['Вы не можете просматривать базу резюме. Подробнее в меню: "Условия размещения"']]);
         }
 
-        if ($look) {
-            $status_work = WorkerStatuses::getWorkerStatuses();
-            $resumes = Worker::query()->with('users')->with('job_titles')->orderByDesc('updated_at');;
-            $resumes = $resumes->whereHas('users', function (Builder $query) {
-                $query->Where('is_worker', '=', '1')
-                    ->Where('is_bd', '=', '0');
+        $status_work = WorkerStatuses::getWorkerStatuses();
+
+        $resumes = Worker::query()->with('users')->with('job_titles')->orderByDesc('updated_at');
+        $resumes = $resumes->whereHas('users', function (Builder $query) {
+            $query->Where('is_worker', '=', '1')
+                ->Where('is_bd', '=', '0');
+        });
+
+        if (($request->has('job')) && ($request->get('job') > 0)) {
+            $resumes = $resumes->whereHas('job_titles', function (Builder $query) use ($request) {
+                $query->Where('job_titles.id', $request->get('job'));
             });
+        }
 
-            //dd($request->get('job'));
-            if (($request->has('job')) && ($request->get('job') > 0)) {
-                $resumes = $resumes->whereHas('job_titles', function (Builder $query) use ($request) {
-                    $query->Where('job_titles.id', $request->get('job'));
-                });
+        $Job_title = Job_title::query()
+            ->where('is_remove', '=', '0')
+            ->where('is_bd', '=' , '1')
+            ->orderByDesc('sort')
+            ->get();
+
+        if ($request->get('sort')) {
+            $sort = $request->get('sort');
+            switch ($sort) {
+                case 'looking_for_work':
+                    $resumes->where('status_work', '=', WorkerStatuses::LookingForWork->value);
+                    break;
+                case 'considering_offers':
+                    $resumes->where('status_work', '=', WorkerStatuses::ConsideringOffers->value);
+                    break;
+                case 'not_looking_for_work':
+                    $resumes->where('status_work', '=', WorkerStatuses::NotLookingForWork->value);
+                    break;
             }
+        }
 
-            $Job_title = Job_title::query()
-                ->where('is_remove', '=', '0')
-                ->where('is_bd', '=' , '1')
-                ->orderByDesc('sort')
-                ->get()
-            ;
+        $resumes->where(function (Builder $query) {
+            $query->whereNotNull('telephone')
+                ->whereNotNull('email')
+                ->whereNotNull('city')
+                ->whereNotNull('experience')
+                ->whereNotNull('old_year');
+            //fixme костыль, переделать
+        });
 
-            if ($request->get('sort')) {
-                $sort = $request->get('sort');
-                switch ($sort) {
-                    case 'looking_for_work':
-                        $resumes->where('status_work', '=', WorkerStatuses::LookingForWork->value);
-                        break;
-                    case 'considering_offers':
-                        $resumes->where('status_work', '=', WorkerStatuses::ConsideringOffers->value);
-                        break;
-                    case 'not_looking_for_work':
-                        $resumes->where('status_work', '=', WorkerStatuses::NotLookingForWork->value);
-                        break;
-                }
-            }
-
-            $res_count = $resumes->count();
-            //$resumes = $resumes->get();
-            $resumes = $resumes->paginate(4);
-            if ($request->ajax()) {
-                // Условия обставлены
-                if ($request->has('block') && ($request->get('block') == 1)) {
-                    return view('ajax.resume_1', compact('resumes', 'status_work', 'res_count', 'idiot'));
-                }
-            } else {
-                return view('resume', compact('resumes', 'status_work', 'res_count', 'idiot', 'Job_title'));
+        $res_count = $resumes->count();
+        $resumes = $resumes->paginate(4);
+        if ($request->ajax()) {
+            // Условия обставлены
+            if ($request->has('block') && ($request->get('block') == 1)) {
+                return view('ajax.resume_1', compact('resumes', 'status_work', 'res_count'));
             }
         } else {
-            return redirect()->route('index')->withErrors(['errors' => ['Вы не можете просматривать базу резюме. Подробнее в меню: "Условия размещения"']]);
+            return view('resume', compact('resumes', 'status_work', 'res_count', 'Job_title'));
         }
     }
 
@@ -323,7 +324,7 @@ class WorkerController extends Controller
             ->with(['users', 'sertificate', 'prev_company', 'infobloks', 'place_worker'])
             ->WhereHas('users', function (Builder $query) use ($id) {
                 $query->Where('id', $id);
-            })->get();
+            })->first();
 
         $Job_titles = Job_title::query()->where('is_remove', '=', '0')
             ->where('is_bd', '=' , '1')
@@ -334,49 +335,7 @@ class WorkerController extends Controller
             ->where('user_id', '=', $id)
             ->get();
 
-
-        // 10%
-
-        $persent = 10;
-        $persent1 = 0;
-        $persent2 = 0;
-        $persent3 = 0;
-        $persent4 = 0;
-        $persent5 = 0;
-
-        if ((!empty($Worker[0]->telephone)) &&
-            (!empty($Worker[0]->email)) && (!empty($Worker[0]->experience)) &&
-            (!empty($Worker[0]->city)) && (!empty($Worker[0]->old_year))) {
-            // 40%
-            $persent = $persent + 40;
-            $persent1 = 40;
-        }
-
-        //dd($Worker[0]->status_work, $Worker[0]->telephone, $Worker[0]->email, $Worker[0]->experience, $Worker[0]->city, $Worker[0]->old_year);
-
-        if ($Worker[0]->sertificate->count() > 0) {
-            // 15%
-            $persent = $persent + 15;
-            $persent2 = 15;
-        }
-
-        if ($Worker[0]->infobloks->count() > 0) {
-            // 20%
-            $persent = $persent + 20;
-            $persent3 = 20;
-        }
-
-        if ($Worker[0]->prev_company->count() > 0) {
-            // 10%
-            $persent = $persent + 10;
-            $persent4 = 10;
-        }
-
-        if (!empty($Worker[0]->photo)) {
-            // 5%
-            $persent = $persent + 5;
-            $persent5 = 5;
-        }
+        $persent = Tools::getWorkerProfilePercent($Worker);
 
         $status_work = WorkerStatuses::getWorkerStatuses();
         $additional_document_statuses = [0 => 'Не указано', 1 => 'В наличии', 2 => 'Отсутствует'];

@@ -276,19 +276,10 @@ $user = $worker->users
                                 </div>
                             </div>
                         </div>
-
-<<<<<<< HEAD
-                        <div class="width100">
-                            <h4 class="cabinet__h4 mb-10">О себе</h4>
-                            <div>{{ $worker->text }}</div>
-                        </div>
-=======
                             <div class="width100">
                                 <h4 class="cabinet__h4 mb-10">О себе</h4>
                                 <div style="white-space:break-spaces; word-break: break-word;">{{ $worker->text }}</div>
                             </div>
->>>>>>> c40f2b065cea930f5629b64a4516523032e7b56f
-
                         <div class="">
                             <a href="{{ route('worker.basic_information') }}" class="button active">Редактировать  основную информацию</a>
                         </div>

@@ -4,7 +4,7 @@
             <h2>Удалить чат</h2>
         </div>
         <div class="modal-dialog-body">
-            <p>Вы действительно хотите удалить час с "<b><span class="target-chat"></span></b>"?</p>
+            <p>Вы действительно хотите удалить чат с "<b><span class="target-chat"></span></b>"?</p>
         </div>
         <div class="modal-dialog-footer">
             <button type="button" class="button remove-chat-button">Удалить</button>
