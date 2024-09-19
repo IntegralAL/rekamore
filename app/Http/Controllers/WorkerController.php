@@ -964,31 +964,32 @@ class WorkerController extends Controller
     }
 
     //Отправка нового сообщения
-    public function new_message(Request $request) {
+    public function new_message(Request $request)
+    {
         $params = $request->all();
 
-        $id = $params['send_user_id'];
+        $id = $params['_user_id'];
         $message_params = [
-            'title' => $params['send_title'],
-            'text' => $params['send_text'],
-            'ad_employer_id' => $params['send_vacancy'],
+            'title' => $params['title'],
+            'text' => $params['text'],
+            'ad_employer_id' => $params['_vacancy'],
             'flag_new' => 1
         ];
 
-        $message = Message::add_message(
+        $message =  Message::add_message(
             $request,
-            $params['send_user_id'],
-            $params['send_to_user_id'],
+            $params['_user_id'],
+            $params['_to_user_id'],
             $message_params,
             file_store_path: "worker/$id"
         );
 
         $data['message_id'] = $message->id;
-        $data['ad_employer_id'] = $params['send_vacancy'];
-        $data['job_title_id'] = $params['send_job_title_id'];
+        $data['ad_employer_id'] = $params['_vacancy'];
+        //$data['job_title_id'] = $params['_job_title_id'];
         $data['flag'] = 1;
-        $ad_responce = ad_response::create($data);
-        return redirect()->route('worker.messages', ['type_message' => 'output']);
+        ad_response::create($data);
+        return redirect()->route('worker.dialog', ['chat' => $message->chat_id_from]);
     }
 
 

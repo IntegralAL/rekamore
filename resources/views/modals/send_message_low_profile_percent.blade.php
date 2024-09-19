@@ -49,10 +49,6 @@
         $('#_to_user_id').val($(this).data('tuid'));
         $('#_vacancy').val($(this).data('vacancy'));
         $('#_user_id').val($(this).data('uid'));
-
-        console.log($(this).data('uid'), $('#_user_id'))
-        //console.log($('#_to_user_id'))
-        //console.log($('#_vacancy'))
     });
 
 </script>
