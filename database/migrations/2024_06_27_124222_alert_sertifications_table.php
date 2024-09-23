@@ -14,7 +14,7 @@ return new class extends Migration
     public function up()
     {
         Schema::table('sertifications', function (Blueprint $table) {
-            $table->string('education', 255)->nullable()->change();
+            //$table->string('education', 255)->nullable()->change();
         });
     }
 

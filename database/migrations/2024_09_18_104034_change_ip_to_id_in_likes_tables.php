@@ -13,12 +13,13 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::table('like_worker', function (Blueprint $table) {
+      /*  Schema::table('like_worker', function (Blueprint $table) {
             $table->renameColumn('ip_address', 'user_id');
         });
         Schema::table('like_vacancy', function (Blueprint $table) {
             $table->renameColumn('ip_address', 'user_id');
         });
+      */
     }
 
     /**

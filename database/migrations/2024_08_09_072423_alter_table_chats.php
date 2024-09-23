@@ -14,8 +14,8 @@ return new class extends Migration
     public function up()
     {
         Schema::table('chats', function (Blueprint $table) {
-            $table->dateTime('last_message_date')->nullable(true)->change();
-            $table->integer('last_message_id')->nullable(true)->change();
+            $table->dateTime('last_message_date')->nullable(true); //->change();
+            $table->integer('last_message_id')->nullable(true); //->change();
             $table->boolean('is_admin_chat')->default(false)->after('is_fixed');
         });
     }

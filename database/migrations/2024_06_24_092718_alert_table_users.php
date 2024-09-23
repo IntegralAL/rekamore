@@ -13,12 +13,13 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::table('users', function (Blueprint $table) {
+      /*  Schema::table('users', function (Blueprint $table) {
             $table->smallInteger('is_lookin')->tinyInteger('is_lookin')->default(0)->change();
             $table->smallInteger('is_message')->tinyInteger('is_message')->default(0)->change();
             $table->smallInteger('is_public')->tinyInteger('is_public')->default(0)->change();
             $table->smallInteger('is_manager')->tinyInteger('is_manager')->default(0)->change();
         });
+      */
     }
 
     /**

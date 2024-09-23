@@ -14,8 +14,9 @@ return new class extends Migration
     public function up()
     {
         Schema::table('workers', function (Blueprint $table) {
+            $table->integer('position_work')->nullable(true);//->change();
             $table->string('positions_work', 255)->nullable(true)->after('position_work');
-            $table->integer('position_work')->nullable(true)->change();
+
 
         });
     }
