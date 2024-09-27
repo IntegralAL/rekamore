@@ -115,28 +115,32 @@
                 <nav>
                     <ul class="drop-down closed">
                         <li>
-                            <a class="nav-button cabinet__menu-item">
-                                <svg>
-                                    <use xlink:href="{{ asset('images/sprite.svg#cabinet-11') }}"></use>
-                                </svg>
+                            <a style="background-color: white" class="nav-button cabinet__menu-item">
+                                <i>
+                                    <svg>
+                                        <use xlink:href="{{ asset('images/sprite.svg#cabinet-11') }}"></use>
+                                    </svg>
+                                </i>
                                 <span>Настройки</span>
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('employer.subscribe') }}" class="cabinet__menu-item @if ($item==11) active @endif">
-                                <svg>
+                                <i><svg>
                                     <use xlink:href="{{ asset('images/sprite.svg#cabinet-11') }}"></use>
-                                </svg>
+                                </svg></i>
                                 <span>Настройки уведомлений</span>
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('employer.password_reset') }}" class="cabinet__menu-item green @if ($item==13) active @endif">
+                                <i></i>
                                 <span>Сменить пароль</span>
                             </a>
                         </li>
                         <li>
                             <a href="{{ route('employer.delete_people') }}" class="cabinet__menu-item red @if ($item==14) active @endif">
+                                <i></i>
                                 <span>Удалить профиль</span>
                             </a>
                         </li>
