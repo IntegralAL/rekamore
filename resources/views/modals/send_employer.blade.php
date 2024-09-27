@@ -1,11 +1,7 @@
 <script>
-    $(document).on('change', '#btn_send_file', function() {
-        var send_name = $('#send_name');
-        var send_name_val = send_name.val();
-        var this_final_name = $('#this_final_name');
-
-        console.log(send_name_val);
-        this_final_name.html(send_name_val);
+    $(document).on('change', '#file', function() {
+        let dirArray = $(this).val().split('\\')
+        $('#this_final_name').html(dirArray[dirArray.length - 1])
     });
 </script>
 <div id="send2" class="modal">
@@ -32,7 +28,7 @@
             <div class="modal__form-item">
                 <div class="file">
                     <label class="file__input">
-                        <input type="file" name="file">
+                        <input type="file" name="file" id="file">
                         <span class="button button_light">
                             <svg>
                                 <use xlink:href="{{ asset('images/sprite.svg#share') }}"></use>

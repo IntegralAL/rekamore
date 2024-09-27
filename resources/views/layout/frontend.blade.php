@@ -23,7 +23,7 @@
 
         .input[disabled] {
             /* color: #9c9d9d; */
-             background: #FFFFFF;
+            background: #FFFFFF;
         }
     </style>
 </head>
@@ -55,12 +55,13 @@
                     @guest
 
                     @else
-                    <a href="@if ($UserId->is_worker) {{ route('worker.cabinet') }} @else {{ route('employer.cabinet') }} @endif" class="header__notifs header__notifs_actived">
-                        <svg>
-                            <use xlink:href="{{ asset('images/sprite.svg#ring') }}"></use>
-                        </svg>
-                        <span>Уведомления</span>
-                    </a>
+                        <a href="@if ($UserId->is_worker) {{ route('worker.cabinet') }} @else {{ route('employer.cabinet') }} @endif"
+                           class="header__notifs header__notifs_actived">
+                            <svg>
+                                <use xlink:href="{{ asset('images/sprite.svg#ring') }}"></use>
+                            </svg>
+                            <span>Уведомления</span>
+                        </a>
 
                     @endguest
                     <div class="header__right-line"></div>
@@ -70,7 +71,8 @@
                         </svg>
                     </button>
                     @guest
-                        <a class="button header__sign" data-fancybox data-src="#sign" data-options='{"touch":false,"autoFocus":false}'>Войти</a>
+                        <a class="button header__sign" data-fancybox data-src="#sign"
+                           data-options='{"touch":false,"autoFocus":false}'>Войти</a>
                     @else
                         <a class="button header__sign" href="{{ route('logout') }}">Выйти</a>
                     @endguest
@@ -109,7 +111,7 @@
                         </button>
                         <div>
                             @if (\Illuminate\Support\Facades\Auth::user() === null)
-                            <a data-fancybox data-src="#reg" data-options='{"touch":false,"autoFocus":false}'>Регистрация</a>
+                                <a data-fancybox data-src="#reg" data-options='{"touch":false,"autoFocus":false}'>Регистрация</a>
                             @endif
                             <a href="{{ route('vacancies') }}">Вакансии</a>
                             <!--<a href=" route('page', ['pages' => "Usloviya-razmescheniya"]) }}">Условия размещения</a>-->
@@ -118,7 +120,8 @@
                             <a href="{{ $companies[0]->telegram }}">Телеграм</a>
                             <a href="{{ $companies[0]->vkontact }}">ВКонтакте</a>
                             <!--<a href=" route('contacts') }}">Контакты</a>-->
-                            <a href="{{ route('page', ['pages' => "Publichnaya-oferta-soiskatelyam"]) }}">Публичная оферта</a>
+                            <a href="{{ route('page', ['pages' => "Publichnaya-oferta-soiskatelyam"]) }}">Публичная
+                                оферта</a>
                         </div>
                     </div>
                     <div class="footer__mobile-menu-item">
@@ -130,7 +133,7 @@
                         </button>
                         <div>
                             @if (\Illuminate\Support\Facades\Auth::user() === null)
-                            <a data-fancybox data-src="#reg" data-options='{"touch":false,"autoFocus":false}'>Регистрация</a>
+                                <a data-fancybox data-src="#reg" data-options='{"touch":false,"autoFocus":false}'>Регистрация</a>
                             @endif
                             <!--<a href=" route('register') }}">Регистрация</a>-->
                             <a href="{{ route('bd_resume') }}">База резюме</a>
@@ -140,7 +143,8 @@
                             <!--<a href=" route('page', ['pages' => "Effektivnost-obyavleniya"]) }}">Эффективность объявления</a>-->
                             <a href="{{ $companies[0]->telegram }}">Телеграм</a>
                             <a href="{{ $companies[0]->vkontact }}">ВКонтакте</a>
-                            <a href="{{ route('page', ['pages' => "Publichnaya-oferta-rabotodatelyam"]) }}">Публичная оферта</a>
+                            <a href="{{ route('page', ['pages' => "Publichnaya-oferta-rabotodatelyam"]) }}">Публичная
+                                оферта</a>
                         </div>
                     </div>
                 </div>
@@ -163,9 +167,11 @@
                         </a>
                     </div>
                     <nav class="footer__mobile-links">
-                        <a href="{{ route('page', ['pages' => "Politika-konfidencialnosti"]) }}">Политика конфиденциальности</a>
+                        <a href="{{ route('page', ['pages' => "Politika-konfidencialnosti"]) }}">Политика
+                            конфиденциальности</a>
                         <span></span>
-                        <a href="{{ route('page', ['pages' => "Polzovatelskoe-soglashenie"]) }}">Пользовательское соглашение</a>
+                        <a href="{{ route('page', ['pages' => "Polzovatelskoe-soglashenie"]) }}">Пользовательское
+                            соглашение</a>
                     </nav>
                     &copy; 2023 &mdash; RekaMore.su
                     <a href="{{ route('index') }}" class="nls" target="_blank">
@@ -191,7 +197,7 @@
                         <div class="footer__main-title">Соискателям</div>
                         <nav>
                             @if (\Illuminate\Support\Facades\Auth::user() === null)
-                            <a data-fancybox data-src="#reg" data-options='{"touch":false,"autoFocus":false}'>Регистрация</a>
+                                <a data-fancybox data-src="#reg" data-options='{"touch":false,"autoFocus":false}'>Регистрация</a>
                             @endif
                             <a href="{{ route('vacancies') }}">Вакансии</a>
                             <!--<a href=" route('page', ['pages' => "Usloviya-razmescheniya"]) }}">Условия размещения</a>-->
@@ -200,14 +206,15 @@
                             <!--<a href=" route('contacts') }}">Контакты</a>-->
                             <a href="{{ $companies[0]->telegram }}">Телеграм</a>
                             <a href="{{ $companies[0]->vkontact }}">ВКонтакте</a>
-                            <a href="{{ route('page', ['pages' => "Publichnaya-oferta-soiskatelyam"]) }}">Публичная оферта</a>
+                            <a href="{{ route('page', ['pages' => "Publichnaya-oferta-soiskatelyam"]) }}">Публичная
+                                оферта</a>
                         </nav>
                     </div>
                     <div class="footer__main-col">
                         <div class="footer__main-title">Работодателям</div>
                         <nav>
                             @if (\Illuminate\Support\Facades\Auth::user() === null)
-                            <a data-fancybox data-src="#reg" data-options='{"touch":false,"autoFocus":false}'>Регистрация</a>
+                                <a data-fancybox data-src="#reg" data-options='{"touch":false,"autoFocus":false}'>Регистрация</a>
                             @endif
                             <!--<a href=" route('register') }}">Регистрация</a>-->
                             <a href="{{ route('bd_resume') }}">База резюме</a>
@@ -217,7 +224,8 @@
                             <!--<a href=" route('page', ['pages' => "Effektivnost-obyavleniya"]) }}">Эффективность объявления</a>-->
                             <a href="{{ $companies[0]->telegram }}">Телеграм</a>
                             <a href="{{ $companies[0]->vkontact }}">ВКонтакте</a>
-                            <a href="{{ route('page', ['pages' => "Publichnaya-oferta-rabotodatelyam"]) }}">Публичная оферта</a>
+                            <a href="{{ route('page', ['pages' => "Publichnaya-oferta-rabotodatelyam"]) }}">Публичная
+                                оферта</a>
                         </nav>
                     </div>
 
@@ -245,11 +253,15 @@
                 <div class="footer__main-copy">
                     <div>&copy; 2023 &mdash; RekaMore.su</div>
                     <nav>
-                        <a href="{{ route('page', ['pages' => "Politika-konfidencialnosti"]) }}">Политика конфиденциальности</a>
+                        <a href="{{ route('page', ['pages' => "Politika-konfidencialnosti"]) }}">Политика
+                            конфиденциальности</a>
                         <span></span>
-                        <a href="{{ route('page', ['pages' => "Polzovatelskoe-soglashenie"]) }}">Пользовательское соглашение</a>
+                        <a href="{{ route('page', ['pages' => "Polzovatelskoe-soglashenie"]) }}">Пользовательское
+                            соглашение</a>
                     </nav>
-                    <div> @if (isset($_COOKIE['favorite_vacancy'])) Куки вакансий: {{ print_r($_COOKIE['favorite_vacancy']) }} @endif</div>
+                    <div> @if (isset($_COOKIE['favorite_vacancy']))
+                            Куки вакансий: {{ print_r($_COOKIE['favorite_vacancy']) }}
+                        @endif</div>
                     <a href="{{ route('index') }}" class="nls" target="_blank">
                         <svg>
                             <use xlink:href="{{ asset('images/sprite.svg#nls') }}"></use>
@@ -304,7 +316,12 @@
     <!-- Подверждение об удалении профиля -->
     @include('modals.success_delete_profile')
 
-    @include('modals.send_message_low_profile_percent')
+    @include('modals.vacancy.ask_user_to_complete_profile')
+    @include('modals.vacancy.ask_for_resume_comment')
+    @include('modals.vacancy.add_comment')
+    @include('modals.vacancy.send_response_to_employer')
+    @include('modals.vacancy.tell_user_to_complete_profile')
+    @include('modals.vacancy.favorite_noaut')
 
 </div> <!-- END MODALS WRAPPER -->
 
@@ -329,15 +346,15 @@
         }
     };
 
-    $(function() {
+    $(function () {
         var style_link = "{{ asset('css/cke_wysiwyg_frame_style.css') }}";
         var iterator = 0;
-        var wysiwyg_style_interval = window.setInterval(function(){
+        var wysiwyg_style_interval = window.setInterval(function () {
             var frame = $('.cke_wysiwyg_frame');
             frame.contents().find('head').append(
                 $('<link rel="stylesheet" type="text/css" href="' + style_link + '">')
             );
-            if (frame.length || (++iterator == 6)){
+            if (frame.length || (++iterator == 6)) {
                 clearInterval(wysiwyg_style_interval);
             }
         }, 500);

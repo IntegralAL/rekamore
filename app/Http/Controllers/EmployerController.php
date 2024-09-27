@@ -745,23 +745,23 @@ class EmployerController extends Controller
     {
         $params = $request->all();
 
-        $id = $params['send_user_id'];
+        $id = $params['_user_id'];
         $message_params = [
-            'title' => $params['send_title'],
-            'text' => $params['send_text'],
-            'ad_employer_id' => $params['send_vacancy'],
+            'title' => $params['title'],
+            'text' => $params['text'],
+            'ad_employer_id' => $params['_vacancy'],
             'flag_new' => 1
         ];
 
         $message = Message::add_message(
             $request,
-            $params['send_user_id'],
-            $params['send_to_user_id'],
+            $params['_user_id'],
+            $params['_to_user_id'],
             $message_params,
             file_store_path: "worker/$id"
         );
 
-        return redirect()->route('employer.dialog', ['chat' => $message->chat_id_to]);
+        return redirect()->route('worker.dialog', ['chat' => $message->chat_id_to]);
     }
 
     // Восстановление пароля
