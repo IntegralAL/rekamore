@@ -41,15 +41,11 @@
 
                 <button type="submit" class="button button_light" style="height: auto;">Посмотреть&nbsp;вакансии</button>
             </form>
-            @guest
-            <a data-fancybox data-src="#question2" data-options='{"touch":false,"autoFocus":false}' class="button work__search">Я ищу сотрудника</a>
+            @if(Auth()->user() === null || Auth()->user()->is_worker === 1)
+                <a href="{{ route('page', ['pages' => 'Usloviya-razmescheniya']) }}" class="button work__search">Я ищу сотрудника</a>
             @else
-                @if (Auth()->user()->is_lookin)
-                <a href="{{ route('bd_resume') }}" class="button work__search">Я ищу сотрудника</a>
-                @else
-                <a data-fancybox data-src="#question3" data-options='{"touch":false,"autoFocus":false}' class="button work__search">Я ищу сотрудника</a>
-                @endif
-            @endguest
+                <a href="{{ route('employer.cabinet') }}" class="button work__search">Я ищу сотрудника</a>
+            @endif
             <div class="work__get">
                 <b>Скачать приложение</b>
                 <a href="">

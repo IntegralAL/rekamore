@@ -48,7 +48,7 @@ class Message extends Model
     }
 
     public static function add_message(
-        ?Request $request,
+        Request $request,
         int $user_id,
         int $to_user_id,
         array $message_params,
@@ -57,8 +57,9 @@ class Message extends Model
     ) {
         $message_params['user_id'] = $user_id;
         $message_params['to_user_id'] = $to_user_id;
-        if ($request && $request->has('file')) {
-            $file = $request->file('file');
+        $files = $request->file();
+        if (count($files) > 0) {
+            $file = reset($files);
             $message_params['file'] = $file->store($file_store_path, 'public');
             $message_params['original_file_name'] = $file->getClientOriginalName();
         }

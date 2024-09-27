@@ -3468,6 +3468,10 @@ h1 {
 .main__employer-page-item.main__employer-page-description{
     width: unset;
 }
+.main__employer-page-description p{
+    margin-bottom: 10px;
+    line-height: 25px;
+}
 @media (min-width: 768px) {
   .main__employer-page-item {
     font-size: 18px;
@@ -9357,4 +9361,92 @@ body .cke_notifications_area{
 .flot-one-ship .flot-label .flot-label-name{
     color: #377d87;
     min-width: 120px;
+}
+
+/*.employer_dropdown_list_button {
+    inline-size: 100%;
+    padding: 0.5lh 1.5lh;
+    font: inherit;
+    color: currentColor;
+    !*background-color: #f28482;*!
+    border: none;
+    cursor: pointer;
+}
+
+.toggle-button:hover,
+.toggle-button:focus-visible {
+    background-color: #f5cac3;
+}
+
+.employer_dropdown_list_menu {
+    position: relative;
+    display: grid;
+    margin-block-start: 0.5lh;
+    !*background-color: #f28482;*!
+
+    overflow: hidden;
+    line-height: 0;
+    color: transparent;
+    transition: line-height 0.5s, color 0.5s;
+}
+
+.employer_dropdown_list_menu-item {
+    overflow: hidden;
+}
+
+.employer_dropdown_list_menu-link {
+    display: block;
+    padding: 0.5lh 80px;
+}
+
+.employer_dropdown_list_menu-link:hover,
+.employer_dropdown_list_menu-link:focus-visible {
+    background-color: #f5cac3;
+}
+
+.employer_dropdown_list_button.active ~ .employer_dropdown_list_menu {
+    line-height: 1.2;
+    color: currentColor;
+}*/
+
+/* Drop Down Styles
+================================ */
+nav .drop-down {
+    list-style: none;
+    overflow: hidden; /* When ul height is reduced, ensure overflowing li are not shown */
+    height: 250px; /* 172px = (38 (li) + 5 (li border)) * 4 (number of li) */
+    /*background-color: #34495e;*/
+    /*font-family: Arial;*/
+    /*width: 200px;*/
+    margin: 0 auto;
+    padding: 0;
+    /*text-align: center;*/
+    -webkit-transition: height 0.3s ease;
+    transition: height 0.3s ease;
+}
+
+
+nav .drop-down.closed {
+    /*  When toggled via jQuery this class will reduce the height of the ul which inconjuction
+        with overflow: hidden set on the ul will hide all list items apart from the first */
+    /* current li height 38px + 5px border */
+    height: 43px;
+}
+
+nav .drop-down li {
+    /*border-bottom: 5px solid #2c3e50;*/
+}
+
+nav .drop-down li a {
+    display: block;
+    /*color: #ecf0f1;*/
+    /*text-decoration: none;*/
+    padding: 10px; /* Larger touch target area */
+}
+
+nav .drop-down li:first-child a:after {
+    /*content: "\25BC";*/
+    float: right;
+    margin-left: -30px; /* Excessive -margin to bring link text back to center */
+    margin-right: 5px;
 }

@@ -11,6 +11,8 @@ use Telegram\Bot\Objects\Update;
 
 class VacancyChannel
 {
+    const REKAMORE_CHANNEL_ID = 'REKAMORE_CHANNEL_ID';
+
     private Api $botApi;
 
     public function __construct()
@@ -21,19 +23,35 @@ class VacancyChannel
     /**
      * @throws TelegramSDKException
      */
-    public function sendVacancy(Ad_employer $vacancy): void
+    private function getChatId()
     {
         $updates = $this->botApi->getUpdates();
         /** @var Update $update*/
         $chatId = null;
         foreach ($updates as $update) {
-            if ($update->myChatMember?->chat->title === config('services.telegram.chat_title')) {
-                $chatId = $update->myChatMember->chat->id;
+            if ($update->message?->chat->title === config('services.telegram.chat_title')) {
+                $chatId = $update->message->chat->id;
+                \Cache::set(self::REKAMORE_CHANNEL_ID, $chatId, null);
+                break;
             }
         }
+
         if ($chatId === null) {
-            throw new TelegramSDKException('Cant locate group chat id');
+            $chatId = \Cache::get(self::REKAMORE_CHANNEL_ID);
+            if ($chatId === null) {
+                throw new TelegramSDKException('Cant locate group chat id');
+            }
         }
+
+        return $chatId;
+    }
+
+    /**
+     * @throws TelegramSDKException
+     */
+    public function sendVacancy(Ad_employer $vacancy): void
+    {
+        $chatId = $this->getChatId();
 
         $text = str_ireplace('<p>', '', $vacancy->text);
         $text = str_ireplace('</p>', '', $text);

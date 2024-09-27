@@ -968,28 +968,22 @@ class WorkerController extends Controller
     {
         $params = $request->all();
 
-        $id = $params['_user_id'];
-        $message_params = [
-            'title' => $params['title'],
-            'text' => $params['text'],
-            'ad_employer_id' => $params['_vacancy'],
-            'flag_new' => 1
-        ];
+        $id = $params['user_from'];
 
-        $message =  Message::add_message(
+        Message::add_message(
             $request,
-            $params['_user_id'],
-            $params['_to_user_id'],
-            $message_params,
+            $params['user_from'],
+            $params['user_to'],
+            [
+                'text' => $params['comment'] ?? null,
+                'ad_employer_id' => $params['vacancy'],
+                'flag_new' => 1
+            ],
             file_store_path: "worker/$id"
         );
 
-        $data['message_id'] = $message->id;
-        $data['ad_employer_id'] = $params['_vacancy'];
-        //$data['job_title_id'] = $params['_job_title_id'];
-        $data['flag'] = 1;
-        ad_response::create($data);
-        return redirect()->route('worker.dialog', ['chat' => $message->chat_id_from]);
+        return response([]);
+        //return redirect(route('list-vacancies').'/#response_sent');
     }
 
 

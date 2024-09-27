@@ -1,1 +1,1 @@
-Категория: {{ $Name_categori[0]->name }}
+Категория: {{ $Name_categori }}
