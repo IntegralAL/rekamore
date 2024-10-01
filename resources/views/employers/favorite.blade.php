@@ -44,8 +44,39 @@
                 }
             });
         });
+
+        $(document).ready(function() {
+            $(document).on('click', '.js_box_favorit', function () {
+                var id_worker = $(this).attr('data-val');
+                var data = {code_record: id_worker};
+
+                if ($(this).hasClass('active')){
+                    data.delete = 1;
+                }
+
+                $.ajax({
+                    type: "GET",
+                    url: "{{ route('like_resume') }}",
+                    data: data,
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function (data) {
+                        if ($(this).hasClass('active')){
+                            $(this).removeClass('active');
+                        } else{
+                            $(this).addClass('active');
+                        }
+                    },
+                    error: function (data) {
+                        data = JSON.stringify(data);
+                        console.log('Error: ' + data);
+                    }
+                });
+            });
+        });
     </script>
-    @include('js.favorite-worker')
+
 @endsection
 
 @section('content')
@@ -102,7 +133,10 @@
                                             </div>
 
                                             <div class="cvs__item-buttons">
-                                                <button type="button" id="elem_{{ $it->id }}" data-val="{{ $it->id }}" class="like cvs__item-like js_box_favorit js-toggle {{ \App\Classes\LikesClass::get_status_worker($it) }}">
+                                                <button type="button"
+                                                        id="elem_{{ $it->id }}"
+                                                        data-val="{{ $it->id }}"
+                                                        class="like cvs__item-like js_box_favorit {{ \App\Classes\LikesClass::get_status_worker($it) }}">
                                                     <svg class="mr-10">
                                                         <use xlink:href="{{ asset('images/sprite.svg#heart') }}"></use>
                                                     </svg>

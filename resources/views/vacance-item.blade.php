@@ -69,19 +69,19 @@
                     <div class="main__employer-page-item">
                         <b>Сайт</b>
                         <span>
-                             <a href="{{ $Query[0]->employer->site }}">{{ $Query[0]->employer->site }}</a>
+                             {{ $Query[0]->employer->site }}
                         </span>
                     </div>
                     <div class="main__employer-page-item">
                         <b>Почта</b>
                         <span>
-                           <a href="{{ $Query[0]->employer->email }}">{{ $Query[0]->employer->email }}</a>
+                           {{ $Query[0]->employer->email }}
                         </span>
                     </div>
                     <div class="main__employer-page-item">
                         <b>Телефон</b>
                         <span>
-                                <a href="tel:{{ $Query[0]->employer->telephone }}">{{ $Query[0]->employer->telephone }}</a>
+                            {{ $Query[0]->employer->telephone }}
                         </span>
                     </div>
                 </div>
@@ -97,7 +97,6 @@
                 @endif
                 <h2 class="main__employer-page-title">{{ $Query[0]->name }}</h2>
                 <h3 class="main__employer-page-title_">Описание вакансии</h3>
-
             </div>
 
             @foreach ($Query as $Q)

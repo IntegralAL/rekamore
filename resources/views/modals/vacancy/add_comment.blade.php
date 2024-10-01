@@ -16,29 +16,38 @@
                 <label for="comment_text">Не заполнено поле</label>
             </div>
             <div class="modal__form-item">
-                {{--<a id="send_resume" class="button">Отправить</a>--}}
                 <button type="button"
                         data-fancybox
-                        id="send_resume"
                         data-src="#response_sent"
-                        class="button main__employer-page-two-item-button">Отправить</button>
+                        class="button main__employer-page-two-item-button send_resume">Отправить</button>
+                <button type="button"
+                        data-fancybox
+                        data-src="#response_sent_no_comment"
+                        class="button main__employer-page-two-item-button send_resume">Пропустить</button>
             </div>
         </form>
     </div>
 </div>
 
 <script>
-    $(document).on('click', '#send_resume', function(){
+    $(document).on('click', '.send_resume', function(){
+        var data = {
+            user_from: $('#response_user_id').val(),
+            user_to: $('#response_to_user_id').val(),
+            vacancy: $('#response_vacancy').val(),
+            _token: '{{csrf_token()}}'
+        }
+
+        var comment = $('.comment_form textarea').serializeArray()[0].value;
+
+        if (comment !== '') {
+            data.comment = comment;
+        }
+
         $.ajax({
             url: '{{ route('worker.new_message') }}',
             type: 'POST',
-            data: {
-                user_from: $('#response_user_id').val(),
-                user_to: $('#response_to_user_id').val(),
-                vacancy: $('#response_vacancy').val(),
-                comment: $('.comment_form textarea').serializeArray()[0].value,
-                _token: '{{csrf_token()}}'
-            },
+            data: data,
             success: function (data) {
                 //
             }

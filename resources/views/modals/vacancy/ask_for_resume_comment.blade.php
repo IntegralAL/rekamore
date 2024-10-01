@@ -20,7 +20,7 @@
             <button type="button"
                     data-fancybox
                     id="send_resume_no_comment"
-                    data-src="#response_sent"
+                    data-src="#response_sent_no_comment"
                     class="button main__employer-page-two-item-button">Нет</button>
         </div>
     </div>

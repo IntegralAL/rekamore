@@ -296,13 +296,11 @@ class EmployerController extends Controller
 
     // Обновление даты
     public function vacancy_up(Ad_employer $ad_employer) {
-        $up = date('m/d/Y h:i:s', time());;
-        $vac_emp = Ad_employer::findOrFail($ad_employer->id);
-        $vac_emp->updated_at = $up;
-        $vac_emp->save();
+        $up = date('m/d/Y h:i:s', time());
+        $ad_employer->updated_at = $up;
+        $ad_employer->save();
 
-        return redirect()->back(); //route('employer.vacancy_list');
-        // начало конца
+        return redirect()->back();
     }
 
     //Видимость вакансии
@@ -546,7 +544,7 @@ class EmployerController extends Controller
 
             $workerBuilder->whereHas('users', function (Builder $query) use ($search) {
                 $query->where('surname', 'LIKE', "%$search%")
-                    ->oWhere('name_man', 'LIKE', "%$search%")
+                    ->orWhere('name_man', 'LIKE', "%$search%")
                     ->orWhere('surname2', 'LIKE', "%$search%");
             });
         }

@@ -55,6 +55,7 @@ class VacancyChannel
 
         $text = str_ireplace('<p>', '', $vacancy->text);
         $text = str_ireplace('</p>', '', $text);
+        $text = str_ireplace('<br>', '', $text);
 
         $this->botApi->sendMessage([
             'chat_id' => $chatId,

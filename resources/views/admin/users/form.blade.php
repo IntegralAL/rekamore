@@ -14,7 +14,7 @@
             @isset($list_job_titles)
                 @foreach($list_job_titles as $job_title)
                     <option value="{{ $job_title->id }}"
-                        @if ($user?->workers[0]?->positions_work && in_array($job_title->id , $user->workers[0]->positions_work))
+                        @if (isset($user) && $user?->workers[0]?->positions_work && in_array($job_title->id , $user->workers[0]->positions_work))
                             selected
                         @endif
                     >
