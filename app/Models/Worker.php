@@ -55,7 +55,8 @@ class Worker extends Model
         'visa_available',
         'tanker_documents_available',
         'confirmation_work_for_vvp',
-        'military_id_available'
+        'military_id_available',
+        'comment'
     ];
 
     /**
@@ -113,7 +114,12 @@ class Worker extends Model
 
     //Связь Работника с инфоблоками (0-0 - 0-0)
     public function infobloks() {
-        return $this->belongsToMany(infobloks::class,'dop_info',  'worker_id', 'infoblok_id');
+        return $this->belongsToMany(
+            infobloks::class,
+            'dop_info',
+            'worker_id',
+            'infoblok_id'
+        )->withPivot('status');
     }
 
     //Связи Работника с дополнительными

@@ -31,7 +31,7 @@ class LikesClass
     }
 
     public static function get_status_vacancy(Ad_employer $ad_employer) {
-        $isVacancyLiked = Like_worker::query()
+        $isVacancyLiked = Like_vacancy::query()
             ->where('code_record', $ad_employer->id)
             ->where('user_id', Auth::user()?->id)
             ->exists();

@@ -226,7 +226,7 @@
                                 @else
                                     @if (App\Classes\StatusUser::Status() == 1)
                                         <?php
-                                            if (\App\Classes\Tools::getWorkerProfilePercent(Auth()->user()->workers[0]) > 50) {
+                                            if (\App\Classes\Tools::getWorkerProfilePercent(Auth()->user()->workers[0]) >= 50) {
                                                 $buttonId = 'ask_comment';
                                             } else {
                                                 $buttonId = 'ask_percent';
@@ -262,7 +262,10 @@
                                         </svg>
                                     </button>
                                 @else
-                                    <button type="button" id="like{{ $Q->id }}" data-val="{{ $Q->id }}" class="like main__employer-page-two-item-bottom-like js-toggle js_vac_favorite {{ \App\Classes\LikesClass::get_status_vacancy($Q) }}">
+                                    <button type="button"
+                                            id="like{{ $Q->id }}"
+                                            data-val="{{ $Q->id }}"
+                                            class="like main__employer-page-two-item-bottom-like js-toggle js_vac_favorite {{ \App\Classes\LikesClass::get_status_vacancy($Q) }}">
                                         <svg>
                                             <use xlink:href="{{ asset('images/sprite.svg#heart') }}"></use>
                                         </svg>

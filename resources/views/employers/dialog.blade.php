@@ -177,10 +177,10 @@
                                                     @endif
                                                 </div>
                                                 <div class="chatbox__item-body">
-                                                    @if($it->text || $it->reply_message_id)
+                                                    @if($it->text || $it->reply_message_id || $it->ad_employer_id > 0)
                                                         <div class="chatbox__item-text">
                                                             @if($it->ad_employer_id > 0)
-                                                                <b>Отклик на вакансию</b> "{{ \App\Models\Ad_employer::find($it->ad_employer_id)->name }}"<br>
+                                                                <b>Отклик на вакансию</b> "{{ \App\Models\Ad_employer::find($it->ad_employer_id)?->name }}"<br>
                                                                 @if($it->text)
                                                                     <b>Комментарий:</b> {{ $it->text }}
                                                                 @endif

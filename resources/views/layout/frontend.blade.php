@@ -52,18 +52,6 @@
                     </nav>
                 </div>
                 <div class="header__right">
-                    @guest
-
-                    @else
-                        <a href="@if ($UserId->is_worker) {{ route('worker.cabinet') }} @else {{ route('employer.cabinet') }} @endif"
-                           class="header__notifs header__notifs_actived">
-                            <svg>
-                                <use xlink:href="{{ asset('images/sprite.svg#ring') }}"></use>
-                            </svg>
-                            <span>Уведомления</span>
-                        </a>
-
-                    @endguest
                     <div class="header__right-line"></div>
                     <button class="header__burger">
                         <svg>
@@ -74,7 +62,11 @@
                         <a class="button header__sign" data-fancybox data-src="#sign"
                            data-options='{"touch":false,"autoFocus":false}'>Войти</a>
                     @else
-                        <a class="button header__sign" href="{{ route('logout') }}">Выйти</a>
+                        <a
+                            class="button header__sign"
+                            href="@if ($UserId->is_worker) {{ route('worker.cabinet') }} @else {{ route('employer.cabinet') }} @endif">
+                            Личный кабинет
+                        </a>
                     @endguest
                 </div>
             </div>
@@ -316,12 +308,13 @@
     <!-- Подверждение об удалении профиля -->
     @include('modals.success_delete_profile')
 
-    @include('modals.vacancy.ask_user_to_complete_profile')
-    @include('modals.vacancy.ask_for_resume_comment')
     @include('modals.vacancy.add_comment')
+    @include('modals.vacancy.ask_for_resume_comment')
+    @include('modals.vacancy.ask_user_to_complete_profile')
+    @include('modals.vacancy.favorite_noaut')
+    @include('modals.vacancy.send_response_no_comment')
     @include('modals.vacancy.send_response_to_employer')
     @include('modals.vacancy.tell_user_to_complete_profile')
-    @include('modals.vacancy.favorite_noaut')
 
 </div> <!-- END MODALS WRAPPER -->
 

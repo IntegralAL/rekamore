@@ -102,11 +102,19 @@
                 @foreach($employers as $emp)
                     @if (!empty($emp->employer->logo))
                         <a href="{{ route('info_company', ['company' => $emp->employer->id]) }}">
-                            <img src="{{ asset(Storage::url($emp->employer->logo)) }}" alt="{{ $emp->employer->name_company }}">
+                            <img
+                                src="{{ asset(Storage::url($emp->employer->logo)) }}"
+                                alt="{{ $emp->employer->name_company }}"
+                                title="{{ $emp->employer->name_company }}"
+                            >
                         </a>
                     @else
                         <a href="{{ route('info_company', ['company' => $emp->employer->id]) }}">
-                            <img src="{{ asset('images/logo_emp.png') }}" alt="{{ $emp->employer->name_company }}">
+                            <img
+                                src="{{ asset('images/logo_emp.png') }}"
+                                alt="{{ $emp->employer->name_company }}"
+                                title="{{ $emp->employer->name_company }}"
+                            >
                         </a>
                     @endif
                 @endforeach

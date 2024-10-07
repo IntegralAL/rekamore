@@ -571,7 +571,7 @@ class EmployerController extends Controller
         $users = $users->Baseuser()->
                         orderByDesc(Worker::select('created_at')->whereColumn('workers.user_id', 'users.id'));
         $count_users = $users;
-        $users = $users->paginate(5);
+        $users = $users->paginate(10);
 
         $export_options = DbExportColumns::toArray();
 
