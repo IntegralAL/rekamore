@@ -95,7 +95,9 @@ $user = $worker->users
                         <div class="cabinet__stats-line">
                             <span style="width:{{ $persent }}%"></span>
                         </div>
-                        <div class="cabinet__stats-bottom">Заполните профиль, чтобы повысить процент анкеты на 80%</div>
+                        @if($persent < 80)
+                            <div class="cabinet__stats-bottom">Заполните профиль, чтобы повысить процент анкеты на 80%</div>
+                        @endif
                     </div>
                 </div>
 

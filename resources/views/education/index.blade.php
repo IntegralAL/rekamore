@@ -76,7 +76,7 @@
             <div class="filters">
                 <div class="filters__label">Показано {{ $educations->firstItem() }} – {{ $educations->lastItem() }} из {{ $count_edu }} результатов поиска</div>
                 <div class="filters__body">
-                    <div class="select filters__select">
+                    {{--<div class="select filters__select">
                         <select class="js-select2" id="sort_ajax" name="sort_ajax">
                             <option value="default">Сортировка (по умолчанию)</option>
                             <option value="name_up">По имени (возрастание)</option>
@@ -84,7 +84,7 @@
                             <option value="created_at_up">По дате (возрастание)</option>
                             <option value="created_at_down">По дате (убывание)</option>
                         </select>
-                    </div>
+                    </div>--}}
                 </div>
             </div>
 
