@@ -6,7 +6,7 @@
         <div class="modal__text"></div>
         <div class="modal__text"></div>
         <button type="button"
-            id="close-button"
+            id="close-button1"
             class="button"
         >
             Вернуться
@@ -14,7 +14,7 @@
     </div>
 </div>
 <script>
-    $('#close-button').click(function(){
+    $('#close-button1').click(function(){
         $.fancybox.close();
         $.fancybox.close();
         $.fancybox.close();
