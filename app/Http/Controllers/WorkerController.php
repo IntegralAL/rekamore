@@ -247,7 +247,8 @@ class WorkerController extends Controller
         $status_work = WorkerStatuses::getWorkerStatuses();
         $infoblocks = infobloks::query()->get();
 
-        //return view('layout.pdf', compact('Query', 'status_work', 'infoblocks'));
+        //dd($Query[0]);
+        return view('layout.pdf', compact('Query', 'status_work', 'infoblocks'));
         $pdf = PDF::loadView('layout.pdf', [
             'Query' => $Query,
             'status_work' => $status_work,
@@ -725,8 +726,10 @@ class WorkerController extends Controller
 
     // Вакансии избранные
     public function colorado(Request $request) {
-        $IP_address = RusDate::ip_addr_client();
-        $Arr = Like_vacancy::Query()->select('code_record')->where('ip_address', '=', $IP_address)->get();
+        $Arr = Like_vacancy::Query()
+            ->select('code_record')
+            ->where('user_id', Auth::user()->id)
+            ->get();
 
         if ($Arr->count()) {
             $A = Array();

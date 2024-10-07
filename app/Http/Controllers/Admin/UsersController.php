@@ -80,8 +80,7 @@ class UsersController extends Controller
     }
 
     public function add_store_bd(BaseUserRequest $request) {
-        $params =  $request->all();
-        $positions_work = json_encode($request->input('positions_work', []));
+        $params = $request->all();
 
         if ($request->has('file')) {
             $params['file'] = $request->file('file')->store('basedata', 'public');
@@ -92,10 +91,10 @@ class UsersController extends Controller
         }
 
         $user = User::create($params);
-        $user_id = $user->id;
         $worker = new Worker();
-        $worker->positions_work = $positions_work;
-        $worker->user_id = $user_id;
+        $worker->positions_work = isset($params['positions_work']) ? json_encode($params['positions_work']) : [];
+        $worker->user_id = $user->id;
+        $worker->comment = isset($params['comment']) ? $params['comment'] : null;
         $worker->save();
 
         return redirect()->route('admin.basedata');
@@ -126,11 +125,13 @@ class UsersController extends Controller
         if (isset($user->workers[0]->id)) {
             $worker = Worker::find($user->workers[0]->id);
             $worker->positions_work = $positions_work;
+            $worker->comment = isset($params['comment']) ? $params['comment'] : null;
             $worker->save();
         } else {
             $worker = new Worker();
             $worker->user_id = $user->id;
             $worker->positions_work = $positions_work;
+            $worker->comment = isset($params['comment']) ? $params['comment'] : null;
             $worker->save();
         }
 

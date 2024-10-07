@@ -122,36 +122,36 @@
                                                 </td>
                                                 <td>
                                                     <span class="table__controls">
-                                                        <a class="table__controls-item up-it" href="{{ route('employer.vacancy_up', ['ad_employer' => $it->id]) }}">
+                                                        <a class="table__controls-item up-it" title="Поднять вакансию" href="{{ route('employer.vacancy_up', ['ad_employer' => $it->id]) }}">
                                                             <svg>
                                                                 <use xlink:href="{{ asset('images/sprite.svg#arrow-radius') }}"></use>
                                                             </svg>
                                                         </a>
-                                                        <a href="{{ route('employer.vacancy_edit', ['ad_employer' => $it->id]) }}" class="table__controls-item">
+                                                        <a href="{{ route('employer.vacancy_edit', ['ad_employer' => $it->id]) }}" title="Редактировать вакансию"  class="table__controls-item">
                                                             <svg>
                                                                 <use xlink:href="{{ asset('images/sprite.svg#pencil') }}"></use>
                                                             </svg>
                                                         </a>
-                                                        <a class="table__controls-item" href="{{ route('employer.vacancy_delete', ['ad_employer' => $it->id]) }}">
+                                                        <a class="table__controls-item" title="Удалить вакансию"  href="{{ route('employer.vacancy_delete', ['ad_employer' => $it->id]) }}">
                                                             <svg>
                                                                 <use xlink:href="{{ asset('images/sprite.svg#cross') }}"></use>
                                                             </svg>
                                                         </a>
                                                         @if ($it->active_is)
-                                                            <a href="{{ route('employer.vacancy_eye', ['ad_employer' => $it->id, 'status' => 0]) }}" class="table__controls-item">
+                                                            <a href="{{ route('employer.vacancy_eye', ['ad_employer' => $it->id, 'status' => 0]) }}" title="Скрыть вакансию"  class="table__controls-item">
                                                                 <svg>
                                                                     <use xlink:href="{{ asset('images/sprite.svg#eye') }}"></use>
                                                                 </svg>
                                                             </a>
                                                         @else
-                                                            <a href="{{ route('employer.vacancy_eye', ['ad_employer' => $it->id, 'status' => 1]) }}" class="table__controls-item">
+                                                            <a href="{{ route('employer.vacancy_eye', ['ad_employer' => $it->id, 'status' => 1]) }}" title="Показать вакансию"  class="table__controls-item">
                                                                 <svg>
                                                                     <use xlink:href="{{ asset('images/sprite.svg#eye-3') }}"></use>
                                                                 </svg>
                                                             </a>
                                                         @endif
                                                         @if ($Employer->social_is == 1)
-                                                        <a href="{{ route('employer.send-vacancy-to-social', ['social' => 'tg', 'vacancy' => $it->id]) }}" class="table__controls-item">
+                                                        <a href="{{ route('employer.send-vacancy-to-social', ['social' => 'tg', 'vacancy' => $it->id]) }}" title="Отправить вакансию в телеграм"  class="table__controls-item">
                                                                 <svg>
                                                                     <use xlink:href="{{ asset('images/sprite.svg#tg') }}"></use>
                                                                 </svg>

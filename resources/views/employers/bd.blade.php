@@ -146,6 +146,7 @@
                                     <table>
                                         <thead>
                                         <tr>
+                                            <th style="max-width: 40px; min-width: 30px"></th>
                                             <th>ФИО соискателя</th>
                                             <th>Должность</th>
                                             <th>Наличие<br>анкеты</th>
@@ -160,6 +161,8 @@
                     @if ($users->count())
                         @foreach ($users as $key => $it)
                             <tr>
+                                <td style="max-width: 40px; min-width: 30px; font-size: 3rem">{{ $it->workers[0]->comment }}</td>
+
                                 <td>{{ $it->surname." ".$it->name_man }}<br>{{ $it->surname2 }}</td>
 
                                 <td>
