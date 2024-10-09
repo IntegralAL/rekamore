@@ -62,10 +62,10 @@
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
                     success: function (data) {
-                        if ($(this).hasClass('active')){
-                            $(this).removeClass('active');
-                        } else{
-                            $(this).addClass('active');
+                        if (data.deleted){
+                            $('#elem_'+data.id).removeClass('active');
+                        } else {
+                            $('#elem_'+data.id).addClass('active');
                         }
                     },
                     error: function (data) {
@@ -74,6 +74,13 @@
                     }
                 });
             });
+        });
+        $(document).on('click', '.chat', function() {
+            var this_ = $(this);
+
+            $('#_user_id').val(this_.attr('data-uid'));
+            $('#_to_user_id').val(this_.attr('data-tuid'));
+            $('#_vacancy').val(this_.attr('data-vacancy'));
         });
     </script>
 
@@ -144,40 +151,23 @@
                                                     <span class="in-favorites">Убрать из избранного</span>
                                                 </button>
 
-                                                @guest
-                                                    <button type="button" data-fancybox data-src="#question" data-options='{"touch":false,"autoFocus":false}'
-                                                            class="chat">
-                                                        <svg class="mr-10">
-                                                            <use xlink:href="{{ asset('images/sprite.svg#chat') }}"></use>
-                                                        </svg>
-                                                        <span>Написать</span>
-                                                    </button>
-                                                @else
-                                                    @if (App\Classes\StatusUser::Status()==0)
-                                                    @if ((!Auth()->user()->is_worker) && (Auth()->user()->is_message))
-                                                    <button type="button" class="chat" data-fancybox data-src="#send2" data-vacancy="0" data-uid="{{ Auth()->user()->id }}" data-tuid="{{ $it->users->id }}"  data-options='{"touch":false,"autoFocus":false}'>
-                                                        <svg class="mr-10">
-                                                            <use xlink:href="{{ asset('images/sprite.svg#chat') }}"></use>
-                                                        </svg>
-                                                        <span>Написать</span>
-                                                    </button>
-                                                    @endif
-                                                    @else
-                                                    <button type="button" data-fancybox data-src="#question2" data-options='{"touch":false,"autoFocus":false}'
-                                                            class="chat">
-                                                        <svg class="mr-10">
-                                                            <use xlink:href="{{ asset('images/sprite.svg#chat') }}"></use>
-                                                        </svg>
-                                                        <span>Написать</span>
-                                                    </button>
-                                                    @endif
-                                                @endif
+                                                <button type="button"
+                                                        class="chat"
+                                                        data-fancybox
+                                                        data-src="#send2"
+                                                        data-vacancy="0"
+                                                        data-uid="{{ Auth()->user()->id }}"
+                                                        data-tuid="{{ $it->users->id }}"
+                                                        data-options='{"touch":false,"autoFocus":false}'>
+                                                    <svg class="mr-10">
+                                                        <use xlink:href="{{ asset('images/sprite.svg#chat') }}"></use>
+                                                    </svg>
+                                                    <span>Написать</span>
+                                                </button>
 
                                                 <a href="{{ route('resume_profile', ['worker' => $it->id]) }}" class="button">Подробнее</a>
                                             </div>
                                         </div>
-
-
                                         <div class="cvs__item-text">
                                             <div class="cvs__item-text-row">
                                                 <div class="flex" style="align-items: start;">

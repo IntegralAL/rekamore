@@ -101,8 +101,12 @@ class UsersController extends Controller
     }
 
     public function edit_bd(User $user) {
-        $list_job_titles = Job_title::query()->active()->where('is_bd', '=' , '2')->
-                            orderByDesc('sort')->orderBy('name', 'asc')->get();
+        $list_job_titles = Job_title::query()
+            ->active()
+            ->where('is_bd', '=' , '2')
+            ->orderByDesc('sort')
+            ->orderBy('name', 'asc')
+            ->get();
         return view('admin.users.edit', compact('user', 'list_job_titles'));
     }
 

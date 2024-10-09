@@ -12,7 +12,14 @@
                 <input type="hidden" id="response_vacancy" name="_vacancy" class="input" placeholder="vacancy" value="">
             </div>
             <div class="modal__form-item">
-                <textarea id="comment_text" class="textarea" name="text" placeholder="Комментарий" required value=""></textarea>
+                <textarea
+                    id="comment_text"
+                    class="textarea"
+                    name="text"
+                    placeholder="Пожалуйста напишите в комментарии вашу должность, номер телефона и дату готовности к посадке."
+                    required
+                    value="">
+                </textarea>
                 <label for="comment_text">Не заполнено поле</label>
             </div>
             <div class="modal__form-item">

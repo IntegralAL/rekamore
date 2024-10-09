@@ -46,7 +46,7 @@
                 <label for="title">Не заполнено поле</label>
             </div>
             <div class="modal__form-item send_text_div">
-                <textarea id="i2" class="textarea" id="send_text" name="send_text" placeholder="Напишите текст с предложением  о работе" required></textarea>
+                <textarea id="i2" class="textarea" id="send_text" name="send_text" placeholder="Укажите по какому поводу вы пишите работодателю, уточните название вакансии или прикрепите ссылку на вакансию, дайте как можно больше информации.&#10;&#10;ВАЖНО не стоит писать работодателю короткий текст цитирую «Какая зарплата?, работодатель не поймет о чем речь, опишите вопрос максимально подробно»." required></textarea>
                 <label for="i2">Не заполнено поле</label>
             </div>
             <div class="modal__form-item">

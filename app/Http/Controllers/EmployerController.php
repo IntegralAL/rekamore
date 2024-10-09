@@ -158,23 +158,28 @@ class EmployerController extends Controller
 
     // Форма добавления вакансий
     public function cabinet_vacancie() {
-        $id = Auth()->user()->id;
+        /** @var User_Model $user */
+        $user = Auth()->user();
 
-        if (Auth()->user()->is_public) {
+        if ($user->is_public) {
             $categories = Category::query()->active()->get();
-            $jobs = Job_title::query()->orderByDesc('sort')->OrderBy('name')->
-                    where('is_remove', '=', '0')->
-                    where('is_bd', '=', '0')->
-                    get();
-            $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
-            WhereHas('users',
-                function (Builder $query) use ($id) {
-                    $query->Where('id', $id);
-                })->get();
+
+            $jobs = Job_title::query()
+                ->orderByDesc('sort')
+                ->OrderBy('name')
+                ->where('is_remove', '=', '0')
+                ->where('is_bd', '=', '0')
+                ->get();
+
+            $Employer = Employer::query()
+                ->with(['users', 'ads', 'flots'])
+                ->whereHas('users', fn (Builder $query) => $query->where('id', $user->id))
+                ->get();
+
             return view('employers.add_vacancy', compact('Employer', 'jobs', 'categories'));
-        } else {
-            return redirect()->route('employer.cabinet_vacancie_danger');
         }
+
+        return redirect()->route('employer.cabinet_vacancie_danger');
     }
 
     // Форма предупреждения об оплате
@@ -187,18 +192,8 @@ class EmployerController extends Controller
         $params_emp = $request->all();
 
         $params_job["job_title_id"] = $params_emp['job_title_id'];
-        //$params_job["min_salary"] = $params_emp['min_salary'];
-        //$params_job["max_salary"] = $params_emp['max_salary'];
-        //$params_job["region"] = $params_emp['region'];
-        //$params_job["power"] = $params_emp['power'];
-        //$params_job["sytki"] = $params_emp['sytki'];
-        //$params_job["start"] = $params_emp['start'];
-        //$params_job["flot"] = $params_emp['flot'];
-        //$params_job["description"] = $params_emp['description'];
 
         $ad_jobs = Ad_employer::create($params_emp);
-        //$params_job['ad_employer_id'] = $ad_jobs->id;
-        //Ad_jobs::create($params_job);
         $ad_jobs->jobs()->sync($request->get('job_title_id'));
 
         return redirect()->route('employer.vacancy_list');
@@ -208,7 +203,6 @@ class EmployerController extends Controller
     public function vacancy_list(Request $request) {
         $id = Auth()->user()->id;
 
-        //dd($request->all());
         $Employer = Employer::query()->where('user_id', $id)->first();
         $vacancy_list = Ad_employer::query()
             ->with('jobs')
@@ -226,9 +220,14 @@ class EmployerController extends Controller
         if ($request->get('sort')) {
             $sort = $request->get('sort');
             switch ($sort) {
-                case 'nopublic': $vacancy_list->where('active_is', '=', 0);break;
-                case 'public':$vacancy_list->where('active_is', '=', 1);break;
-                default: $vacancy_list = $vacancy_list->orderByDesc('id'); break;
+                case 'nopublic': $vacancy_list->orderByDesc('updated_at')
+                    ->where('active_is', 0);
+                    break;
+                case 'public': $vacancy_list->orderByDesc('updated_at')
+                    ->where('active_is',1);
+                    break;
+                default: $vacancy_list->orderByDesc('updated_at');
+                    break;
             }
         } else {
             $vacancy_list = $vacancy_list->orderByDesc('updated_at')->orderBy('id');
@@ -236,7 +235,6 @@ class EmployerController extends Controller
 
         $vacancy_list = $vacancy_list->paginate(10);
 
-        //ajax
         if ($request->ajax()) {
             return view('employers.ajax.list_vacancy', compact('vacancy_list', 'Employer'));
         } else {
@@ -570,7 +568,7 @@ class EmployerController extends Controller
         // Данные
         $users = $users->Baseuser()->
                         orderByDesc(Worker::select('created_at')->whereColumn('workers.user_id', 'users.id'));
-        $count_users = $users;
+        $count_users = $users->count();
         $users = $users->paginate(10);
 
         $export_options = DbExportColumns::toArray();
@@ -759,7 +757,7 @@ class EmployerController extends Controller
             file_store_path: "worker/$id"
         );
 
-        return redirect()->route('worker.dialog', ['chat' => $message->chat_id_to]);
+        return redirect()->route('employer.dialog', ['chat' => $message->chat_id_to]);
     }
 
     // Восстановление пароля

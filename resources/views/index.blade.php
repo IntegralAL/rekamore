@@ -5,7 +5,6 @@
 @endsection
 
 @section('content')
-    @include('messages_error')
 <section class="work">
     <div class="container">
         <img src="{{ asset('images/1.png') }}" alt="" class="work__pic">
