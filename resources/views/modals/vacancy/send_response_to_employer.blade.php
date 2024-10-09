@@ -14,7 +14,7 @@
     </div>
 </div>
 <script>
-    $('#close-button').click(function(){
+    $('#close-button').click(function() {
         $.fancybox.close();
         $.fancybox.close();
         $.fancybox.close();

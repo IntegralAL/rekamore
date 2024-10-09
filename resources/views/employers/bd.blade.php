@@ -136,7 +136,7 @@
                             </div>
                             <span>
                                     Пользователей найдено:
-                                    <b>{{ $count_users->count() }}</b>
+                                    <b>{{ $users->count() }}</b>
                             </span>
                         </div>
                         <div class="table table_spoiler">

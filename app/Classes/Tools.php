@@ -28,31 +28,42 @@ class Tools
     public static function getWorkerProfilePercent(Worker $Worker): int
     {
         $persent = 0;
+        $workerFields = [
+            'telephone',
+            'email',
+            'old_year',
+            'salary_expectations',
+            'experience',
+            'english_level',
+            'ready_boart_date',
+            'boart_type_preference',
+            'visa_available',
+            'confirmation_work_for_vvp',
+            'military_id_available',
+            'city',
+            'telephone2',
+        ];
 
-        if((!empty($Worker->users->surname)) &&
-            (!empty($Worker->users->name_man)) &&
-            (!empty($Worker->telephone)) &&
-            (!empty($Worker->email))
-        ) {
-            $persent += 10;
+        $workerUserFields = [
+            'surname',
+            'name_man',
+            'surname2',
+        ];
+
+        foreach ($workerFields as $fieldName) {
+            if (!empty($Worker->$fieldName)) {
+                $persent += 2.8;
+            }
         }
 
-        if (
-            (!empty($Worker->users->surname2)) &&
-            (!empty($Worker->old_year)) &&
-            ($Worker->job_titles->count() > 0) &&
-            (!empty($Worker->salary_expectations)) &&
-            (!empty($Worker->experience)) &&
-            (!empty($Worker->english_level)) &&
-            (!empty($Worker->ready_boart_date)) &&
-            (!empty($Worker->boart_type_preference)) &&
-            (!empty($Worker->visa_available)) &&
-            (!empty($Worker->confirmation_work_for_vvp)) &&
-            (!empty($Worker->military_id_available)) &&
-            (!empty($Worker->city)) &&
-            (!empty($Worker->telephone2))
-        ) {
-            $persent += 40;
+        foreach ($workerUserFields as $fieldName) {
+            if (!empty($Worker->user->$fieldName)) {
+                $persent += 2.8;
+            }
+        }
+
+        if ($Worker->job_titles->count() > 0) {
+            $persent += 2.8;
         }
 
         if ($Worker->sertificate->count() > 0) {

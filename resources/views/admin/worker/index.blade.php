@@ -82,6 +82,9 @@
                 </thead>
                 <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
                 @foreach($users as $user)
+                    @if (!isset($user->workers[0]))
+                        @continue(1)
+                    @endif
                     <tr class="text-gray-700 dark:text-gray-400">
                         <td class="px-4 py-3 text-xs">
                             {{$user->id}}
@@ -136,22 +139,11 @@
                         </td>
 
                         <td class="px-4 py-3 text-xs">
-                            @if (isset($user->workers[0]->persent_anketa))
-                                @if ($user->workers[0]->persent_anketa > 40)
-                                    <span class="px-2 py-1 font-semibold leading-tight text-green-700 bg-green-100 rounded-full dark:bg-green-700 dark:text-green-100">
-                                    {{$user->workers[0]->persent_anketa}}%
-                                    </span>
-                                @else
-                                    <span class="px-2 py-1 font-semibold leading-tight text-orange-700 bg-orange-100 rounded-full dark:text-white dark:bg-orange-600">
-                                    {{ \App\Classes\Tools::getWorkerProfilePercent($user->workers[0]) }}%
-                                </span>
-                                @endif
-                            @else
-                                <span class="px-2 py-1 font-semibold leading-tight text-orange-700 bg-orange-100 rounded-full dark:text-white dark:bg-orange-600">
-                                    0%
-                                </span>
-                            @endif
+                            <span class="px-2 py-1 font-semibold leading-tight text-orange-700 bg-orange-100 rounded-full @if(($persent = \App\Classes\Tools::getWorkerProfilePercent($user->workers[0])) > 50) dark:bg-green-700 dark:text-green-100 @else dark:text-white dark:bg-orange-600 @endif">
+                                {{ $persent }}%
+                            </span>
                         </td>
+
                         <td class="px-4 py-3 text-xs">
                           @if (isset($user->jobtitles[0]->name))
                             {{ $user->jobtitles[0]->name }}
@@ -163,18 +155,11 @@
                             {{ date('d.m.Y h:i:s', strtotime($user->created_at)) }}
                         </td>
                         <td class="px-4 py-3 text-xs">
-                            <!--if ($user->id > 1)-->
-                                @if (isset($user->workers[0]->id))
-                                <a href="{{ route('admin.worker-profile-edit', ['worker' => $user->workers[0]->id]) }}">Изменить</a>
+                            @if (isset($user->workers[0]->id))
+                            <a href="{{ route('admin.worker-profile-edit', ['worker' => $user->workers[0]->id]) }}">Изменить</a>
 
-                                @endif
-                            <!--endif-->
-                        </td>
-                        <!--<td class="px-4 py-3 text-sm">
-                            @if ($user->id > 1)
-                                <input type="checkbox" class="checkban" value="{{$user->id}}" name="ban_{{$user->id}}" {{ ($user->is_ban) ? "checked" : "" }}/>
                             @endif
-                        </td>-->
+                        </td>
                     </tr>
                 @endforeach
                 </tbody>

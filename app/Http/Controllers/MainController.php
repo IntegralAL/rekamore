@@ -124,12 +124,12 @@ class MainController extends Controller
                     ->where('user_id', Auth::user()->id)
                     ->delete();
 
-                return "Вот и результат удаления!";
-
+                return response()->json(['deleted' => true, 'id' => $request->get('code_record')]);
             } else {
                 $params = $request->all();
                 $params['user_id'] = Auth::user()->id;
                 Like_worker::create($params);
+                return response()->json(['deleted' => false, 'id' => $request->get('code_record')]);
             }
         }
     }
