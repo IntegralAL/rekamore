@@ -5,7 +5,6 @@
         $(document).on('change', '#sort_ajax', function() {
             var this_ = $(this);
             var val_ = this_.val();
-            console.log('sort items '+val_);
 
             $.ajax({
                 type: "GET",
@@ -30,8 +29,6 @@
                 url: "{{ route('shipping_companies') }}",
                 data: "sort="+val_+"&block=2",
                 success: function (data) {
-                    console.log('Выбор сортировки2');
-                    console.log(data);
                     history.pushState({}, '', "{{ route('shipping_companies') }}?sort="+val_+"@if (isset($_GET['page']))&page={{ $_GET['page'] }}@endif");
                     $('#block_2').html(data);
                 },
@@ -49,7 +46,6 @@
             var sel = $('#select2-sort_ajax-container');
             var key = getUrlParameter('sort');
             if (key !=='') {
-                console.log(key);
                 switch (key) {
                     case "default": sel.html('Сортировка (по умолчанию)'); break;
                     case "name_up": sel.html('По имени (возрастание)'); break;
@@ -61,23 +57,6 @@
             }
         });
 
-        //end
-        $(document).on('click', '.js_send_it_button', function() {
-            var this_ = $(this);
-            var code_user_id = this_.attr('data-uid');
-            var code_to_user_id = this_.attr('data-tuid');
-            var code_vacancy = this_.attr('data-vacancy');
-            var user_id = $('#send_user_id');
-            var to_user_id = $('#send_to_user_id');
-            var vacancy = $('#send_vacancy');
-
-            console.log('Клик на кнопки...');
-
-            user_id.val(code_user_id);
-            to_user_id.val(code_to_user_id);
-            vacancy.val(code_vacancy);
-        });
-
         $("#list_button").on('click', function () {
             $('#flot').removeClass('active');
             $('#flot_list').removeClass('showed');
@@ -86,6 +65,7 @@
         })
     </script>
     @include('js.favorite-vacancy-45')
+    @include('js.vacancy-response')
 @endsection
 
 @section('content')
@@ -113,7 +93,6 @@
                 @endif
 
                 <h1 class="thing__title">{{ $company[0]->name_company }}</h1>
-                <!--<p class="thing__text"> $company[0]->text !!}</p>-->
                 <div class="thing__buttons">
                     <a href="#vacancy" id="list_button">
                         <button  type="button" class="button">
@@ -123,16 +102,28 @@
                             {{ $company[0]->ads->count() }} вакансии
                         </button>
                     </a>
-                    @if ($user_id == 0)
-                        <a data-fancybox data-src="#question" data-options='{"touch":false,"autoFocus":false}' class="js_send_it_button button">
+                    @guest
+                        <a
+                            data-fancybox
+                            data-src="#question"
+                            data-options='{"touch":false,"autoFocus":false}'
+                            class="button">
                             Написать сообщение
                         </a>
                     @else
-                    <button type="button" data-fancybox data-src="#send" data-vacancy="0"  data-uid="{{ $user_id }}" data-tuid="{{ $company[0]->users->id }}"  data-options='{"touch":false,"autoFocus":false}'
-                            class="button js_send_it_button">
-                        Написать сообщение
-                    </button>
-                    @endif
+                        @if (App\Classes\StatusUser::Status() == 1)
+                            <a
+                                data-fancybox
+                                data-src="#send3"
+                                data-vacancy="0"
+                                data-uid="{{ $user_id }}"
+                                data-tuid="{{ $company[0]->users->id }}"
+                                data-options='{"touch":false,"autoFocus":false}'
+                                class="button">
+                                Написать сообщение
+                            </a>
+                        @endif
+                    @endguest
                 </div>
             </div>
         </div>
@@ -250,13 +241,17 @@
                                             </div>
                                             @endif
                                             <div class="main__employer-page-two-item-buttons">
-
-                                                    <button type="button" data-fancybox data-src="#send" data-vacancy="{{ $job->id }}" data-uid="{{ $user_id }}" data-tuid="{{ $company[0]->users->id }}"  data-options='{"touch":false,"autoFocus":false}'
-                                                            class="button main__employer-page-two-item-button js_send_it_button">Оставить
-                                                        отклик...</button>
-
-                                            <!--<a href="#"
-                                                   class="button button_light main__employer-page-two-item-button">Подробнее</a>-->
+                                                <button type="button"
+                                                    data-fancybox
+                                                    data-src="#send3"
+                                                    data-vacancy="{{ $job->id }}"
+                                                    data-uid="{{ $user_id }}"
+                                                    data-tuid="{{ $company[0]->users->id }}"
+                                                    data-options='{"touch":false,"autoFocus":false}'
+                                                    class="button main__employer-page-two-item-button js_send_it_button"
+                                                >
+                                                    Оставить отклик
+                                                </button>
                                             </div>
                                             <div class="main__employer-page-two-item-bottom">
                                                 <div class="main__employer-page-two-item-bottom-date">{{ date('d.m.Y H:i:s', strtotime($job->updated_at)) }}</div>

@@ -51,13 +51,13 @@ class Tools
         ];
 
         foreach ($workerFields as $fieldName) {
-            if (!empty($Worker->$fieldName)) {
+            if (!empty($Worker->$fieldName) && $Worker->$fieldName !== 'Не указано') {
                 $persent += 2.8;
             }
         }
 
         foreach ($workerUserFields as $fieldName) {
-            if (!empty($Worker->user->$fieldName)) {
+            if (!empty($Worker->users->$fieldName)) {
                 $persent += 2.8;
             }
         }
