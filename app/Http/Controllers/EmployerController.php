@@ -566,8 +566,10 @@ class EmployerController extends Controller
         }
 
         // Данные
-        $users = $users->Baseuser()->
-                        orderByDesc(Worker::select('created_at')->whereColumn('workers.user_id', 'users.id'));
+        $users = $users
+            ->Baseuser()
+            ->orderByDesc(Worker::select('created_at')
+            ->whereColumn('workers.user_id', 'users.id'));
         $count_users = $users->count();
         $users = $users->paginate(10);
 

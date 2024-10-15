@@ -16,6 +16,7 @@
                     id="comment"
                     data-fancybox
                     data-src="#add_comment"
+                    data-auto-focus="false"
                     class="button main__employer-page-two-item-button">Да</button>
             <button type="button"
                     data-fancybox

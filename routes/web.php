@@ -105,16 +105,6 @@ Auth::routes(['verify' => true]);
 //Личный кабинет пользователя
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 
-/*
-Route::post('resend/verification-email', function (\Illuminate\Http\Request $request) {
-    $user = User::where('email',$request->input('email'))->first();
-
-    $user->sendEmailVerificationNotification();
-
-    return 'your response';
-})->middleware('throttle:6,1')->name('verification.resend');
-*/
-
 // Авторизация, регистрация в админку
 Route::group([
     'as' => 'admin.', // имя маршрута, например auth.index

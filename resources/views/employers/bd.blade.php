@@ -136,7 +136,7 @@
                             </div>
                             <span>
                                     Пользователей найдено:
-                                    <b>{{ $users->count() }}</b>
+                                    <b>{{ $count_users }}</b>
                             </span>
                         </div>
                         <div class="table table_spoiler">
@@ -167,12 +167,7 @@
 
                                 <td>
                                 @if($it->workers[0]->positions_work)
-                                    @foreach($it->workers[0]->jobs as $job)
-                                        {{ $job->name }}
-                                        @if(!$loop->last)
-                                            <br>
-                                        @endif
-                                    @endforeach
+                                        {{ $it->workers[0]->jobs->first()->name }}
                                 @endif
                                 </td>
 

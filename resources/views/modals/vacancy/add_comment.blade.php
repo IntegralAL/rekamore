@@ -1,3 +1,8 @@
+<script>
+    $('[data-fancybox]').fancybox({
+        autoFocus: false
+    });
+</script>
 <div id="add_comment" class="modal">
     <div class="modal__body">
         <div class="modal__title">Комментарий для работодателя</div>
@@ -18,8 +23,7 @@
                     name="text"
                     placeholder="Пожалуйста напишите в комментарии вашу должность, номер телефона и дату готовности к посадке."
                     required
-                    value="">
-                </textarea>
+                    value=""></textarea>
                 <label for="comment_text">Не заполнено поле</label>
             </div>
             <div class="modal__form-item">

@@ -3,8 +3,6 @@
         var val = $(this).val();
         var send_title = $('#send_title');
         var send_title_val = send_title.val();
-
-        console.log('Click  form.');
     });
 
     $(document).on('change', '#btn_send_file', function() {
@@ -13,7 +11,6 @@
           var send_name_val = send_name.val();
           var send_name_file = $('#send_name_file');
 
-          console.log(send_name_val);
           send_name_file.html(send_name_val);
 
     });
@@ -30,20 +27,6 @@
                 <input type="text" id="send_to_user_id" name="send_to_user_id" class="input" placeholder="to_user_id" value="">
                 Вакансия:
                 <input type="text" id="send_vacancy" name="send_vacancy" class="input" placeholder="vacancy" value="">
-            </div>
-            <div class="modal__form-item send_title_div error_">
-                <input id="send_title" name="send_title" type="text" class="input" placeholder="Тема" required>
-                <label for="title">Не заполнено поле</label>
-            </div>
-            <div class="modal__form-item send_title_div error_">
-                <select class="js-select2" name="send_job_title_id" id="send_job_title_id">
-                    @if ($jobs->count())
-                        @foreach($jobs as $j)
-                            <option value="{{ $j->id }}">{{ $j->name }} ({{ $j->id }})</option>
-                        @endforeach
-                    @endif
-                </select>
-                <label for="title">Не заполнено поле</label>
             </div>
             <div class="modal__form-item send_text_div">
                 <textarea id="i2" class="textarea" id="send_text" name="send_text" placeholder="Укажите по какому поводу вы пишите работодателю, уточните название вакансии или прикрепите ссылку на вакансию, дайте как можно больше информации.&#10;&#10;ВАЖНО не стоит писать работодателю короткий текст цитирую «Какая зарплата?, работодатель не поймет о чем речь, опишите вопрос максимально подробно»." required></textarea>
