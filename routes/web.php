@@ -640,6 +640,9 @@ Route::group([
     // 6 страница - Избранный
     Route::get('cabinet/favorites', [EmployerController::class, 'favorites'])->name('favorites');
 
+    Route::get('cabinet/autolift', [EmployerController::class, 'vacancyAutoLiftForm'])->name('autolift');
+    Route::post('cabinet/autolift/save', [EmployerController::class, 'vacancyAutoLiftSave'])->name('autolift_save');
+
     //7 страница - База данных
     Route::get('cabinet/bd', [EmployerController::class, 'bd'])->name('bd');
 
@@ -652,6 +655,9 @@ Route::group([
 
     // 10 страница FAQ  вопрос
     Route::get('cabinet/faq', [FaqController::class, 'showListForUser'])->name('faq');
+
+    Route::get('cabinet/autoresponder', [EmployerController::class, 'autoresponder'])->name('autoresponder');
+    Route::get('cabinet/autoresponder_save', [EmployerController::class, 'autoresponderSave'])->name('autoresponder_save');
 
     // 11 страница - Настройка уведомлений
     Route::get('cabinet/subscribe', [EmployerController::class, 'subscribe'])->name('subscribe');

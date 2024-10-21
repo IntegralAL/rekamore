@@ -69,6 +69,14 @@
                     </i>
                     <span>Избранные кандидаты</span>
                 </a>
+                <a href="{{ route('employer.autolift') }}" class="cabinet__menu-item @if ($item==15    ) active @endif">
+                    <i>
+                        <svg>
+                            <use xlink:href="{{ asset('images/sprite.svg#refresh') }}"></use>
+                        </svg>
+                    </i>
+                    <span>Автоподнятие вакансий</span>
+                </a>
                 @if ((!Auth()->user()->is_worker) && (Auth()->user()->is_lookin))
                 <a href="{{ route('employer.bd') }}" class="cabinet__menu-item @if ($item==7) active @endif">
                     <i>
@@ -94,6 +102,14 @@
                         </svg>
                     </i>
                     <span>Рассылка сообщений</span>
+                </a>
+                <a href="{{ route('employer.autoresponder') }}" class="cabinet__menu-item @if ($item==16) active @endif">
+                    <i>
+                        <svg>
+                            <use xlink:href="{{ asset('images/sprite.svg#answering') }}"></use>
+                        </svg>
+                    </i>
+                    <span>Автоответчик</span>
                 </a>
                 <a href="{{ route('employer.faq') }}" class="cabinet__menu-item @if ($item==10) active @endif">
                     <i>

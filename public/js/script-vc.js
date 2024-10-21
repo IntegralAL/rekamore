@@ -102,6 +102,23 @@ let scripts = function () {
             });
         });
     }
+    const fullPicker = document.querySelectorAll(".js-picker");
+    if (fullPicker.length) {
+        fullPicker.forEach(picker => {
+            new Picker(picker, {
+                controls: true,
+                format: 'HH:mm',
+                headers: true,
+                text: {
+                    title: 'Выберите первое время обновления',
+                    cancel: 'Отменить',
+                    confirm: 'Сохранить',
+                    hour: 'Часы',
+                    minute: 'Минуты',
+                },
+            });
+        });
+    }
 
 };
 
