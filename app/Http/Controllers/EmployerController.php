@@ -26,6 +26,7 @@ use App\Models\MessagesRequests;
 use Carbon\Carbon;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -35,6 +36,8 @@ use Illuminate\Support\Facades\Storage;
 use App\Models\User as User_Model;
 use Illuminate\Support\Facades\Validator;
 use App\Enums\DbExportColumns;
+use Illuminate\View\View;
+use JsonException;
 use Throwable;
 
 class EmployerController extends Controller
@@ -776,5 +779,69 @@ class EmployerController extends Controller
             where('position_id', $id)->
             get();
         return view('favorite_people', compact('favorite_people'));
+    }
+
+    /**
+     * @throws JsonException
+     */
+    public function vacancyAutoLiftForm(): View
+    {
+        $employer = Auth::user()->employers[0];
+        $vacancies = $employer
+            ->ads()
+            ->where('is_remove', 0)
+            ->where('active_is', 1)
+            ->get();
+
+        $options = $employer->autolift_options;
+
+        return view('employers.vacancy_autolift', compact('vacancies', 'options'));
+    }
+
+    /**
+     * @throws JsonException
+     */
+    public function vacancyAutoLiftSave(Request $request)
+    {
+        $employer = Auth::user()->employers[0];
+
+        $employer->autolift_options = [
+            'times_per_day' => $request->get('times_per_day'),
+            'days_repeat' => $request->get('days_repeat'),
+            'time_send_first' => $request->get('time_send_first'),
+            'time_send_second' => $request->get('time_send_second'),
+            'time_send_third' => $request->get('time_send_third'),
+            'time_send_tg' => $request->get('time_send_tg'),
+        ];
+
+        $employer->save();
+
+        foreach ($request->get('vacancies') as $vacancy) {
+            Ad_employer::query()
+                ->where('id', $vacancy['id'])
+                ->update([
+                    'autolift_site' => $vacancy['autolift_site'],
+                    'autosend_tg' => $vacancy['autosend_tg'],
+                ]);
+        }
+
+        return response(['success' => true]);
+    }
+
+    public function autoresponder()
+    {
+        $employer = Auth::user()->employers[0];
+        return view('employers.autoresponder', compact('employer'));
+    }
+
+    public function autoresponderSave(Request $request): RedirectResponse
+    {
+        /** @var Employer $employer */
+        $employer = Auth::user()->employers[0];
+        $employer->autoresponder = $request->get('autoresponder', false) === 'on';
+        $employer->autoresponder_message = $request->get('autoresponder_message');
+        $employer->save();
+
+        return redirect(route('employer.autoresponder'));
     }
 }

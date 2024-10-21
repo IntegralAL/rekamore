@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use JsonException;
@@ -71,7 +72,8 @@ class User extends Authenticatable
     * Связь Пользователей системы с работодателями
      * users - employers
     */
-    public function employers() {
+    public function employers(): HasMany
+    {
         return $this->hasMany(Employer::class, 'user_id');
     }
 

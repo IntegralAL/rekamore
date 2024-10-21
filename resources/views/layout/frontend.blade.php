@@ -9,9 +9,9 @@
     <script src="{{ asset('js/jquery.js') }}"></script>
     <script src="{{ asset('js/jquery-ui.js') }}"></script>
     <script src="{{ asset('js/func.js') }}"></script>
+    <link rel="stylesheet" href="{{ asset('css/picker.min.css') }}">
     <link rel="stylesheet" href="{{ asset('js/chosen/chosen.min.css') }}">
     <script src="{{ asset('js/chosen/chosen.jquery.min.js') }}"></script>
-    <!--<script type="text/javascript" src=" asset('js/jquery.cookie.js') }}"></script>-->
     <link rel="stylesheet" href="{{ asset('css/telegram.css') }}">
     <link rel="stylesheet" href="{{ asset('css/star-rating.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/style_may2024.css') }}">
@@ -106,12 +106,10 @@
                                 <a data-fancybox data-src="#reg" data-options='{"touch":false,"autoFocus":false}'>Регистрация</a>
                             @endif
                             <a href="{{ route('vacancies') }}">Вакансии</a>
-                            <!--<a href=" route('page', ['pages' => "Usloviya-razmescheniya"]) }}">Условия размещения</a>-->
                             <a href="{{ route('education') }}">Образование</a>
                             <a href="{{ route('news') }}">Новости</a>
                             <a href="{{ $companies[0]->telegram }}">Телеграм</a>
                             <a href="{{ $companies[0]->vkontact }}">ВКонтакте</a>
-                            <!--<a href=" route('contacts') }}">Контакты</a>-->
                             <a href="{{ route('page', ['pages' => "Publichnaya-oferta-soiskatelyam"]) }}">Публичная
                                 оферта</a>
                         </div>
@@ -127,12 +125,8 @@
                             @if (\Illuminate\Support\Facades\Auth::user() === null)
                                 <a data-fancybox data-src="#reg" data-options='{"touch":false,"autoFocus":false}'>Регистрация</a>
                             @endif
-                            <!--<a href=" route('register') }}">Регистрация</a>-->
                             <a href="{{ route('bd_resume') }}">База резюме</a>
                             <a href="{{ route('page', ['pages' => "Usloviya-razmescheniya"]) }}">Условия размещения</a>
-                            <!--<a href=" route('page', ['pages' => "Stoimost-razmescheniya"]) }}">Стоимость размещения</a>-->
-                            <!--<a href=" route('page', ['pages' => "Instrukcii"]) }}">Инструкции</a>-->
-                            <!--<a href=" route('page', ['pages' => "Effektivnost-obyavleniya"]) }}">Эффективность объявления</a>-->
                             <a href="{{ $companies[0]->telegram }}">Телеграм</a>
                             <a href="{{ $companies[0]->vkontact }}">ВКонтакте</a>
                             <a href="{{ route('page', ['pages' => "Publichnaya-oferta-rabotodatelyam"]) }}">Публичная
@@ -192,10 +186,8 @@
                                 <a data-fancybox data-src="#reg" data-options='{"touch":false,"autoFocus":false}'>Регистрация</a>
                             @endif
                             <a href="{{ route('vacancies') }}">Вакансии</a>
-                            <!--<a href=" route('page', ['pages' => "Usloviya-razmescheniya"]) }}">Условия размещения</a>-->
                             <a href="{{ route('education') }}">Образование</a>
                             <a href="{{ route('news') }}">Новости</a>
-                            <!--<a href=" route('contacts') }}">Контакты</a>-->
                             <a href="{{ $companies[0]->telegram }}">Телеграм</a>
                             <a href="{{ $companies[0]->vkontact }}">ВКонтакте</a>
                             <a href="{{ route('page', ['pages' => "Publichnaya-oferta-soiskatelyam"]) }}">Публичная
@@ -208,12 +200,8 @@
                             @if (\Illuminate\Support\Facades\Auth::user() === null)
                                 <a data-fancybox data-src="#reg" data-options='{"touch":false,"autoFocus":false}'>Регистрация</a>
                             @endif
-                            <!--<a href=" route('register') }}">Регистрация</a>-->
                             <a href="{{ route('bd_resume') }}">База резюме</a>
                             <a href="{{ route('page', ['pages' => "Usloviya-razmescheniya"]) }}">Условия размещения</a>
-                            <!--<a href=" route('page', ['pages' => "Stoimost-razmescheniya"]) }}">Стоимость размещения</a>-->
-                            <!--<a href=" route('page', ['pages' => "Instrukcii"]) }}">Инструкции</a>-->
-                            <!--<a href=" route('page', ['pages' => "Effektivnost-obyavleniya"]) }}">Эффективность объявления</a>-->
                             <a href="{{ $companies[0]->telegram }}">Телеграм</a>
                             <a href="{{ $companies[0]->vkontact }}">ВКонтакте</a>
                             <a href="{{ route('page', ['pages' => "Publichnaya-oferta-rabotodatelyam"]) }}">Публичная
@@ -325,6 +313,7 @@
 <script src="{{ asset('js/swiper.js') }}"></script>
 <script src="{{ asset('js/script-vc.js') }}"></script>
 <script src="{{ asset('js/star-rating.min.js') }}"></script>
+<script src="{{ asset('js/picker.min.js') }}"></script>
 <script>
     var getUrlParameter = function getUrlParameter(sParam) {
         var sPageURL = decodeURIComponent(window.location.search.substring(1)),
