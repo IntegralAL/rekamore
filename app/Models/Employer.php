@@ -37,25 +37,7 @@ class Employer extends Model
         'telephone_2',
         'autoresponder',
         'autoresponder_message',
-        'autolift_options',
         ];
-
-    protected function  autoliftOptions(): Attribute
-    {
-        $template = [
-            'times_per_day' => null,
-            'days_repeat' => null,
-            'time_send_first' => null,
-            'time_send_second' => null,
-            'time_send_third' => null,
-            'time_send_tg' => null,
-        ];
-
-        return Attribute::make(
-            get: fn ($value) => $value === null ? $template : json_decode($value, true, 512, JSON_THROW_ON_ERROR),
-            set: fn ($value) => json_encode($value, JSON_THROW_ON_ERROR)
-        );
-    }
 
     /*
      * Связь таблицы users с таблицей employers
@@ -84,5 +66,10 @@ class Employer extends Model
 
     public function scopeActive($query) {
         return $query->where('is_remove', '=', '0');
+    }
+
+    public function autoliftOptions()
+    {
+        return $this->hasOne(EmployerAutoliftOption::class);
     }
 }

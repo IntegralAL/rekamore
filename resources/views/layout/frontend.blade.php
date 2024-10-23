@@ -303,6 +303,7 @@
     @include('modals.vacancy.send_response_no_comment')
     @include('modals.vacancy.send_response_to_employer')
     @include('modals.vacancy.tell_user_to_complete_profile')
+    @include('modals.send_worker')
 
 </div> <!-- END MODALS WRAPPER -->
 

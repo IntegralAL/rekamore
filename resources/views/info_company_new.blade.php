@@ -63,9 +63,19 @@
             $('#vacancy').addClass('active');
             $('#vacancy_list').addClass('showed');
         })
+
+        $(document).on('click', '#send_message_to_employer', function() {
+            var this_ = $(this);
+
+            console.log(this_.attr('data-uid'), this_.attr('data-tuid'), this_.attr('data-vacancy'))
+            $('#worker_user_id').val(this_.attr('data-uid'));
+            $('#worker_to_user_id').val(this_.attr('data-tuid'));
+            $('#worker_vacancy').val(this_.attr('data-vacancy'));
+        });
     </script>
+
     @include('js.favorite-vacancy-45')
-    @include('js.vacancy-response')
+
 @endsection
 
 @section('content')
@@ -113,6 +123,7 @@
                     @else
                         @if (App\Classes\StatusUser::Status() == 1)
                             <a
+                                id="send_message_to_employer"
                                 data-fancybox
                                 data-src="#send3"
                                 data-vacancy="0"

@@ -17,6 +17,7 @@ use App\Models\ad_response;
 use App\Models\Category;
 use App\Models\Chat;
 use App\Models\Employer;
+use App\Models\EmployerAutoliftOption;
 use App\Models\Flot;
 use App\Models\Job_title;
 use App\Models\Like_worker;
@@ -793,7 +794,7 @@ class EmployerController extends Controller
             ->where('active_is', 1)
             ->get();
 
-        $options = $employer->autolift_options;
+        $options = $employer->autoliftOptions ?? new EmployerAutoliftOption();
 
         return view('employers.vacancy_autolift', compact('vacancies', 'options'));
     }
@@ -805,23 +806,26 @@ class EmployerController extends Controller
     {
         $employer = Auth::user()->employers[0];
 
-        $employer->autolift_options = [
-            'times_per_day' => $request->get('times_per_day'),
-            'days_repeat' => $request->get('days_repeat'),
-            'time_send_first' => $request->get('time_send_first'),
-            'time_send_second' => $request->get('time_send_second'),
-            'time_send_third' => $request->get('time_send_third'),
-            'time_send_tg' => $request->get('time_send_tg'),
-        ];
-
-        $employer->save();
+        $employer->autoliftOptions()->updateOrCreate(
+            [
+                'employer_id' => $employer->id,
+            ],
+            [
+                'times_per_day' => $request->get('times_per_day'),
+                'days_repeat' => $request->get('days_repeat'),
+                'time_send_first' => $request->get('time_send_first'),
+                'time_send_second' => $request->get('time_send_second'),
+                'time_send_third' => $request->get('time_send_third'),
+                'time_send_tg' => $request->get('time_send_tg'),
+            ]
+        );
 
         foreach ($request->get('vacancies') as $vacancy) {
             Ad_employer::query()
                 ->where('id', $vacancy['id'])
                 ->update([
-                    'autolift_site' => $vacancy['autolift_site'],
-                    'autosend_tg' => $vacancy['autosend_tg'],
+                    'autolift_site' => $vacancy['autolift_site'] === 'true', //they're arriving as strings
+                    'autosend_tg' => $vacancy['autosend_tg'] === 'true',
                 ]);
         }
 

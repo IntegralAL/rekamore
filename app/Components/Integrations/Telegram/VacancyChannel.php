@@ -53,9 +53,7 @@ class VacancyChannel
     {
         $chatId = $this->getChatId();
 
-        $text = str_ireplace('<p>', '', $vacancy->text);
-        $text = str_ireplace('</p>', '', $text);
-        $text = str_ireplace('<br>', '', $text);
+        $text = $this->formatTextFotTelegram($vacancy->text);
 
         $this->botApi->sendMessage([
             'chat_id' => $chatId,
@@ -63,5 +61,26 @@ class VacancyChannel
             'disable_web_page_preview' => true,
             'parse_mode' => 'HTML'
         ]);
+    }
+
+    public function formatTextFotTelegram(string $text): string
+    {
+        $text = str_ireplace('<p>', '', $text);
+        $text = str_ireplace('</p>', '', $text);
+
+        $text = str_ireplace('<br>', '', $text);
+        $text = str_ireplace('<br />', '', $text);
+
+        $text = str_ireplace('<h3>', '<b>', $text);
+        $text = str_ireplace('</h3>', '</b>', $text);
+
+        $text = str_ireplace('<strong>', '<b>', $text);
+        $text = str_ireplace('</strong>', '</b>', $text);
+
+        $text = str_ireplace('<em>', '<i>', $text);
+        $text = str_ireplace('</em>', '</i>', $text);
+
+
+        return $text;
     }
 }
