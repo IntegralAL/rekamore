@@ -29,6 +29,7 @@ use Carbon\Carbon;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -114,17 +115,20 @@ class WorkerController extends Controller
             }
         }
 
-        $resumes->where(function (Builder $query) {
-            $query->whereNotNull('telephone')
-                ->whereNotNull('email')
-                ->whereNotNull('city')
-                ->whereNotNull('experience')
-                ->whereNotNull('old_year');
-            //fixme костыль, переделать
+        $resumes = $resumes->get()->filter(function ($worker) {
+            return Tools::getWorkerProfilePercent($worker) >= 50;
         });
 
         $res_count = $resumes->count();
-        $resumes = $resumes->paginate(4);
+
+        $currentPage = $_GET['page'] ?? 1;
+        $resumes = new LengthAwarePaginator(
+            items: $resumes->slice(4 * ($currentPage - 1), 4),
+            total: $res_count,
+            perPage: 4,
+        );
+        $resumes->setPath('bd-resume');
+
         if ($request->ajax()) {
             // Условия обставлены
             if ($request->has('block') && ($request->get('block') == 1)) {
@@ -965,8 +969,10 @@ class WorkerController extends Controller
             file_store_path: "worker/$id"
         );
 
-        return response([]);
-        //return redirect(route('list-vacancies').'/#response_sent');
+        if ($request->ajax()) {
+            return response([]);
+        }
+        return redirect()->back();
     }
 
 

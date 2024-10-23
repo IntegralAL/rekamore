@@ -20,12 +20,11 @@
                         <h2 class="title cabinet__title">Автоответчик</h2>
                         <div class="cabinet__inputs">
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth">
-                                <label class="label-toggle">
-                                    <div class="toggle">
-                                        <input name="autoresponder" type="checkbox" class="toggle__input" @if($employer->autoresponder) checked @endif>
-                                        <span class="toggle__icon"></span>
-                                    </div>
-                                    <div class="label-toggle__text">Включен</div>
+                                <label class="toggle">
+                                    <input name="autoresponder" type="checkbox" class="toggle__input" @if($employer->autoresponder) checked @endif>
+                                    <span class="toggle__icon"></span>
+                                    <span class="toggle__text">Деактивировано</span>
+                                    <span class="toggle__text">Активировано</span>
                                 </label>
                             </div>
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth">

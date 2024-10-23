@@ -16,7 +16,6 @@ return new class extends Migration
         Schema::table('employers', function (Blueprint $table) {
             $table->boolean('autoresponder')->default(false);
             $table->text('autoresponder_message')->nullable();
-            $table->jsonb('autolift_options')->nullable();
         });
     }
 
@@ -30,7 +29,6 @@ return new class extends Migration
         Schema::table('employers', function (Blueprint $table) {
             $table->dropColumn('autoresponder');
             $table->dropColumn('autoresponder_message');
-            $table->dropColumn('autolift_options');
         });
     }
 };

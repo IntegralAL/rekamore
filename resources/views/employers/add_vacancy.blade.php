@@ -63,7 +63,7 @@
                                                             @endforeach
                                                         @endif
                                                     @endif
-                                                    <option value="{{ $it->id }}" @if ($selected || $it->id == 160/* im so fucking sorry */) selected @endif>{{ $it->name }}</option>
+                                                    <option value="{{ $it->id }}" @if ($selected || $it->id == 160/* im so fucking sorry */) selected style="" @endif>{{ $it->name }}</option>
                                                 @endforeach
                                             @endif
                                         </select>

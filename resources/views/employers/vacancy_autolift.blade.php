@@ -28,7 +28,7 @@
                     'X-CSRF-TOKEN': '{{ csrf_token() }}'
                 },
                 success: function (result) {
-                    //todo пульнуть какуюнить модалку
+                    location.reload();
                 },
                 error: function (result) {
                     //todo пульнуть какуюнить модалку
@@ -56,12 +56,26 @@
                     <div class="cabinet__body-item">
                         <h2 class="title cabinet__title">Автоподнятие вакансий</h2>
                         <div class="cabinet__inputs">
+                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth">
+                                <?php
+                                    $createdAtClone = clone($options->created_at);
+                                    $diff = $createdAtClone->addDays($options->days_repeat)->diffInDays($options->created_at);
+                                ?>
+                                <label class="toggle">
+                                    <input type="checkbox" @if($options->is_enabled) checked @endif class="toggle__input js_autoraise_toggle">
+                                    <span class="toggle__icon"></span>
+                                    <span class="toggle__text">Деактивировано</span>
+                                    <span class="toggle__text">Активировано</span>
+                                </label>
+                                <p class="mod js_autoraise_prompt @if($options->is_enabled === 1) hidden @endif">Срок действия автоподнятия вакансии истек. Желаете его возобновить?</p>
+                                <p class="mod js_autoraise_prompt @if($options->is_enabled === 0) hidden @endif">Автоподнятие вакансии продолжит действовать в течение следующих дней: <span>{{$diff}}</span></p>
+                            </div>
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Сколько раз в день необходимо обновлять
                                     вакансии?</label>
                                 <div class="form-group__item">
                                     <div class="select">
-                                        <select name="times_per_day" class="js-select2">
+                                        <select name="times_per_day" class="js-select2 js_autoraise_select">
                                             <option @if($options['times_per_day'] === null) selected @endif disabled>Выберите вариант из списка</option>
                                             <option @if($options['times_per_day'] === 1) selected @endif value="1">1 раз</option>
                                             <option @if($options['times_per_day'] === 2) selected @endif value="2">2 раза</option>
@@ -82,7 +96,7 @@
                                     <input
                                         name="time_send_first"
                                         type="text"
-                                        class="input js-picker"
+                                        class="input js-picker input-picker"
                                         placeholder="Время"
                                         value="{{ $options['time_send_first'] }}"
                                     >
@@ -100,8 +114,10 @@
                                     <input
                                         name="time_send_second"
                                         type="text"
-                                        class="input js-picker"
-                                        placeholder="Время" value="{{ $options['time_send_second'] }}"
+                                        class="input js-picker input-picker"
+                                        placeholder="Время"
+                                        value="{{ $options['time_send_second'] }}"
+                                        @if($options['times_per_day'] < 2) disabled @endif
                                     >
                                 </div>
                             </label>
@@ -116,9 +132,10 @@
                                     <input
                                         name="time_send_third"
                                         type="text"
-                                        class="input js-picker"
+                                        class="input js-picker input-picker"
                                         placeholder="Время"
                                         value="{{ $options['time_send_third'] }}"
+                                        @if($options['times_per_day'] < 3) disabled @endif
                                     >
                                 </div>
                             </label>
@@ -147,11 +164,11 @@
                                             <option @if($options['days_repeat'] === null) selected @endif disabled>Выполнять это действие на протяжении</option>
                                             <option @if($options['days_repeat'] === 1) selected @endif value="1">1 день</option>
                                             <option @if($options['days_repeat'] === 3) selected @endif value="3">3 дня</option>
-                                            <option @if($options['days_repeat'] === 5) selected @endif value="5">5 дня</option>
-                                            <option @if($options['days_repeat'] === 7) selected @endif value="7">7 дня</option>
-                                            <option @if($options['days_repeat'] === 10) selected @endif value="10">10 дня</option>
-                                            <option @if($options['days_repeat'] === 15) selected @endif value="15">15 дня</option>
-                                            <option @if($options['days_repeat'] === 30) selected @endif value="30">30 дня</option>
+                                            <option @if($options['days_repeat'] === 5) selected @endif value="5">5 дней</option>
+                                            <option @if($options['days_repeat'] === 7) selected @endif value="7">7 дней</option>
+                                            <option @if($options['days_repeat'] === 10) selected @endif value="10">10 дней</option>
+                                            <option @if($options['days_repeat'] === 15) selected @endif value="15">15 дней</option>
+                                            <option @if($options['days_repeat'] === 30) selected @endif value="30">30 дней</option>
                                         </select>
                                     </div>
                                 </div>
