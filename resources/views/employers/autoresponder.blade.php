@@ -21,14 +21,16 @@
                         <div class="cabinet__inputs">
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth">
                                 <label class="toggle">
-                                    <input name="autoresponder" type="checkbox" class="toggle__input" @if($employer->autoresponder) checked @endif>
+                                    <input name="autoresponder" type="checkbox" class="toggle__input"
+                                           @if($user->autoresponder) checked @endif>
                                     <span class="toggle__icon"></span>
                                     <span class="toggle__text">Деактивировано</span>
                                     <span class="toggle__text">Активировано</span>
                                 </label>
                             </div>
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth">
-                                <p>В этом разделе вы сможете задать автоматический ответ на письма, поступающие в почтовый ящик.</p>
+                                <p>В этом разделе вы сможете задать автоматический ответ на письма, поступающие в
+                                    почтовый ящик.</p>
                             </div>
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Введите текст</label>
@@ -38,7 +40,7 @@
                                         class="textarea"
                                         placeholder="Ваше сообщение"
                                         required
-                                    >{{$employer->autoresponder_message}}</textarea>
+                                    >{{$user->autoresponder_message}}</textarea>
                                 </div>
                             </div>
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth">

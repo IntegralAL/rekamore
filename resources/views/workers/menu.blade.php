@@ -26,6 +26,22 @@
                     </i>
                     <span>Сообщения</span>
                 </a>
+                <a href="{{ route('worker.autolift') }}" class="cabinet__menu-item @if ($item==7) active @endif">
+                    <i>
+                        <svg>
+                            <use xlink:href="{{ asset('images/sprite.svg#refresh') }}"></use>
+                        </svg>
+                    </i>
+                    <span>Автоподнятие резюме</span>
+                </a>
+                <a href="{{ route('worker.autoresponder') }}" class="cabinet__menu-item @if ($item==6) active @endif">
+                    <i>
+                        <svg>
+                            <use xlink:href="{{ asset('images/sprite.svg#answering') }}"></use>
+                        </svg>
+                    </i>
+                    <span>Автоответчик</span>
+                </a>
                 <a href="{{ route('worker.colorado') }}" class="cabinet__menu-item @if ($item==3) active @endif">
                     <i>
                         <svg>

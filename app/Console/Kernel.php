@@ -11,6 +11,7 @@ class Kernel extends ConsoleKernel
     {
         $schedule->command('vacancy:delete_expired')->dailyAt('00:00');
         $schedule->command('vacancy:dispatch')->everyMinute();
+        $schedule->command('resume:dispatch')->everyMinute();
     }
 
     protected function commands()

@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\EmployerAutoliftOption;
+use App\Models\WorkerAutoliftOption;
 use Illuminate\Console\Command;
 
 class DeleteExpiredAutoliftOptions extends Command
@@ -14,6 +15,11 @@ class DeleteExpiredAutoliftOptions extends Command
     public function handle()
     {
         EmployerAutoliftOption::query()
+            ->whereRaw('`updated_at` < DATE_SUB(NOW(), INTERVAL `days_repeat` DAY)')
+            ->update([
+                'is_enabled' => false
+            ]);
+        WorkerAutoliftOption::query()
             ->whereRaw('`updated_at` < DATE_SUB(NOW(), INTERVAL `days_repeat` DAY)')
             ->update([
                 'is_enabled' => false

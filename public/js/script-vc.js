@@ -130,7 +130,6 @@ let scripts = function () {
             toggle.addEventListener('change', () => {
 
                 if (toggle.checked) {
-                    toggle.disabled = true;
                     prompts[0].classList.add('hidden');
                     prompts[1].classList.remove('hidden');
                 } else {

@@ -5,25 +5,24 @@ namespace App\Observers;
 use App\Models\Chat;
 use App\Models\Employer;
 use App\Models\Message;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class MessageObserver
 {
     public function created(Message $message): void
     {
-        /** @var Employer $employer */
-        $employer = Employer::query()
-            ->where('user_id',  $message->to_user_id)
-            ->first();
+        /** @var User $user */
+        $user = User::find($message->to_user_id);
 
-        if ($employer === null || !$employer->autoresponder) {
+        if ($user === null || !$user->autoresponder) {
             return;
         }
 
         $recentAutoresponderMessage = Message::query()
             ->where('user_id', $message->to_user_id)
             ->where('to_user_id', $message->user_id)
-            ->where('text', $employer->autoresponder_message)
+            ->where('text', $user->autoresponder_message)
             ->where('created_at', '>', now()->subDays(4))
             ->orderBy('id', 'desc')
             ->first();
@@ -37,7 +36,7 @@ class MessageObserver
             user_id: $message->to_user_id,
             to_user_id: $message->user_id,
             message_params: [
-                'text' => $employer->autoresponder_message,
+                'text' => $user->autoresponder_message,
                 'flag_new' => 1
             ]
         );

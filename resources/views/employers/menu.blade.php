@@ -69,7 +69,7 @@
                     </i>
                     <span>Избранные кандидаты</span>
                 </a>
-                <a href="{{ route('employer.autolift') }}" class="cabinet__menu-item @if ($item==15    ) active @endif">
+                <a href="{{ route('employer.autolift') }}" class="cabinet__menu-item @if ($item==15) active @endif">
                     <i>
                         <svg>
                             <use xlink:href="{{ asset('images/sprite.svg#refresh') }}"></use>

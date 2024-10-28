@@ -811,6 +811,7 @@ class EmployerController extends Controller
                 'employer_id' => $employer->id,
             ],
             [
+                'is_enabled' => $request->get('is_enabled'),
                 'times_per_day' => $request->get('times_per_day'),
                 'days_repeat' => $request->get('days_repeat'),
                 'time_send_first' => $request->get('time_send_first'),
@@ -834,17 +835,16 @@ class EmployerController extends Controller
 
     public function autoresponder()
     {
-        $employer = Auth::user()->employers[0];
-        return view('employers.autoresponder', compact('employer'));
+        $user = Auth::user();
+        return view('employers.autoresponder', compact('user'));
     }
 
     public function autoresponderSave(Request $request): RedirectResponse
     {
-        /** @var Employer $employer */
-        $employer = Auth::user()->employers[0];
-        $employer->autoresponder = $request->get('autoresponder', false) === 'on';
-        $employer->autoresponder_message = $request->get('autoresponder_message');
-        $employer->save();
+        $user = Auth::user();
+        $user->autoresponder = $request->get('autoresponder', false) === 'on';
+        $user->autoresponder_message = $request->get('autoresponder_message');
+        $user->save();
 
         return redirect(route('employer.autoresponder'));
     }

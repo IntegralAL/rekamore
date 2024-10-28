@@ -13,7 +13,7 @@ class DispatchVacancyLiftJobCommand extends Command
 
     public function handle()
     {
-        $now = now()->format('H:i');
+        $now = now()->timezone('Europe/Moscow')->format('H:i');
 
         $employers = EmployerAutoliftOption::query()
             ->where(function ($query) use ($now) {

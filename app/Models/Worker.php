@@ -136,4 +136,9 @@ class Worker extends Model
         $job_titles_ids = json_decode($this->attributes['positions_work'], true);
         return Job_title::whereIn('id', $job_titles_ids)->get();
     }
+
+    public function autoliftOptions()
+    {
+        return $this->hasOne(WorkerAutoliftOption::class);
+    }
 }

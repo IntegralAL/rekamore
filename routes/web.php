@@ -529,6 +529,12 @@ Route::group([
     Route::post('сообщение/', [WorkerController::class, 'new_message'])
         ->withoutMiddleware('is_worker')
         ->name('new_message');
+
+    Route::get('cabinet/autoresponder', [WorkerController::class, 'autoresponder'])->name('autoresponder');
+    Route::get('cabinet/autoresponder_save', [WorkerController::class, 'autoresponderSave'])->name('autoresponder_save');
+
+    Route::get('cabinet/autolift', [WorkerController::class, 'resumeAutoLiftForm'])->name('autolift');
+    Route::post('cabinet/autolift/save', [WorkerController::class, 'resumeAutoLiftSave'])->name('autolift_save');
 });
 
 // Личный кабинет работодателя
