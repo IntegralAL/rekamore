@@ -11,6 +11,8 @@ use App\Models\Ad_employer;
 use App\Models\ad_response;
 use App\Models\Chat;
 use App\Models\Dop_info;
+use App\Models\Employer;
+use App\Models\EmployerAutoliftOption;
 use App\Models\infobloks;
 use App\Models\Job_title;
 use App\Models\Like_vacancy;
@@ -24,10 +26,12 @@ use App\Models\Title_worker;
 use App\Models\User;
 use App\Models\User as User_Model;
 use App\Models\Worker;
+use App\Models\WorkerAutoliftOption;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
@@ -35,6 +39,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\View\View;
+use JsonException;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -282,7 +288,8 @@ class WorkerController extends Controller
 
         $jobIds = $request->input('job_title_list', []);
 
-        $users = DB::select(
+        /* //query for mysql ver 8.0 or higher
+          $users = DB::select(
             "select `job_titles`.`name`, `users`.`surname`, `users`.`name_man`, `users`.`surname2`, `users`.`email`, `users`.`telephone`
             from users
                 join workers on `users`.`id` = `workers`.`user_id`
@@ -294,6 +301,17 @@ class WorkerController extends Controller
                         workers.positions_work,
                         '$[*]' COLUMNS (id INT PATH '$')) pw
                     where pw.id = job_titles.id)
+                )". ((!empty($jobIds)) ? 'and job_titles.id in ('. implode(',', $jobIds).')' : '')
+        );*/
+
+        $users = DB::select(
+            "select `job_titles`.`name`, `users`.`surname`, `users`.`name_man`, `users`.`surname2`, `users`.`email`, `users`.`telephone`
+            from users
+                join workers on `users`.`id` = `workers`.`user_id`
+                join `job_titles`
+            where `users`.`is_bd` = 1
+                and (`workers`.`position_work` = `job_titles`.`id`
+                or `workers`.`positions_work`
                 )". ((!empty($jobIds)) ? 'and job_titles.id in ('. implode(',', $jobIds).')' : '')
         );
 
@@ -1052,6 +1070,60 @@ class WorkerController extends Controller
     public function delete_prev_company(PrevCompany $doc) {
         $doc->delete();
         return redirect()->route('worker.cabinet')->with('success', 'Вы успешно удалили запись!');
+    }
+
+    public function autoresponder()
+    {
+        $user = Auth::user();
+        return view('workers.autoresponder', compact('user'));
+    }
+
+    public function autoresponderSave(Request $request): RedirectResponse
+    {
+        /** @var Employer $employer */
+        $employer = Auth::user();
+        $employer->autoresponder = $request->get('autoresponder', false) === 'on';
+        $employer->autoresponder_message = $request->get('autoresponder_message');
+        $employer->save();
+
+        return redirect(route('worker.autoresponder'));
+    }
+    /**
+     * @throws JsonException
+     */
+    public function resumeAutoLiftForm(): View
+    {
+        $worker = Auth::user()->workers[0];
+
+        $options = $worker->autoliftOptions ?? new WorkerAutoliftOption();
+
+        return view('workers.resume_autolift', compact('worker', 'options'));
+    }
+
+    /**
+     * @throws JsonException
+     */
+    public function resumeAutoLiftSave(Request $request)
+    {
+        $worker = Auth::user()->workers[0];
+
+        $worker->autoliftOptions()->updateOrCreate(
+            [
+                'worker_id' => $worker->id,
+            ],
+            [
+                'is_enabled' => $request->get('is_enabled') === 'on',
+                'times_per_day' => $request->get('times_per_day'),
+                'days_repeat' => $request->get('days_repeat'),
+                'time_send_first' => $request->get('time_send_first'),
+                'time_send_second' => $request->get('time_send_second'),
+                'time_send_third' => $request->get('time_send_third'),
+                'time_send_tg' => $request->get('time_send_tg'),
+                'autolift_site' => $request->get('autolift_site') === 'on',
+            ]
+        );
+
+        return response()->json(['success' => true]);
     }
 }
 

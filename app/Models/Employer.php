@@ -35,8 +35,6 @@ class Employer extends Model
         'status_hidden',
         'email_2',
         'telephone_2',
-        'autoresponder',
-        'autoresponder_message',
         ];
 
     /*

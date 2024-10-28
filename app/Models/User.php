@@ -47,6 +47,8 @@ class User extends Authenticatable
         'is_manager',
         'subscribe_email',
         'subscribe',
+        'autoresponder',
+        'autoresponder_message',
     ];
 
     /**
@@ -173,7 +175,7 @@ class User extends Authenticatable
         }
 
         if ($jobIds !== null && count($jobIds) > 0) {
-            return Job_title::whereIn('id', $jobIds)->first()->name;
+            return Job_title::whereIn('id', $jobIds)->first()?->name;
         }
         return null;
     }

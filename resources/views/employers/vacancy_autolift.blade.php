@@ -3,6 +3,7 @@
     <script>
         $(document).on('click', '#submit', function () {
             let data = {};
+            data.is_enabled = $('[name="is_enabled"]').checked;
             data.times_per_day = $('[name="times_per_day"]').chosen().val();
             data.days_repeat = $('[name="days_repeat"]').chosen().val();
             data.time_send_first = $('[name="time_send_first"]').val();
@@ -58,11 +59,11 @@
                         <div class="cabinet__inputs">
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth">
                                 <?php
-                                    $createdAtClone = clone($options->created_at);
+                                    $createdAtClone = isset($options->created_at) ? clone($options->created_at) : now();
                                     $diff = $createdAtClone->addDays($options->days_repeat)->diffInDays($options->created_at);
                                 ?>
                                 <label class="toggle">
-                                    <input type="checkbox" @if($options->is_enabled) checked @endif class="toggle__input js_autoraise_toggle">
+                                    <input type="checkbox" @if($options->is_enabled) checked disabled @endif class="toggle__input js_autoraise_toggle">
                                     <span class="toggle__icon"></span>
                                     <span class="toggle__text">Деактивировано</span>
                                     <span class="toggle__text">Активировано</span>
