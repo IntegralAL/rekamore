@@ -811,7 +811,7 @@ class EmployerController extends Controller
                 'employer_id' => $employer->id,
             ],
             [
-                'is_enabled' => $request->get('is_enabled'),
+                'is_enabled' => $request->get('is_enabled') === 'on',
                 'times_per_day' => $request->get('times_per_day'),
                 'days_repeat' => $request->get('days_repeat'),
                 'time_send_first' => $request->get('time_send_first'),

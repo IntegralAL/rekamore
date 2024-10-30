@@ -1023,8 +1023,7 @@ class WorkerController extends Controller
             $chat = Chat::where('user_id', $user1)
                 ->where('to_user_id', $user2)
                 ->where('is_removed', 0)
-                ->first()
-            ;
+                ->first();
 
             if ($chat->id){
                 return redirect()->route('worker.dialog', ['chat' => $chat->id])->withErrors($validator);
@@ -1034,8 +1033,8 @@ class WorkerController extends Controller
         } else {
             $new_message = Message::add_message($request, $user1, $user2, $request->all(), file_store_path: 'messages');
 
+            //dd('new message', $new_message);
             return redirect()->route('worker.dialog', ['chat' => $new_message->chat_id_from]);
-
         }
     }
 

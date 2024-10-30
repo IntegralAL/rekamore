@@ -1,17 +1,37 @@
 <?php
 
-namespace App\Observers;
+namespace App\Listeners;
 
-use App\Models\Chat;
-use App\Models\Employer;
+use App\Events\MessageSended;
 use App\Models\Message;
 use App\Models\User;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Queue\InteractsWithQueue;
 
-class MessageObserver
+class MessageAutoresponder
 {
-    public function created(Message $message): void
+    /**
+     * Create the event listener.
+     *
+     * @return void
+     */
+    public function __construct()
     {
+        //
+    }
+
+    /**
+     * Handle the event.
+     *
+     * @param  \App\Events\MessageSended  $event
+     * @return void
+     */
+    public function handle(MessageSended $event)
+    {
+        $message = $event->message;
+
         /** @var User $user */
         $user = User::find($message->to_user_id);
 
@@ -24,6 +44,11 @@ class MessageObserver
             ->where('to_user_id', $message->user_id)
             ->where('text', $user->autoresponder_message)
             ->where('created_at', '>', now()->subDays(4))
+            ->orWhereExists(function (Builder $query) use ($message) {
+                $query->from('messages', 'm2')
+                    ->where('m2.created_at', '>', now()->subMinutes(5))
+                    ->where('m2.chat_id_from', $message->chat_id_to);
+            })
             ->orderBy('id', 'desc')
             ->first();
 
@@ -40,49 +65,6 @@ class MessageObserver
                 'flag_new' => 1
             ]
         );
-    }
-
-    /**
-     * Handle the Message "updated" event.
-     *
-     * @param  \App\Models\Message  $message
-     * @return void
-     */
-    public function updated(Message $message)
-    {
-        //
-    }
-
-    /**
-     * Handle the Message "deleted" event.
-     *
-     * @param  \App\Models\Message  $message
-     * @return void
-     */
-    public function deleted(Message $message)
-    {
-        //
-    }
-
-    /**
-     * Handle the Message "restored" event.
-     *
-     * @param  \App\Models\Message  $message
-     * @return void
-     */
-    public function restored(Message $message)
-    {
-        //
-    }
-
-    /**
-     * Handle the Message "force deleted" event.
-     *
-     * @param  \App\Models\Message  $message
-     * @return void
-     */
-    public function forceDeleted(Message $message)
-    {
-        //
+        //dump('after listener');
     }
 }

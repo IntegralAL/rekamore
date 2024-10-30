@@ -9766,3 +9766,5 @@ nav .drop-down.closed {
 .cabinet__inputs-item:has(.input-picker:disabled) {
     display: none;
 }
+
+.select select {display: none;}

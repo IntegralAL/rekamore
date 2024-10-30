@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Events\MessageSended;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -81,15 +82,18 @@ class Message extends Model
             $message_params['chat_id_to'] = $chat_to->id;
         }
 
+        //dump('before creation '.$message_params['text']);
         $new_message = Message::create($message_params);
+        //dump('after creation '.$new_message->id, [$new_message->id ,  $chat_form->last_message_id,  $chat_to->last_message_id]);
 
-        if (!empty($new_message->id)) {
+        if ($new_message->id > $chat_form->last_message_id) {
             $chat_form->update(['last_message_date' => date("Y-m-d H:i:s"), 'last_message_id' => $new_message->id]);
 
             if (!$is_admin_chat) {
                 $chat_to->update(['last_message_date' => date("Y-m-d H:i:s"), 'last_message_id' => $new_message->id]);
             }
         }
+        MessageSended::dispatch($new_message);
 
         return $new_message ?? false;
     }
