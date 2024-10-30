@@ -243,7 +243,7 @@
                                                 <div class="chatbox__item-body">
                                                     @if($it->text)
                                                         <div class="chatbox__item-text">
-                                                            @if($it->ad_employer_id > 0)
+                                                            @if(\App\Models\Ad_employer::where('id', $it->ad_employer_id)->exists())
                                                                 <b>Отклик на вакансию</b> "{{ \App\Models\Ad_employer::find($it->ad_employer_id)->name }}"<br>
                                                                 @if($it->text)
                                                                     <b>Комментарий:</b> {{ $it->text }}

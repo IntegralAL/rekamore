@@ -3,7 +3,7 @@
     <script>
         $(document).on('click', '#submit', function () {
             let data = {};
-            data.is_enabled = $('[name="is_enabled"]').val();
+            data.is_enabled = document.querySelector('.js_autoraise_toggle').checked;
             data.times_per_day = $('[name="times_per_day"]').chosen().val();
             data.days_repeat = $('[name="days_repeat"]').chosen().val();
             data.time_send_first = $('[name="time_send_first"]').val();

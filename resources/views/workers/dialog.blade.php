@@ -187,7 +187,7 @@
                                                     @endif
                                                 </div>
                                                 <div class="chatbox__item-body">
-                                                    @if($it->ad_employer_id > 0)
+                                                    @if(\App\Models\Ad_employer::where('id', $it->ad_employer_id)->exists())
                                                         <div class="chatbox__item-text">
                                                             Отклик на вакансию {{ \App\Models\Ad_employer::find($it->ad_employer_id)->name }}
                                                             @if($it->text)
