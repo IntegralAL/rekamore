@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Events\MessageSended;
+use App\Listeners\MessageAutoresponder;
 use App\Models\Message;
 use App\Observers\MessageObserver;
 use Illuminate\Auth\Events\Registered;
@@ -29,7 +31,7 @@ class EventServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        Message::observe(MessageObserver::class);
+        Event::listen(MessageSended::class, MessageAutoresponder::class);
     }
 
     /**

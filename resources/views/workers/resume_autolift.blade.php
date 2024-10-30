@@ -3,7 +3,6 @@
     <script>
         $(document).on('click', '#submit', function () {
             let data = {};
-            console.log($('[name="is_enabled"]').val());
             data.is_enabled = $('[name="is_enabled"]').val();
             data.times_per_day = $('[name="times_per_day"]').chosen().val();
             data.days_repeat = $('[name="days_repeat"]').chosen().val();

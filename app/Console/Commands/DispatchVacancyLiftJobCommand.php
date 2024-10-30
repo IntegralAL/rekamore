@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Jobs\LiftVacancyJob;
 use App\Jobs\SendVacancyToTelegramJob;
 use App\Models\EmployerAutoliftOption;
+use App\Models\WorkerAutoliftOption;
 use Illuminate\Console\Command;
 
 class DispatchVacancyLiftJobCommand extends Command
@@ -22,14 +23,19 @@ class DispatchVacancyLiftJobCommand extends Command
             })
             ->orWhere(function ($query) use ($now) {
                 $query->where('times_per_day', 2)
-                    ->where('time_send_first', $now)
-                    ->where('time_send_second', $now);
+                    ->where(function ($query) use ($now) {
+                        $query->where('time_send_first', $now)
+                            ->orWhere('time_send_second', $now);
+                    });
             })
             ->orWhere(function ($query) use ($now) {
                 $query->where('times_per_day', 3)
-                    ->where('time_send_first', $now)
-                    ->where('time_send_second', $now)
-                    ->where('time_send_third', $now);
+                    ->where(function ($query) use ($now) {
+                        $query->where('time_send_first', $now)
+                            ->orWhere('time_send_second', $now)
+                            ->orWhere('time_send_third', $now);
+                    });
+
             })
             ->orWhere('time_send_tg', $now)
             ->get();
