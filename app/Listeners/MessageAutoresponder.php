@@ -43,7 +43,7 @@ class MessageAutoresponder
             ->where('user_id', $message->to_user_id)
             ->where('to_user_id', $message->user_id)
             ->where('text', $user->autoresponder_message)
-            ->where('created_at', '>', now()->subDays(4))
+            ->where('created_at', '>', now()->subDay())
             ->orWhereExists(function (Builder $query) use ($message) {
                 $query->from('messages', 'm2')
                     ->where('m2.created_at', '>', now()->subMinutes(5))
