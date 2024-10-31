@@ -121,34 +121,6 @@
                                         @enderror
                                     </div>
                                 </div>
-                                <!--<div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group" style="">
-                                    <label class="form-group__label">Категория (локация)</label>
-                                    <div class="form-group__item">
-                                        <div class="select">
-                                            <select class="js-select2" name="category_id" id="category_id">
-                                                php $i = 1 endphp
-                                                if ($Positions->count())
-                                                    foreach($Positions as $j)
-                                                        if ($i == 1) <option> Выберите категорию из списка</option>
-                                                        else
-                                                            <option value=" $j->id }}" if ($ad_employer->category_id == $j->id) selected endif>$j->name }}</option>
-                                                        endif
-                                                        php $i++ endphp
-                                                    endforeach
-                                                endif
-                                            </select>
-                                            error('category_id')
-                                            <span class="text-xs text-red-600 dark:text-red-400">
-                                               $message }}
-                                        </span>
-                                            enderror
-                                        </div>
-                                    </div>
-                                </div>-->
-
-                                <!--foreach ($ad_employer->jobs_code as $it_um)
-                                    <pre> print_r($it_um) }}</pre>
-                                endforeach-->
                                 <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                     <label class="form-group__label">Редактирование должностей</label>
                                     <div class="form-group__item">
@@ -184,29 +156,10 @@
                                         @enderror
                                     </div>
                                 </div>
-
-                                <!--<div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
-                                    <h4 class="form-group__label">Редактирование должностей</h4>
-                                    <div class="form-group__item">
-                                        <a href=" route('employer.add_job_in_vac', ['ad_employer' => $ad_employer->id]) }}" class="button">Добавить</a>
-
-                                        if ($ad_employer->jobs->count())
-                                            foreach ($ad_employer->jobs as $key => $it_um)
-                                                <p>if (isset($ad_employer->jobs_code[$key]))
-                                                        <a href=" route('employer.edit_job_in_vac', ['ad_job' => $ad_employer->jobs_code[$key]->id, 'ad_employer' => $ad_employer->id, 'job_title_id' => $it_um->id]) }}" style="text-decoration: underline">$it_um->name}}</a>
-                                                        <a href=" route('employer.delete_job_in_vac', ['ad_job' => $ad_employer->jobs_code[$key]->id]) }}" style="text-decoration: underline">(Del)</a>
-                                                    endif
-                                                </p>
-                                            endforeach
-                                        else
-                                            Нет связанных <br> с вакансией должностей
-                                        endif
-                                    </div>
-                                </div>-->
                             </div>
 
                         <a class="button cabinet__submit" href="{{ route('employer.vacancy_list') }}">Назад</a>
-                        <button type="submit" class="button cabinet__submit">Опубликовать</button>
+                        <button type="submit" class="button cabinet__submit">Сохранить и опубликовать</button>
                     </div>
                 </form>
             </div>

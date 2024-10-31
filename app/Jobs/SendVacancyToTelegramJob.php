@@ -30,7 +30,7 @@ class SendVacancyToTelegramJob implements ShouldQueue
     public function handle(): void
     {
         $vacancies = Ad_employer::query()
-            ->whereIn('id', $this->employerIds)
+            ->whereIn('employer_id', $this->employerIds)
             ->get();
 
         foreach ($vacancies as $vacancy) {

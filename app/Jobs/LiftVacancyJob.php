@@ -23,7 +23,7 @@ class LiftVacancyJob implements ShouldQueue
     public function handle()
     {
         Ad_employer::query()
-            ->whereIn('id', $this->employerIds)
+            ->whereIn('employer_id', $this->employerIds)
             ->update([
                 'updated_at' => now()
             ]);

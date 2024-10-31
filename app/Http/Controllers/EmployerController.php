@@ -264,9 +264,10 @@ class EmployerController extends Controller
     // Сохранение-редактирование записи
     public function vacancy_save_me(VacancyRequestEdit $request, Ad_employer $ad_employer) {
         $params = $request->all();
-        $params_job["job_title_id"] = $params['job_title_id'];
 
         $ad_employer->update($params);
+        $ad_employer->active_is = 1;
+        $ad_employer->save();
         $ad_employer->jobs()->sync($request->get('job_title_id'));
 
         $id = Auth()->user()->id;
@@ -811,7 +812,7 @@ class EmployerController extends Controller
                 'employer_id' => $employer->id,
             ],
             [
-                'is_enabled' => $request->get('is_enabled') === 'on',
+                'is_enabled' => $request->get('is_enabled') === 'true',
                 'times_per_day' => $request->get('times_per_day'),
                 'days_repeat' => $request->get('days_repeat'),
                 'time_send_first' => $request->get('time_send_first'),
