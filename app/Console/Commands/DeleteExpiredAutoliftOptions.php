@@ -16,14 +16,10 @@ class DeleteExpiredAutoliftOptions extends Command
     {
         EmployerAutoliftOption::query()
             ->whereRaw('`updated_at` < DATE_SUB(NOW(), INTERVAL `days_repeat` DAY)')
-            ->update([
-                'is_enabled' => false
-            ]);
+            ->delete();
         WorkerAutoliftOption::query()
             ->whereRaw('`updated_at` < DATE_SUB(NOW(), INTERVAL `days_repeat` DAY)')
-            ->update([
-                'is_enabled' => false
-            ]);
+            ->delete();
         return Command::SUCCESS;
     }
 }
