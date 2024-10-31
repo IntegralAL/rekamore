@@ -21,7 +21,7 @@
                 <a href="{{ route('employer.cabinet') }}" class="cabinet__menu-item @if ($item==1) active @endif">
                     <i>
                         <svg>
-                            <use xlink:href="{{ asset('images/sprite.svg#cabinet-1') }}"></use>
+                            <use xlink:href="{{ asset('images/sprite.svg#user_alt') }}"></use>
                         </svg>
                     </i>
                     <span>Профиль</span>
@@ -134,7 +134,7 @@
                             <a style="background-color: white" class="nav-button cabinet__menu-item">
                                 <i>
                                     <svg>
-                                        <use xlink:href="{{ asset('images/sprite.svg#cabinet-11') }}"></use>
+                                        <use xlink:href="{{ asset('images/sprite.svg#settings') }}"></use>
                                     </svg>
                                 </i>
                                 <span>Настройки</span>
