@@ -14,7 +14,7 @@
             <div class="modal__form-item">
                 <div class="file">
                     <label class="file__input">
-                        <input type="file">
+                        <input type="file" accept=".pdf, .xls, .xlsx">
                         <span class="button button_light">
                                     <svg>
                                         <use xlink:href="images/sprite.svg#share"></use>

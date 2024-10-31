@@ -282,7 +282,7 @@
                                 <form action="{{ route('employer.test123') }}" class="chatbox__bottom" enctype="multipart/form-data" method="POST" >
                                     @csrf
                                     <label class="chatbox__bottom-file">
-                                        <input id="file" name="file" type="file">
+                                        <input id="file" name="file" type="file" accept=".pdf, .xls, .xlsx">
                                         <svg>
                                             <use xlink:href="{{ asset('images/sprite.svg#clip') }}"></use>
                                         </svg>
