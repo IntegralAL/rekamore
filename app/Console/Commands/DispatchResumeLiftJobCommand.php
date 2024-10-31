@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Jobs\LiftResumeJob;
 use App\Jobs\LiftVacancyJob;
 use App\Jobs\SendVacancyToTelegramJob;
 use App\Models\EmployerAutoliftOption;
@@ -39,7 +40,7 @@ class DispatchResumeLiftJobCommand extends Command
             })
             ->get();
 
-        LiftVacancyJob::dispatch($workers->pluck('worker_id')->toArray());
+        LiftResumeJob::dispatch($workers->pluck('worker_id')->toArray());
 
         return Command::SUCCESS;
     }
