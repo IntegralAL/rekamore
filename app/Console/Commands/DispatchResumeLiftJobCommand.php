@@ -3,9 +3,6 @@
 namespace App\Console\Commands;
 
 use App\Jobs\LiftResumeJob;
-use App\Jobs\LiftVacancyJob;
-use App\Jobs\SendVacancyToTelegramJob;
-use App\Models\EmployerAutoliftOption;
 use App\Models\WorkerAutoliftOption;
 use Illuminate\Console\Command;
 
@@ -36,7 +33,6 @@ class DispatchResumeLiftJobCommand extends Command
                             ->orWhere('time_send_second', $now)
                             ->orWhere('time_send_third', $now);
                     });
-
             })
             ->get();
 
