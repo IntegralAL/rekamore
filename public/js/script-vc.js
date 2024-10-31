@@ -102,7 +102,76 @@ let scripts = function () {
             });
         });
     }
+    const fullPicker = document.querySelectorAll(".js-picker");
+    if (fullPicker.length) {
+        fullPicker.forEach(picker => {
+            new Picker(picker, {
+                controls: true,
+                format: 'HH:mm',
+                headers: true,
+                text: {
+                    title: 'Выберите первое время обновления',
+                    cancel: 'Отменить',
+                    confirm: 'Сохранить',
+                    hour: 'Часы',
+                    minute: 'Минуты',
+                },
+            });
+        });
+    }
 
+    function controlAutoraiseToggle() {
+
+        const toggle = document.querySelector('.js_autoraise_toggle');
+        const prompts = document.querySelectorAll('.js_autoraise_prompt');
+
+        if (toggle && prompts.length) {
+
+            toggle.addEventListener('change', () => {
+
+                if (toggle.checked) {
+                    prompts[0].classList.add('hidden');
+                    prompts[1].classList.remove('hidden');
+                } else {
+                    prompts[0].classList.remove('hidden');
+                    prompts[1].classList.add('hidden');
+                }
+
+            });
+
+        }
+
+    }
+
+    controlAutoraiseToggle();
+
+    function controlAutoraiseSelect() {
+
+        const inputs = document.querySelectorAll('.js-picker');
+
+        if (inputs.length && $('.js_autoraise_select').length) {
+
+            $('.js_autoraise_select').on('select2:select', function (e) {
+
+                const optionVal = +e.params.data.id;
+                console.log(optionVal);
+
+                inputs.forEach((input, i) => {
+
+                    if (i < optionVal) {
+                        input.disabled = false;
+                    } else {
+                        input.disabled = true;
+                    }
+
+                });
+            });
+
+        }
+
+    }
+
+    controlAutoraiseSelect();
 };
 
 let swipers = function () {

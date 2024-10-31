@@ -11,6 +11,8 @@ use App\Models\Ad_employer;
 use App\Models\ad_response;
 use App\Models\Chat;
 use App\Models\Dop_info;
+use App\Models\Employer;
+use App\Models\EmployerAutoliftOption;
 use App\Models\infobloks;
 use App\Models\Job_title;
 use App\Models\Like_vacancy;
@@ -24,15 +26,21 @@ use App\Models\Title_worker;
 use App\Models\User;
 use App\Models\User as User_Model;
 use App\Models\Worker;
+use App\Models\WorkerAutoliftOption;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\View\View;
+use JsonException;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -113,17 +121,20 @@ class WorkerController extends Controller
             }
         }
 
-        $resumes->where(function (Builder $query) {
-            $query->whereNotNull('telephone')
-                ->whereNotNull('email')
-                ->whereNotNull('city')
-                ->whereNotNull('experience')
-                ->whereNotNull('old_year');
-            //fixme костыль, переделать
+        $resumes = $resumes->get()->filter(function ($worker) {
+            return Tools::getWorkerProfilePercent($worker) >= 50;
         });
 
         $res_count = $resumes->count();
-        $resumes = $resumes->paginate(4);
+
+        $currentPage = $_GET['page'] ?? 1;
+        $resumes = new LengthAwarePaginator(
+            items: $resumes->slice(4 * ($currentPage - 1), 4),
+            total: $res_count,
+            perPage: 4,
+        );
+        $resumes->setPath('bd-resume');
+
         if ($request->ajax()) {
             // Условия обставлены
             if ($request->has('block') && ($request->get('block') == 1)) {
@@ -254,7 +265,7 @@ class WorkerController extends Controller
             'infoblocks' => $infoblocks
         ])->setPaper('a4', 'landscape');
 
-        return $pdf->stream();
+        return $pdf->download();
     }
 
     public function resume_download_all(Request $request) {
@@ -275,18 +286,38 @@ class WorkerController extends Controller
             return redirect()->back()->with('error', 'Пожалуйста выберите хотя бы 1 колонку для экспорта.');
         }
 
-        $query = User::select($columns)
-            ->leftJoin('workers', 'users.id', '=', 'workers.user_id')
-            ->leftJoin('job_titles', 'workers.position_work', '=', 'job_titles.id')
-            ->where('users.is_bd', '=', 1);
+        $jobIds = $request->input('job_title_list', []);
 
-        $job_title_list = $request->input('job_title_list', []);
-        if (!empty($job_title_list)){
-            $query->whereIn('job_titles.id', $job_title_list);
-        }
+        /* //query for mysql ver 8.0 or higher
+          $users = DB::select(
+            "select `job_titles`.`name`, `users`.`surname`, `users`.`name_man`, `users`.`surname2`, `users`.`email`, `users`.`telephone`
+            from users
+                join workers on `users`.`id` = `workers`.`user_id`
+                join `job_titles`
+            where `users`.`is_bd` = 1
+                and (`workers`.`position_work` = `job_titles`.`id`
+                or exists (select 1
+                    from JSON_TABLE(
+                        workers.positions_work,
+                        '$[*]' COLUMNS (id INT PATH '$')) pw
+                    where pw.id = job_titles.id)
+                )". ((!empty($jobIds)) ? 'and job_titles.id in ('. implode(',', $jobIds).')' : '')
+        );*/
 
-        $users = $query->get();
-        if ($users->count()){
+        $users = DB::select(
+            "select `job_titles`.`name`, `users`.`surname`, `users`.`name_man`, `users`.`surname2`, `users`.`email`, `users`.`telephone`
+            from users
+                join workers on `users`.`id` = `workers`.`user_id`
+                join `job_titles`
+            where `users`.`is_bd` = 1
+                and (`workers`.`position_work` = `job_titles`.`id`
+                or `workers`.`positions_work`
+                )". ((!empty($jobIds)) ? 'and job_titles.id in ('. implode(',', $jobIds).')' : '')
+        );
+
+        $users = collect($users);
+
+        if ($users->count()) {
             $i = 2;
             foreach ($users->toArray() as $user){
                 $j = 0;
@@ -579,40 +610,12 @@ class WorkerController extends Controller
             return json_encode(Array("ERROR" => "Error: Недостаточная длина пароля! Увеличьте себе длину пароля!"));
         }
 
-        /*$haystack = $request->get('password');
-
-        $specsumbol   = Array('!','~', '#', '$', '%', '^', '&', '*', '(', ')', '-', '=', ';', ':', '<', '>', '?');
-        $alpha = Array('Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'Z',
-                        'X', 'C', 'V', 'B', 'N', 'M');
-        $lenpwd_bool = true;
-        $spec_bool = false;
-        $alpha_bool = false;
-
-        if (strlen($haystack) < 8)  $lenpwd_bool = false;
-
-        foreach ($specsumbol as $it) {
-            if (strpos($haystack, $it) !== false) {
-                $spec_bool = true;
-            }
-        }
-
-        foreach ($alpha as $it) {
-            if (strpos($haystack, $it) !== false) {
-                $alpha_bool = true;
-            }
-        }
-
-        if ((!$spec_bool) || (!$alpha_bool)) {
-            return json_encode(Array("ERROR" => "Error: Нет спецсимволов в пароле, латинские буквы заглавные, а также один из символов: !~#$%^&*()-=;,:<>?"));
-        }*/
-
         if (($request->has('politik')) && ($request->get('politik') == 1)) {
             $validator = Validator::make($params, $rules, $messages);
 
             if ($validator->fails()) {
                 return json_encode(array("ERROR" => "Error1: Регистрация оборвалась ошибкой! Не все обязательные поля заполнены. Либо вы уже были зарегистрированы в системе."));
             } else {
-                //dd($params);
                 $user = $this->create($params);
                 event(new Registered($user));
                 Auth::guard()->login($user);
@@ -725,8 +728,10 @@ class WorkerController extends Controller
 
     // Вакансии избранные
     public function colorado(Request $request) {
-        $IP_address = RusDate::ip_addr_client();
-        $Arr = Like_vacancy::Query()->select('code_record')->where('ip_address', '=', $IP_address)->get();
+        $Arr = Like_vacancy::Query()
+            ->select('code_record')
+            ->where('user_id', Auth::user()->id)
+            ->get();
 
         if ($Arr->count()) {
             $A = Array();
@@ -968,28 +973,24 @@ class WorkerController extends Controller
     {
         $params = $request->all();
 
-        $id = $params['_user_id'];
-        $message_params = [
-            'title' => $params['title'],
-            'text' => $params['text'],
-            'ad_employer_id' => $params['_vacancy'],
-            'flag_new' => 1
-        ];
+        $id = $params['user_from'];
 
-        $message =  Message::add_message(
+        Message::add_message(
             $request,
-            $params['_user_id'],
-            $params['_to_user_id'],
-            $message_params,
+            $params['user_from'],
+            $params['user_to'],
+            [
+                'text' => $params['comment'] ?? null,
+                'ad_employer_id' => $params['vacancy'],
+                'flag_new' => 1
+            ],
             file_store_path: "worker/$id"
         );
 
-        $data['message_id'] = $message->id;
-        $data['ad_employer_id'] = $params['_vacancy'];
-        //$data['job_title_id'] = $params['_job_title_id'];
-        $data['flag'] = 1;
-        ad_response::create($data);
-        return redirect()->route('worker.dialog', ['chat' => $message->chat_id_from]);
+        if ($request->ajax()) {
+            return response([]);
+        }
+        return redirect()->back();
     }
 
 
@@ -1022,8 +1023,7 @@ class WorkerController extends Controller
             $chat = Chat::where('user_id', $user1)
                 ->where('to_user_id', $user2)
                 ->where('is_removed', 0)
-                ->first()
-            ;
+                ->first();
 
             if ($chat->id){
                 return redirect()->route('worker.dialog', ['chat' => $chat->id])->withErrors($validator);
@@ -1033,8 +1033,8 @@ class WorkerController extends Controller
         } else {
             $new_message = Message::add_message($request, $user1, $user2, $request->all(), file_store_path: 'messages');
 
+            //dd('new message', $new_message);
             return redirect()->route('worker.dialog', ['chat' => $new_message->chat_id_from]);
-
         }
     }
 
@@ -1069,6 +1069,60 @@ class WorkerController extends Controller
     public function delete_prev_company(PrevCompany $doc) {
         $doc->delete();
         return redirect()->route('worker.cabinet')->with('success', 'Вы успешно удалили запись!');
+    }
+
+    public function autoresponder()
+    {
+        $user = Auth::user();
+        return view('workers.autoresponder', compact('user'));
+    }
+
+    public function autoresponderSave(Request $request): RedirectResponse
+    {
+        /** @var Employer $employer */
+        $employer = Auth::user();
+        $employer->autoresponder = $request->get('autoresponder', false) === 'on';
+        $employer->autoresponder_message = $request->get('autoresponder_message');
+        $employer->save();
+
+        return redirect(route('worker.autoresponder'));
+    }
+    /**
+     * @throws JsonException
+     */
+    public function resumeAutoLiftForm(): View
+    {
+        $worker = Auth::user()->workers[0];
+
+        $options = $worker->autoliftOptions ?? new WorkerAutoliftOption();
+
+        return view('workers.resume_autolift', compact('worker', 'options'));
+    }
+
+    /**
+     * @throws JsonException
+     */
+    public function resumeAutoLiftSave(Request $request)
+    {
+        $worker = Auth::user()->workers[0];
+
+        $worker->autoliftOptions()->updateOrCreate(
+            [
+                'worker_id' => $worker->id,
+            ],
+            [
+                'is_enabled' => $request->get('is_enabled') === 'on',
+                'times_per_day' => $request->get('times_per_day'),
+                'days_repeat' => $request->get('days_repeat'),
+                'time_send_first' => $request->get('time_send_first'),
+                'time_send_second' => $request->get('time_send_second'),
+                'time_send_third' => $request->get('time_send_third'),
+                'time_send_tg' => $request->get('time_send_tg'),
+                'autolift_site' => $request->get('autolift_site') === 'on',
+            ]
+        );
+
+        return response()->json(['success' => true]);
     }
 }
 

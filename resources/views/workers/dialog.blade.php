@@ -187,8 +187,17 @@
                                                     @endif
                                                 </div>
                                                 <div class="chatbox__item-body">
-                                                    @if($it->text)
-                                                        <div class="chatbox__item-text">{{ $it->text }}</div>
+                                                    @if(\App\Models\Ad_employer::where('id', $it->ad_employer_id)->exists())
+                                                        <div class="chatbox__item-text">
+                                                            Отклик на вакансию {{ \App\Models\Ad_employer::find($it->ad_employer_id)->name }}
+                                                            @if($it->text)
+                                                                Комментарий: {{ $it->text }}
+                                                            @endif
+                                                        </div>
+                                                    @else
+                                                        @if($it->text)
+                                                            {{ $it->text }}
+                                                        @endif
                                                     @endif
                                                     @if ((isset($it->file)) && (!empty($it->file)))
                                                         <div class="chatbox__item-text chatbox__item-body-file-name-wrap">
@@ -237,8 +246,8 @@
                                                     @endif
                                                 </div>
                                                 <div class="chatbox__item-body">
-                                                    @if($chat->is_admin_chat || $it->text || $it->reply_message_id)
-                                                    <div class="chatbox__item-text">
+                                                    @if($chat->is_admin_chat || $it->text || $it->reply_message_id || $it->ad_employer_id > 0)
+                                                        <div class="chatbox__item-text">
                                                         @if($chat->is_admin_chat)
                                                             <button class="button admin-chat-answer" data-fancybox data-src="#answer_from_admin_chat_modal"
                                                                 data-to-user-id="{{ $it->user_id }}" data-message-id="{{ $it->id }}"
@@ -247,8 +256,15 @@
                                                             </button>
                                                         @endif
 
-                                                        @if($it->text)
-                                                            {{ $it->text }}
+                                                        @if(\App\Models\Ad_employer::where('id', $it->ad_employer_id)->exists()))
+                                                            <b>Отклик на вакансию</b> "{{ \App\Models\Ad_employer::find($it->ad_employer_id)->name }}"<br>
+                                                                @if($it->text)
+                                                                    <b>Комментарий:</b> {{ $it->text }}
+                                                                @endif
+                                                        @else
+                                                            @if($it->text)
+                                                                {{ $it->text }}
+                                                            @endif
                                                         @endif
 
                                                         @if($it->reply_message_id)

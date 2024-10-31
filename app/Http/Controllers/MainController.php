@@ -124,12 +124,12 @@ class MainController extends Controller
                     ->where('user_id', Auth::user()->id)
                     ->delete();
 
-                return "Вот и результат удаления!";
-
+                return response()->json(['deleted' => true, 'id' => $request->get('code_record')]);
             } else {
                 $params = $request->all();
                 $params['user_id'] = Auth::user()->id;
                 Like_worker::create($params);
+                return response()->json(['deleted' => false, 'id' => $request->get('code_record')]);
             }
         }
     }
@@ -189,7 +189,8 @@ class MainController extends Controller
     }
 
     //Вакансии категория детальная
-    public function list_vacancies(Category $categories, Request $request) {
+    public function list_vacancies(Category $categories, Request $request)
+    {
        if (isset(Auth()->user()->id))
            $uid = Auth()->user()->id;
        else
@@ -213,7 +214,7 @@ class MainController extends Controller
 
        if (isset($categories->id) && ($categories->id > 0)) {
            $Query = $Query->where('category_id', '=', $categories->id);
-           $Name_categori = Category::query()->where('id', '=', $categories->id)->get();
+           $Name_categori = Category::query()->where('id', '=', $categories->id)->first()->name;
        } else {
            $Name_categori = '';
        }
@@ -242,28 +243,20 @@ class MainController extends Controller
 
        if ($request->ajax()) {
            if ($request->has('title')) {
-               return view('ajax.list_category', compact(
-                   'Name_categori'
-               ));
-           } else {
-               return view('ajax.list_vacancies', compact('Query',
-                   'Query_count',
-                   'Name_categori',
-                   'Reclama',
-                   'categories',
-                   'Job_title',
-                   'uid'));
+               return view('ajax.list_category', compact('Name_categori'));
            }
-       } else {
-           //Вернуть все
-           return view('list_vacancies', compact('Query',
-                                                    'Query_count',
-                                                              'Reclama',
-                                                              'Name_categori',
-                                                              'categories',
-                                                              'Job_title',
-                                                              'uid'));
+
+           return view(
+               'ajax.list_vacancies',
+               compact('Query','Query_count','Name_categori','Reclama','categories','Job_title','uid')
+           );
        }
+
+       //Вернуть все
+        return view(
+            'list_vacancies',
+            compact('Query','Query_count','Reclama','Name_categori','categories','Job_title','uid')
+        );
     }
 
     // Контакты

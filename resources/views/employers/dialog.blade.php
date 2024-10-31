@@ -175,12 +175,20 @@
                                                             <img src="{{ asset('images/default_man.jpg') }}" alt="">
                                                         @endif
                                                     @endif
-
                                                 </div>
                                                 <div class="chatbox__item-body">
-                                                    @if($it->text || $it->reply_message_id)
+                                                    @if($it->text || $it->reply_message_id || $it->ad_employer_id > 0)
                                                         <div class="chatbox__item-text">
-                                                            {{ $it->text ?? '' }}
+                                                            @if($it->ad_employer_id > 0)
+                                                                <b>Отклик на вакансию</b> "{{ \App\Models\Ad_employer::find($it->ad_employer_id)?->name }}"<br>
+                                                                @if($it->text)
+                                                                    <b>Комментарий:</b> {{ $it->text }}
+                                                                @endif
+                                                            @else
+                                                                @if($it->text)
+                                                                    {{ $it->text }}
+                                                                @endif
+                                                            @endif
 
                                                             @if($it->reply_message_id)
                                                                 <div class="reply-message">
@@ -234,7 +242,17 @@
                                                 </div>
                                                 <div class="chatbox__item-body">
                                                     @if($it->text)
-                                                        <div class="chatbox__item-text">{{ $it->text }}</div>
+                                                        <div class="chatbox__item-text">
+                                                            @if(\App\Models\Ad_employer::where('id', $it->ad_employer_id)->exists())
+                                                                <b>Отклик на вакансию</b> "{{ \App\Models\Ad_employer::find($it->ad_employer_id)->name }}"<br>
+                                                                @if($it->text)
+                                                                    <b>Комментарий:</b> {{ $it->text }}
+                                                                @endif
+                                                            @else
+                                                                @if($it->text)
+                                                                    {{ $it->text }}
+                                                                @endif
+                                                            @endif</div>
                                                     @endif
                                                     @if ((isset($it->file)) && (!empty($it->file)))
                                                         <div class="chatbox__item-text chatbox__item-body-file-name-wrap">

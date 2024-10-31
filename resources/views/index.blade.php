@@ -5,7 +5,6 @@
 @endsection
 
 @section('content')
-    @include('messages_error')
 <section class="work">
     <div class="container">
         <img src="{{ asset('images/1.png') }}" alt="" class="work__pic">
@@ -41,15 +40,11 @@
 
                 <button type="submit" class="button button_light" style="height: auto;">Посмотреть&nbsp;вакансии</button>
             </form>
-            @guest
-            <a data-fancybox data-src="#question2" data-options='{"touch":false,"autoFocus":false}' class="button work__search">Я ищу сотрудника</a>
+            @if(Auth()->user() === null || Auth()->user()->is_worker === 1)
+                <a href="{{ route('page', ['pages' => 'Usloviya-razmescheniya']) }}" class="button work__search">Я ищу сотрудника</a>
             @else
-                @if (Auth()->user()->is_lookin)
-                <a href="{{ route('bd_resume') }}" class="button work__search">Я ищу сотрудника</a>
-                @else
-                <a data-fancybox data-src="#question3" data-options='{"touch":false,"autoFocus":false}' class="button work__search">Я ищу сотрудника</a>
-                @endif
-            @endguest
+                <a href="{{ route('employer.cabinet') }}" class="button work__search">Я ищу сотрудника</a>
+            @endif
             <div class="work__get">
                 <b>Скачать приложение</b>
                 <a href="">
@@ -106,11 +101,19 @@
                 @foreach($employers as $emp)
                     @if (!empty($emp->employer->logo))
                         <a href="{{ route('info_company', ['company' => $emp->employer->id]) }}">
-                            <img src="{{ asset(Storage::url($emp->employer->logo)) }}" alt="{{ $emp->employer->name_company }}">
+                            <img
+                                src="{{ asset(Storage::url($emp->employer->logo)) }}"
+                                alt="{{ $emp->employer->name_company }}"
+                                title="{{ $emp->employer->name_company }}"
+                            >
                         </a>
                     @else
                         <a href="{{ route('info_company', ['company' => $emp->employer->id]) }}">
-                            <img src="{{ asset('images/logo_emp.png') }}" alt="{{ $emp->employer->name_company }}">
+                            <img
+                                src="{{ asset('images/logo_emp.png') }}"
+                                alt="{{ $emp->employer->name_company }}"
+                                title="{{ $emp->employer->name_company }}"
+                            >
                         </a>
                     @endif
                 @endforeach

@@ -136,7 +136,7 @@
                             </div>
                             <span>
                                     Пользователей найдено:
-                                    <b>{{ $count_users->count() }}</b>
+                                    <b>{{ $count_users }}</b>
                             </span>
                         </div>
                         <div class="table table_spoiler">
@@ -146,6 +146,7 @@
                                     <table>
                                         <thead>
                                         <tr>
+                                            <th style="max-width: 40px; min-width: 30px"></th>
                                             <th>ФИО соискателя</th>
                                             <th>Должность</th>
                                             <th>Наличие<br>анкеты</th>
@@ -160,16 +161,13 @@
                     @if ($users->count())
                         @foreach ($users as $key => $it)
                             <tr>
+                                <td style="max-width: 40px; min-width: 30px; font-size: 1.5rem">{{ $it->workers[0]->comment }}</td>
+
                                 <td>{{ $it->surname." ".$it->name_man }}<br>{{ $it->surname2 }}</td>
 
                                 <td>
                                 @if($it->workers[0]->positions_work)
-                                    @foreach($it->workers[0]->jobs as $job)
-                                        {{ $job->name }}
-                                        @if(!$loop->last)
-                                            <br>
-                                        @endif
-                                    @endforeach
+                                        {{ $it->workers[0]->jobs->first()->name }}
                                 @endif
                                 </td>
 

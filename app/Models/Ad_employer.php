@@ -23,7 +23,11 @@ class Ad_employer extends Model
         'active_is',
         'status',
         'sroch_vacancy',
-        'favorite_vacancy'
+        'favorite_vacancy',
+        'autolift_site',
+        'autosend_tg',
+        'autoresponder',
+        'autoresponder_message',
       ];
     /*
      * Связь таблицы employers с таблицей ad_employers

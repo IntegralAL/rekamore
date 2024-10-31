@@ -17,6 +17,7 @@ use App\Models\ad_response;
 use App\Models\Category;
 use App\Models\Chat;
 use App\Models\Employer;
+use App\Models\EmployerAutoliftOption;
 use App\Models\Flot;
 use App\Models\Job_title;
 use App\Models\Like_worker;
@@ -26,6 +27,7 @@ use App\Models\MessagesRequests;
 use Carbon\Carbon;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -35,6 +37,8 @@ use Illuminate\Support\Facades\Storage;
 use App\Models\User as User_Model;
 use Illuminate\Support\Facades\Validator;
 use App\Enums\DbExportColumns;
+use Illuminate\View\View;
+use JsonException;
 use Throwable;
 
 class EmployerController extends Controller
@@ -158,23 +162,28 @@ class EmployerController extends Controller
 
     // Форма добавления вакансий
     public function cabinet_vacancie() {
-        $id = Auth()->user()->id;
+        /** @var User_Model $user */
+        $user = Auth()->user();
 
-        if (Auth()->user()->is_public) {
+        if ($user->is_public) {
             $categories = Category::query()->active()->get();
-            $jobs = Job_title::query()->orderByDesc('sort')->OrderBy('name')->
-                    where('is_remove', '=', '0')->
-                    where('is_bd', '=', '0')->
-                    get();
-            $Employer = Employer::query()->with('users')->with('ads')->with('flots')->
-            WhereHas('users',
-                function (Builder $query) use ($id) {
-                    $query->Where('id', $id);
-                })->get();
+
+            $jobs = Job_title::query()
+                ->orderByDesc('sort')
+                ->OrderBy('name')
+                ->where('is_remove', '=', '0')
+                ->where('is_bd', '=', '0')
+                ->get();
+
+            $Employer = Employer::query()
+                ->with(['users', 'ads', 'flots'])
+                ->whereHas('users', fn (Builder $query) => $query->where('id', $user->id))
+                ->get();
+
             return view('employers.add_vacancy', compact('Employer', 'jobs', 'categories'));
-        } else {
-            return redirect()->route('employer.cabinet_vacancie_danger');
         }
+
+        return redirect()->route('employer.cabinet_vacancie_danger');
     }
 
     // Форма предупреждения об оплате
@@ -187,18 +196,8 @@ class EmployerController extends Controller
         $params_emp = $request->all();
 
         $params_job["job_title_id"] = $params_emp['job_title_id'];
-        //$params_job["min_salary"] = $params_emp['min_salary'];
-        //$params_job["max_salary"] = $params_emp['max_salary'];
-        //$params_job["region"] = $params_emp['region'];
-        //$params_job["power"] = $params_emp['power'];
-        //$params_job["sytki"] = $params_emp['sytki'];
-        //$params_job["start"] = $params_emp['start'];
-        //$params_job["flot"] = $params_emp['flot'];
-        //$params_job["description"] = $params_emp['description'];
 
         $ad_jobs = Ad_employer::create($params_emp);
-        //$params_job['ad_employer_id'] = $ad_jobs->id;
-        //Ad_jobs::create($params_job);
         $ad_jobs->jobs()->sync($request->get('job_title_id'));
 
         return redirect()->route('employer.vacancy_list');
@@ -208,7 +207,6 @@ class EmployerController extends Controller
     public function vacancy_list(Request $request) {
         $id = Auth()->user()->id;
 
-        //dd($request->all());
         $Employer = Employer::query()->where('user_id', $id)->first();
         $vacancy_list = Ad_employer::query()
             ->with('jobs')
@@ -226,9 +224,14 @@ class EmployerController extends Controller
         if ($request->get('sort')) {
             $sort = $request->get('sort');
             switch ($sort) {
-                case 'nopublic': $vacancy_list->where('active_is', '=', 0);break;
-                case 'public':$vacancy_list->where('active_is', '=', 1);break;
-                default: $vacancy_list = $vacancy_list->orderByDesc('id'); break;
+                case 'nopublic': $vacancy_list->orderByDesc('updated_at')
+                    ->where('active_is', 0);
+                    break;
+                case 'public': $vacancy_list->orderByDesc('updated_at')
+                    ->where('active_is',1);
+                    break;
+                default: $vacancy_list->orderByDesc('updated_at');
+                    break;
             }
         } else {
             $vacancy_list = $vacancy_list->orderByDesc('updated_at')->orderBy('id');
@@ -236,7 +239,6 @@ class EmployerController extends Controller
 
         $vacancy_list = $vacancy_list->paginate(10);
 
-        //ajax
         if ($request->ajax()) {
             return view('employers.ajax.list_vacancy', compact('vacancy_list', 'Employer'));
         } else {
@@ -296,13 +298,11 @@ class EmployerController extends Controller
 
     // Обновление даты
     public function vacancy_up(Ad_employer $ad_employer) {
-        $up = date('m/d/Y h:i:s', time());;
-        $vac_emp = Ad_employer::findOrFail($ad_employer->id);
-        $vac_emp->updated_at = $up;
-        $vac_emp->save();
+        $up = date('m/d/Y h:i:s', time());
+        $ad_employer->updated_at = $up;
+        $ad_employer->save();
 
-        return redirect()->back(); //route('employer.vacancy_list');
-        // начало конца
+        return redirect()->back();
     }
 
     //Видимость вакансии
@@ -546,7 +546,7 @@ class EmployerController extends Controller
 
             $workerBuilder->whereHas('users', function (Builder $query) use ($search) {
                 $query->where('surname', 'LIKE', "%$search%")
-                    ->oWhere('name_man', 'LIKE', "%$search%")
+                    ->orWhere('name_man', 'LIKE', "%$search%")
                     ->orWhere('surname2', 'LIKE', "%$search%");
             });
         }
@@ -570,10 +570,12 @@ class EmployerController extends Controller
         }
 
         // Данные
-        $users = $users->Baseuser()->
-                        orderByDesc(Worker::select('created_at')->whereColumn('workers.user_id', 'users.id'));
-        $count_users = $users;
-        $users = $users->paginate(5);
+        $users = $users
+            ->Baseuser()
+            ->orderByDesc(Worker::select('created_at')
+            ->whereColumn('workers.user_id', 'users.id'));
+        $count_users = $users->count();
+        $users = $users->paginate(10);
 
         $export_options = DbExportColumns::toArray();
 
@@ -745,18 +747,18 @@ class EmployerController extends Controller
     {
         $params = $request->all();
 
-        $id = $params['send_user_id'];
+        $id = $params['_user_id'];
         $message_params = [
-            'title' => $params['send_title'],
-            'text' => $params['send_text'],
-            'ad_employer_id' => $params['send_vacancy'],
+            'title' => $params['title'],
+            'text' => $params['text'],
+            'ad_employer_id' => $params['_vacancy'],
             'flag_new' => 1
         ];
 
         $message = Message::add_message(
             $request,
-            $params['send_user_id'],
-            $params['send_to_user_id'],
+            $params['_user_id'],
+            $params['_to_user_id'],
             $message_params,
             file_store_path: "worker/$id"
         );
@@ -778,5 +780,72 @@ class EmployerController extends Controller
             where('position_id', $id)->
             get();
         return view('favorite_people', compact('favorite_people'));
+    }
+
+    /**
+     * @throws JsonException
+     */
+    public function vacancyAutoLiftForm(): View
+    {
+        $employer = Auth::user()->employers[0];
+        $vacancies = $employer
+            ->ads()
+            ->where('is_remove', 0)
+            ->where('active_is', 1)
+            ->get();
+
+        $options = $employer->autoliftOptions ?? new EmployerAutoliftOption();
+
+        return view('employers.vacancy_autolift', compact('vacancies', 'options'));
+    }
+
+    /**
+     * @throws JsonException
+     */
+    public function vacancyAutoLiftSave(Request $request)
+    {
+        $employer = Auth::user()->employers[0];
+
+        $employer->autoliftOptions()->updateOrCreate(
+            [
+                'employer_id' => $employer->id,
+            ],
+            [
+                'is_enabled' => $request->get('is_enabled') === 'on',
+                'times_per_day' => $request->get('times_per_day'),
+                'days_repeat' => $request->get('days_repeat'),
+                'time_send_first' => $request->get('time_send_first'),
+                'time_send_second' => $request->get('time_send_second'),
+                'time_send_third' => $request->get('time_send_third'),
+                'time_send_tg' => $request->get('time_send_tg'),
+            ]
+        );
+
+        foreach ($request->get('vacancies') as $vacancy) {
+            Ad_employer::query()
+                ->where('id', $vacancy['id'])
+                ->update([
+                    'autolift_site' => $vacancy['autolift_site'] === 'true', //they're arriving as strings
+                    'autosend_tg' => $vacancy['autosend_tg'] === 'true',
+                ]);
+        }
+
+        return response(['success' => true]);
+    }
+
+    public function autoresponder()
+    {
+        $user = Auth::user();
+        return view('employers.autoresponder', compact('user'));
+    }
+
+    public function autoresponderSave(Request $request): RedirectResponse
+    {
+        $user = Auth::user();
+        $user->autoresponder = $request->get('autoresponder', false) === 'on';
+        $user->autoresponder_message = $request->get('autoresponder_message');
+        $user->save();
+
+        return redirect(route('employer.autoresponder'));
     }
 }

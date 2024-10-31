@@ -32,7 +32,7 @@ return [
     */
     'bots' => [
         'channel_bot' => [
-            'token' => env('TELEGRAM_BOT_API_KEY'),
+            'token' => env('TELEGRAM_BOT_TOKEN'),
         ]
     ],
 

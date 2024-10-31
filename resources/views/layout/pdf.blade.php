@@ -311,18 +311,18 @@ $worker = $Query[0];
                             @if ($Query[0]->infobloks->count())
 
                             @foreach($Query[0]->infobloks as $it)
-                            @if ($info->id == $it->id)
-                            <tr>
-                                <td><b>{{ $it->name }}</b></td>
-                                <td>
-                                    @if ($it->model_dop_info[0]->status == 0) Не указано
-                                    @elseif($it->model_dop_info[0]->status==1) В наличии
-                                    @else Отсутствует
-                                    @endif
-                                </td>
-                            </tr>
-                            @php $finder = true; @endphp
-                            @endif
+                                @if ($info->id == $it->id)
+                                    <tr>
+                                        <td><b>{{ $it->name }}</b></td>
+                                        <td>
+                                            @if ($it->pivot->status == 0) Не указано
+                                            @elseif($it->pivot->status==1) В наличии
+                                            @else Отсутствует
+                                            @endif
+                                        </td>
+                                    </tr>
+                                    @php $finder = true; @endphp
+                                @endif
                             @endforeach
                             @endif
                             @endif

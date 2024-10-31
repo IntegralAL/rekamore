@@ -44,8 +44,46 @@
                 }
             });
         });
+
+        $(document).ready(function() {
+            $(document).on('click', '.js_box_favorit', function () {
+                var id_worker = $(this).attr('data-val');
+                var data = {code_record: id_worker};
+
+                if ($(this).hasClass('active')){
+                    data.delete = 1;
+                }
+
+                $.ajax({
+                    type: "GET",
+                    url: "{{ route('like_resume') }}",
+                    data: data,
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function (data) {
+                        if (data.deleted){
+                            $('#elem_'+data.id).removeClass('active');
+                        } else {
+                            $('#elem_'+data.id).addClass('active');
+                        }
+                    },
+                    error: function (data) {
+                        data = JSON.stringify(data);
+                        console.log('Error: ' + data);
+                    }
+                });
+            });
+        });
+        $(document).on('click', '.chat', function() {
+            var this_ = $(this);
+
+            $('#_user_id').val(this_.attr('data-uid'));
+            $('#_to_user_id').val(this_.attr('data-tuid'));
+            $('#_vacancy').val(this_.attr('data-vacancy'));
+        });
     </script>
-    @include('js.favorite-worker')
+
 @endsection
 
 @section('content')
@@ -102,7 +140,10 @@
                                             </div>
 
                                             <div class="cvs__item-buttons">
-                                                <button type="button" id="elem_{{ $it->id }}" data-val="{{ $it->id }}" class="like cvs__item-like js_box_favorit js-toggle {{ \App\Classes\LikesClass::get_status_worker($it) }}">
+                                                <button type="button"
+                                                        id="elem_{{ $it->id }}"
+                                                        data-val="{{ $it->id }}"
+                                                        class="like cvs__item-like js_box_favorit {{ \App\Classes\LikesClass::get_status_worker($it) }}">
                                                     <svg class="mr-10">
                                                         <use xlink:href="{{ asset('images/sprite.svg#heart') }}"></use>
                                                     </svg>
@@ -110,40 +151,23 @@
                                                     <span class="in-favorites">Убрать из избранного</span>
                                                 </button>
 
-                                                @guest
-                                                    <button type="button" data-fancybox data-src="#question" data-options='{"touch":false,"autoFocus":false}'
-                                                            class="chat">
-                                                        <svg class="mr-10">
-                                                            <use xlink:href="{{ asset('images/sprite.svg#chat') }}"></use>
-                                                        </svg>
-                                                        <span>Написать</span>
-                                                    </button>
-                                                @else
-                                                    @if (App\Classes\StatusUser::Status()==0)
-                                                    @if ((!Auth()->user()->is_worker) && (Auth()->user()->is_message))
-                                                    <button type="button" class="chat" data-fancybox data-src="#send2" data-vacancy="0" data-uid="{{ Auth()->user()->id }}" data-tuid="{{ $it->users->id }}"  data-options='{"touch":false,"autoFocus":false}'>
-                                                        <svg class="mr-10">
-                                                            <use xlink:href="{{ asset('images/sprite.svg#chat') }}"></use>
-                                                        </svg>
-                                                        <span>Написать</span>
-                                                    </button>
-                                                    @endif
-                                                    @else
-                                                    <button type="button" data-fancybox data-src="#question2" data-options='{"touch":false,"autoFocus":false}'
-                                                            class="chat">
-                                                        <svg class="mr-10">
-                                                            <use xlink:href="{{ asset('images/sprite.svg#chat') }}"></use>
-                                                        </svg>
-                                                        <span>Написать</span>
-                                                    </button>
-                                                    @endif
-                                                @endif
+                                                <button type="button"
+                                                        class="chat"
+                                                        data-fancybox
+                                                        data-src="#send2"
+                                                        data-vacancy="0"
+                                                        data-uid="{{ Auth()->user()->id }}"
+                                                        data-tuid="{{ $it->users->id }}"
+                                                        data-options='{"touch":false,"autoFocus":false}'>
+                                                    <svg class="mr-10">
+                                                        <use xlink:href="{{ asset('images/sprite.svg#chat') }}"></use>
+                                                    </svg>
+                                                    <span>Написать</span>
+                                                </button>
 
                                                 <a href="{{ route('resume_profile', ['worker' => $it->id]) }}" class="button">Подробнее</a>
                                             </div>
                                         </div>
-
-
                                         <div class="cvs__item-text">
                                             <div class="cvs__item-text-row">
                                                 <div class="flex" style="align-items: start;">

@@ -27,28 +27,59 @@ class Tools
 
     public static function getWorkerProfilePercent(Worker $Worker): int
     {
-        $persent = 10;
+        $persent = 0;
+        $workerFields = [
+            'telephone',
+            'email',
+            'old_year',
+            'salary_expectations',
+            'experience',
+            'english_level',
+            'ready_boart_date',
+            'boart_type_preference',
+            'visa_available',
+            'confirmation_work_for_vvp',
+            'military_id_available',
+            'city',
+            'telephone2',
+        ];
 
-        if ((!empty($Worker->telephone)) &&
-            (!empty($Worker->email)) && (!empty($Worker->experience)) &&
-            (!empty($Worker->city)) && (!empty($Worker->old_year))) {
-            $persent = $persent + 40;
+        $workerUserFields = [
+            'surname',
+            'name_man',
+            'surname2',
+        ];
+
+        foreach ($workerFields as $fieldName) {
+            if (!empty($Worker->$fieldName) && $Worker->$fieldName !== 'Не указано') {
+                $persent += 2.8;
+            }
+        }
+
+        foreach ($workerUserFields as $fieldName) {
+            if (!empty($Worker->users->$fieldName)) {
+                $persent += 2.8;
+            }
+        }
+
+        if ($Worker->job_titles->count() > 0) {
+            $persent += 2.8;
         }
 
         if ($Worker->sertificate->count() > 0) {
-            $persent = $persent + 15;
+            $persent += 10;
         }
 
-        if ($Worker->infobloks->count() > 0) {
-            $persent = $persent + 20;
+        if ($Worker->infobloks->where(fn($ib) => $ib->pivot->status === 1)->count() > 0) {
+            $persent += 10;
+        }
+
+        if ($Worker->place_worker->count() > 0) {
+            $persent += 25;
         }
 
         if ($Worker->prev_company->count() > 0) {
-            $persent = $persent + 10;
-        }
-
-        if (!empty($Worker->photo)) {
-            $persent = $persent + 5;
+            $persent += 5;
         }
 
         return $persent;

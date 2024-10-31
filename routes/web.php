@@ -56,64 +56,8 @@ Route::get('/', [MainController::class, 'index'])->name('index');
 //Роуты авторизации, регистрации, восстановления, аутентификации
 Auth::routes(['verify' => true]);
 
-// роуты регистрации, авторизации, восстановления пароля, верификации почты
-/*Route::group([
-    'as' => 'auth.', //имя маршрута, например auth.index
-    'prefix' => 'auth', // префикс маршрута, например, auth/index
-], function () {
-    //форма регистрации
-    Route::get('register', [RegisterController::class, 'register'])->name('register');
-
-    //создание пользователя
-    Route::post('register', [RegisterController::class, 'create'])->name('create');
-
-    //форма входа авторизации
-    Route::get('login', [LoginController::class, 'login'])->name('login');
-
-    //аутентификация
-    Route::post('login', [LoginController::class, 'authenticate'])->name('auth');
-
-    //выход
-    Route::get('logout', [LoginController::class, 'logout'])->name('logout');
-
-    //форма ввода адреса почты
-    Route::get('forgot-password', [ForgotPasswordController::class, 'form'])->name('forgot-form');
-
-    //письмо на почту
-    Route::post('forgot-password', [ForgotPasswordController::class, 'mail'])->name('forgot-mail');
-
-    //форма восстановления пароля
-    Route::get('reset-password/token/{token}/email/{email}',
-        [ResetPasswordController::class, 'form']
-    )->name('reset-form');
-
-    //восстановление пароля
-    Route::post('reset-password',
-        [ResetPasswordController::class, 'reset']
-    )->name('reset-password');
-
-    //сообщение о необходимости проверки адреса почты
-    Route::get('verify-message', [VerifyEmailController::class, 'message'])->name('verify-message');
-
-    //подтверждение адреса почты нового пользователя
-    Route::get('verify-email/token/{token}/id/{id}', [VerifyEmailController::class, 'verify'])
-        ->where('token', '[a-f0-9]{32}')
-        ->where('id', '[0-9]+')
-        ->name('verify-email');
-});*/
-
 //Личный кабинет пользователя
 Route::get('/home', [HomeController::class, 'index'])->name('home');
-
-/*
-Route::post('resend/verification-email', function (\Illuminate\Http\Request $request) {
-    $user = User::where('email',$request->input('email'))->first();
-
-    $user->sendEmailVerificationNotification();
-
-    return 'your response';
-})->middleware('throttle:6,1')->name('verification.resend');
-*/
 
 // Авторизация, регистрация в админку
 Route::group([
@@ -585,6 +529,12 @@ Route::group([
     Route::post('сообщение/', [WorkerController::class, 'new_message'])
         ->withoutMiddleware('is_worker')
         ->name('new_message');
+
+    Route::get('cabinet/autoresponder', [WorkerController::class, 'autoresponder'])->name('autoresponder');
+    Route::get('cabinet/autoresponder_save', [WorkerController::class, 'autoresponderSave'])->name('autoresponder_save');
+
+    Route::get('cabinet/autolift', [WorkerController::class, 'resumeAutoLiftForm'])->name('autolift');
+    Route::post('cabinet/autolift/save', [WorkerController::class, 'resumeAutoLiftSave'])->name('autolift_save');
 });
 
 // Личный кабинет работодателя
@@ -650,6 +600,9 @@ Route::group([
     // 6 страница - Избранный
     Route::get('cabinet/favorites', [EmployerController::class, 'favorites'])->name('favorites');
 
+    Route::get('cabinet/autolift', [EmployerController::class, 'vacancyAutoLiftForm'])->name('autolift');
+    Route::post('cabinet/autolift/save', [EmployerController::class, 'vacancyAutoLiftSave'])->name('autolift_save');
+
     //7 страница - База данных
     Route::get('cabinet/bd', [EmployerController::class, 'bd'])->name('bd');
 
@@ -662,6 +615,9 @@ Route::group([
 
     // 10 страница FAQ  вопрос
     Route::get('cabinet/faq', [FaqController::class, 'showListForUser'])->name('faq');
+
+    Route::get('cabinet/autoresponder', [EmployerController::class, 'autoresponder'])->name('autoresponder');
+    Route::get('cabinet/autoresponder_save', [EmployerController::class, 'autoresponderSave'])->name('autoresponder_save');
 
     // 11 страница - Настройка уведомлений
     Route::get('cabinet/subscribe', [EmployerController::class, 'subscribe'])->name('subscribe');

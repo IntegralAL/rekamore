@@ -69,6 +69,14 @@
                     </i>
                     <span>Избранные кандидаты</span>
                 </a>
+                <a href="{{ route('employer.autolift') }}" class="cabinet__menu-item @if ($item==15) active @endif">
+                    <i>
+                        <svg>
+                            <use xlink:href="{{ asset('images/sprite.svg#refresh') }}"></use>
+                        </svg>
+                    </i>
+                    <span>Автоподнятие вакансий</span>
+                </a>
                 @if ((!Auth()->user()->is_worker) && (Auth()->user()->is_lookin))
                 <a href="{{ route('employer.bd') }}" class="cabinet__menu-item @if ($item==7) active @endif">
                     <i>
@@ -95,6 +103,14 @@
                     </i>
                     <span>Рассылка сообщений</span>
                 </a>
+                <a href="{{ route('employer.autoresponder') }}" class="cabinet__menu-item @if ($item==16) active @endif">
+                    <i>
+                        <svg>
+                            <use xlink:href="{{ asset('images/sprite.svg#answering') }}"></use>
+                        </svg>
+                    </i>
+                    <span>Автоответчик</span>
+                </a>
                 <a href="{{ route('employer.faq') }}" class="cabinet__menu-item @if ($item==10) active @endif">
                     <i>
                         <svg>
@@ -102,14 +118,6 @@
                         </svg>
                     </i>
                     <span>FAQ</span>
-                </a>
-                <a href="{{ route('employer.subscribe') }}" class="cabinet__menu-item @if ($item==11) active @endif">
-                    <i>
-                        <svg>
-                            <use xlink:href="{{ asset('images/sprite.svg#cabinet-11') }}"></use>
-                        </svg>
-                    </i>
-                    <span>Настройки уведомлений</span>
                 </a>
                 <a href="{{ route('employer.slider_flot') }}" class="cabinet__menu-item @if ($item==12) active @endif">
                     <i>
@@ -119,14 +127,41 @@
                     </i>
                     <span>Мой флот</span>
                 </a>
-                <a href="{{ route('employer.password_reset') }}" class="cabinet__menu-item green @if ($item==13) active @endif">
-                    <i></i>
-                    <span>Сменить пароль</span>
-                </a>
-                <a href="{{ route('employer.delete_people') }}" class="cabinet__menu-item red @if ($item==14) active @endif">
-                    <i></i>
-                    <span>Удалить профиль</span>
-                </a>
+
+                <nav>
+                    <ul class="drop-down closed">
+                        <li>
+                            <a style="background-color: white" class="nav-button cabinet__menu-item">
+                                <i>
+                                    <svg>
+                                        <use xlink:href="{{ asset('images/sprite.svg#cabinet-11') }}"></use>
+                                    </svg>
+                                </i>
+                                <span>Настройки</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('employer.subscribe') }}" class="cabinet__menu-item @if ($item==11) active @endif">
+                                <i><svg>
+                                    <use xlink:href="{{ asset('images/sprite.svg#cabinet-11') }}"></use>
+                                </svg></i>
+                                <span>Настройки уведомлений</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('employer.password_reset') }}" class="cabinet__menu-item green @if ($item==13) active @endif">
+                                <i></i>
+                                <span>Сменить пароль</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{{ route('employer.delete_people') }}" class="cabinet__menu-item red @if ($item==14) active @endif">
+                                <i></i>
+                                <span>Удалить профиль</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
             </div>
             <div class="cabinet__menu-bottom">
                 <a href="{{ route('logout') }}" class="button cabinet__menu-leave">
@@ -149,5 +184,15 @@
         if (active_menu.length === 1){
             $('.cabinet__menu-toper-text').html(active_menu.html());
         }
+    });
+
+    $(function() {
+        // Bind Click event to the drop down navigation button
+        $(".nav-button").click(function() {
+            /*  Toggle the CSS closed class which reduces the height of the UL thus
+                hiding all LI apart from the first */
+            $(this).parent().parent().toggleClass("closed");
+        });
+
     });
 </script>

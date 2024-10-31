@@ -4,8 +4,10 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use JsonException;
 use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
@@ -45,6 +47,8 @@ class User extends Authenticatable
         'is_manager',
         'subscribe_email',
         'subscribe',
+        'autoresponder',
+        'autoresponder_message',
     ];
 
     /**
@@ -70,7 +74,8 @@ class User extends Authenticatable
     * Связь Пользователей системы с работодателями
      * users - employers
     */
-    public function employers() {
+    public function employers(): HasMany
+    {
         return $this->hasMany(Employer::class, 'user_id');
     }
 
@@ -87,7 +92,8 @@ class User extends Authenticatable
         * users - workers
     */
     public function work() {
-        return $this->hasMany(Worker::class, 'user_id')->select('telephone', 'email', 'position_work', 'persent_anketa');
+        return $this->hasMany(Worker::class, 'user_id')
+            ->select('telephone', 'email', 'position_work', 'persent_anketa');
     }
 
     /*
@@ -154,6 +160,24 @@ class User extends Authenticatable
 
     public function scopeNotadmin($query) {
         return $query->where('admin', '=', '0');
+    }
+
+    /**
+     * @throws JsonException
+     */
+    public function getJobAttribute(): ?string
+    {
+        $positions = $this->workers[0]?->positions_work;
+        if (is_string($positions)) {
+            $jobIds = json_decode($positions, true, 512, JSON_THROW_ON_ERROR);
+        } else {
+            $jobIds = $positions;
+        }
+
+        if ($jobIds !== null && count($jobIds) > 0) {
+            return Job_title::whereIn('id', $jobIds)->first()?->name;
+        }
+        return null;
     }
 
 }
