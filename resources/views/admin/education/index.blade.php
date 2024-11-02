@@ -8,7 +8,8 @@
                 console.log('click button');
                 let id = e.target.id;
                 let form = document.getElementById("form_modal_del");
-                form.action = "<?=$_SERVER['APP_URL']?>admin/education/"+e.target.getAttribute('data-education');
+                let action_template = form.getAttribute("data-action-template");
+                form.action = action_template + "/" + e.target.getAttribute('data-education');
                 //document.getElementById("title_modal").innerHTML = id;
                 console.log(e.target.getAttribute('data-education'));
             });

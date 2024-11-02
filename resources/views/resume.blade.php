@@ -3,7 +3,6 @@
 @section('scripts')
     <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/jquery-cookie/1.4.1/jquery.cookie.min.js"></script>
     <script>
-        console.log('Test system');
         $(document).on('change', '#jobs', function() {
             var val = $(this).val();
             var main_oskar = $('#main_ockar');
@@ -32,21 +31,7 @@
 
     <script>
         $(document).ready(function() {
-            $(document).on('click', '.js_box_favorites', function () {
-                var _this = $(this);
-                var id_worker = _this.attr('data-val');
 
-                if (_this.hasClass('active')) {
-                    add_in_array(id_worker);
-                    console.log('Добавлено в избранное id=' + id_worker);
-                } else {
-                    delete_in_array(id_worker);
-                    console.log('Удалено из избранных id='+id_worker)
-                }
-                var str = $.cookie('favorite_worker');
-                console.log("Вывод куков "+str);
-
-            });
         });
 
         //помеченный элемент
@@ -149,26 +134,6 @@
                     console.log('Error: ' + data);
                 }
             });
-
-            $.ajax({
-                type: "GET",
-                url: "{{ route('bd_resume') }}",
-                data: "sort="+val_+"&block=2",
-                success: function (data) {
-                    console.log('Выбор сортировки');
-                    console.log(data);
-                    $('#block2').html(data);
-                    history.pushState({}, '', "{{ route('bd_resume') }}?sort="+val_+"@if (isset($_GET['page']))&page={{ $_GET['page'] }}@endif");
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                error: function (data) {
-                    data = JSON.stringify(data);
-                    console.log('Error: ' + data);
-                }
-            });
-
         });
 
         $(document).ready(function(){
@@ -192,7 +157,6 @@
     </script>
 
     <script>
-        console.log('Test system');
         $(document).on('change', '.jobs', function() {
             var val = $(this).val();
 
@@ -206,24 +170,6 @@
                     console.log(data);
                     $('#block1').html(data);
                     history.pushState({}, '', "{{ route('bd_resume') }}?job="+val+"@if (isset($_GET['sort']))&sort={{ $_GET['sort'] }}@endif"+"@if (isset($_GET['page']))&page={{ $_GET['page'] }}@endif");
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                error: function (data) {
-                    data = JSON.stringify(data);
-                    console.log('Error: ' + data);
-                }
-            });
-
-            $.ajax({
-                type: "GET",
-                url: "{{ route('bd_resume') }}",
-                data: "job="+val+'&block=2',
-                success: function (data) {
-                    console.log('Выбор должности');
-                    console.log(data);
-                    $('#block2').html(data);
                 },
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -250,15 +196,6 @@
                 <h1 class="thing__title">База резюме</h1>
                 <p class="thing__text">С другой стороны, социально-экономическое развитие не оставляет шанса для
                     существующих финансовых и административных условий.</p>
-                <!--<div class="search thing__search">
-                    <input type="search" class="input" name="search" id="search" placeholder="Введите наименование должности" required>
-                    <button type="submit" class="button">Найти</button>
-                    <span>
-                            <svg>
-                                <use xlink:href="{{ asset('images/sprite.svg#search') }}"></use>
-                            </svg>
-                    </span>
-                </div>-->
 
                 <div class="select select_search thing__select">
                     <div class="select__icon">
@@ -275,20 +212,6 @@
                         @endif
                     </select>
                 </div>
-
-                <!--<label class="checkbox thing__checkbox">
-                    <input type="checkbox" class="checkbox__input" name="experience" id="experience">
-                    <span class="checkbox__icon">
-                            <svg>
-                                <use xlink:href=" asset('images/sprite.svg#v') }}"></use>
-                            </svg>
-                        </span>
-                    <span class="checkbox__text">
-                            <span>
-                                Опыт работы
-                            </span>
-                        </span>
-                </label>-->
             </form>
         </div>
     </section>
@@ -301,188 +224,17 @@
                     <div class="filters__body">
                         <div class="select filters__select">
                             <select class="js-select2" id="sort_ajax" name="sort_ajax">
-                                <option value="default">Сортировка (по умолчанию)</option>
-                                <option value="name_up">По имени (возрастание)</option>
-                                <option value="name_down">По имени (убывание)</option>
-                                <option value="created_at_up">По дате (возрастание)</option>
-                                <option value="created_at_down">По дате (убывание)</option>
+                                <option value="all_workers">Все кандидаты</option>
+                                <option value="looking_for_work">Ищу работу</option>
+                                <option value="considering_offers">Рассматриваю предложения</option>
+                                <option value="not_looking_for_work">Не ищу работу</option>
                             </select>
                         </div>
-                        <button type="button" class="filters__item active" data-tab="1">
-                            <svg>
-                                <use xlink:href="{{ asset('images/sprite.svg#grid-1') }}"></use>
-                            </svg>
-                        </button>
-                        <button type="button" class="filters__item" data-tab="2">
-                            <svg>
-                                <use xlink:href="{{ asset('images/sprite.svg#grid-2') }}"></use>
-                            </svg>
-                        </button>
                     </div>
                 </div>
                 <div class="main__resume-base-body showed" data-body="1">
                     <div class="main__resume-base-body-one" id="block1" name="block1">
-                        @if ($resumes->count())
-                        @foreach ($resumes as $res)
-                            <div class="main__resume-base-body-item">
-                            <div class="main__resume-base-body-item-buttons">
-                                <button type="button" data-id="{{ $res->id }}" id="elem{{ $res->id }}" class="like js-toggle js_box_favorit {{ \App\Classes\LikesClass::get_status_worker($res) }}" data-val="{{ $res->id }}">
-                                    <svg>
-                                        <use xlink:href="{{ asset('images/sprite.svg#heart') }}"></use>
-                                    </svg>
-                                </button>
-                                @guest
-                                    <button type="button" data-fancybox data-src="#question" data-options='{"touch":false,"autoFocus":false}'
-                                            class="chat js-toggle js_it_button">
-                                        <svg>
-                                            <use xlink:href="{{ asset('images/sprite.svg#chat') }}"></use>
-                                        </svg>
-                                    </button>
-                                @else
-                                    @if (App\Classes\StatusUser::Status()==0)
-                                        @if ((!Auth()->user()->is_worker) && (Auth()->user()->is_message))
-                                        <button type="button" class="chat js-toggle js_it_button" data-fancybox data-src="#send2" data-vacancy="0" data-uid="{{ $idiot}}" data-tuid="{{ $res->users->id }}"  data-options='{"touch":false,"autoFocus":false}'>
-                                            <svg>
-                                                <use xlink:href="{{ asset('images/sprite.svg#chat') }}"></use>
-                                            </svg>
-                                        </button>
-                                        @endif
-                                    @else
-                                        <button type="button" data-fancybox data-src="#question2" data-options='{"touch":false,"autoFocus":false}'
-                                                class="chat js-toggle js_it_button">
-                                            <svg>
-                                                <use xlink:href="{{ asset('images/sprite.svg#chat') }}"></use>
-                                            </svg>
-                                        </button>
-                                    @endif
-                                @endif
-                            </div>
-                            <div class="main__resume-base-body-item-wrapper">
-                                <img src="@isset ($res->photo) {{ asset(Storage::url($res->photo)) }} @else {{ asset('images/default_man.jpg')}} @endif" alt="" class="main__resume-base-body-item-photo">
-                                <div class="main__resume-base-body-item-inner">
-                                    <div>
-                                        <b>Статус</b>
-                                        <span>{{ $status_work[$res->status_work] }}</span>
-                                    </div>
-                                    <div>
-                                        <b>Имя работника</b>
-                                        <span>@if (isset($res->users)){{ $res->users->surname." ".$res->users->name_man." ".$res->users->surname2 }} @endif</span>
-                                    </div>
-                                    <div>
-                                        <b>Номер телефона</b>
-                                        <span><a href="tel:{{ $res->telephone }}">{{ $res->telephone }}</a></span>
-                                    </div>
-                                    <div>
-                                        <b>Электронный адрес</b>
-                                        <span><a href="mailto:{{ $res->email }}">{{ $res->email }}</a></span>
-                                    </div>
-                                    <div>
-                                        <b>Город проживания</b>
-                                        <span>{{ $res->city }}</span>
-                                    </div>
-                                    <div>
-                                        <b>Опыт работы</b>
-                                        <span>{{ $res->experience }}</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="main__employer-page-two-item-tags">
-                                @if ($res->job_titles->count())
-                                    @if (isset($res->job_titles))
-                                        @foreach ($res->job_titles as $key => $j)
-                                            <span class="main__employer-page-two-item-tag">#{{ $j->name }}</span>
-                                        @endforeach
-                                    @endif
-                                @endif
-                            </div>
-                            <a href="{{ route('resume_profile', ['worker' => $res->id]) }}" class="button button_light main__resume-base-body-item-link">Перейти в резюме</a>
-                        </div>
-                        @endforeach
-
-                        {{ $resumes->appends($_GET)->links('paginate') }}
-                        @else
-                            <p>По данному запросу ничего не найдено</p>
-                        @endif
-                    </div>
-                </div>
-                <div class="main__resume-base-body" data-body="2">
-                    <div class="main__resume-base-body-two" id="block2" name="block2">
-                        @if ($resumes->count())
-                            @foreach ($resumes as $res)
-                            <div class="main__resume-base-body-item">
-                                <div class="main__resume-base-body-item-buttons">
-                                    <button type="button" id="elem_{{ $res->id }}" class="like js-toggle js_box_favorit {{ \App\Classes\LikesClass::get_status_worker($res) }}" data-val="{{ $res->id }}">
-                                        <svg>
-                                            <use xlink:href="{{ asset('images/sprite.svg#heart') }}"></use>
-                                        </svg>
-                                    </button>
-                                    <!--<button type="button" class="chat js-toggle js_it_button" data-fancybox data-src="#send2" data-vacancy="0" data-uid=" $idiot}}" data-tuid=" $res->id }}"  data-options='{"touch":false,"autoFocus":false}'>
-                                        <svg>
-                                            <use xlink:href=" asset('images/sprite.svg#chat') }}"></use>
-                                        </svg>
-                                    </button>-->
-                                    @guest
-                                        <button type="button" data-fancybox data-src="#question" data-options='{"touch":false,"autoFocus":false}'
-                                                class="chat js-toggle js_it_button">
-                                            <svg>
-                                                <use xlink:href="{{ asset('images/sprite.svg#chat') }}"></use>
-                                            </svg>
-                                        </button>
-                                    @else
-                                        @if (App\Classes\StatusUser::Status()==0)
-                                            @if ((!Auth()->user()->is_worker) && (Auth()->user()->is_message))
-                                                <button type="button" class="chat js-toggle js_it_button" data-fancybox data-src="#send2" data-vacancy="0" data-uid="{{ $idiot}}" data-tuid="{{ $res->users->id }}"  data-options='{"touch":false,"autoFocus":false}'>
-                                                    <svg>
-                                                        <use xlink:href="{{ asset('images/sprite.svg#chat') }}"></use>
-                                                    </svg>
-                                                </button>
-                                            @endif
-                                        @else
-                                            <button type="button" data-fancybox data-src="#question2" data-options='{"touch":false,"autoFocus":false}'
-                                                    class="chat js-toggle js_it_button">
-                                                <svg>
-                                                    <use xlink:href="{{ asset('images/sprite.svg#chat') }}"></use>
-                                                </svg>
-                                            </button>
-                                        @endif
-                                    @endif
-                                </div>
-                                <div class="main__resume-base-body-item-wrapper">
-                                    <img src="@isset ($res->photo) {{ asset(Storage::url($res->photo)) }} @else {{ asset('images/default_man.jpg')}} @endif" alt="" class="main__resume-base-body-item-photo">
-                                    <div class="main__resume-base-body-item-inner">
-                                        <div>
-                                            <b>Статус</b>
-                                            <span>{{ $status_work[$res->status_work] }}</span>
-                                        </div>
-                                        <div>
-                                            <b>Имя работника</b>
-                                            <span>@if (isset($res->users)){{ $res->users->surname." ".$res->users->name_man." ".$res->users->surname2 }} @endif</span>
-                                        </div>
-                                        <div>
-                                            <b>Номер телефона</b>
-                                            <span><a href="tel:{{ $res->telephone }}">{{ $res->telephone }}</a></span>
-                                        </div>
-                                        <div>
-                                            <b>Электронный адрес</b>
-                                            <span><a href="mailto:{{ $res->email }}">{{ $res->email }}</a></span>
-                                        </div>
-                                        <div>
-                                            <b>Город проживания</b>
-                                            <span>{{ $res->city }}</span>
-                                        </div>
-                                        <div>
-                                            <b>Опыт работы</b>
-                                            <span>{{ $res->experience }}</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <a href="{{ route('resume_profile', ['worker' => $res->id]) }}" class="button button_light main__resume-base-body-item-link">Перейти в
-                                    резюме</a>
-                            </div>
-                            @endforeach
-
-                            {{ $resumes->appends($_GET)->links('paginate') }}
-                        @endif
+                        @include('resume.resume_blocks')
                     </div>
                 </div>
             </div>

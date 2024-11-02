@@ -2,7 +2,29 @@
 
 @section('scripts')
     <script>
-        console.log('Test system');
+        $(document).ready(function(){
+            $('[name="job_title_list[]"]').chosen({
+                width: '100%'
+            })
+            $('[name="job_titles__name"]').change(function(){
+                if ($(this).is(':checked')){
+                    $(".job-title-list-wrap").css("display", "block");
+                } else {
+                    $(".job-title-list-wrap").css("display", "none");
+                }
+            });
+            $('.cabinet__export-button-wrap button').click(function(){
+                $('.cabinet__export-error').parent().remove();
+            });
+
+            $('.search-reset-button').click(function(){
+                var wrap = $(this).closest('.cabinet__filters');
+                wrap.find('[name="search"]').val('');
+                wrap.find('button').click();
+            });
+        });
+
+
         $(document).on('click', '.die_black', function() {
             var this_ = $(this);
             var ajax_ = $('#ajax_flot_div');
@@ -49,54 +71,84 @@
                         <h2 class="title cabinet__title">База данных</h2>
                     </div>
                     <div class="cabinet__body-item">
-                        <div class="cabinet__filters">
+                        <div class="cabinet__filters" style="display: flex;flex-direction: unset;justify-content: left;align-items: center;">
                             <div class="cabinet__filters-item">
                                 <form class="search" action="{{ route('employer.bd') }}">
                                     <input type="search" name="search" id="search" class="input" placeholder="Поиск&hellip;" value="@if (isset($_GET['search'])) {{ $_GET['search'] }} @endif">
                                     <button type="submit" class="button">Найти</button>
                                     <span>
-                                            <svg>
-                                                <use xlink:href="{{ asset('images/sprite.svg#search') }}"></use>
-                                            </svg>
-                                        </span>
+                                        <svg>
+                                            <use xlink:href="{{ asset('images/sprite.svg#search') }}"></use>
+                                        </svg>
+                                    </span>
                                 </form>
                             </div>
-
-                            <div class="cabinet__filters-item">
-                                <a href="{{ route('resume_download_all') }}" class="button">
-                                    <svg>
-                                        <use xlink:href="{{ asset('images/sprite.svg#share') }}"></use>
-                                    </svg>
-                                    Экспорт
-                                </a>
+                            <a href="javascript:void(0)" class="search-reset-button bold font18" style="color: #377d87;">Сбросить поиск</a>
+                        </div>
+                        <div class="cabinet__filters">
+                            <div class="cabinet__export-wrap">
+                                <form action="{{ route('resume_download_all') }}" method="GET" target="_blank">
+                                    <div class="cabinet__export-button-wrap">
+                                        <button type="submit" class="button">
+                                            <svg>
+                                                <use xlink:href="{{ asset('images/sprite.svg#share') }}"></use>
+                                            </svg>
+                                            Экспорт
+                                        </button>
+                                    </div>
+                                    <div class="cabinet__export-options-wrap">
+                                        @foreach ($export_options as $key => $value)
+                                            <label class="checkbox">
+                                                <input type="checkbox" value="1" name="{{$key}}" class="checkbox__input" checked="">
+                                                <span class="checkbox__icon">
+                                                <svg>
+                                                    <use xlink:href="{{ asset('images/sprite.svg#v') }}"></use>
+                                                </svg>
+                                                </span>
+                                                <span class="checkbox__text">
+                                                    <span>{{$value}}</span>
+                                                </span>
+                                            </label>
+                                        @endforeach
+                                    </div>
+                                    <div class="job-title-list-wrap">
+                                        <select  name="job_title_list[]" data-placeholder="Выберите должности" multiple >
+                                            @foreach($jobs_titles as $job_title)
+                                                <option hover="background-color: #377d87;" value="{{$job_title['id']}}">{{$job_title['name']}}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </form>
                             </div>
                         </div>
+                        @if(session('error'))
+                            <div class="cabinet__filters">
+                                <p class="cabinet__export-error">{{ session('error') }}</p>
+                            </div>
+                        @endif
+
                     </div>
 
                     <div class="cabinet__body-item">
                         <div class="cabinet__table-header">
-                            <div><!--_if (isset($it->workers[0]->job_titles[0]->name)) _ $it->workers[0]->job_titles[0]->name }}_else Не указано _endif-->
+                            <div>
                                 Позиции работников
                             </div>
                             <span>
-                                    Всего вакансий найдено:
-                                    <b>{{ $count_users->count() }}</b>
+                                    Пользователей найдено:
+                                    <b>{{ $count_users }}</b>
                             </span>
                         </div>
                         <div class="table table_spoiler">
-                            <!--<button type="button" class="table__button js-toggle js-parent-toggle button button_light button_more">
-                                <span>Показать ещё</span>
-                                <span>Свернуть</span>
-                            </button>-->
 
                             <div class="table__scroll">
                                 <div class="table__body table__body_min-width">
                                     <table>
                                         <thead>
                                         <tr>
+                                            <th style="max-width: 40px; min-width: 30px"></th>
                                             <th>ФИО соискателя</th>
-                                            <th>Номер телефона</th>
-                                            <th>Электронная<br>почта</th>
+                                            <th>Должность</th>
                                             <th>Наличие<br>анкеты</th>
                                         </tr>
                                         </thead>
@@ -105,62 +157,35 @@
                          $categories = 0;
 
                     @endphp
+
                     @if ($users->count())
                         @foreach ($users as $key => $it)
-                          @if (isset($it->workers[0]->position_work))
-                                @if ($categories !== $it->workers[0]->position_work)
-                                       @php
-                                           $categories = $it->workers[0]->position_work;
-                                           $i = 0;
-                                       @endphp
-                                @endif
+                            <tr>
+                                <td style="max-width: 40px; min-width: 30px; font-size: 1.5rem">@isset($it->workers[0]->comment){{ $it->workers[0]->comment }}@else  @endisset</td>
 
-                                @if ($i == 0)
+                                <td>{{ $it->surname." ".$it->name_man }}<br>{{ $it->surname2 }}</td>
 
-                                @endif
-                                    <tr>
-                                        <td>{{ $it->surname." ".$it->name_man }}<br>{{ $it->surname2 }}</td>
+                                <td>
+                                @isset ($it->workers[0]->positions_work)
+                                    @if($it->workers[0]->positions_work)
+                                            {{ $it->workers[0]->jobs->first()->name }}
+                                    @endif
+                                @else
 
-                                        <td>
+                                @endisset
+                                </td>
 
-                                            @if (!empty($it->workers[0]->telephone))
-                                            <a href="tel:{{ $it->workers[0]->telephone }}">
-                                                {{ $it->workers[0]->telephone }}
-                                            </a>
-                                            @else
-                                                -
-                                            @endif
-
-                                            @if (!empty($it->workers[0]->telephone2))
-                                            <br><a href="tel:{{ $it->workers[0]->telephone2 }}">
-                                                {{ $it->workers[0]->telephone2 }}
-                                            </a>
-                                            @endif
-                                        </td>
-
-                                        <td>
-                                            @if (!empty($it->workers[0]->email))
-                                                <a href="emailto:{{ $it->workers[0]->email }}">{{ $it->workers[0]->email }}</a>
-                                            @else
-                                                -
-                                            @endif
-                                        </td>
-
-                                        <td>
-                                            @if (isset($it->workers[0]->id))
-                                            <a href="{{ route('resume_download', ['worker' => $it->workers[0]->id]) }}" class="table__link">
-                                                <svg>
-                                                    <use xlink:href="{{ asset('images/sprite.svg#share') }}"></use>
-                                                </svg>
-                                                Скачать
-                                            </a>
-                                            @endif
-                                        </td>
-                                    </tr>
-                                @php $i++ @endphp
-
-
-                          @endif
+                                <td>
+                                    @if ($it->file !== null)
+                                    <a href="{{ asset(Storage::url($it->file)) }}" class="table__link">
+                                        <svg>
+                                            <use xlink:href="{{ asset('images/sprite.svg#share') }}"></use>
+                                        </svg>
+                                        Скачать
+                                    </a>
+                                    @endif
+                                </td>
+                            </tr>
                         @endforeach
                     @endif
                          </tbody>

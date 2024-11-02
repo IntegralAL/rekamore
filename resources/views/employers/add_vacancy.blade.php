@@ -1,35 +1,5 @@
 @extends('layout.frontend', ['title' => 'Добавление вакансии РекаМоре'])
 
-@section('scripts')
-    <script>
-        console.log('Приближаемся к системе, нас рой тут...');
-        $(document).on('change', '#category_id', function() {
-            var this_ = $(this);
-            var val_ = this_.val();
-            var ajax_ = $('#job_title_id');
-
-            console.log('Создания списка людей, которые поднимутся на корабль...');
-
-            $.ajax({
-                type: "GET",
-                url: "{{ route('employer.selected_people') }}",
-                data: "id="+val_,
-                success: function (data) {
-                    console.log('Ответка пришла');
-                    console.log('Список избранных людей создан');
-                    ajax_.html(data);
-                },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                error: function (data) {
-                    console.log('Обрыв связи');
-                    console.log('Error: ' + data);
-                }
-            });
-        });
-    </script>
-@endsection
 @section('content')
     <section class="cabinet">
         <div class="container">
@@ -93,7 +63,7 @@
                                                             @endforeach
                                                         @endif
                                                     @endif
-                                                    <option value="{{ $it->id }}" @if ($selected) selected @endif>{{ $it->name }}</option>
+                                                    <option value="{{ $it->id }}" @if ($selected || $it->id == 160/* im so fucking sorry */) selected style="" @endif>{{ $it->name }}</option>
                                                 @endforeach
                                             @endif
                                         </select>
@@ -148,28 +118,6 @@
                                     @enderror
                                 </div>
                             </div>
-                            <!--<div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
-                                <label class="form-group__label">Категория (локация)</label>
-                                <div class="form-group__item">
-                                    <div class="select">
-                                        <select class="js-select2" name="category_id" id="category_id">
-                                            <option selected> Выберите категорию из списка</option>
-                                            _php $i = 1 _endphp
-                                            _if ($categories->count())
-                                                _foreach($categories as $j)
-                                                        <option value=" $j->id }}"> $j->name }}</option>
-                                                    _php $i++ _endphp
-                                                _endforeach
-                                            _endif
-                                        </select>
-                                        _error('category_id')
-                                        <span class="text-xs text-red-600 dark:text-red-400">
-                                               $message }}
-                                        </span>
-                                        _enderror
-                                    </div>
-                                </div>
-                            </div>-->
 
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Описание вакансии</label>

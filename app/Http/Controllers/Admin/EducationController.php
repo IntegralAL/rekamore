@@ -13,22 +13,14 @@ use Illuminate\Support\Facades\Storage;
 
 class EducationController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function index()
     {
-        $education = Education::query()->active()->paginate(15);
+        $education = Education::query()
+            ->active()
+            ->paginate(15);
         return view('admin.education.index', compact('education'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function create()
     {
         return view('admin.education.add');

@@ -1,14 +1,7 @@
 <div class="cabinet__side-item">
     <div class="cabinet__menu">
         <button type="button" class="cabinet__menu-toper js-toggle">
-            <span class="cabinet__menu-toper-text">
-                <i>
-                    <svg>
-                        <use xlink:href="{{ asset('images/sprite.svg#cabinet-1') }}"></use>
-                    </svg>
-                </i>
-                <span>Моя анкета</span>
-            </span>
+            <span class="cabinet__menu-toper-text"></span>
             <i class="cabinet__menu-toper-arrow">
                 <svg>
                     <use xlink:href="{{ asset('images/sprite.svg#arrow') }}"></use>
@@ -32,6 +25,22 @@
                         </svg>
                     </i>
                     <span>Сообщения</span>
+                </a>
+                <a href="{{ route('worker.autolift') }}" class="cabinet__menu-item @if ($item==7) active @endif">
+                    <i>
+                        <svg>
+                            <use xlink:href="{{ asset('images/sprite.svg#refresh') }}"></use>
+                        </svg>
+                    </i>
+                    <span>Автоподнятие резюме</span>
+                </a>
+                <a href="{{ route('worker.autoresponder') }}" class="cabinet__menu-item @if ($item==6) active @endif">
+                    <i>
+                        <svg>
+                            <use xlink:href="{{ asset('images/sprite.svg#answering') }}"></use>
+                        </svg>
+                    </i>
+                    <span>Автоответчик</span>
                 </a>
                 <a href="{{ route('worker.colorado') }}" class="cabinet__menu-item @if ($item==3) active @endif">
                     <i>
@@ -64,3 +73,12 @@
         </div>
     </div>
 </div>
+
+<script>
+    $(function(){
+        var active_menu = $('.cabinet__menu-item.active');
+        if (active_menu.length === 1){
+            $('.cabinet__menu-toper-text').html(active_menu.html());
+        }
+    });
+</script>

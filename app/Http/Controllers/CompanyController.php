@@ -54,9 +54,13 @@ class CompanyController extends Controller
 
         $title = $company[0]->name_company;
 
-        $ads = Ad_employer::query()->with('jobs')->with('jobs_code')->
-                                    OrderByDesc('id')->
-                                    where('employer_id', '=', $company[0]->id)->paginate(2);
+        $ads = Ad_employer::query()->with('jobs')->with('jobs_code')
+            ->where('employer_id', '=', $company[0]->id)
+            ->where('is_remove', '=', '0')
+            ->where('active_is', 1)
+            ->OrderByDesc('id')
+            ->paginate(50)
+        ;
 
         return view('info_company_new', compact('company', 'user_id', 'title', 'ads'));
     }

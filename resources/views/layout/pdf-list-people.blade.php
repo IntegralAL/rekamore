@@ -6,7 +6,9 @@
     <title>Резюме соискателя</title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#377D87">
+
     <!--<link rel="stylesheet" href=" asset('css/style.css') }}">-->
+
     <style>
         body {
             font-family:'DejaVu Sans',sans-serif;
@@ -246,8 +248,12 @@
                             <tr>
                                 <td>Статус:</td>
                                 <td>
-                                    @php $code = $Q['status_work']; @endphp
-                                    <b>@if ($code == 0) Ищу работу @elseif($code == 1) Не указано @else Не ищу работу @endif</b></td>
+                                    @php
+                                        $worker_statuses = App\Enums\WorkerStatuses::getWorkerStatuses();
+                                        $code = $Q['status_work'];
+                                    @endphp
+                                    <b>{{ $worker_statuses[$code]  }}</b>
+                                </td>
                             </tr>
                             <tr>
                                 <td>Город проживания:</td>

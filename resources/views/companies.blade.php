@@ -2,7 +2,6 @@
 
 @section('scripts')
     <script>
-        console.log('Test system');
         $(document).on('change', '#sort_ajax', function() {
             var this_ = $(this);
             var val_ = this_.val();
@@ -72,11 +71,18 @@
             @csrf
             <ul class="breadcrumbs thing__breadcrumbs">
                 <li><a href="{{ route('index') }}">Главная</a></li>
-                <li><b>Работодатели</b></li>
+                <li><b>Судоходные компании</b></li>
             </ul>
-            <h1 class="thing__title">Работодатели</h1>
-            <p class="thing__text">С другой стороны, социально-экономическое развитие не оставляет шанса для
-                существующих финансовых и административных условий.</p>
+            <h1 class="thing__title">Судоходные компании</h1>
+            <p class="thing__text">
+                В данном разделе представлены компании объявления от которых Вы можете увидеть на сайте
+
+                Галочка "Компания одобрена сервисом rekamore.su" выдается компании в чьей репутации мы уверены, компания работает не первый год и у нее нет задержек по заработной плате
+
+                Компании без галочки не стоит игнорировать, возможно она находится на проверке и в скором времени галочка будет выдана
+
+                Мы очень дорожим нашей репутацией и стараемся оградить моряков от недобросовестных работодателей
+            </p>
             <div class="search thing__search">
                 <input type="search" id="search" name="search" class="input" value="{{ (isset($_GET['search'])) ? $_GET['search'] : '' }}" placeholder="Введите наименование работодателя">
                 <button type="submit" class="button">Найти</button>
@@ -185,7 +191,7 @@
                             </div>
                         @endforeach
                 </div>
-                {{ $emps->appends($_GET)->links('paginate') }}
+                {{ $emps->appends($_GET)->onEachSide(0)->links('paginate') }}
                 @else
                     <H2>Нет данных</H2>
                 @endif

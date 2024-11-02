@@ -122,7 +122,7 @@
                             <div class="cabinet__inputs-item form-group">
                                 <label class="form-group__label">Адрес компании</label>
                                 <div class="form-group__item">
-                                    <input type="text" name="address" class="input" value="{{ old('address') ?? $Employer[0]->address ?? '' }}" placeholder="692904, Приморский край, г. Находка, ул. Портовая 3А, 5 этаж" required>
+                                    <input type="text" name="address" class="input" value="{{ old('address') ?? $Employer[0]->address ?? '' }}" placeholder="692904, Приморский край, г. Находка, ул. Портовая 3А, 5 этаж">
                                     @error('address')
                                     <span class="text-xs text-red-600">
                                           {{ $message }}
@@ -133,7 +133,7 @@
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">Ссылка на сайт</label>
                                 <div class="form-group__item">
-                                    <input type="url" name="site" class="input" value="{{ old('site') ?? $Employer[0]->site ?? '' }}" placeholder="https://rekamore.su" required>
+                                    <input type="url" name="site" class="input" value="{{ old('site') ?? $Employer[0]->site ?? '' }}" placeholder="https://rekamore.su">
                                     @error('site')
                                     <span class="text-xs text-red-600">
                                           {{ $message }}
@@ -145,7 +145,8 @@
                             <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
                                 <label class="form-group__label">О компании</label>
                                 <div class="form-group__item">
-                                    <textarea name="text" id="txtarea" class="textarea ckeditor" required>{{ old('text') ?? $Employer[0]->text ?? '' }}</textarea>
+
+                                   <textarea name="text" id="txtarea" class="textarea ckeditor">{{ old('text') ?? $Employer[0]->text ?? '' }}</textarea>
                                     @error('text')
                                     <span class="text-xs text-red-600">
                                           {{ $message }}

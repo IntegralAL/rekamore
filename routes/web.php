@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CategoryEmpController;
 use App\Http\Controllers\Admin\EducationController;
+use App\Http\Controllers\EducationController as EducationFrontController;
 use App\Http\Controllers\Admin\EmployersController;
 use App\Http\Controllers\EmployerController as FrontEmployersController;
 use App\Http\Controllers\Admin\InfoBloksController;
@@ -16,6 +17,7 @@ use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CKEditorController;
+use App\Http\Controllers\FaqController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\WorkerController;
 use App\Models\Ad_jobs;
@@ -54,64 +56,8 @@ Route::get('/', [MainController::class, 'index'])->name('index');
 //Роуты авторизации, регистрации, восстановления, аутентификации
 Auth::routes(['verify' => true]);
 
-// роуты регистрации, авторизации, восстановления пароля, верификации почты
-/*Route::group([
-    'as' => 'auth.', //имя маршрута, например auth.index
-    'prefix' => 'auth', // префикс маршрута, например, auth/index
-], function () {
-    //форма регистрации
-    Route::get('register', [RegisterController::class, 'register'])->name('register');
-
-    //создание пользователя
-    Route::post('register', [RegisterController::class, 'create'])->name('create');
-
-    //форма входа авторизации
-    Route::get('login', [LoginController::class, 'login'])->name('login');
-
-    //аутентификация
-    Route::post('login', [LoginController::class, 'authenticate'])->name('auth');
-
-    //выход
-    Route::get('logout', [LoginController::class, 'logout'])->name('logout');
-
-    //форма ввода адреса почты
-    Route::get('forgot-password', [ForgotPasswordController::class, 'form'])->name('forgot-form');
-
-    //письмо на почту
-    Route::post('forgot-password', [ForgotPasswordController::class, 'mail'])->name('forgot-mail');
-
-    //форма восстановления пароля
-    Route::get('reset-password/token/{token}/email/{email}',
-        [ResetPasswordController::class, 'form']
-    )->name('reset-form');
-
-    //восстановление пароля
-    Route::post('reset-password',
-        [ResetPasswordController::class, 'reset']
-    )->name('reset-password');
-
-    //сообщение о необходимости проверки адреса почты
-    Route::get('verify-message', [VerifyEmailController::class, 'message'])->name('verify-message');
-
-    //подтверждение адреса почты нового пользователя
-    Route::get('verify-email/token/{token}/id/{id}', [VerifyEmailController::class, 'verify'])
-        ->where('token', '[a-f0-9]{32}')
-        ->where('id', '[0-9]+')
-        ->name('verify-email');
-});*/
-
 //Личный кабинет пользователя
 Route::get('/home', [HomeController::class, 'index'])->name('home');
-
-/*
-Route::post('resend/verification-email', function (\Illuminate\Http\Request $request) {
-    $user = User::where('email',$request->input('email'))->first();
-
-    $user->sendEmailVerificationNotification();
-
-    return 'your response';
-})->middleware('throttle:6,1')->name('verification.resend');
-*/
 
 // Авторизация, регистрация в админку
 Route::group([
@@ -136,7 +82,7 @@ Route::group([
 Route::group([
     'as' => 'admin.', // имя маршрута, например auth.index
     'prefix' => 'admin', // префикс маршрута, например auth/index
-    'middleware' => ['auth'], ['admin'],
+    'middleware' => ['auth', 'admin'],
 ], function() {
 
     // выход
@@ -144,6 +90,9 @@ Route::group([
 
     // кабинет главная страница
     Route::get('cabinet', [AdminController::class, 'index'])->name('index');
+    Route::get('/', function () {
+        return redirect()->route('admin.index');
+    });
 
     // кабинет профиль админа - форма
     Route::get('profile', [AdminController::class, 'profile'])->name('profile');
@@ -261,7 +210,6 @@ Route::group([
 
     Route::get('program-education/delete/{program}/{education}', [EducationController::class, 'delete_program'])->name('delete-program-education');
 
-    //Route::get('job-titles', [AdminController::class, 'index'])->name('job-titles');
     /*
     * кабинет - CRUD-операции по справочнику должности
      *
@@ -279,6 +227,9 @@ Route::group([
     Route::post('admin-messages', [MsgAnswersController::class, 'admin_messages_post'])->name('admin-messages-post');
     // кабинет - sql - конструкция запросов
     Route::get('messages-sql', [MsgAnswersController::class, 'messages_sql'])->name('messages-sql');
+
+    Route::post('admin-reject-message', [MsgAnswersController::class, 'reject_message'])->name('reject_message');
+    Route::post('admin-send-message', [MsgAnswersController::class, 'send_message'])->name('send_message');
 
     /*
      * Расписанный подход в описании каждой директорий групп пользователей.
@@ -327,8 +278,14 @@ Route::group([
     // кабинет - редактор должности на главной
     Route::get('job-titles-main', [CompanyController::class, 'job_titles_main'])->name('job-titles-main');
 
+    // кабинет - счетчики на главной
+    Route::get('counters-main', [CompanyController::class, 'counters_main'])->name('counters-main');
+    Route::post('counters-main/edit/{name}', [CompanyController::class, 'counters_main_update'])->name('counters-main-update');
+
     // кабинет - редактор работодатели на главной
     Route::get('employers-main', [CompanyController::class, 'employers_main'])->name('employers-main');
+    Route::post('employers-main-add', [CompanyController::class, 'employers_main_add'])->name('employers-main-add');
+    Route::post('employers-main-remove', [CompanyController::class, 'employers_main_remove'])->name('employers-main-remove');
 
 
     // кабинет - редактор seo-сайта
@@ -394,6 +351,17 @@ Route::group([
     Route::get('logs', function() {
         $files = Storage::files('logs/laravel.log');
     })->name('logs');
+
+    Route::prefix('faq')->as('faq.')->group(function () {
+        Route::middleware('admin')->group(function () {
+            Route::get('/', [FaqController::class, 'showListForAdmin'])->name('list');
+            Route::get('/create', [FaqController::class, 'create'])->name('create');
+            Route::post('/create', [FaqController::class, 'store'])->name('store');
+            Route::get('/edit/{id}', [FaqController::class, 'edit'])->name('edit');
+            Route::put('/edit/{id}', [FaqController::class, 'update'])->name('update');
+            Route::get('/destroy/{id}', [FaqController::class, 'destroy'])->name('destroy');
+        });
+    });
 });
 
 // Инструментальные страницы
@@ -430,6 +398,8 @@ Route::get('like-vacancy', [MainController::class, 'like_vacancy'])->name('like-
 //Детальная страница вакансии - работодателя
 Route::get('vacancie/{vacancy}', [FrontEmployersController::class, 'vacancie'])->name('vacancie');
 
+Route::get('vacancy/{vacancy}', [AdEmployerController::class, 'getById'])->name('get-vacancy-by-id');
+
 //Судоходные компании
 Route::get('shipping-companies', [FrontCompanyController::class, 'shipping_companies'])->name('shipping_companies');
 
@@ -437,7 +407,8 @@ Route::get('shipping-companies', [FrontCompanyController::class, 'shipping_compa
 Route::get('info-company/{company}', [FrontCompanyController::class, 'info_company'])->name('info_company');
 
 //Образование
-Route::get('education', [MainController::class, 'education'])->name('education');
+Route::get('education', [EducationFrontController::class, 'index'])->name('education');
+Route::get('education/{education}', [EducationFrontController::class, 'show'])->name('show_education')->where('education', '[0-9]+');;
 
 //Новости
 Route::get('news', [MainController::class, 'news'])->name('news');
@@ -491,15 +462,21 @@ Route::get('cookies', function() {
 Route::group([
     'as' => 'worker.', // имя маршрута, например auth.index
     'prefix' => 'worker', // префикс маршрута, например auth/index
-    'middleware' => ['auth'], ['is_worker'],
+    'middleware' => ['auth', 'is_worker'],
 ], function() {
+    // Формы редактирования
+    Route::get('cabinet/basic_information', [WorkerController::class, 'basic_information'])->name('basic_information');
+    Route::get('cabinet/additional_documents', [WorkerController::class, 'additional_documents'])->name('additional_documents');
+
     // 1 страница - Моя анкета
     Route::get('cabinet', [WorkerController::class, 'cabinet'])->name('cabinet');
     Route::post('cabinet/{worker}', [WorkerController::class, 'cabinet_save'])->name('cabinet_save');
+    Route::post('cabinet/cabinet_save_foto/{worker}', [WorkerController::class, 'cabinet_save_foto'])->name('cabinet_save_foto');
+
 
     // 2 страница - Сообщения
     Route::get('cabinet/messages/{type_message}', [WorkerController::class, 'messages'])->name('messages');
-    Route::get('cabinet/dialog/{user1}/{user2}', [WorkerController::class, 'dialog'])->name('dialog');
+    Route::get('cabinet/dialog/{chat}', [WorkerController::class, 'dialog'])->name('dialog');
     // 3 страница - Избранные вакансии
     Route::get('cabinet/favorite', [WorkerController::class, 'favorite'])->name('favorite');
     // Продолжение борьбы против колорадов - избранные вакансии
@@ -523,14 +500,14 @@ Route::group([
 
     // Добавление сертификата
     Route::get('кабинет/new_sertificate/{worker}', [WorkerController::class, 'new_sertificate'])->name('new_sertificate');
-    Route::get('кабинет/add_sertificate', [WorkerController::class, 'add_serificate'])->name('add_serificate');
+    Route::post('кабинет/add_sertificate', [WorkerController::class, 'add_serificate'])->name('add_serificate');
     Route::get('кабинет/edit_sertificate/{worker}/{doc}', [WorkerController::class, 'edit_sertificate'])->name('edit_sertificate');
     Route::get('кабинет/edit_sertificate/{doc}', [WorkerController::class, 'update_serificate'])->name('update_serificate');
     Route::get('кабинет/delete_sertificate/{doc}', [WorkerController::class, 'delete_sertificate'])->name('delete_sertificate');
 
     // Добавление предыдущих контактов компании
     Route::get('кабинет/prev_company/{worker}', [WorkerController::class, 'new_prev_company'])->name('new_prev_company');
-    Route::get('кабинет/add_prev_company', [WorkerController::class, 'add_prev_company'])->name('add_prev_company');
+    Route::post('кабинет/add_prev_company', [WorkerController::class, 'add_prev_company'])->name('add_prev_company');
     Route::get('кабинет/edit_prev_company/{doc}/{worker}', [WorkerController::class, 'edit_prev_company'])->name('edit_prev_company');
     Route::post('кабинет/update_prev_company/{doc}', [WorkerController::class, 'update_prev_company'])->name('update_prev_company');
     Route::get('кабинет/delete_prev_company/{doc}', [WorkerController::class, 'delete_prev_company'])->name('delete_prev_company');
@@ -538,6 +515,7 @@ Route::group([
     // Добавление документа-диплома
     Route::get('кабинет/add_diplom/{worker}', [WorkerController::class, 'add_diplom'])->name('add_diplom');
     Route::post('кабинет/add_diplom', [WorkerController::class, 'add_diplom_save'])->name('dop_info_save');
+    Route::put('кабинет/edit_diploms/{worker}', [WorkerController::class, 'edit_diploms'])->name('edit_diploms');
     Route::get('кабинет/delete_ad_diplom/{worker}', [WorkerController::class, 'delete_add_diplom'])->name('delete_add_diplom');
 
     // Добавление стандартного диплома
@@ -548,14 +526,22 @@ Route::group([
     Route::get('кабинет/delete_document/{doc}', [WorkerController::class, 'delete_document'])->name('delete_document');
 
     // Отправка сообщения работодателю от соискателя
-    Route::post('сообщение/', [WorkerController::class, 'new_message'])->name('new_message');
+    Route::post('сообщение/', [WorkerController::class, 'new_message'])
+        ->withoutMiddleware('is_worker')
+        ->name('new_message');
+
+    Route::get('cabinet/autoresponder', [WorkerController::class, 'autoresponder'])->name('autoresponder');
+    Route::get('cabinet/autoresponder_save', [WorkerController::class, 'autoresponderSave'])->name('autoresponder_save');
+
+    Route::get('cabinet/autolift', [WorkerController::class, 'resumeAutoLiftForm'])->name('autolift');
+    Route::post('cabinet/autolift/save', [WorkerController::class, 'resumeAutoLiftSave'])->name('autolift_save');
 });
 
 // Личный кабинет работодателя
 Route::group([
     'as' => 'employer.', // имя маршрута, например auth.index
     'prefix' => 'employer', // префикс маршрута, например auth/index
-    'middleware' => ['auth'], !['is_worker'],
+    'middleware' => ['auth', 'is_employer'],
 ], function() {
    // 0 страница - Личные данные работодателя
    Route::get('cabinet/employer_info', [EmployerController::class, 'employer_info'])->name('employer_info');
@@ -570,10 +556,16 @@ Route::group([
    Route::post('cabinet/flot_edit/{Flot}', [EmployerController::class, 'update_flot'])->name('update_flot_save');
    Route::get('cabinet/flot', [EmployerController::class, 'slider_flot'])->name('slider_flot');
 
+   Route::get('social/{social}/{vacancy}', [Ad_jobsController::class, 'sendVacancyToSocial'])
+       ->name('send-vacancy-to-social');
+
    // 2 страница - Добавление вакансий
    Route::get('cabinet/vacancie', [EmployerController::class, 'cabinet_vacancie'])->name('cabinet_vacancie');
    Route::post('vacancie', [EmployerController::class, 'cabinet_vacancy_save1'])->name('vac_save');
+   //Route::get('selected_people', [EmployerController::class, 'selected_people'])->name('selected_people');
+
    Route::get('cabinet/vacancie_danger', [EmployerController::class, 'cabinet_vacancie_danger'])->name('cabinet_vacancie_danger');
+
 
 
    Route::get('selected_people', [EmployerController::class, 'selected_people'])->name('selected_people');
@@ -601,12 +593,15 @@ Route::group([
 
    // 5 страница - Сообщения
     Route::get('cabinet/messages/{type_message}', [EmployerController::class, 'messages'])->name('messages');
-    Route::get('cabinet/dialog/{user1}/{user2}', [EmployerController::class, 'dialog'])->name('dialog');
+    Route::get('cabinet/dialog/{chat}', [EmployerController::class, 'dialog'])->name('dialog');
     Route::post('cabinet/send-message', [EmployerController::class, 'send_message'])->name('send_message');
     Route::post('test123', [EmployerController::class, 'test123'])->name('test123');
 
     // 6 страница - Избранный
     Route::get('cabinet/favorites', [EmployerController::class, 'favorites'])->name('favorites');
+
+    Route::get('cabinet/autolift', [EmployerController::class, 'vacancyAutoLiftForm'])->name('autolift');
+    Route::post('cabinet/autolift/save', [EmployerController::class, 'vacancyAutoLiftSave'])->name('autolift_save');
 
     //7 страница - База данных
     Route::get('cabinet/bd', [EmployerController::class, 'bd'])->name('bd');
@@ -618,8 +613,11 @@ Route::group([
     Route::get('cabinet/send-all-messages', [EmployerController::class, 'send_all_messages'])->name('send_all_messages');
     Route::post('cabinet/send-all-messages/send', [EmployerController::class, 'send_all_post'])->name('send_all_post');
 
-    // 10 страница FAQ  вопросы
-    Route::get('cabinet/faq', [EmployerController::class, 'faq'])->name('faq');
+    // 10 страница FAQ  вопрос
+    Route::get('cabinet/faq', [FaqController::class, 'showListForUser'])->name('faq');
+
+    Route::get('cabinet/autoresponder', [EmployerController::class, 'autoresponder'])->name('autoresponder');
+    Route::get('cabinet/autoresponder_save', [EmployerController::class, 'autoresponderSave'])->name('autoresponder_save');
 
     // 11 страница - Настройка уведомлений
     Route::get('cabinet/subscribe', [EmployerController::class, 'subscribe'])->name('subscribe');
@@ -635,8 +633,15 @@ Route::group([
     Route::get('cabinet/action-ajax-delete-people', [EmployerController::class, 'ajax_delete_user'])->name('ajax_delete_user');
 
     // Отправил сообщение
-    Route::post('сообщение/', [EmployerController::class, 'new_message'])->name('new_message');
+    Route::post('сообщение/', [EmployerController::class, 'new_message'])
+        ->withoutMiddleware('is_employer')
+        ->name('new_message');
+
+    Route::post('pin_chat/', [EmployerController::class, 'pin_chat'])->name('pin_chat');
+    Route::post('remove_chat/', [EmployerController::class, 'remove_chat'])->name('remove_chat');
 });
 
 Route::get('TestWorker', [WorkerController::class, 'TestWorker'])->name('TestWorker');
+
+Route::post('send_message', [HomeController::class, 'send_message'])->name('send_message');
 

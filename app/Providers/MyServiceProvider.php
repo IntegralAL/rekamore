@@ -97,7 +97,7 @@ class MyServiceProvider extends ServiceProvider
                 $user = Auth::user();
                 $id = $user->id;
                 $employer = Employer::query()->where('user_id', $id)->get();
-                $id_employer = $employer[0]->id;
+				$id_employer = $employer[0]->id;
                 $view->with(['id_employer' => $id_employer, 'Employer' => $employer]);
             }
         );
@@ -108,7 +108,11 @@ class MyServiceProvider extends ServiceProvider
                          $user = Auth::user();
                          $id = $user->id;
                          $Worker = Worker::query()->where('user_id', $id)->get();
-                         $id_worker = $Worker[0]->id;
+                         if (isset($Worker[0]->id)) {
+							$id_worker = $Worker[0]->id;
+						 } else {
+							$id_worker = 0;
+					     }						
                          $view_worker->with(['id_worker' => $id_worker, 'Worker' => $Worker, 'User' => $user]);
                      }
         );

@@ -1,16 +1,7 @@
 <div class="px-4 py-3 mb-8 bg-white rounded-lg shadow-md dark:bg-gray-800">
-    <!--<label class="block text-sm">
-        <span class="text-gray-700 dark:text-gray-400">Имя/Псевдоним</span>
-        <input name="name" id="name"
-               class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"
-               placeholder="Имя/Псевдоним" value="{{ old('name') ?? $user->name ?? '' }}"
-        />
-        @error('name')
-        <span class="text-xs text-red-600 dark:text-red-400">
-            {{ $message }}
-        </span>
-        @enderror
-    </label><br>-->
+    @error('name')
+        {{ $message }}
+    @enderror
 
     <input name="name" id="name" type="hidden"
            class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"
@@ -19,17 +10,16 @@
 
     <label class="block text-sm">
         <span class="text-gray-700 dark:text-gray-400">Должность</span>
-        <select name="position_work" id="position_work" class="form-control block w-full mt-1 text-sm dark:text-gray-300 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray"
-        ">
+        <select name="positions_work[]" id="positions_work[]" data-placeholder="Выберите должность..." multiple="multiple">
             @isset($list_job_titles)
                 @foreach($list_job_titles as $job_title)
                     <option value="{{ $job_title->id }}"
-                      @if (isset($user->workers[0]->position_work))
-                            @if($job_title->id == $user->workers[0]->position_work)
-                                selected
-                            @endif
-                       @endif
-                    >{{ $job_title->name }} ({{ $job_title->id }})</option>
+                        @if (isset($user) && $user?->workers[0]?->positions_work && in_array($job_title->id , $user->workers[0]->positions_work))
+                            selected
+                        @endif
+                    >
+                        {{ $job_title->name }} ({{ $job_title->id }})
+                    </option>
                 @endforeach
             @endisset
         </select>
@@ -111,6 +101,19 @@
     </label><br>
 
     <label class="block text-sm">
+        <span class="text-gray-700 dark:text-gray-400">Комментарий</span>
+        <input name="comment" id="comment"
+               class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"
+               placeholder="Комментарий" value="{{ old('comment') ?? $user->workers[0]->comment ?? '' }}"
+        />
+        @error('comment')
+            <span class="text-xs text-red-600 dark:text-red-400">
+                {{ $message }}
+            </span>
+        @enderror
+    </label><br>
+
+    <label class="block text-sm">
         <span class="text-gray-700 dark:text-gray-400">Файл-анкета</span>
         <input type="file" class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700
                                   focus:border-purple-400 focus:outline-none focus:shadow-outline-purple
@@ -148,3 +151,12 @@
         </div>
     </div>
 </div>
+
+<script>
+    $(function(){
+        $('[name="positions_work[]"]').chosen({
+            no_results_text: 'Не добавлено ни одной должности.',
+            width: '100%'
+        })
+    });
+</script>

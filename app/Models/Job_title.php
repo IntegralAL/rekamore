@@ -32,6 +32,14 @@ class Job_title extends Model
         return $this->belongsTo(Job_title::class, 'parent_id');
     }
 
+    /*
+    * Связь модели Вакансии (Job_title) с моделью Вакансии работника (worker_jobs)
+    один-ко-многим
+    */
+    public function worker_job() {
+        return $this->hasMany(worker_jobs::class);
+    }
+
     public function scopeActive($query) {
         return $query->where('is_remove', '=', '0');
     }

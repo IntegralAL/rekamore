@@ -1,11 +1,9 @@
-@csrf
-
-@isset($education)
-    @method('PUT')
-@endisset
 
 <div class="px-4 py-3 mb-8 bg-white rounded-lg shadow-md dark:bg-gray-800">
     <form method="POST" action="{{ route('admin.education.update', ['education' => $education->id]) }}" enctype="multipart/form-data">
+    @csrf
+
+    @method('PUT')
     <label class="block text-sm">
         <span class="text-gray-700 dark:text-gray-400">Название учебного заведения</span>
         <input name="name" id="name"

@@ -8,34 +8,51 @@ use App\Models\Ad_employer;
 use App\Models\Like_vacancy;
 use App\Models\Like_worker;
 use App\Models\Worker;
+use Illuminate\Support\Facades\Auth;
 
 class LikesClass
 {
-    // Вывод всех избранных вакансий у пользователя
     public static function ListVacancy(Ad_employer $ad_employer) {
-        $ListVacancy = Like_vacancy::query()->where('code_record', '=', $ad_employer->id)->get();
+        $ListVacancy = Like_vacancy::query()
+            ->where('code_record', '=', $ad_employer->id)
+            ->where('user_id', Auth::user()?->id)
+            ->get();
+
         return $ListVacancy;
     }
 
-    // Вывод всех избранных работников у пользователя
     public static function ListWorkers(Worker $worker) {
-        $ListWorker = Like_worker::query()->where('code_record', '=', $worker->id)->get();
+        $ListWorker = Like_worker::query()
+            ->where('code_record', '=', $worker->id)
+            ->where('user_id', Auth::user()?->id)
+            ->get();
+
+        return $ListWorker;
     }
 
-    // Возвращение кода вакансии
     public static function get_status_vacancy(Ad_employer $ad_employer) {
-        if (Like_vacancy::query()->where('code_record', '=', $ad_employer->id)->count() > 0)
-            $IdVacancy = " active ";
-        else
-            $IdVacancy = "";
+        $isVacancyLiked = Like_vacancy::query()
+            ->where('code_record', $ad_employer->id)
+            ->where('user_id', Auth::user()?->id)
+            ->exists();
 
-        return $IdVacancy;
+        if ($isVacancyLiked) {
+            return 'active';
+        }
+
+        return '';
     }
 
     public static function get_status_worker(Worker $worker) {
-        if (Like_worker::query()->where('code_record', '=', $worker->id)->count() > 0)
-        {  $IdWorker = " active"; } else { $IdWorker = "123"; }
+        $isWorkerLiked = Like_worker::query()
+            ->where('code_record', $worker->id)
+            ->where('user_id', Auth::user()?->id)
+            ->exists();
 
-        return $IdWorker;
+        if ($isWorkerLiked) {
+            return 'active';
+        }
+
+        return '';
     }
 }

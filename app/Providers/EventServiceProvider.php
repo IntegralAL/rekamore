@@ -2,6 +2,10 @@
 
 namespace App\Providers;
 
+use App\Events\MessageSended;
+use App\Listeners\MessageAutoresponder;
+use App\Models\Message;
+use App\Observers\MessageObserver;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
 use Illuminate\Foundation\Support\Providers\EventServiceProvider as ServiceProvider;
@@ -27,7 +31,7 @@ class EventServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        //
+        Event::listen(MessageSended::class, MessageAutoresponder::class);
     }
 
     /**

@@ -91,34 +91,11 @@
                        {{$user->id}}
                     </td>
                     <td class="px-4 py-3 text-xs">
-                        <!--<div class="flex items-center text-sm">
-                            <div class="relative hidden w-8 h-8 mr-3 rounded-full md:block">
-                                <div
-                                    class="absolute inset-0 rounded-full shadow-inner"
-                                    aria-hidden="true"
-                                ></div>
-                            </div>
-                            <div>
-                                <p class="font-semibold"><a href="{{ route('admin.users') }}">Пользователи</a></p>
-                                <p class="text-xs text-gray-600 dark:text-gray-400">
-                                    Все пользователи сайта
-                                </p>
-                            </div>
-                        </div>
-                        -->
-                            <!--<a style="text-decoration: underline;" href="{{ route('admin.user-profile', ['user' => $user->id]) }}"></a>-->
-
                         {{ $user->name }}
                     </td>
 
                     <td class="px-4 py-3 text-xs">
                         <div class="flex items-center text-sm">
-                            <!--<div class="relative hidden w-8 h-8 mr-3 rounded-full md:block">
-                                <div
-                                    class="absolute inset-0 rounded-full shadow-inner"
-                                    aria-hidden="true"
-                                ></div>
-                            </div>-->
                             <div>
                                 <p class="font-semibold">{{ empty($user->employers->email) ? $user->email : $user->employers->email }}</p>
                                 <p class="text-xs text-gray-600 dark:text-gray-400">
@@ -128,29 +105,14 @@
                         </div>
                     </td>
 
-                    <!--<td class="px-4 py-3 text-xs">
-                        <span class="px-2 py-1 font-semibold leading-tight text-green-700 bg-green-100 rounded-full dark:bg-green-700 dark:text-green-100">
-                          @if ($user->is_worker)
-                              Работник
-                           @else
-                              Работодатель
-                          @endif
-                        </span>
-                        @if ($user->admin)
-                        <span class="px-2 py-1 font-semibold leading-tight text-orange-700 bg-orange-100 rounded-full dark:text-white dark:bg-orange-600">
-                           Администратор
-                        </span>
-                        @endif
-                        @if ($user->is_bd)
-                            <span class="px-2 py-1 font-semibold leading-tight text-red-700 bg-red-100 rounded-full dark:text-red-100 dark:bg-red-700">
-                               База данных
-                            </span>
-                        @endif
-                    </td>-->
-
                     <td class="px-4 py-3 text-xs">
-                        @if (isset($user->jobtitles[0]->name))
-                            {{ $user->jobtitles[0]->name }}
+                        @if (isset($user->workers[0]->positions_work))
+                            @foreach($user->workers[0]->jobs as $job)
+                                {{ $job->name }}
+                                @if(!$loop->last)
+                                    <br>
+                                @endif
+                            @endforeach
                         @else
                              -
                         @endif
@@ -185,7 +147,7 @@
         </div>
 
         <div class="grid px-4 py-3 text-xs font-semibold tracking-wide text-gray-500 uppercase border-t dark:border-gray-700 bg-gray-50 sm:grid-cols-9 dark:text-gray-400 dark:bg-gray-800">
-        <?//=$users->appends($_GET)->links('admin.pagginate'); ?>
+
         <?=$users->links('admin.pagginate'); ?>
         </div>
 
@@ -288,7 +250,7 @@
         </div>-->
     </div>
 
-    <?//=$users->appends($_GET)->links('catalogs.paginate'); ?>
+
 
 
 @endsection

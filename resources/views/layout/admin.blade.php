@@ -8,6 +8,7 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
         rel="stylesheet"
     />
+    <link rel="stylesheet" href="{{ asset('./css/admin/admin.css')}}" />
     <link rel="stylesheet" href="{{ asset('./assets/css/tailwind.output_new.css')}}" />
     <link rel="stylesheet" href="{{ asset('./assets/css/tabs.css')}}" />
     <script
@@ -20,6 +21,13 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.2.0/jquery.min.js"></script>
     <script src="{{ asset('./assets/js/charts-lines.js') }}" defer></script>
     <script src="{{ asset('./assets/js/charts-pie.js') }}" defer></script>
+    <script src="{{ asset('js/jquery.fancybox.js') }}"></script>
+    <script src="{{ asset('./js/func.js') }}"></script>
+    <link rel="stylesheet" href="{{ asset('css/helpers.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/jquery.fancybox.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/general.css') }}">
+    <link rel="stylesheet" href="{{ asset('js/chosen/chosen.min.css') }}">
+    <script src="{{ asset('js/chosen/chosen.jquery.min.js') }}"></script>
 </head>
 <body>
 <div class="flex h-screen bg-gray-50 dark:bg-gray-900" :class="{ 'overflow-hidden': isSideMenuOpen }">
@@ -693,11 +701,29 @@
                                     @endif
                                 @endif
 
+                                @if ($cont->url_page == "admin/job-titles-main")
+                                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                                        (($cont->is_manager == 1) && ($is_manager == 1)))
+                                    <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.counters-main') ? 'dark:text-gray-100' : null }}">
+                                        <a class="w-full" href="{{ route('admin.counters-main') }}">Счетчики на главной</a>
+                                    </li>
+                                    @endif
+                                @endif
+
                                 @if ($cont->url_page == "admin/employers-main")
                                     @if ((($cont->is_admin == 1) && ($admin == 1)) ||
                                          (($cont->is_manager == 1) && ($is_manager == 1)))
                                     <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.employers-main') ? 'dark:text-gray-100' : null }}">
                                         <a class="w-full" href="{{ route('admin.employers-main') }}">Работодатели на главной</a>
+                                    </li>
+                                    @endif
+                                @endif
+
+                                @if ($cont->url_page == "admin/faq")
+                                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                                    <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.faq.list') ? 'dark:text-gray-100' : null }}">
+                                        <a class="w-full" href="{{ route('admin.faq.list') }}">FAQ</a>
                                     </li>
                                     @endif
                                 @endif
@@ -1366,7 +1392,16 @@
                                     @if ((($cont->is_admin == 1) && ($admin == 1)) ||
                                          (($cont->is_manager == 1) && ($is_manager == 1)))
                                     <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.employers-main') ? 'dark:text-gray-100' : null }}">
-                                        <a class="w-full" href="{{ route('admin.employers-main') }}">Работодатели на главной</a>
+                                        <a class="w-full" href="{{ route('admin.employers-main') }}">Работодатели на главной11</a>
+                                    </li>
+                                    @endif
+                                @endif
+
+                                @if ($cont->url_page == "faq/list")
+                                    @if ((($cont->is_admin == 1) && ($admin == 1)) ||
+                                         (($cont->is_manager == 1) && ($is_manager == 1)))
+                                    <li class="px-2 py-1 transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 {{ Request::routeIs('admin.faq.list') ? 'dark:text-gray-100' : null }}">
+                                        <a class="w-full" href="{{ route('admin.faq.list') }}">FAQ</a>
                                     </li>
                                     @endif
                                 @endif

@@ -3,22 +3,22 @@
 namespace App\Http\Controllers;
 
 use App\Classes\RusDate;
+use App\Classes\Tools;
 use App\Http\Requests\DocumentsRequest;
 use App\Http\Requests\PrevCompanyRequest;
 use App\Http\Requests\SertificationRequest;
 use App\Models\Ad_employer;
 use App\Models\ad_response;
-use App\Models\Category;
+use App\Models\Chat;
 use App\Models\Dop_info;
 use App\Models\Employer;
+use App\Models\EmployerAutoliftOption;
 use App\Models\infobloks;
 use App\Models\Job_title;
 use App\Models\Like_vacancy;
-use App\Models\Like_worker;
 use App\Models\Message;
 use App\Models\place_works;
 use App\Models\PrevCompany;
-use App\Models\reclame;
 use App\Models\ResponseWork;
 use App\Models\sertification;
 use App\Models\Static_worker;
@@ -26,22 +26,30 @@ use App\Models\Title_worker;
 use App\Models\User;
 use App\Models\User as User_Model;
 use App\Models\Worker;
+use App\Models\WorkerAutoliftOption;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\View\View;
+use JsonException;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+use Symfony\Component\HttpFoundation\StreamedResponse;
+use App\Enums\DbExportColumns;
+use App\Enums\WorkerStatuses;
+use DateTime;
 
 class WorkerController extends Controller
 {
-    public $status_work = array(0 => 'Ищу работу', 1 => 'Не указано', 2 => 'Не ищу работу');
-
     //профиль
     public function profile(Worker $worker)
     {
@@ -73,80 +81,118 @@ class WorkerController extends Controller
     // лист база резюме
     public function bd_resume(Request $request)
     {
-        $look = false;
-        $idiot = 0;
         if (isset(Auth()->user()->id)) {
-            $idiot = Auth()->user()->id;
-            if ((!Auth()->user()->is_worker) && (Auth()->user()->is_lookin))
-                $look = true;
+            if ((Auth()->user()->is_worker) || (!Auth()->user()->is_lookin))
+                return redirect()->route('index')->withErrors(['errors' => ['Вы не можете просматривать базу резюме. Подробнее в меню: "Условия размещения"']]);
         }
 
-        if ($look) {
-            $status_work = $this->status_work;
-            $resumes = Worker::query()->with('users')->with('job_titles');
-            $resumes = $resumes->whereHas('users', function (Builder $query) {
-                $query->Where('is_worker', '=', '1')
-                    ->Where('is_bd', '=', '0');
+        $status_work = WorkerStatuses::getWorkerStatuses();
+
+        $resumes = Worker::query()->with('users')->with('job_titles')->orderByDesc('updated_at');
+        $resumes = $resumes->whereHas('users', function (Builder $query) {
+            $query->Where('is_worker', '=', '1')
+                ->Where('is_bd', '=', '0');
+        });
+
+        if (($request->has('job')) && ($request->get('job') > 0)) {
+            $resumes = $resumes->whereHas('job_titles', function (Builder $query) use ($request) {
+                $query->Where('job_titles.id', $request->get('job'));
             });
+        }
 
-            //dd($request->get('job'));
-            if (($request->has('job')) && ($request->get('job') > 0)) {
-                $resumes = $resumes->whereHas('job_titles', function (Builder $query) use ($request) {
-                    $query->Where('job_titles.id', $request->get('job'));
-                });
+        $Job_title = Job_title::query()
+            ->where('is_remove', '=', '0')
+            ->where('is_bd', '=' , '1')
+            ->orderByDesc('sort')
+            ->get();
+
+        if ($request->get('sort')) {
+            $sort = $request->get('sort');
+            switch ($sort) {
+                case 'looking_for_work':
+                    $resumes->where('status_work', '=', WorkerStatuses::LookingForWork->value);
+                    break;
+                case 'considering_offers':
+                    $resumes->where('status_work', '=', WorkerStatuses::ConsideringOffers->value);
+                    break;
+                case 'not_looking_for_work':
+                    $resumes->where('status_work', '=', WorkerStatuses::NotLookingForWork->value);
+                    break;
             }
+        }
 
-            $Job_title = Job_title::query()->
-                            where('is_remove', '=', '0')->
-                            where('is_bd', '=' , '1')->
-                            get();
+        $resumes = $resumes->get()->filter(function ($worker) {
+            return Tools::getWorkerProfilePercent($worker) >= 50;
+        });
 
-            if ($request->get('sort')) {
-                $sort = $request->get('sort');
-                switch ($sort) {
-                    case 'name_up':
-                        $resumes = $resumes->orderBy(User::select('surname')
-                            ->whereColumn('Workers.user_id', 'users.id')
-                        );
-                        break;
-                    case 'name_down':
-                        $resumes = $resumes->orderByDesc(User::select('surname')
-                            ->whereColumn('Workers.user_id', 'users.id')
-                        );
-                        break;
-                    case 'created_at_up':
-                        $resumes = $resumes->OrderBy('created_at')->orderBy('id');
-                        break;
-                    case 'created_at_down':
-                        $resumes = $resumes->orderByDesc('created_at')->orderBy('id');
-                        break;
-                    case 'default':
-                        $resumes = $resumes->orderBy('id')->orderby('updated_at');
-                        break;
-                    default:
-                        $resumes = $resumes->orderBy('id')->orderby('updated_at');
-                        break;
-                }
-            }
+        $res_count = $resumes->count();
 
-            $res_count = $resumes->count();
-            //$resumes = $resumes->get();
-            $resumes = $resumes->paginate(4);
-            if ($request->ajax()) {
-                // Условия обставлены
-                if ($request->has('block') && ($request->get('block') == 1)) {
-                    return view('ajax.resume_1', compact('resumes', 'status_work', 'res_count', 'idiot'));
-                }
+        $currentPage = $_GET['page'] ?? 1;
+        $resumes = new LengthAwarePaginator(
+            items: $resumes->slice(4 * ($currentPage - 1), 4),
+            total: $res_count,
+            perPage: 4,
+        );
+        $resumes->setPath('bd-resume');
 
-                if ($request->has('block') && ($request->get('block') == 2)) {
-                    return view('ajax.resume_2', compact('resumes', 'status_work', 'res_count', 'idiot'));
-                }
-            } else {
-                return view('resume', compact('resumes', 'status_work', 'res_count', 'idiot', 'Job_title'));
+        if ($request->ajax()) {
+            // Условия обставлены
+            if ($request->has('block') && ($request->get('block') == 1)) {
+                return view('ajax.resume_1', compact('resumes', 'status_work', 'res_count'));
             }
         } else {
-            return redirect()->route('index')->withErrors(['errors' => ['Вы не можете просматривать базу резюме. Подробнее в меню: "Условия размещения"']]);
+            return view('resume', compact('resumes', 'status_work', 'res_count', 'Job_title'));
         }
+    }
+
+    public function basic_information(){
+        if (!isset(Auth()->user()->id)) {
+            abort(404);
+        }
+
+        $user_id = Auth()->user()->id;
+
+        $user = User::query()
+            ->with('workers')
+            ->with(['jobtitles' => function ($query) {
+                $query->select('job_titles.id');
+            }])
+            ->where('id', '=', $user_id)
+            ->first();
+        $user->workers[0]->job_titles = $user->workers[0]->job_titles->pluck('id')->toArray();
+
+        $job_titles = Job_title::query()
+            ->where('is_remove', '=', 0)
+            ->where('is_bd', '=', 1)
+            ->orderByDesc('sort')
+            ->get()
+        ;
+
+        return view('workers.form_basic_information', compact('user', 'job_titles'));
+    }
+
+    public function additional_documents(){
+        if (!isset(Auth()->user()->id)) {
+            abort(404);
+        }
+
+        $user_id = Auth()->user()->id;
+
+        $info_blocks = infobloks::query()->OrderBy('name')->get();
+        $additional_document_statuses = [0 => 'Не указано', 1 => 'В наличии', 2 => 'Отсутствует'];
+
+        $worker = Worker::query()
+            ->with('users')
+            ->with('infobloks')
+            ->WhereHas('users', function (Builder $query) use ($user_id) {
+                $query->Where('id', $user_id);
+            })
+            ->first();
+        if ($worker->dop_info->count()){
+            $worker->dop_info = $worker->dop_info->keyBy('infoblok_id')->toArray();
+        }
+
+        return view('workers.form_additional_documents', compact('worker', 'info_blocks', 'additional_document_statuses'));
     }
 
     //Лайк резюме
@@ -163,7 +209,7 @@ class WorkerController extends Controller
             $idiot = 0;
         }
 
-        $status_work = $this->status_work;
+        $status_work = WorkerStatuses::getWorkerStatuses();
         $Query = Worker::query()->with('users')->with('job_titles')
             ->with('place_worker')->with('sertificate')->with('prev_company')
             ->with('infobloks')->with('response');
@@ -200,38 +246,139 @@ class WorkerController extends Controller
     // скачать анкету соискателя
     public function resume_download(Worker $worker)
     {
-        $status_work = $this->status_work;
+        $status_work = WorkerStatuses::getWorkerStatuses();
         $Query = Worker::query()->with('users')->with('job_titles')
             ->with('place_worker')->with('sertificate')->with('prev_company')
             ->with('infobloks');
         $Query = $Query->where('id', '=', $worker->id);
-        $Query = $Query->get()->toArray();
+        $Query = $Query->get();
 
         view()->share('Query',$Query);
 
+        $status_work = WorkerStatuses::getWorkerStatuses();
+        $infoblocks = infobloks::query()->get();
 
-        $pdf = PDF::loadView('layout.pdf', $Query); //->setPaper('a4', 'landscape');
+        //return view('layout.pdf', compact('Query', 'status_work', 'infoblocks'));
+        $pdf = PDF::loadView('layout.pdf', [
+            'Query' => $Query,
+            'status_work' => $status_work,
+            'infoblocks' => $infoblocks
+        ])->setPaper('a4', 'landscape');
 
-        return $pdf->stream();
+        return $pdf->download();
     }
 
-    public function resume_download_all() {
-        $status_work = $this->status_work;
-        $Query = Worker::query()->with('users')->with('job_titles')
-            ->with('place_worker')->with('sertificate')->with('prev_company')
-            ->with('infobloks')->
-            whereHas('users', function (Builder $query) {
-                $query->Where('is_worker', '=', '1')
-                    ->Where('is_bd', '=', '1');
-            });
-        //$Query = $Query->where('id', '=', $worker->id);
-        $Query = $Query->get()->toArray();
+    public function resume_download_all(Request $request) {
+        $spreadsheet = new Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
 
-        view()->share('Query',$Query);
+        $columnMap = range('A', 'Z');
+        $columns = [];
 
-        $pdf = PDF::loadView('layout.pdf-list-people', $Query); //->setPaper('a4', 'landscape');
+        foreach (DbExportColumns::toArray() as $key => $value){
+            if ($request->input($key, 0)){
+                $sheet->setCellValue("{$columnMap[count($columns)]}1", ucfirst($value));
+                $columns[] = str_replace('__', '.', $key);
+            }
+        }
 
-        return $pdf->stream();
+        if (empty($columns)) {
+            return redirect()->back()->with('error', 'Пожалуйста выберите хотя бы 1 колонку для экспорта.');
+        }
+
+        $jobIds = $request->input('job_title_list', []);
+
+
+        /* //query for mysql ver 8.0 or higher
+          $users = DB::select(
+            "select `job_titles`.`name`, `users`.`surname`, `users`.`name_man`, `users`.`surname2`, `users`.`email`, `users`.`telephone`
+            from users
+                join workers on `users`.`id` = `workers`.`user_id`
+                join `job_titles`
+            where `users`.`is_bd` = 1
+                and (`workers`.`position_work` = `job_titles`.`id`
+                or exists (select 1
+                    from JSON_TABLE(
+                        workers.positions_work,
+                        '$[*]' COLUMNS (id INT PATH '$')) pw
+                    where pw.id = job_titles.id)
+                )". ((!empty($jobIds)) ? 'and job_titles.id in ('. implode(',', $jobIds).')' : '')
+        );*/
+
+        /*$users = DB::select(
+            "select `job_titles`.`name`, `users`.`surname`, `users`.`name_man`, `users`.`surname2`, `users`.`email`, `users`.`telephone`
+            from users
+                join workers on `users`.`id` = `workers`.`user_id`
+                join `job_titles`
+            where `users`.`is_bd` = 2
+                and (`workers`.`position_work` = `job_titles`.`id`
+                or `workers`.`positions_work`
+                )". ((!empty($jobIds)) ? 'and job_titles.id in ('. implode(',', $jobIds).')' : '')
+        );*/
+
+        /*$users = DB::select("select `job_titles`.`name`, `users`.`surname`, `users`.`name_man`,
+                            `users`.`surname2`, `users`.`email`, `users`.`telephone`, `users`.`id`, `job_titles`.`id`
+                            FROM `users`
+                                JOIN `job_titles`
+                                 JOIN workers ON `users`.id = `workers`.user_id
+                                 JOIN worker_jobs ON `users`.`id` = `worker_jobs`.user_id AND
+                                                     `job_titles`.`id` = `worker_jobs`.job_id");
+        */
+        $first_part = "SELECT
+                        w.user_id, u.`name`, u.`surname`, u.`surname2`,
+                        GROUP_CONCAT(j.`name` SEPARATOR ', ') AS job_titles_names,
+                        u.`email`, u.`telephone`, w.`positions_work`
+                    FROM
+                        users u
+                    INNER JOIN
+                        Workers w ON u.id = w.user_id
+                    INNER JOIN
+                        JSON_TABLE(w.positions_work, '$[*]' COLUMNS (pos INT PATH '$')) AS extracted_positions
+                    INNER JOIN
+                        job_titles j ON j.id = extracted_positions.pos";
+
+        $second_part = " ";
+        if (!is_null($jobIds))
+            if (is_array($jobIds))
+                if (count($jobIds) > 0)
+                {
+                    $second_part = " WHERE ";
+                    foreach ($jobIds as $key => $it) {
+                        if ($key == 0)
+                            $second_part .= "(j.id = ".$it.") ";
+                        elseif ($key > 0)
+                            $second_part .= "OR (j.id = ".$it.") ";
+                    }
+                }
+
+        $three_part = "GROUP BY w.user_id, w.positions_work, u.`name`
+                    HAVING COUNT(DISTINCT j.id) = JSON_LENGTH(w.positions_work)";
+
+        $users = DB::select($first_part.$second_part.$three_part);
+        $users = collect($users);
+
+        if ($users->count()) {
+            $i = 2;
+            foreach ($users->toArray() as $user){
+                $j = 0;
+                foreach ($user as $field){
+                    $sheet->setCellValue("{$columnMap[$j++]}$i", $field);
+                }
+                $i++;
+            }
+        }
+        $writer = new Xlsx($spreadsheet);
+        $fileName = 'DB.xlsx';
+
+        $response = new StreamedResponse(function() use ($writer) {
+            $writer->save('php://output');
+        });
+
+        $response->headers->set('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        $response->headers->set('Content-Disposition', 'attachment;filename="' . $fileName . '"');
+        $response->headers->set('Cache-Control', 'max-age=0');
+
+        return $response;
     }
 
     // Кабинет работника
@@ -244,68 +391,50 @@ class WorkerController extends Controller
 
         $Infobloks = infobloks::query()->get();
 
-        $Worker = Worker::query()->with('users')->with('sertificate')->with('prev_company')->
-        with('infobloks')->with('place_worker')->
-        WhereHas('users',
-            function (Builder $query) use ($id) {$query->Where('id', $id);
-            })->get();
+        $Worker = Worker::query()
+            ->with(['users', 'sertificate', 'prev_company', 'infobloks', 'place_worker'])
+            ->WhereHas('users', function (Builder $query) use ($id) {
+                $query->Where('id', $id);
+            })->first();
 
-        $Job_titles = Job_title::query()->where('is_remove', '=', '0')->
-            where('is_bd', '=' , '1')->
-            OrderByDesc('sort')->OrderBy('name')->get();
-        $Infoblocks = infobloks::query()->OrderBy('name')->get();
+        $Job_titles = Job_title::query()->where('is_remove', '=', '0')
+            ->where('is_bd', '=' , '1')
+            ->OrderByDesc('sort')->OrderBy('name')
+            ->get();
 
         $stat = Static_worker::query()->where('year_month', '=', $get_date)
             ->where('user_id', '=', $id)
             ->get();
 
+        $persent = Tools::getWorkerProfilePercent($Worker);
 
-        // 10%
+        $status_work = WorkerStatuses::getWorkerStatuses();
+        $additional_document_statuses = [0 => 'Не указано', 1 => 'В наличии', 2 => 'Отсутствует'];
+        $info_blocks = infobloks::query()->OrderBy('name')->get();
 
-        $persent = 10;
-        $persent1 = 0;
-        $persent2 = 0;
-        $persent3 = 0;
-        $persent4 = 0;
-        $persent5 = 0;
-
-        if ((!empty($Worker[0]->telephone)) &&
-            (!empty($Worker[0]->email)) && (!empty($Worker[0]->experience)) &&
-            (!empty($Worker[0]->city)) && (!empty($Worker[0]->old_year))) {
-            // 40%
-            $persent = $persent + 40;
-            $persent1 = 40;
+        $worker = Worker::query()
+            ->with('users')
+            ->with('sertificate')
+            ->with('prev_company')
+            ->with('infobloks')
+            ->with('place_worker')
+            ->with('job_titles')
+            ->WhereHas('users', function (Builder $query) use ($id) {
+                $query->Where('id', $id);
+            })
+            ->first();
+        if ($worker->dop_info->count()){
+            $worker->dop_info = $worker->dop_info->keyBy('infoblok_id')->toArray();
         }
 
-        //dd($Worker[0]->status_work, $Worker[0]->telephone, $Worker[0]->email, $Worker[0]->experience, $Worker[0]->city, $Worker[0]->old_year);
+        //dd($worker->dop_info);
 
-        if ($Worker[0]->sertificate->count() > 0) {
-            // 15%
-            $persent = $persent + 15;
-            $persent2 = 15;
-        }
-
-        if ($Worker[0]->infobloks->count() > 0) {
-            // 20%
-            $persent = $persent + 20;
-            $persent3 = 20;
-        }
-
-        if ($Worker[0]->prev_company->count() > 0) {
-            // 10%
-            $persent = $persent + 10;
-            $persent4 = 10;
-        }
-
-        if (!empty($Worker[0]->photo)) {
-            // 5%
-            $persent = $persent + 5;
-            $persent5 = 5;
-        }
         if ($request->has('print')) {
            dd($Worker);
         } else {
-            return view('workers.cabinet', compact('Worker', 'Infobloks', 'persent', 'Job_titles', 'Infoblocks', 'stat'));
+            return view('workers.cabinet', compact( 'persent', 'Job_titles', 'stat',
+                'worker', 'info_blocks', 'status_work', 'additional_document_statuses'
+            ));
         }
     }
 
@@ -314,19 +443,7 @@ class WorkerController extends Controller
     {
         $id = $worker->id;
         $params = $request->all();
-
         $job_title_id = $request->get('job_title_id');
-
-        unset($params['new_diplom']);
-        unset($params['new_data_begin']);
-        unset($params['new_data_end']);
-        unset($params['new_job_title']);
-        unset($params['new_teplohod']);
-        unset($params['new_GWT']);
-        unset($params['new_KBT']);
-        unset($params['new_Begin_work']);
-        unset($params['new_End_work']);
-        unset($params['new_name_company']);
 
         $rules = [
             'surname' => ['required', 'string', 'max:255'],
@@ -356,20 +473,20 @@ class WorkerController extends Controller
         } else {
 
             if ($request->has('photo')) {
-                if (!empty($Worker->photo)) {
-                    Storage::delete($Worker->photo);
+                if (!empty($worker->photo)) {
+                    Storage::delete($worker->photo);
                 }
                 $params['photo'] = $request->file('photo')->store("worker/$id", 'public');
             }
 
             if ($request->has('file')) {
-                if (!empty($Worker->file)) {
-                    Storage::delete($Worker->file);
+                if (!empty($worker->file)) {
+                    Storage::delete($worker->file);
                 }
                 $params['file'] = $request->file('file')->store("worker/$id", 'public');
             }
 
-            $id_wor = $worker->update($params);
+            $worker->update($params);
             $use = User::find($worker->user_id);
             $use->surname = $request->get('surname');
             $use->name_man = $request->get('name_man');
@@ -382,32 +499,38 @@ class WorkerController extends Controller
         }
     }
 
+    public function cabinet_save_foto(Worker $worker, Request $request){
+        $params = ['photo' => null];
+
+        if ($request->has('photo')) {
+            if (!empty($worker->photo)) {
+                Storage::delete($worker->photo);
+            }
+            $params['photo'] = $request->file('photo')->store("worker/$worker->id", 'public');
+        }
+
+        if ($request->has('file')) {
+            if (!empty($worker->file)) {
+                Storage::delete($worker->file);
+            }
+            $params['file'] = $request->file('file')->store("worker/$worker->id", 'public');
+        }
+
+        $worker->update($params);
+
+        return redirect()->route('worker.cabinet');
+    }
+
     // Сообщения данные
     public function messages($type_message)
     {
         $user_id = Auth()->user()->id;
 
-        $messages_input = Message::query()->with('vacancies')->with('user_from')->
-        Where('to_user_id', $user_id)->OrderByDesc('created_at');
+        $chats = Chat::get_user_chats($user_id);
+        $admin_chat = Chat::get_user_admin_chat($user_id);
+        $user_type = 'worker';
 
-        $messages_output = Message::query()->with('vacancies')->
-        with('user_to')->where('user_id', $user_id)->
-        OrderByDesc('created_at');
-
-        $count_input = $messages_input->count();
-        $count_output = $messages_output->count();
-
-        if ($type_message == 'input') {
-            $messages = $messages_input->paginate(5);
-        }
-
-        if ($type_message == 'output') {
-            $messages = $messages_output->paginate(5);
-        }
-
-        //dd($messages);
-        // Вернуть все 100%
-        return view('workers.messages', compact('messages', 'count_input', 'count_output', 'type_message', 'user_id'));
+        return view('workers.messages', compact('chats', 'admin_chat','user_id', 'user_type'));
     }
 
     // Избранный
@@ -527,40 +650,12 @@ class WorkerController extends Controller
             return json_encode(Array("ERROR" => "Error: Недостаточная длина пароля! Увеличьте себе длину пароля!"));
         }
 
-        /*$haystack = $request->get('password');
-
-        $specsumbol   = Array('!','~', '#', '$', '%', '^', '&', '*', '(', ')', '-', '=', ';', ':', '<', '>', '?');
-        $alpha = Array('Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', 'Z',
-                        'X', 'C', 'V', 'B', 'N', 'M');
-        $lenpwd_bool = true;
-        $spec_bool = false;
-        $alpha_bool = false;
-
-        if (strlen($haystack) < 8)  $lenpwd_bool = false;
-
-        foreach ($specsumbol as $it) {
-            if (strpos($haystack, $it) !== false) {
-                $spec_bool = true;
-            }
-        }
-
-        foreach ($alpha as $it) {
-            if (strpos($haystack, $it) !== false) {
-                $alpha_bool = true;
-            }
-        }
-
-        if ((!$spec_bool) || (!$alpha_bool)) {
-            return json_encode(Array("ERROR" => "Error: Нет спецсимволов в пароле, латинские буквы заглавные, а также один из символов: !~#$%^&*()-=;,:<>?"));
-        }*/
-
         if (($request->has('politik')) && ($request->get('politik') == 1)) {
             $validator = Validator::make($params, $rules, $messages);
 
             if ($validator->fails()) {
                 return json_encode(array("ERROR" => "Error1: Регистрация оборвалась ошибкой! Не все обязательные поля заполнены. Либо вы уже были зарегистрированы в системе."));
             } else {
-                //dd($params);
                 $user = $this->create($params);
                 event(new Registered($user));
                 Auth::guard()->login($user);
@@ -673,8 +768,10 @@ class WorkerController extends Controller
 
     // Вакансии избранные
     public function colorado(Request $request) {
-        $IP_address = RusDate::ip_addr_client();
-        $Arr = Like_vacancy::Query()->select('code_record')->where('ip_address', '=', $IP_address)->get();
+        $Arr = Like_vacancy::Query()
+            ->select('code_record')
+            ->where('user_id', Auth::user()->id)
+            ->get();
 
         if ($Arr->count()) {
             $A = Array();
@@ -687,23 +784,28 @@ class WorkerController extends Controller
             $Query = Ad_employer::query()->where('id', '=', '0');
         }
 
-        $Query = $Query->with('jobs')->
-        with('cat')->
-        with('employer')->
-        whereHas('jobs_code', function ($query) use ($request) {
-            if ($request->ajax()) {
-                if (null !== ($request->get('job'))) {
-                    $query->where('job_title_id', $request->get('job'));
+        $Query = $Query->with(['jobs', 'cat', 'employer'])
+            ->whereHas('jobs_code', function ($query) use ($request) {
+                if ($request->ajax()) {
+                    if (null !== ($request->get('job'))) {
+                        $query->where('job_title_id', $request->get('job'));
+                    }
                 }
-            }
-        })->select('ad_employers.*');
+            })
+            ->select('ad_employers.*');
+
+        if ($request->get('search') !== null) {
+            $search = $request->get('search');
+            $Query->where('name', 'LIKE', "%$search%");
+        }
+
+        //dd($Query->get());
 
         $Job_title = Job_title::query()->OrderBy('name')->get();
 
         $Query_count = $Query->count();
 
         $Query = $Query->OrderBy('updated_at')->paginate(3);
-
 
         return view('workers.favorite', compact('Query',
                                                     'Query_count',
@@ -712,7 +814,7 @@ class WorkerController extends Controller
     }
 
     //Переписка
-    public function dialog(User_Model $user1, User_Model $user2, Request $request) {
+    public function dialog(Chat $chat, Request $request) {
         // Получение параметров.
         if ($request->has('ad_employer')){
             $ad_employer = $request->get('ad_employer');
@@ -720,43 +822,14 @@ class WorkerController extends Controller
             $ad_employer = 0;
         }
 
-        if (isset($user1->id)) {
-            $sender = User_Model::query()->with('workers')->
-            with('employers')->
-            where('id', $user1->id)->first();
-        }
+        $sender = User_Model::query()->with('workers')->with('employers')->where('id', $chat->user_id)->first();
+        $companion = User_Model::query()->with('workers')->with('employers')->where('id', $chat->to_user_id)->first();
 
-        if (isset($user2->id)) {
-            $companion = User_Model::query()->with('workers')->
-            with('employers')->
-            where('id', $user2->id)->first();
-        }
+        $Messages = Chat::get_chat_messages($chat);
 
-        $Messages = Message::query()->
-        //with('response')->
-        where(function($query) use ($user1, $user2) {
-            $query->where('user_id', $user1->id)->where('to_user_id', $user2->id);
-        })->orWhere(function($query) use ($user1, $user2) {
-            $query->where('user_id', $user2->id)->where('to_user_id', $user1->id);
-        })->OrderBy('created_at')->get();
+        Message::where('chat_id_to', '=', $chat->id)->update(['flag_new' => 0]);
 
-        $id_vac = null;
-        /*foreach ($Messages as $it) {
-            if (isset($it->response)) {
-                foreach ($it->response as $r) {
-                    if (isset($r->ad_employer_id)) {
-                        $id_vac = $r->ad_employer_id;
-                        break;
-                    }
-                }
-            }
-            if (!is_null($id_vac)) break;
-        }*/
-
-        //$ad_employer = null;
-        //if (!is_null($id_vac)) $ad_employer = Ad_employer::query()->where('id', $id_vac)->first();
-
-        return view('workers.dialog', compact('companion', 'sender', 'Messages', 'ad_employer'));
+        return view('workers.dialog', compact('companion', 'sender', 'chat', 'Messages', 'ad_employer'));
     }
 
     // Даунылоады
@@ -782,13 +855,26 @@ class WorkerController extends Controller
 
     // Добавление сертификата
     public function add_serificate(SertificationRequest $request) {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'end_begin' => 'required|date|date_format:d.m.Y'
+        ],
+        [
+            'name' => 'Навание сертификата обязательно для заполнения.',
+            'end_begin' => 'Формат даты должен соответствовать дд.мм.гггг'
+        ]);
+
         $params = $request->all();
+
+        $end_begin = DateTime::createFromFormat('d.m.Y', $params['end_begin']);
+        $params['end_begin'] = $end_begin->format('Y-m-d');
 
         $Sertificate = new sertification();
         $Sertificate->create($params);
-        $Docs = sertification::query()->where('worker_id', $request->get('worker_id'))->get();
-        return redirect()->route('worker.cabinet');
-        //return view('ajax.documents', compact('Docs'));
+
+        return response()->json([
+            'success' => true
+        ]);
     }
 
     // Удалить сертификат
@@ -805,13 +891,43 @@ class WorkerController extends Controller
 
     // Редактирование обновление сертификата
     public function update_serificate(SertificationRequest $request, sertification $doc) {
+        $request->validate([
+            'name' => 'required|string|max:255',
+            'end_begin' => 'required|date|date_format:d.m.Y'
+        ],
+        [
+            'name' => 'Навание сертификата обязательно для заполнения.',
+            'end_begin' => 'Формат даты должен соответствовать дд.мм.гггг'
+        ]);
+
         $all = $request->all();
+
+        $end_begin = DateTime::createFromFormat('d.m.Y', $all['end_begin']);
+        $all['end_begin'] = $end_begin->format('Y-m-d');
+
         $doc->worker_id = $all['worker_id'];
         $doc->name = $all['name'];
         $doc->end_begin = $all['end_begin'];
         $doc->save();
 
         return redirect()->route('worker.cabinet')->with('success', 'Вы успешно отредактировали запись!');
+    }
+
+    public function edit_diploms(Request $request, Worker $worker) {
+        $dop_info_data = $request->input('diploms');
+
+        if (empty($dop_info_data)) {
+            return redirect()->route('worker.additional_documents')->with('error', 'Данные не предоставлены!');
+        }
+
+        foreach ($dop_info_data as $infoblok_id => $status) {
+            Dop_info::updateOrCreate(
+                ['worker_id' => $worker->id, 'infoblok_id' => $infoblok_id],
+                ['status' => $status]
+            );
+        }
+
+        return redirect()->route('worker.additional_documents')->with('success', 'Успешно сохранено!');
     }
 
     public function delete_add_diplom(Request $request, Worker $worker) {
@@ -869,8 +985,8 @@ class WorkerController extends Controller
     //Сохранение стандартого документа
     public function add_document_save(DocumentsRequest $request) {
         $params = $request->all();
-        $place_work = place_works::create($params);
-        return redirect()->route('worker.cabinet')->with('success', 'Вы успешно добавили запись!');
+        place_works::create($params);
+        return response()->json(['success' => true]);
     }
 
     // Редактирование документа
@@ -893,28 +1009,28 @@ class WorkerController extends Controller
     }
 
     //Отправка нового сообщения
-    public function new_message(Request $request) {
+    public function new_message(Request $request)
+    {
         $params = $request->all();
 
-        $id = $params['send_user_id'];
-        $message = new Message();
-        $message->user_id = $params['send_user_id'];
-        $message->to_user_id = $params['send_to_user_id'];
-        $message->title = $params['send_title'];
-        $message->text = $params['send_text'];
-        $message->ad_employer_id = $params['send_vacancy'];
-        if ($request->has('send_file')) {
-            $message->file = $request->file('send_file')->store("worker/$id", 'public');
-        }
-        $message->flag_new = 1;
-        $id_message = $message->save();
+        $id = $params['user_from'];
 
-        $data['message_id'] = $id_message;
-        $data['ad_employer_id'] = $params['send_vacancy'];
-        $data['job_title_id'] = $params['send_job_title_id'];
-        $data['flag'] = 1;
-        $ad_responce = ad_response::create($data);
-        return redirect()->route('worker.messages', ['type_message' => 'output']);
+        Message::add_message(
+            $request,
+            $params['user_from'],
+            $params['user_to'],
+            [
+                'text' => $params['comment'] ?? null,
+                'ad_employer_id' => $params['vacancy'],
+                'flag_new' => 1
+            ],
+            file_store_path: "worker/$id"
+        );
+
+        if ($request->ajax()) {
+            return response([]);
+        }
+        return redirect()->back();
     }
 
 
@@ -922,15 +1038,13 @@ class WorkerController extends Controller
         $params = $request->all();
         $user1 = $params['user_id'];
         $user2 = $params['to_user_id'];
-        $id_vacancy = $params['ad_employer_id'];
-        $ad_name = $params['ad_name'];
 
         $rules = [
-            'text' => 'required|min:1|max:150000',
-            'file' => 'file|mimes:doc,docx,xlsx,csv,txt,xlx,xls,pdf|max:150000'
+            'text' => 'nullable|required_without:file|min:1|max:150000',
+            'file' => 'nullable|file|mimes:doc,docx,xlsx,csv,txt,xlx,xls,pdf|max:150000'
         ];
         $messages = [
-            'required' => 'Укажите обязательное поле',
+            'required_without' => 'Поле «:attribute» обязательно, если файл не прикреплен',
             'min' => [
                 'string' => 'Поле «:attribute» должно быть не меньше :min символов',
                 'integer' => 'Поле «:attribute» должно быть :min или больше',
@@ -946,17 +1060,21 @@ class WorkerController extends Controller
         $validator = Validator::make($request->all(), $rules, $messages);
 
         if ($validator->fails()) {
-            return redirect()->route('worker.dialog', ['user1' => $user1, 'user2' => $user2, 'ad_employer' => $id_vacancy, 'ad_name' => $ad_name])
-                ->withErrors($validator);
-        } else {
-            if ($request->has('file')) {
-                $params['file'] = $request->file('file')->store("messages", 'public');
-            }
-            Message::create($params);
-            //return redirect()->route('employer.dialog', ['user1' => $user1, 'user2' => $user2]);
-            return redirect()->route('worker.dialog',
-                ['user1' => $user1, 'user2' => $user2, 'ad_employer' => $id_vacancy, 'ad_name' => $ad_name]);
+            $chat = Chat::where('user_id', $user1)
+                ->where('to_user_id', $user2)
+                ->where('is_removed', 0)
+                ->first();
 
+            if ($chat->id){
+                return redirect()->route('worker.dialog', ['chat' => $chat->id])->withErrors($validator);
+            } else {
+                return redirect()->route('cabinet.messages', ['type_message' => 'input'])->withErrors($validator);
+            }
+        } else {
+            $new_message = Message::add_message($request, $user1, $user2, $request->all(), file_store_path: 'messages');
+
+            //dd('new message', $new_message);
+            return redirect()->route('worker.dialog', ['chat' => $new_message->chat_id_from]);
         }
     }
 
@@ -969,9 +1087,9 @@ class WorkerController extends Controller
     public function add_prev_company(PrevCompanyRequest $request) {
         // Возвращение параметров
         $all = $request->all();
-        $PrevCompany = PrevCompany::create($all);
+        PrevCompany::create($all);
 
-        return redirect()->route('worker.cabinet')->with('success', 'Вы успешно отредактировали запись');
+        return response()->json(['success' => true]);
     }
 
     // Редактирование контакта компании
@@ -991,6 +1109,60 @@ class WorkerController extends Controller
     public function delete_prev_company(PrevCompany $doc) {
         $doc->delete();
         return redirect()->route('worker.cabinet')->with('success', 'Вы успешно удалили запись!');
+    }
+
+    public function autoresponder()
+    {
+        $user = Auth::user();
+        return view('workers.autoresponder', compact('user'));
+    }
+
+    public function autoresponderSave(Request $request): RedirectResponse
+    {
+        /** @var Employer $employer */
+        $employer = Auth::user();
+        $employer->autoresponder = $request->get('autoresponder', false) === 'on';
+        $employer->autoresponder_message = $request->get('autoresponder_message');
+        $employer->save();
+
+        return redirect(route('worker.autoresponder'));
+    }
+    /**
+     * @throws JsonException
+     */
+    public function resumeAutoLiftForm(): View
+    {
+        $worker = Auth::user()->workers[0];
+
+        $options = $worker->autoliftOptions ?? new WorkerAutoliftOption();
+
+        return view('workers.resume_autolift', compact('worker', 'options'));
+    }
+
+    /**
+     * @throws JsonException
+     */
+    public function resumeAutoLiftSave(Request $request)
+    {
+        $worker = Auth::user()->workers[0];
+
+        $worker->autoliftOptions()->updateOrCreate(
+            [
+                'worker_id' => $worker->id,
+            ],
+            [
+                'is_enabled' => $request->get('is_enabled') === 'true',
+                'times_per_day' => $request->get('times_per_day'),
+                'days_repeat' => $request->get('days_repeat'),
+                'time_send_first' => $request->get('time_send_first'),
+                'time_send_second' => $request->get('time_send_second'),
+                'time_send_third' => $request->get('time_send_third'),
+                'time_send_tg' => $request->get('time_send_tg'),
+                'autolift_site' => $request->get('autolift_site') === 'on',
+            ]
+        );
+
+        return response()->json(['success' => true]);
     }
 }
 

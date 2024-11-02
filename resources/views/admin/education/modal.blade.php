@@ -68,7 +68,7 @@
             >
                 Отмена
             </button>
-            <form id="form_modal_del" name="form_modal_del" action="admin/education/{education}" method="POST">
+            <form id="form_modal_del" name="form_modal_del" data-action-template="{{ route('admin.education.index') }}" action="" method="POST">
                 @csrf
                 @method('DELETE')
                 <button

@@ -1,88 +1,115 @@
-@extends('layout.frontend', ['title' => 'Добавление контакта предыдущей компании - РекаМоре'])
+@extends('workers.cabinet_layout', ['title' => 'Рекомендация - РекаМоре'])
 
-@section('scripts')
-    <script>
-        console.log('Test system');
-        $(document).on('submit', '#submit_form', function() {
-            var this_ = $(this);
-            var new_diplom = $('#name');
-            var new_diplom_val = new_diplom.val();
-            var new_data_begin = $('#new_data_begin');
-            var new_data_begin_val = new_data_begin.val();
-            var new_data_end = $('#new_data_end');
-            var new_data_end_val = new_data_end.val();
-            var education = $('#education');
-            var education_val = education.val();
-            var worker_id = $('#new_id');
-            var worker_val = worker_id.val();
+@section('cabinet_content')
+<h3 class="cabinet__h4 font30">Рекомендация</h3>
+<div class="cabinet__inputs">
+    @csrf
+    <input type="hidden" name="worker_id" id="worker_id" class="input" value="{{ $worker->id }}">
 
-            console.log('Валидация формы.');
+    <div class="error-block"></div>
 
-            if (new_diplom_val == '') {
-                new_diplom.addClass('err_red');
-                console.log('Border Up');
-                return false;
-            } else {
-                return true;
-            }
-        });
-    </script>
-@endsection
-
-@section('content')
-    <section class="cabinet">
-        <div class="container">
-            <ul class="breadcrumbs cabinet__breadcrumbs">
-                <li><a href="{{ route('index') }}">Главная</a></li>
-                <li><b>Личный кабинет</b></li>
-            </ul>
-            <div class="cabinet__wrapper">
-                <div class="cabinet__side">
-                    <div class="cabinet__side-toper">
-                        @include('workers.emblema')
-                    </div>
-                    @include('workers.menu', ['item' => 1])
+    <div class="cabinet__body-item width100">
+        <div class="cabinet__inputs">
+            <div class="cabinet__inputs-item form-group">
+                <label class="form-group__label">Название компании:<span class="red">*</span></label>
+                <div class="form-group__item">
+                    <input type="text" name="name_company" id="name_company" class="input" value="{{ old('name_company') ?? '' }}" required>
                 </div>
-
-                <div class="cabinet__body">
-                    <div class="cabinet__body-item">
-                        @include('messages_error')
-
-                        <h4 class="cabinet__h4">Добавление контакта предыдущей компании</h4>
-                        <form id="submit_form" name="submit_form" action="{{ route('worker.add_prev_company') }}" class="cabinet__inputs" method="GET">
-                            @csrf
-                            <input type="hidden" name="worker_id" id="worker_id" class="input" value="{{ $worker->id }}">
-                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
-                                <label class="form-group__label">Название компании*</label>
-                                <div class="form-group__item">
-                                    <input type="text" name="name_company" id="name_company" class="input" value="{{ old('name_company') ?? '' }}">
-                                </div>
-                            </div>
-                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
-                                <label class="form-group__label">ФИО сотрудника*</label>
-                                <div class="form-group__item">
-                                    <input type="text" name="direct" id="direct" class="input" value="{{ old('direct') ?? '' }}">
-                                </div>
-                            </div>
-                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
-                                <label class="form-group__label">Должность сотрудника</label>
-                                <div class="form-group__item">
-                                    <input type="text" name="telephone" id="telephone" class="input" value="{{ old('telephone') ?? '' }}">
-                                </div>
-                            </div>
-                            <div class="cabinet__inputs-item cabinet__inputs-item_fullwidth form-group">
-                                <label class="form-group__label">Телефон сотрудника</label>
-                                <div class="form-group__item">
-                                    <input type="text" name="telephone2" id="telephone2" class="input" value="{{ old('telephone2') ?? '' }}">
-                                </div>
-                            </div>
-                            <button type="submit" class="button">Сохранить</button>
-                            <a href="{{ route('worker.cabinet') }}" class="button">Назад</a>
-                        </form>
-                    </div>
+            </div>
+            <div class="cabinet__inputs-item form-group">
+                <label class="form-group__label">ФИО сотрудника:<span class="red">*</span></label>
+                <div class="form-group__item">
+                    <input type="text" name="direct" id="direct" class="input" value="{{ old('direct') ?? '' }}" required>
+                </div>
+            </div>
+            <div class="cabinet__inputs-item form-group">
+                <label class="form-group__label">Должность сотрудника:</label>
+                <div class="form-group__item">
+                    <input type="text" name="telephone" id="telephone" class="input" value="{{ old('telephone') ?? '' }}">
+                </div>
+            </div>
+            <div class="cabinet__inputs-item form-group">
+                <label class="form-group__label">Телефон сотрудника:</label>
+                <div class="form-group__item">
+                    <input type="text" name="telephone2" id="telephone2" class="input" value="{{ old('telephone2') ?? '' }}">
                 </div>
             </div>
         </div>
-    </section>
 
+        <div class="flex">
+            <button class="button add-company-button mr-10">Сохранить</button>
+            <a href="{{ route('worker.cabinet') }}" class="button button_light">Назад</a>
+        </div>
+    </div>
+</div>
+
+<div class="hide">
+    <div id="after_add_company_chat" class="modal-dialog">
+        <div class="modal-dialog-title">
+            <h2>Рекомендация успешно добавлена</h2>
+        </div>
+        <div class="modal-dialog-body pt-20"></div>
+        <div class="modal-dialog-footer center">
+            <a href="{{ route('worker.new_prev_company',['worker' => $worker->id]) }}" class="button remove-chat-button mr-20">Добавить еще</a>
+            <a href="{{ route('worker.cabinet') }}" class="button button_light" onclick="$.fancybox.close();">Закончить</a>
+        </div>
+    </div>
+    <button class="open-after_add_company_chat-button" data-fancybox data-src="#after_add_company_chat"></button>
+</div>
+@endsection
+
+@section('scripts')
+    <script>
+        $(function(){
+            $('.add-company-button').click(function(){
+                var this_btn = $(this);
+                spinStart(this_btn);
+                var wrap = this_btn.closest('.cabinet__inputs');
+                var data = {};
+                var form_is_not_filled = false;
+
+                wrap.find('.error-block').html('');
+                wrap.find('input').removeClass('border-red');
+
+                wrap.find('input').each(function(){
+                    var val = $(this).val().trim();
+
+                    if ($(this).is('[required]') && !val){
+                        $(this).addClass('border-red');
+                        form_is_not_filled = true;
+                    }
+
+                    var name = $(this).attr('name');
+                    data[name] = val;
+                });
+
+                if (form_is_not_filled){
+                    spinStop(this_btn);
+                    return;
+                }
+
+                $.ajax({
+                    type: 'POST',
+                    url: "{{ route('worker.add_prev_company') }}",
+                    data: data,
+                    dataType: 'json',
+                    headers: {
+                        'X-CSRF-TOKEN': $('[name="_token"]').val()
+                    },
+                    success: function(res){
+                        spinStop(this_btn);
+                        $('.open-after_add_company_chat-button').click();
+                    },
+                    error: function(jqXHR, exception){
+                        if (jqXHR && jqXHR.responseJSON && jqXHR.responseJSON.message){
+                            wrap.find('.error-block').html(jqXHR.responseJSON.message);
+                        }
+                        spinStop(this_btn);
+                    }
+                });
+            });
+
+
+        });
+    </script>
 @endsection
