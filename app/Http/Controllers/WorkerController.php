@@ -1151,7 +1151,7 @@ class WorkerController extends Controller
                 'worker_id' => $worker->id,
             ],
             [
-                'is_enabled' => $request->get('is_enabled') === 'on',
+                'is_enabled' => $request->get('is_enabled') === 'true',
                 'times_per_day' => $request->get('times_per_day'),
                 'days_repeat' => $request->get('days_repeat'),
                 'time_send_first' => $request->get('time_send_first'),

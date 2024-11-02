@@ -6,13 +6,10 @@
     });
 
     $(document).on('change', '#btn_send_file', function() {
-
-          var send_name = $('#send_name');
-          var send_name_val = send_name.val();
-          var send_name_file = $('#send_name_file');
-
-          send_name_file.html(send_name_val);
-
+        let dirArray = $(this).val().split('\\')
+        console.log(dirArray)
+        $('#send_name_file3').html(dirArray[dirArray.length - 1])
+        console.log($('#send_name_file3').html())
     });
 </script>
 <div id="send3" class="modal">
@@ -29,8 +26,8 @@
             </div>
             <div class="modal__form-item">
                 <div class="file">
-                    <label class="file__input" id="btn_send_file" name="btn_send_file">
-                        <input type="file" name="file" id="send_name">
+                    <label class="file__input">
+                        <input type="file" name="file" id="btn_send_file" accept=".pdf, .doc, .docx">
                         <span class="button button_light">
                             <svg>
                                 <use xlink:href="{{ asset('images/sprite.svg#share') }}"></use>
@@ -45,7 +42,7 @@
                                 <svg>
                                     <use xlink:href="{{ asset('images/sprite.svg#clip') }}"></use>
                                 </svg>
-                                <span id="send_name_file" name="send_name_file"></span>
+                                <span id="send_name_file3"></span>
                             </div>
                             <button type="button" class="file__list-item-right js-parent-remove">
                                 <svg>

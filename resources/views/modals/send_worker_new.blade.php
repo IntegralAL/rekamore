@@ -30,7 +30,7 @@
             <div class="modal__form-item">
                 <div class="file">
                     <label class="file__input" id="btn_send_file" name="btn_send_file">
-                        <input type="file" name="send_file" id="send_name">
+                        <input type="file" name="send_file" id="send_name" accept=".pdf, .doc, .docx">
                         <span class="button button_light">
                             <svg>
                                 <use xlink:href="{{ asset('images/sprite.svg#share') }}"></use>

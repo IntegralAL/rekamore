@@ -23,7 +23,10 @@ class LiftVacancyJob implements ShouldQueue
     public function handle()
     {
         Ad_employer::query()
-            ->whereIn('id', $this->employerIds)
+            ->whereIn('employer_id', $this->employerIds)
+            ->where('autolift_site', 1)
+            ->where('active_is', 1)
+            ->where('is_remove', 0)
             ->update([
                 'updated_at' => now()
             ]);

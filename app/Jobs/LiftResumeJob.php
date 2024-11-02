@@ -2,7 +2,6 @@
 
 namespace App\Jobs;
 
-use App\Models\Ad_employer;
 use App\Models\Worker;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
