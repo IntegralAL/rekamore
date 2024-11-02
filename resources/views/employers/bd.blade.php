@@ -161,14 +161,18 @@
                     @if ($users->count())
                         @foreach ($users as $key => $it)
                             <tr>
-                                <td style="max-width: 40px; min-width: 30px; font-size: 1.5rem">{{ $it->workers[0]->comment }}</td>
+                                <td style="max-width: 40px; min-width: 30px; font-size: 1.5rem">@isset($it->workers[0]->comment){{ $it->workers[0]->comment }}@else  @endisset</td>
 
                                 <td>{{ $it->surname." ".$it->name_man }}<br>{{ $it->surname2 }}</td>
 
                                 <td>
-                                @if($it->workers[0]->positions_work)
-                                        {{ $it->workers[0]->jobs->first()->name }}
-                                @endif
+                                @isset ($it->workers[0]->positions_work)
+                                    @if($it->workers[0]->positions_work)
+                                            {{ $it->workers[0]->jobs->first()->name }}
+                                    @endif
+                                @else
+
+                                @endisset
                                 </td>
 
                                 <td>

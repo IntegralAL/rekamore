@@ -25,6 +25,17 @@
         </select>
     </label><br>
 
+    <? /*?>
+    <label class="block text-sm">
+        <span class="text-gray-700 dark:text-gray-400">Активность записи</span>
+        <select name="is_remove" class="block w-full mt-1 text-sm dark:text-gray-300 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray"
+                title="Активность">
+            <option value="0" @isset ($job_title) @if ($job_title->is_remove==0) selected @endif @endisset>Запись видимая</option>
+            <option value="1" @isset ($job_title) @if ($job_title->is_remove==1) selected @endif @endisset>Запись отключена</option>
+        </select>
+    </label><br>
+    <? */ ?>
+
     <label class="block text-sm">
         <span class="text-gray-700 dark:text-gray-400">Категория должности</span>
 

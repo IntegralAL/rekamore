@@ -8,6 +8,8 @@ use App\Models\ContentRoles;
 use App\Models\Job_title;
 use App\Models\User;
 use App\Models\Worker;
+use App\Models\worker_jobs;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -75,13 +77,14 @@ class UsersController extends Controller
     }
 
     public function add_bd() {
-        $list_job_titles = Job_title::query()->active()->where('is_bd', '=' , '2')->orderBy('name', 'asc')->get();
+        $list_job_titles = Job_title::query()->active()->where('is_bd', '=' , '2')->
+        orderBy('name', 'asc')->get();
         return view('admin.users.add', compact('list_job_titles'));
     }
 
     public function add_store_bd(BaseUserRequest $request) {
         $params = $request->all();
-
+        //dd($params);
         if ($request->has('file')) {
             $params['file'] = $request->file('file')->store('basedata', 'public');
         }
@@ -90,12 +93,25 @@ class UsersController extends Controller
             $params['name'] = $request->surname." ".$request->name_man." ".$request->surname2;
         }
 
-        $user = User::create($params);
-        $worker = new Worker();
-        $worker->positions_work = isset($params['positions_work']) ? json_encode($params['positions_work']) : [];
-        $worker->user_id = $user->id;
-        $worker->comment = isset($params['comment']) ? $params['comment'] : null;
-        $worker->save();
+        try {
+            $user = User::create($params);
+        } finally {
+            $worker = new Worker();
+            $worker->positions_work = isset($params['positions_work']) ? json_encode($params['positions_work']) : [];
+            $worker->user_id = $user->id;
+            $worker->comment = isset($params['comment']) ? $params['comment'] : null;
+            $worker->save();
+
+            /* Отказ от рефакторинга из-за сжатых сроков! Ларионов
+             * if (is_array($params['positions_work']))
+                foreach ($params['positions_work'] as $it) {
+                    $worker_job = new worker_jobs();
+                    $worker_job->user_id = $user->id;
+                    $worker_job->job_id = $it;
+                    $worker_job->save();
+                }
+            */
+        }
 
         return redirect()->route('admin.basedata');
     }
@@ -125,18 +141,32 @@ class UsersController extends Controller
             $params['name'] = $request->surname." ".$request->name_man." ".$request->surname2;
         }
 
-        $user->update($params);
-        if (isset($user->workers[0]->id)) {
-            $worker = Worker::find($user->workers[0]->id);
-            $worker->positions_work = $positions_work;
-            $worker->comment = isset($params['comment']) ? $params['comment'] : null;
-            $worker->save();
-        } else {
-            $worker = new Worker();
-            $worker->user_id = $user->id;
-            $worker->positions_work = $positions_work;
-            $worker->comment = isset($params['comment']) ? $params['comment'] : null;
-            $worker->save();
+        try {
+            $user->update($params);
+
+        } finally {
+            if (isset($user->workers[0]->id)) {
+                $worker = Worker::find($user->workers[0]->id);
+                $worker->positions_work = $positions_work;
+                $worker->comment = isset($params['comment']) ? $params['comment'] : null;
+                $worker->save();
+            } else {
+                $worker = new Worker();
+                $worker->user_id = $user->id;
+                $worker->positions_work = $positions_work;
+                $worker->comment = isset($params['comment']) ? $params['comment'] : null;
+                $worker->save();
+            }
+            /*
+             * Отказ от рефакторинга структуры БД из-за сжатых сроков сдачи. Ларионов.
+             if (is_array($params['positions_work']))
+                foreach ($params['positions_work'] as $it) {
+                    worker_jobs::updateOrCreate(
+                        ['user_id' => $user->id],
+                        ['job_id' => $it]
+                    );
+                }
+            */
         }
 
         return redirect()->route('admin.basedata');

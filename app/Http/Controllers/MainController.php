@@ -67,7 +67,7 @@ class MainController extends Controller
             orderBy('sort')->get();
         $vacancy = Ad_jobs::query()->with('job_title')->orderBy('position_ship')->get();
 
-        $block_names = MainPageCounters::values();;
+        $block_names = MainPageCounters::values();
         $blocks_counters = PageContent::select('name', 'title', 'description', 'extra')
             ->whereIn('name', $block_names)
             ->orderBy('name', 'asc')

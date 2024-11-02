@@ -122,6 +122,14 @@ class Worker extends Model
         )->withPivot('status');
     }
 
+    /*
+   * Связь модели Работники (Workers) с моделью Вакансии работника (worker_jobs)
+     один-ко-многим
+   */
+    public function worker_job() {
+        return $this->hasMany(worker_jobs::class);
+    }
+
     //Связи Работника с дополнительными
     public function dop_info() {
         return $this->hasMany(Dop_info::class, 'worker_id');

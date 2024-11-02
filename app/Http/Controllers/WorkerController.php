@@ -288,6 +288,7 @@ class WorkerController extends Controller
 
         $jobIds = $request->input('job_title_list', []);
 
+
         /* //query for mysql ver 8.0 or higher
           $users = DB::select(
             "select `job_titles`.`name`, `users`.`surname`, `users`.`name_man`, `users`.`surname2`, `users`.`email`, `users`.`telephone`
@@ -304,17 +305,56 @@ class WorkerController extends Controller
                 )". ((!empty($jobIds)) ? 'and job_titles.id in ('. implode(',', $jobIds).')' : '')
         );*/
 
-        $users = DB::select(
+        /*$users = DB::select(
             "select `job_titles`.`name`, `users`.`surname`, `users`.`name_man`, `users`.`surname2`, `users`.`email`, `users`.`telephone`
             from users
                 join workers on `users`.`id` = `workers`.`user_id`
                 join `job_titles`
-            where `users`.`is_bd` = 1
+            where `users`.`is_bd` = 2
                 and (`workers`.`position_work` = `job_titles`.`id`
                 or `workers`.`positions_work`
                 )". ((!empty($jobIds)) ? 'and job_titles.id in ('. implode(',', $jobIds).')' : '')
-        );
+        );*/
 
+        /*$users = DB::select("select `job_titles`.`name`, `users`.`surname`, `users`.`name_man`,
+                            `users`.`surname2`, `users`.`email`, `users`.`telephone`, `users`.`id`, `job_titles`.`id`
+                            FROM `users`
+                                JOIN `job_titles`
+                                 JOIN workers ON `users`.id = `workers`.user_id
+                                 JOIN worker_jobs ON `users`.`id` = `worker_jobs`.user_id AND
+                                                     `job_titles`.`id` = `worker_jobs`.job_id");
+        */
+        $first_part = "SELECT
+                        w.user_id, u.`name`, u.`surname`, u.`surname2`,
+                        GROUP_CONCAT(j.`name` SEPARATOR ', ') AS job_titles_names,
+                        u.`email`, u.`telephone`, w.`positions_work`
+                    FROM
+                        users u
+                    INNER JOIN
+                        Workers w ON u.id = w.user_id
+                    INNER JOIN
+                        JSON_TABLE(w.positions_work, '$[*]' COLUMNS (pos INT PATH '$')) AS extracted_positions
+                    INNER JOIN
+                        job_titles j ON j.id = extracted_positions.pos";
+
+        $second_part = " ";
+        if (!is_null($jobIds))
+            if (is_array($jobIds))
+                if (count($jobIds) > 0)
+                {
+                    $second_part = " WHERE ";
+                    foreach ($jobIds as $key => $it) {
+                        if ($key == 0)
+                            $second_part .= "(j.id = ".$it.") ";
+                        elseif ($key > 0)
+                            $second_part .= "OR (j.id = ".$it.") ";
+                    }
+                }
+
+        $three_part = "GROUP BY w.user_id, w.positions_work, u.`name`
+                    HAVING COUNT(DISTINCT j.id) = JSON_LENGTH(w.positions_work)";
+
+        $users = DB::select($first_part.$second_part.$three_part);
         $users = collect($users);
 
         if ($users->count()) {
